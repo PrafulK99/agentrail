@@ -1,0 +1,144 @@
+{
+  "company": {
+    "name": "Buildrunner",
+    "aliases": ["Buildrunner Software Inc"],
+    "source_url": "https://www.buildrunner.test/",
+    "excerpt": "# The Fastest Way to Run GitHub Actions | Buildrunner"
+  },
+  "products": [
+    {
+      "name": "Buildrunner runners",
+      "source_url": "https://docs.buildrunner.test/llms.txt",
+      "excerpt": "Buildrunner runners are 2x faster and costs 67% less than GitHub-hosted runners",
+      "surfaces": [
+        {
+          "kind": "website",
+          "url": "https://www.buildrunner.test/",
+          "source_url": "https://www.buildrunner.test/",
+          "excerpt": "# The Fastest Way to Run GitHub Actions | Buildrunner"
+        },
+        {
+          "kind": "web_app",
+          "url": "https://app.buildrunner.test/",
+          "source_url": "https://www.buildrunner.test/",
+          "excerpt": "[Log In](https://app.buildrunner.test/)"
+        },
+        {
+          "kind": "sign_up",
+          "url": "https://app.buildrunner.test/",
+          "source_url": "https://www.buildrunner.test/",
+          "excerpt": "[Try for free](https://app.buildrunner.test/)"
+        },
+        {
+          "kind": "docs",
+          "url": "https://docs.buildrunner.test/",
+          "source_url": "https://www.buildrunner.test/",
+          "excerpt": "[Documentation How to use Buildrunner](https://docs.buildrunner.test/)"
+        },
+        {
+          "kind": "cli",
+          "url": "https://docs.buildrunner.test/buildrunner-cli/overview.md",
+          "source_url": "https://docs.buildrunner.test/llms.txt",
+          "excerpt": "Allow your agents to access Buildrunner usage data through the terminal"
+        },
+        {
+          "kind": "platform_app",
+          "url": "https://docs.buildrunner.test/buildrunner-administration/github-app.md",
+          "source_url": "https://docs.buildrunner.test/llms.txt",
+          "excerpt": "Permissions the Buildrunner GitHub App requests, and which product features use them"
+        }
+      ]
+    },
+    {
+      "name": "[code]forge",
+      "source_url": "https://docs.buildrunner.test/llms.txt",
+      "excerpt": "You handed the task to an agent. Why does it stop when you close your laptop?",
+      "surfaces": [
+        {
+          "kind": "docs",
+          "url": "https://docs.buildrunner.test/codeforge/why.md",
+          "source_url": "https://docs.buildrunner.test/llms.txt",
+          "excerpt": "You handed the task to an agent. Why does it stop when you close your laptop?"
+        }
+      ]
+    },
+    {
+      "name": "Proof",
+      "source_url": "https://docs.buildrunner.test/llms.txt",
+      "excerpt": "Runs your code change and posts visual evidence that you can check in seconds.",
+      "surfaces": [
+        {
+          "kind": "docs",
+          "url": "https://docs.buildrunner.test/proof/overview.md",
+          "source_url": "https://docs.buildrunner.test/llms.txt",
+          "excerpt": "Runs your code change and posts visual evidence that you can check in seconds."
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "name": "Ubuntu x64",
+      "type": "plan",
+      "price": "$0.004/min",
+      "source_url": "https://www.buildrunner.test/pricing",
+      "excerpt": "For ubuntu x64"
+    },
+    {
+      "name": "Ubuntu ARM",
+      "type": "plan",
+      "price": "$0.0025/min",
+      "source_url": "https://www.buildrunner.test/pricing",
+      "excerpt": "Ubuntu ARM"
+    },
+    {
+      "name": "Windows x64",
+      "type": "plan",
+      "price": "$0.008/min",
+      "source_url": "https://www.buildrunner.test/pricing",
+      "excerpt": "Windows x64"
+    },
+    {
+      "name": "macOS M4",
+      "type": "plan",
+      "price": "$0.08/min",
+      "source_url": "https://www.buildrunner.test/pricing",
+      "excerpt": "macOS M4"
+    },
+    {
+      "name": "Enterprise",
+      "type": "plan",
+      "price": null,
+      "source_url": "https://www.buildrunner.test/pricing",
+      "excerpt": "For enterprises that need to scale—premium SLAs and dedicated white-glove support."
+    },
+    {
+      "name": "Docker layer caching",
+      "type": "add_on",
+      "price": "+$0.50/GB/mo.",
+      "source_url": "https://www.buildrunner.test/pricing",
+      "excerpt": "Docker layer caching (+$0.50/GB/mo.)"
+    },
+    {
+      "name": "Sticky disks",
+      "type": "add_on",
+      "price": "+$0.50/GB/mo.",
+      "source_url": "https://www.buildrunner.test/pricing",
+      "excerpt": "Sticky disks (+$0.50/GB/mo.)"
+    },
+    {
+      "name": "Static IPs",
+      "type": "add_on",
+      "price": "+$100/IP/mo.",
+      "source_url": "https://www.buildrunner.test/pricing",
+      "excerpt": "Static IPs (+$100/IP/mo.)"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "GitHub",
+      "source_url": "https://www.buildrunner.test/",
+      "excerpt": "costs 60% less than GitHub runners"
+    }
+  ]
+}

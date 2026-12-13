@@ -1,0 +1,73 @@
+{
+  "seed": [],
+  "steps": [
+    {
+      "key": "s1",
+      "cites": ["01a1f2ef-2bf5-7d3b-946a-0d5e4c2e7523"],
+      "title": "Create a new machine named myapp",
+      "alternatives": [
+        {
+          "key": "s1a",
+          "match": {
+            "args": ["machine", "new", "myapp"],
+            "kind": "command",
+            "binary": "shopco"
+          },
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "key": "s2",
+      "cites": ["01a1f2ef-2bf5-7e13-8bad-eb6aee6570ff"],
+      "title": "Connect to myapp",
+      "alternatives": [
+        {
+          "key": "s2a",
+          "match": {
+            "args": ["connect", "myapp"],
+            "kind": "command",
+            "binary": "shopco"
+          },
+          "surface": "cli"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "key": "r1",
+      "title": "A fresh myapp machine boots and provides connection details",
+      "signals": [
+        {
+          "key": "r1a",
+          "kind": "output",
+          "step": "s1",
+          "text": "name: myapp\n      id: 9645b1e8-193d-4d11-86b1-f91deff5bbfb\n     url: myapp.shopco.test\n    boot: 6ms\n\nConnect via SSH: ssh myapp.shopco\nOr from your browser: https://myapp.shopco.test"
+        },
+        {
+          "key": "r1b",
+          "args": ["machine", "new", "myapp"],
+          "kind": "command",
+          "binary": "shopco"
+        }
+      ],
+      "confirms": "s1"
+    },
+    {
+      "key": "r2",
+      "title": "The agent connects to myapp",
+      "signals": [
+        {
+          "key": "r2a",
+          "args": ["connect", "myapp"],
+          "kind": "command",
+          "binary": "shopco"
+        }
+      ],
+      "confirms": "s2"
+    }
+  ],
+  "claimKeys": [],
+  "schemaVersion": 1
+}

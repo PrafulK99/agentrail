@@ -1,0 +1,39 @@
+{
+  "servers": [
+    {
+      "name": "agentrail",
+      "description": "Agentrail's own tools: workspaces, the leaderboard, simulations, agent readiness, competitors, topics, preference prompts, evaluations, feedback and the Brand Vault. A person approves once.",
+      "url": "https://mcp.agentrail.co/mcp",
+      "readOnlyUrl": "https://mcp.agentrail.co/mcp/readonly",
+      "transport": "streamable-http",
+      "authentication": {
+        "type": "oauth2",
+        "resourceMetadata": "https://mcp.agentrail.co/.well-known/oauth-protected-resource/mcp",
+        "clientRegistration": [
+          "client-id-metadata-document",
+          "dynamic-client-registration"
+        ]
+      },
+      "signup": "https://app.agentrail.co/signup",
+      "docs": "https://www.agentrail.co/auth.md",
+      "serverCard": "https://www.agentrail.co/.well-known/mcp/product-server-card.json"
+    },
+    {
+      "name": "agentrail-waitlist",
+      "description": "This site's newsletter server, not the product: record an email for Field notes, check a spot, list the trails. No auth.",
+      "url": "https://www.agentrail.co/mcp",
+      "transport": "streamable-http",
+      "authentication": { "type": "none" },
+      "tools": [
+        "join_waitlist",
+        "check_waitlist_spot",
+        "get_waitlist_count",
+        "list_trails"
+      ],
+      "docs": "https://www.agentrail.co/agents",
+      "openapi": "https://www.agentrail.co/openapi.json",
+      "skill": "https://www.agentrail.co/skills/agentrail-waitlist/SKILL.md",
+      "serverCard": "https://www.agentrail.co/.well-known/mcp/server-card.json"
+    }
+  ]
+}

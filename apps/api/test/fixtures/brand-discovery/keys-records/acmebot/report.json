@@ -1,0 +1,36 @@
+{
+  "ended": {
+    "by": "agent",
+    "costUsd": 0.06458610000000001,
+    "exitCode": 0,
+    "agentEndedAt": "2026-11-21T02:00:23.713Z",
+    "agentVersion": "2.1.329 (Claude Code)",
+    "agentStartedAt": "2026-11-21T02:00:04.200Z"
+  },
+  "saved": [],
+  "agent": {
+    "mode": "key_valid",
+    "steps": [
+      {
+        "saw": "HTTP 200",
+        "event": {
+          "seq": 14,
+          "file": "network"
+        },
+        "where": "https://acmebot.test/api/collections/bots/records",
+        "action": "GET /api/collections/bots/records?perPage=1 with Authorization: Bearer from PRODUCT_KEY"
+      }
+    ],
+    "madeAt": null,
+    "result": "done",
+    "accepted": {
+      "seq": 14,
+      "file": "network"
+    },
+    "stoppedBy": null,
+    "waitUntil": null,
+    "leftBehind": [],
+    "notMadeReason": null,
+    "stoppedReason": null
+  }
+}

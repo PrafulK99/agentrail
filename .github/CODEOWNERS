@@ -1,0 +1,8 @@
+# Changes to CI, release and publishing, the GitHub Action, and the licence
+# and attribution files need a maintainer's review.
+/.github/                    @agentrail-co/maintainers
+/action/                     @agentrail-co/maintainers
+/release-please-config.json  @agentrail-co/maintainers
+/LICENSE                     @agentrail-co/maintainers
+/NOTICE                      @agentrail-co/maintainers
+/LICENSES/                   @agentrail-co/maintainers

@@ -1,0 +1,1162 @@
+{
+  "robots": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.robots",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.robots",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.robots",
+        "outcome": "not_applicable",
+        "state": "missing"
+      },
+      "blocked": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.robots",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.robots",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "sitemap": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.sitemap",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.sitemap",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.sitemap",
+        "outcome": "not_applicable",
+        "state": "missing"
+      },
+      "blocked": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.sitemap",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.sitemap",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "links": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.navigation",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "foundations/invalid",
+        "checkId": "foundation.navigation",
+        "outcome": "fail"
+      },
+      "missing": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.navigation",
+        "outcome": "unverified",
+        "state": "missing",
+        "text": "",
+        "rationale": "No captured document means navigation discovery is unresolved; absence is not optional adoption proof."
+      },
+      "blocked": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.navigation",
+        "outcome": "fail",
+        "state": "blocked",
+        "rationale": "A blocked entry page means agents can't get in: the page checks fail with that cause."
+      },
+      "unsupported": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.navigation",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "markdown": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.readability",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "foundations/invalid",
+        "checkId": "foundation.readability",
+        "outcome": "fail",
+        "text": ""
+      },
+      "missing": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.readability",
+        "outcome": "fail",
+        "state": "missing",
+        "text": "",
+        "rationale": "Generic document foundations require captured accessible content; this is not optional protocol adoption."
+      },
+      "blocked": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.readability",
+        "outcome": "fail",
+        "state": "blocked",
+        "rationale": "A blocked entry page means agents can't get in: the page checks fail with that cause."
+      },
+      "unsupported": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.readability",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "llms": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.llms",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.llms",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.llms",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "A missing llms.txt fails the counted llms.txt check."
+      },
+      "blocked": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.llms",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.llms",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "structured-data": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structured-data",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structured-data",
+        "outcome": "fail",
+        "text": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":123}</script>"
+      },
+      "missing": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structured-data",
+        "outcome": "not_applicable",
+        "state": "missing"
+      },
+      "blocked": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structured-data",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structured-data",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "http": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.http",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "foundations/invalid",
+        "checkId": "foundation.http",
+        "outcome": "fail"
+      },
+      "missing": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.http",
+        "outcome": "fail",
+        "state": "missing",
+        "text": "",
+        "rationale": "Generic document foundations require captured accessible content; this is not optional protocol adoption."
+      },
+      "blocked": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.http",
+        "outcome": "fail",
+        "state": "blocked",
+        "rationale": "A blocked entry page means agents can't get in: the page checks fail with that cause."
+      },
+      "unsupported": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.http",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "document-structure": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structure",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "foundations/invalid",
+        "checkId": "foundation.structure",
+        "outcome": "fail"
+      },
+      "missing": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structure",
+        "outcome": "fail",
+        "state": "missing",
+        "text": "",
+        "rationale": "Generic document foundations require captured accessible content; this is not optional protocol adoption."
+      },
+      "blocked": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structure",
+        "outcome": "fail",
+        "state": "blocked",
+        "rationale": "A blocked entry page means agents can't get in: the page checks fail with that cause."
+      },
+      "unsupported": {
+        "fixture": "foundations/complete",
+        "checkId": "foundation.structure",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "api-catalog": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "api-auth/catalog-valid",
+        "checkId": "protocol.api-catalog",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "api-auth/catalog-valid",
+        "checkId": "protocol.api-catalog",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "api-auth/catalog-valid",
+        "checkId": "protocol.api-catalog",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "api-auth/catalog-valid",
+        "checkId": "protocol.api-catalog",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "api-auth/catalog-valid",
+        "checkId": "protocol.api-catalog",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "oauth-server": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-oauth-server",
+        "checkId": "protocol.oauth-server",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-oauth-server",
+        "checkId": "protocol.oauth-server",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-oauth-server",
+        "checkId": "protocol.oauth-server",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-oauth-server",
+        "checkId": "protocol.oauth-server",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-oauth-server",
+        "checkId": "protocol.oauth-server",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "oauth-resource": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-oauth-resource",
+        "checkId": "protocol.oauth-resource",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-oauth-resource",
+        "checkId": "protocol.oauth-resource",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-oauth-resource",
+        "checkId": "protocol.oauth-resource",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-oauth-resource",
+        "checkId": "protocol.oauth-resource",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-oauth-resource",
+        "checkId": "protocol.oauth-resource",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "auth-md": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-auth-md",
+        "checkId": "protocol.auth-md",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "api-auth/auth-md-conflict",
+        "checkId": "protocol.auth-md",
+        "outcome": "fail"
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-auth-md",
+        "checkId": "protocol.auth-md",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised documentation is missing."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-auth-md",
+        "checkId": "protocol.auth-md",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-auth-md",
+        "checkId": "protocol.auth-md",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "mcp-card": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "agent-interfaces/valid-card",
+        "checkId": "protocol.mcp-card",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "agent-interfaces/valid-card",
+        "checkId": "protocol.mcp-card",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "agent-interfaces/valid-card",
+        "checkId": "protocol.mcp-card",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "agent-interfaces/valid-card",
+        "checkId": "protocol.mcp-card",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "agent-interfaces/valid-card",
+        "checkId": "protocol.mcp-card",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "a2a": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "agent-interfaces/valid-a2a",
+        "checkId": "protocol.a2a",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "agent-interfaces/valid-a2a",
+        "checkId": "protocol.a2a",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "agent-interfaces/valid-a2a",
+        "checkId": "protocol.a2a",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "agent-interfaces/valid-a2a",
+        "checkId": "protocol.a2a",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "agent-interfaces/valid-a2a",
+        "checkId": "protocol.a2a",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "agent-skills": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "agent-interfaces/valid-skill",
+        "checkId": "protocol.agent-skills",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "agent-interfaces/valid-skill",
+        "checkId": "protocol.agent-skills",
+        "outcome": "fail",
+        "text": "---\nname: Bad Name\ndescription: x\n---\nInvalid metadata"
+      },
+      "missing": {
+        "fixture": "agent-interfaces/valid-skill",
+        "checkId": "protocol.agent-skills",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "agent-interfaces/valid-skill",
+        "checkId": "protocol.agent-skills",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "agent-interfaces/valid-skill",
+        "checkId": "protocol.agent-skills",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "webmcp": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-webmcp",
+        "checkId": "protocol.webmcp",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-webmcp",
+        "checkId": "protocol.webmcp",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>",
+        "payload": {
+          "schemaVersion": 2,
+          "profile": "agentrail-cft-153.0.8010.36-linux64-v1",
+          "browserVersion": "153.0.8010.36",
+          "representationProfile": "agentrail-browser-direct-v1",
+          "restrictions": ["frames", "non-get"],
+          "webmcp": {
+            "state": "supported",
+            "api": "document.modelContext",
+            "revision": "2026-09-09-experimental",
+            "reasonCode": null
+          },
+          "tools": [
+            {
+              "name": "search",
+              "description": "Public search",
+              "inputSchemaJson": "{\"type\":\"object\",\"required\":17}",
+              "origin": "https://example.com",
+              "active": true
+            }
+          ],
+          "variants": [
+            {
+              "mode": "rendered",
+              "documentUrl": "https://example.com/metadata",
+              "baseUrl": "https://example.com/metadata",
+              "status": 200,
+              "bodySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "policySha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "structure": {
+                "text": "Public",
+                "headings": ["Title"],
+                "landmarks": 1,
+                "controls": [],
+                "complete": true
+              },
+              "declarations": [
+                {
+                  "name": "search",
+                  "description": "Public search",
+                  "complete": true
+                }
+              ],
+              "reasonCodes": []
+            }
+          ],
+          "requests": [],
+          "reasonCodes": []
+        }
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-webmcp",
+        "checkId": "protocol.webmcp",
+        "outcome": "unverified",
+        "state": "missing",
+        "rationale": "A missing runtime capture cannot establish absence of an interface."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-webmcp",
+        "checkId": "protocol.webmcp",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-webmcp",
+        "checkId": "protocol.webmcp",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "ard": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "agent-interfaces/valid-ard",
+        "checkId": "protocol.ard",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "agent-interfaces/valid-ard",
+        "checkId": "protocol.ard",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "agent-interfaces/valid-ard",
+        "checkId": "protocol.ard",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "agent-interfaces/valid-ard",
+        "checkId": "protocol.ard",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "agent-interfaces/valid-ard",
+        "checkId": "protocol.ard",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "openapi": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "api-auth/openapi-3.1.2",
+        "checkId": "protocol.openapi",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "api-auth/openapi-3.1.2",
+        "checkId": "protocol.openapi",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "api-auth/openapi-3.1.2",
+        "checkId": "protocol.openapi",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "api-auth/openapi-3.1.2",
+        "checkId": "protocol.openapi",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "api-auth/openapi-3.1.2",
+        "checkId": "protocol.openapi",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "graphql": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "api-auth/introspection-valid",
+        "checkId": "protocol.graphql",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "api-auth/introspection-valid",
+        "checkId": "protocol.graphql",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "api-auth/introspection-valid",
+        "checkId": "protocol.graphql",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "api-auth/introspection-valid",
+        "checkId": "protocol.graphql",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "api-auth/introspection-valid",
+        "checkId": "protocol.graphql",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "mcp-runtime": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-mcp-runtime",
+        "checkId": "protocol.mcp-runtime",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-mcp-runtime",
+        "checkId": "protocol.mcp-runtime",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>",
+        "payload": {
+          "schemaVersion": 1,
+          "metadata": {
+            "operation": "mcp.runtime",
+            "sourceObservationId": "entry",
+            "contextUrl": "https://example.com/",
+            "expectedIdentifier": null,
+            "advertised": true
+          },
+          "mcp": {
+            "schemaVersion": 1,
+            "version": "2025-11-25",
+            "complete": true,
+            "results": []
+          }
+        }
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-mcp-runtime",
+        "checkId": "protocol.mcp-runtime",
+        "outcome": "unverified",
+        "state": "missing",
+        "rationale": "A missing runtime capture cannot establish absence of an interface."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-mcp-runtime",
+        "checkId": "protocol.mcp-runtime",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-mcp-runtime",
+        "checkId": "protocol.mcp-runtime",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "dns-aid": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-dns-aid",
+        "checkId": "protocol.dns-aid",
+        "outcome": "unverified",
+        "assertion": {
+          "id": "wire-structure",
+          "outcome": "pass"
+        },
+        "rationale": "Draft02 defers wire assignments; valid RFC9460 structure cannot prove unsupported draft semantics."
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-dns-aid",
+        "checkId": "protocol.dns-aid",
+        "outcome": "fail",
+        "rationale": "Draft02 defers wire assignments; valid RFC9460 structure cannot prove unsupported draft semantics.",
+        "text": "<html><body>Not the advertised machine format</body></html>",
+        "payload": {
+          "schemaVersion": 1,
+          "queryName": "_index._agents.example.com.",
+          "queryTypes": [64],
+          "responses": [
+            {
+              "queryName": "_index._agents.example.com.",
+              "queryType": 64,
+              "responderAddress": "192.0.2.245",
+              "transport": "udp",
+              "rcode": 0,
+              "truncated": false,
+              "packetBase64": "AAGBgAABAAEAAAAABl9pbmRleAdfYWdlbnRzB2V4YW1wbGUDY29tAABAAAHADABAAAEAAAA8AAoAAQAAAQADAmgy",
+              "records": [
+                {
+                  "name": "_index._agents.example.com.",
+                  "type": 64,
+                  "class": 1,
+                  "ttl": 60,
+                  "section": "answer",
+                  "rdataOffset": 57,
+                  "rdataBase64": "AAEAAAEAAwJoMg=="
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-dns-aid",
+        "checkId": "protocol.dns-aid",
+        "outcome": "not_applicable",
+        "rationale": "Draft02 defers wire assignments; valid RFC9460 structure cannot prove unsupported draft semantics.",
+        "state": "missing",
+        "payload": {
+          "schemaVersion": 1,
+          "queryName": "_index._agents.example.com.",
+          "queryTypes": [64],
+          "responses": [
+            {
+              "queryName": "_index._agents.example.com.",
+              "queryType": 64,
+              "responderAddress": "192.0.2.245",
+              "transport": "udp",
+              "rcode": 3,
+              "truncated": false,
+              "packetBase64": "AAGBgwABAAAAAAAABl9pbmRleAdfYWdlbnRzB2V4YW1wbGUDY29tAABAAAE=",
+              "records": []
+            }
+          ]
+        }
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-dns-aid",
+        "checkId": "protocol.dns-aid",
+        "outcome": "unverified",
+        "rationale": "Draft02 defers wire assignments; valid RFC9460 structure cannot prove unsupported draft semantics.",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-dns-aid",
+        "checkId": "protocol.dns-aid",
+        "outcome": "unverified",
+        "rationale": "Draft02 defers wire assignments; valid RFC9460 structure cannot prove unsupported draft semantics.",
+        "state": "unsupported"
+      }
+    }
+  },
+  "ai-bot-rules": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-ai-bot-rules",
+        "checkId": "protocol.ai-bot-rules",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-ai-bot-rules",
+        "checkId": "protocol.ai-bot-rules",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-ai-bot-rules",
+        "checkId": "protocol.ai-bot-rules",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "No robots.txt leaves the AI-crawler policy unstated, which fails the check."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-ai-bot-rules",
+        "checkId": "protocol.ai-bot-rules",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-ai-bot-rules",
+        "checkId": "protocol.ai-bot-rules",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "content-signals": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-content-signals",
+        "checkId": "protocol.content-signals",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-content-signals",
+        "checkId": "protocol.content-signals",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>",
+        "headers": [
+          {
+            "name": "content-signal",
+            "value": "search=maybe"
+          }
+        ]
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-content-signals",
+        "checkId": "protocol.content-signals",
+        "outcome": "not_applicable",
+        "state": "missing",
+        "headers": []
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-content-signals",
+        "checkId": "protocol.content-signals",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-content-signals",
+        "checkId": "protocol.content-signals",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "web-bot-auth": {
+    "cases": [
+      "valid",
+      "invalid",
+      "directory-without-keys",
+      "missing",
+      "blocked",
+      "unsupported"
+    ],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-web-bot-auth",
+        "checkId": "protocol.web-bot-auth",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-web-bot-auth",
+        "checkId": "protocol.web-bot-auth",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "directory-without-keys": {
+        "fixture": "discovery-commerce/valid-web-bot-auth",
+        "checkId": "protocol.web-bot-auth",
+        "outcome": "fail",
+        "text": "{}"
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-web-bot-auth",
+        "checkId": "protocol.web-bot-auth",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "An explicitly advertised signer directory404 is a metadata defect; relying sites have no publication requirement."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-web-bot-auth",
+        "checkId": "protocol.web-bot-auth",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-web-bot-auth",
+        "checkId": "protocol.web-bot-auth",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "x402": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-x402",
+        "checkId": "protocol.x402",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-x402",
+        "checkId": "protocol.x402",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>",
+        "headers": [
+          {
+            "name": "payment-required",
+            "value": "bad"
+          }
+        ]
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-x402",
+        "checkId": "protocol.x402",
+        "outcome": "not_applicable",
+        "state": "missing",
+        "headers": []
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-x402",
+        "checkId": "protocol.x402",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-x402",
+        "checkId": "protocol.x402",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "mpp": {
+    "cases": [
+      "valid",
+      "invalid",
+      "duplicate-auth-param",
+      "missing",
+      "blocked",
+      "unsupported"
+    ],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-mpp",
+        "checkId": "protocol.mpp",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-mpp",
+        "checkId": "protocol.mpp",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>",
+        "headers": [
+          {
+            "name": "www-authenticate",
+            "value": "Payment id=\"\""
+          }
+        ]
+      },
+      "duplicate-auth-param": {
+        "fixture": "discovery-commerce/valid-mpp",
+        "checkId": "protocol.mpp",
+        "outcome": "fail",
+        "headers": [
+          {
+            "name": "www-authenticate",
+            "value": "Payment id=\"x\", id=\"duplicate\""
+          }
+        ]
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-mpp",
+        "checkId": "protocol.mpp",
+        "outcome": "not_applicable",
+        "state": "missing",
+        "headers": []
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-mpp",
+        "checkId": "protocol.mpp",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-mpp",
+        "checkId": "protocol.mpp",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "ucp": {
+    "cases": [
+      "valid",
+      "invalid",
+      "profile-without-ucp",
+      "missing",
+      "blocked",
+      "unsupported"
+    ],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-ucp",
+        "checkId": "protocol.ucp",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-ucp",
+        "checkId": "protocol.ucp",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "profile-without-ucp": {
+        "fixture": "discovery-commerce/valid-ucp",
+        "checkId": "protocol.ucp",
+        "outcome": "fail",
+        "text": "{}"
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-ucp",
+        "checkId": "protocol.ucp",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-ucp",
+        "checkId": "protocol.ucp",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-ucp",
+        "checkId": "protocol.ucp",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  },
+  "acp": {
+    "cases": ["valid", "invalid", "missing", "blocked", "unsupported"],
+    "scenarios": {
+      "valid": {
+        "fixture": "discovery-commerce/valid-acp",
+        "checkId": "protocol.acp",
+        "outcome": "pass"
+      },
+      "invalid": {
+        "fixture": "discovery-commerce/valid-acp",
+        "checkId": "protocol.acp",
+        "outcome": "fail",
+        "text": "<html><body>Not the advertised machine format</body></html>"
+      },
+      "missing": {
+        "fixture": "discovery-commerce/valid-acp",
+        "checkId": "protocol.acp",
+        "outcome": "fail",
+        "state": "missing",
+        "rationale": "Explicitly advertised public metadata returns404; optional unadvertised absence is a separate exclusion."
+      },
+      "blocked": {
+        "fixture": "discovery-commerce/valid-acp",
+        "checkId": "protocol.acp",
+        "outcome": "unverified",
+        "state": "blocked"
+      },
+      "unsupported": {
+        "fixture": "discovery-commerce/valid-acp",
+        "checkId": "protocol.acp",
+        "outcome": "unverified",
+        "state": "unsupported"
+      }
+    }
+  }
+}

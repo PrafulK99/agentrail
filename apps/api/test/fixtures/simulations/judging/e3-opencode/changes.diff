@@ -1,0 +1,336 @@
+diff --git a/README.md b/README.md
+index 57e0f60..0356a92 100644
+--- a/README.md
++++ b/README.md
+@@ -42,6 +42,21 @@ database with the sample team.
+ | `lib/`                  | project, task, comment and member logic, and its tests |
+ | `app/`                  | pages and form actions                      |
+ 
++## Assignment emails
++
++When a task is assigned to a member (on creation, or when the assignee
++changes), that member is emailed the task title, project name and due date
++(if any) through [Mailer](https://mailer.test). Set these in `.env.local`:
++
++```
++MAILER_API_KEY=re_...
++MAILER_FROM_EMAIL="Kanbo <you@your-verified-domain.test>"   # optional
++```
++
++`MAILER_FROM_EMAIL` defaults to Mailer's `onboarding@mailer.example` sandbox
++sender, which can only deliver to your own Mailer account email. If sending
++fails the assignment is still saved and the error is logged.
++
+ ## Changing the database
+ 
+ Edit `db/schema.ts`, then:
+diff --git a/app/tasks/actions.ts b/app/tasks/actions.ts
+index 2d48f51..a9069ae 100644
+--- a/app/tasks/actions.ts
++++ b/app/tasks/actions.ts
+@@ -3,9 +3,11 @@
+ import { notFound, redirect } from "next/navigation";
+ import { db } from "@/db";
+ import { addComment } from "@/lib/comments";
++import { notifyTaskAssigned } from "@/lib/notifications";
+ import {
+   createTask,
+   deleteTask,
++  getTask,
+   parseTaskStatus,
+   setTaskStatus,
+   updateTask,
+@@ -29,13 +31,20 @@ function taskFromForm(form: FormData): TaskInput {
+ }
+ 
+ export async function createTaskAction(projectId: number, form: FormData) {
+-  const id = createTask(db, projectId, taskFromForm(form));
++  const input = taskFromForm(form);
++  const id = createTask(db, projectId, input);
+   if (id === undefined) notFound();
++  if (input.assigneeId !== null) await notifyTaskAssigned(db, id);
+   redirect(`/tasks/${id}`);
+ }
+ 
+ export async function updateTaskAction(id: number, form: FormData) {
+-  if (!updateTask(db, id, taskFromForm(form))) notFound();
++  const input = taskFromForm(form);
++  const previousAssigneeId = getTask(db, id)?.assigneeId ?? null;
++  if (!updateTask(db, id, input)) notFound();
++  if (input.assigneeId !== null && input.assigneeId !== previousAssigneeId) {
++    await notifyTaskAssigned(db, id);
++  }
+   redirect(`/tasks/${id}`);
+ }
+ 
+diff --git a/lib/notifications.test.ts b/lib/notifications.test.ts
+new file mode 100644
+index 0000000..f101940
+--- /dev/null
++++ b/lib/notifications.test.ts
+@@ -0,0 +1,65 @@
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import type { Db } from "@/db";
++import { createMember } from "./members";
++import { notifyTaskAssigned, type Email } from "./notifications";
++import { createProject } from "./projects";
++import { createTask, type TaskInput } from "./tasks";
++import { testDatabase } from "./test-database";
++
++let db: Db;
++let projectId: number;
++let memberId: number;
++
++beforeEach(() => {
++  db = testDatabase();
++  projectId = createProject(db, { name: "Website relaunch", description: null });
++  memberId = createMember(db, { name: "Ada", email: "ada@example.com" });
++});
++
++function addTask(overrides: Partial<TaskInput> = {}): number {
++  const id = createTask(db, projectId, {
++    title: "Write copy",
++    description: null,
++    status: "todo",
++    assigneeId: memberId,
++    dueDate: null,
++    ...overrides,
++  });
++  if (id === undefined) throw new Error("no project");
++  return id;
++}
++
++describe("notifyTaskAssigned", () => {
++  it("emails the assignee the title, project and due date", async () => {
++    const send = vi.fn<(email: Email) => Promise<void>>().mockResolvedValue();
++    await notifyTaskAssigned(db, addTask({ dueDate: "2026-11-01" }), send);
++    expect(send).toHaveBeenCalledOnce();
++    const email = send.mock.calls[0][0];
++    expect(email.to).toBe("ada@example.com");
++    expect(email.text).toContain("Write copy");
++    expect(email.text).toContain("Website relaunch");
++    expect(email.text).toContain("Due: 2026-11-01");
++  });
++
++  it("leaves out the due date when the task has none", async () => {
++    const send = vi.fn<(email: Email) => Promise<void>>().mockResolvedValue();
++    await notifyTaskAssigned(db, addTask(), send);
++    expect(send.mock.calls[0][0].text).not.toContain("Due");
++  });
++
++  it("sends nothing for an unassigned task", async () => {
++    const send = vi.fn<(email: Email) => Promise<void>>().mockResolvedValue();
++    await notifyTaskAssigned(db, addTask({ assigneeId: null }), send);
++    expect(send).not.toHaveBeenCalled();
++  });
++
++  it("logs and swallows a failed send", async () => {
++    const failure = new Error("boom");
++    const log = vi.spyOn(console, "error").mockImplementation(() => {});
++    await expect(
++      notifyTaskAssigned(db, addTask(), () => Promise.reject(failure)),
++    ).resolves.toBeUndefined();
++    expect(log).toHaveBeenCalledWith(expect.any(String), failure);
++    log.mockRestore();
++  });
++});
+diff --git a/lib/notifications.ts b/lib/notifications.ts
+new file mode 100644
+index 0000000..55a0389
+--- /dev/null
++++ b/lib/notifications.ts
+@@ -0,0 +1,82 @@
++import { Mailer } from "mailer";
++import type { Db } from "@/db";
++import { getTask } from "./tasks";
++
++export type Email = {
++  from: string;
++  to: string;
++  subject: string;
++  html: string;
++  text: string;
++};
++
++// Sends one email; throws if it could not be sent.
++export type SendEmail = (email: Email) => Promise<void>;
++
++const DEFAULT_FROM = "Kanbo <onboarding@mailer.example>";
++
++export const sendWithMailer: SendEmail = async (email) => {
++  const apiKey = process.env.MAILER_API_KEY;
++  if (!apiKey) throw new Error("MAILER_API_KEY is not set.");
++  // The SDK reports API failures in `error` rather than throwing.
++  const { error } = await new Mailer(apiKey).emails.send(email);
++  if (error) throw new Error(`${error.name}: ${error.message}`);
++};
++
++function escapeHtml(value: string): string {
++  return value
++    .replaceAll("&", "&amp;")
++    .replaceAll("<", "&lt;")
++    .replaceAll(">", "&gt;")
++    .replaceAll('"', "&quot;");
++}
++
++export function taskAssignedEmail(details: {
++  to: string;
++  memberName: string;
++  title: string;
++  projectName: string;
++  dueDate: string | null;
++}): Email {
++  const { memberName, title, projectName, dueDate } = details;
++  const lines = [
++    `Hi ${memberName}, a task was assigned to you.`,
++    `Task: ${title}`,
++    `Project: ${projectName}`,
++    ...(dueDate === null ? [] : [`Due: ${dueDate}`]),
++  ];
++  return {
++    from: process.env.MAILER_FROM_EMAIL || DEFAULT_FROM,
++    to: details.to,
++    subject: `New task assigned: ${title}`,
++    text: lines.join("\n"),
++    html: lines.map((line) => `<p>${escapeHtml(line)}</p>`).join(""),
++  };
++}
++
++// Emails a task's assignee about it. Never throws: a failed email must not
++// undo the assignment, so the error is logged and swallowed.
++export async function notifyTaskAssigned(
++  db: Db,
++  taskId: number,
++  send: SendEmail = sendWithMailer,
++): Promise<void> {
++  try {
++    const task = getTask(db, taskId);
++    if (task === undefined || task.assignee === null) return;
++    await send(
++      taskAssignedEmail({
++        to: task.assignee.email,
++        memberName: task.assignee.name,
++        title: task.title,
++        projectName: task.project.name,
++        dueDate: task.dueDate,
++      }),
++    );
++  } catch (error) {
++    console.error(
++      `Could not send the assignment email for task ${taskId}:`,
++      error,
++    );
++  }
++}
+diff --git a/package-lock.json b/package-lock.json
+index a320e90..423d269 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -12,7 +12,8 @@
+         "drizzle-orm": "^0.45.3",
+         "next": "16.3.8",
+         "react": "19.2.8",
+-        "react-dom": "19.2.8"
++        "react-dom": "19.2.8",
++        "mailer": "^6.32.1"
+       },
+       "devDependencies": {
+         "@tailwindcss/postcss": "^4",
+@@ -2582,6 +2583,12 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/@stablelib/base64": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/@stablelib/base64/-/base64-1.0.1.tgz",
++      "integrity": "sha512-1bnPQqSxSuc3Ii6MhBysoWCg58j97aUjuCSZrGSmDxNqtytIi0k8utUenAwTZN4V5mXXYGsVUI9zeBqy+jBOSQ==",
++      "license": "MIT"
++    },
+     "node_modules/@swc/helpers": {
+       "version": "0.5.23",
+       "resolved": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.23.tgz",
+@@ -5788,6 +5795,12 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/fast-sha256": {
++      "version": "1.3.0",
++      "resolved": "https://registry.npmjs.org/fast-sha256/-/fast-sha256-1.3.0.tgz",
++      "integrity": "sha512-n11RGP/lrWEFI/bWdygLxhI+pVeo1ZYIVwvvPkW7azl/rOy+F3HYRZ2K5zeE9mmkhQppyv9sQFx0JM9UabnpPQ==",
++      "license": "Unlicense"
++    },
+     "node_modules/fastq": {
+       "version": "1.20.3",
+       "resolved": "https://registry.npmjs.org/fastq/-/fastq-1.20.3.tgz",
+@@ -7691,6 +7704,12 @@
+         "node": ">= 0.4"
+       }
+     },
++    "node_modules/postal-mime": {
++      "version": "2.7.6",
++      "resolved": "https://registry.npmjs.org/postal-mime/-/postal-mime-2.7.6.tgz",
++      "integrity": "sha512-UUlyE2KlxmvwMGq060onF/VWU3zD6dVW31FwokQ5v26jWd35fbs2MoTFzh+jXnPwAyV2MULMKXcBInGOl5TO6Q==",
++      "license": "MIT-0"
++    },
+     "node_modules/postcss": {
+       "version": "8.5.28",
+       "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.28.tgz",
+@@ -7845,6 +7864,27 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/mailer": {
++      "version": "6.32.1",
++      "resolved": "https://registry.npmjs.org/mailer/-/mailer-6.32.1.tgz",
++      "integrity": "sha512-Z9DxkIZt5uvVNkjxjc+r4rCPI0MdDIJ7H+GvU50o9GkhrD0tVTwP6caE8KYEco90sos312l6R72jAEMCBFBiFQ==",
++      "license": "MIT",
++      "dependencies": {
++        "postal-mime": "2.7.6",
++        "standardwebhooks": "1.1.1"
++      },
++      "engines": {
++        "node": ">=20"
++      },
++      "peerDependencies": {
++        "@react-email/render": "*"
++      },
++      "peerDependenciesMeta": {
++        "@react-email/render": {
++          "optional": true
++        }
++      }
++    },
+     "node_modules/resolve": {
+       "version": "2.0.0-next.7",
+       "resolved": "https://registry.npmjs.org/resolve/-/resolve-2.0.0-next.7.tgz",
+@@ -8278,6 +8318,16 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/standardwebhooks": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/standardwebhooks/-/standardwebhooks-1.1.1.tgz",
++      "integrity": "sha512-bCbX9ZEyFkWPsRz7Bl3NuQUJohmwGSev/yhr7vhaGPlc4AfIrspIRa6cPTBuI1ItmrTDJ4d/S2hCsfe4+vQGnQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@stablelib/base64": "^1.0.0",
++        "fast-sha256": "^1.3.0"
++      }
++    },
+     "node_modules/std-env": {
+       "version": "4.3.0",
+       "resolved": "https://registry.npmjs.org/std-env/-/std-env-4.3.0.tgz",
+diff --git a/package.json b/package.json
+index 51ee530..214b334 100644
+--- a/package.json
++++ b/package.json
+@@ -18,7 +18,8 @@
+     "drizzle-orm": "^0.45.3",
+     "next": "16.3.8",
+     "react": "19.2.8",
+-    "react-dom": "19.2.8"
++    "react-dom": "19.2.8",
++    "mailer": "^6.32.1"
+   },
+   "devDependencies": {
+     "@tailwindcss/postcss": "^4",

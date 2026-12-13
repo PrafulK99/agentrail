@@ -1,0 +1,5 @@
+{
+  "strongestArea": "Discovery (being found by agents)",
+  "strongestPassedChecks": ["robots.txt AI crawler policy"],
+  "biggestMissedChecks": ["Schema type breadth", "Content without JavaScript"]
+}

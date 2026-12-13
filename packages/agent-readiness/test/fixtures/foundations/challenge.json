@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "/",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/",
+      "finalUrl": "https://example.com/",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 403,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          }
+        ],
+        "text": "<title>Verify you are human</title>"
+      },
+      "state": "blocked",
+      "reasonCode": "collection.access_blocked",
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/llms.txt",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/llms.txt",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/llms.txt",
+      "finalUrl": "https://example.com/llms.txt",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 403,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          }
+        ],
+        "text": "Verify you are human"
+      },
+      "state": "blocked",
+      "reasonCode": "collection.access_blocked",
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    }
+  ]
+}

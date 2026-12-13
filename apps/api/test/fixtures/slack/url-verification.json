@@ -1,0 +1,10 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-slack-request-timestamp": "1792992599"
+  },
+  "body": {
+    "challenge": "synthetic-challenge-0000000000000000000000000000000",
+    "type": "url_verification"
+  }
+}

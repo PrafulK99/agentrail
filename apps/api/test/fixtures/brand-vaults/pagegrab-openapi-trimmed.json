@@ -1,0 +1,21 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pagegrab API (synthetic)",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.pagegrab.test/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Send `Authorization: Bearer <API_KEY>`."
+      }
+    }
+  }
+}

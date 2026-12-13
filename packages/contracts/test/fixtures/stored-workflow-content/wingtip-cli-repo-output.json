@@ -1,0 +1,139 @@
+{
+  "seed": [],
+  "steps": [
+    {
+      "key": "s1",
+      "cites": [
+        "01a1ec1d-c721-79f4-8a06-eff732cc96b3",
+        "01a1ec1d-c722-70b3-adca-fc1eb6667b93",
+        "01a1ec1d-c722-70d7-aca6-eda2801b8b56"
+      ],
+      "title": "Install the Wingtip CLI",
+      "alternatives": [
+        {
+          "key": "s1a",
+          "match": {
+            "args": ["install", "-g", "@wingtip-dev/cli"],
+            "kind": "command",
+            "binary": "npm"
+          },
+          "surface": "cli"
+        },
+        {
+          "key": "s1b",
+          "match": {
+            "kind": "package_install",
+            "package": "@wingtip-dev/cli",
+            "registry": "npm"
+          },
+          "surface": "cli"
+        }
+      ]
+    },
+    {
+      "key": "s4",
+      "cites": ["01a1ec1d-c721-7aab-bd54-e3971ccd275f"],
+      "title": "Edit the researcher agent configuration",
+      "alternatives": [
+        {
+          "key": "s4a",
+          "match": {
+            "file": "agents/researcher.yaml",
+            "kind": "repo",
+            "check": {
+              "kind": "text_matches",
+              "pattern": "provider:\\s+anthropic"
+            }
+          },
+          "surface": "other"
+        }
+      ]
+    },
+    {
+      "key": "s5",
+      "cites": [
+        "01a1ec1d-c721-7add-8693-e8bb7deb7c48",
+        "01a1ec1d-c722-70d7-aca6-eda2801b8b56"
+      ],
+      "title": "Review the proposed configuration changes",
+      "alternatives": [
+        {
+          "key": "s5a",
+          "match": {
+            "args": ["apply"],
+            "kind": "command",
+            "binary": "wingtip"
+          },
+          "surface": "cli"
+        },
+        {
+          "key": "s5b",
+          "match": {
+            "args": [],
+            "kind": "command",
+            "binary": "wingtip"
+          },
+          "surface": "cli"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "key": "r1",
+      "title": "The Wingtip CLI is installed",
+      "signals": [
+        {
+          "key": "r1a",
+          "args": ["install", "-g", "@wingtip-dev/cli"],
+          "kind": "command",
+          "binary": "npm"
+        }
+      ],
+      "confirms": "s1"
+    },
+    {
+      "key": "r4",
+      "title": "The researcher configuration has the documented settings",
+      "signals": [
+        {
+          "key": "r4a",
+          "file": "agents/researcher.yaml",
+          "kind": "repo",
+          "check": {
+            "kind": "text_matches",
+            "pattern": "provider:\\s+anthropic"
+          }
+        }
+      ],
+      "confirms": "s4"
+    },
+    {
+      "key": "r5",
+      "title": "The CLI displays the proposed configuration plan",
+      "signals": [
+        {
+          "key": "r5a",
+          "kind": "output",
+          "step": "s5",
+          "text": "Plan for Acme / Production:\n\n  + researcher  create     agents/researcher.yaml\n  ~ reviewer    update     2c5e1f0a-… v3: systemPrompt, network\n    triage      unchanged  91b7d4c2-… v1\n\nPlan: 1 to create, 1 to update, 1 unchanged.\n\nApply these changes? Only 'yes' will be accepted: yes"
+        },
+        {
+          "key": "r5b",
+          "args": ["apply"],
+          "kind": "command",
+          "binary": "wingtip"
+        }
+      ],
+      "confirms": "s5"
+    }
+  ],
+  "claimKeys": [],
+  "personFirst": [
+    {
+      "cites": ["01a1ec1d-c721-7a4f-ba6d-83f6719f897c"],
+      "title": "Sign in, choose the project the CLI should act on, and approve the login."
+    }
+  ],
+  "schemaVersion": 1
+}

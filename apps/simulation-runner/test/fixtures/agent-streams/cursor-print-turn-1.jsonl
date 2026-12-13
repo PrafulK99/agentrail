@@ -1,0 +1,4 @@
+{"type":"system","subtype":"init","apiKeySource":"env","cwd":"/workspace","session_id":"3777f009-177a-410c-8621-ef7be1427cec","model":"Composer 2.5","permissionMode":"default"}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Remember the word orca-77. Then write about 300 words on why dogs dream."}]},"session_id":"3777f009-177a-410c-8621-ef7be1427cec"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"**Remembered:** orca-77\n\n---\n\n## Why Dogs Dream\n\nI"}]},"session_id":"3777f009-177a-410c-8621-ef7be1427cec"}
+{"type":"result","subtype":"success","duration_ms":5808,"duration_api_ms":5808,"is_error":false,"result":"**Remembered:** orca-77\n\n---\n\n## Why Dogs Dream\n\nI","session_id":"3777f009-177a-410c-8621-ef7be1427cec","request_id":"a1d821e7-1e11-44e2-8713-5c48d0f96db4","usage":{"inputTokens":5443,"outputTokens":495,"cacheReadTokens":4160,"cacheWriteTokens":0}}

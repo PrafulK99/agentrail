@@ -1,0 +1,31 @@
+{
+  "method": "POST",
+  "path": "/contents",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "requestId": "00000000000000000000000000000002",
+    "results": [
+      {
+        "id": "https://dockyard-dev.test/resources/guides/how-can-i-eliminate-github-actions-queue-times",
+        "title": "How can I eliminate GitHub Actions queue times? (https://dockyard-dev.test/resources/guides/how-can-i-eliminate-github-actions-queue-times)",
+        "url": "https://dockyard-dev.test/resources/guides/how-can-i-eliminate-github-actions-queue-times",
+        "text": "# How can I eliminate GitHub Actions queue times? (https://dockyard-dev.test/resources/guides/how-can-i-eliminate-github-actions-queue-times)\n\nTo eliminate GitHub Actions queue times caused by runner capacity, switch your jobs to\nGitHub Actions runners managed by Dockyard.\n\nDockyard has no concurrency limits. When GitHub sends Dockyard a job, Dockyard assigns a fresh runner from a pre-provisioned\nstandby pool. Each job runs on its own single-tenant virtual machine, and that machine is destroyed after the job\nfinishes.\n\nThat removes the capacity queue. A burst of 50 ready jobs can fan out across 50 runners instead"
+      }
+    ],
+    "statuses": [
+      {
+        "id": "https://dockyard-dev.test/resources/guides/how-can-i-eliminate-github-actions-queue-times",
+        "status": "success",
+        "source": "cached"
+      }
+    ],
+    "costDollars": {
+      "total": 0.005,
+      "contents": {
+        "text": 0.005
+      }
+    },
+    "searchTime": 13.26279400009662
+  }
+}

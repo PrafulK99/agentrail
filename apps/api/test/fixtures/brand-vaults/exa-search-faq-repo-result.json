@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/example-dev/automated-faq",
+    "title": "example-dev/automated-faq",
+    "passages": [
+      "Watches a chat workspace for repeated questions, groups them, and drafts FAQ entries.\n\n## README\n\n# Automated FAQ\n\nThe same questions get asked again and again in busy chat channels. This project groups similar questions and drafts an answer once a question has come up three times."
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "metadata",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "metadata",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/metadata",
+      "finalUrl": "https://example.com/metadata",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "browser",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "text": "{\"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\", \"name\": \"com.example/synthetic\", \"description\": \"Public metadata\", \"version\": \"1\", \"remotes\": [{\"type\": \"streamable-http\", \"url\": \"https://example.com/mcp\"}]}"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "schemaVersion": 2,
+        "profile": "agentrail-cft-153.0.8010.36-linux64-v1",
+        "browserVersion": "153.0.8010.36",
+        "representationProfile": "agentrail-browser-direct-v1",
+        "restrictions": ["frames", "non-get"],
+        "webmcp": {
+          "state": "supported",
+          "api": "document.modelContext",
+          "revision": "2026-09-09-experimental",
+          "reasonCode": null
+        },
+        "tools": [
+          {
+            "name": "search",
+            "description": "Public search",
+            "inputSchemaJson": "{\"type\":\"object\"}",
+            "origin": "https://example.com",
+            "active": true
+          }
+        ],
+        "variants": [
+          {
+            "mode": "rendered",
+            "documentUrl": "https://example.com/metadata",
+            "baseUrl": "https://example.com/metadata",
+            "status": 200,
+            "bodySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "policySha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "structure": {
+              "text": "Public",
+              "headings": ["Title"],
+              "landmarks": 1,
+              "controls": [],
+              "complete": true
+            },
+            "declarations": [
+              {
+                "name": "search",
+                "description": "Public search",
+                "complete": true
+              }
+            ],
+            "reasonCodes": []
+          }
+        ],
+        "requests": [],
+        "reasonCodes": []
+      }
+    }
+  ]
+}

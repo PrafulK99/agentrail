@@ -1,0 +1,78 @@
+import {
+  liveSavedSchema,
+  liveStatusSchema,
+  liveTextSchema,
+} from '@agentrail/contracts';
+import type { Inngest } from 'inngest';
+import { channel, getSubscriptionToken } from 'inngest/realtime';
+
+import { InvariantViolationError } from '../../errors/index.js';
+import type {
+  ConversationLive,
+  RealtimeTokens,
+} from '../../modules/ask-agentrail/index.js';
+
+/**
+ * One channel per conversation. The answer job publishes to it; the
+ * chat window subscribes with a token the API mints only for the
+ * conversation's owner. A channel keeps no history: a window that joins late
+ * reads the saved events first.
+ */
+export const conversationChannel = channel({
+  name: (conversationId: string) => `ask-agentrail:${conversationId}`,
+  topics: {
+    text: { schema: liveTextSchema },
+    status: { schema: liveStatusSchema },
+    saved: { schema: liveSavedSchema },
+  },
+});
+
+/** Publishes as each piece comes, from inside the job's steps. */
+export function createConversationLive(
+  inngest: Pick<Inngest, 'realtime'>,
+): ConversationLive {
+  return {
+    text: (conversationId, piece) =>
+      inngest.realtime.publish(conversationChannel(conversationId).text, {
+        piece,
+      }),
+    status: (conversationId, area) =>
+      inngest.realtime.publish(conversationChannel(conversationId).status, {
+        area,
+      }),
+    saved: (conversationId, lastEventId) =>
+      inngest.realtime.publish(conversationChannel(conversationId).saved, {
+        lastEventId,
+      }),
+  };
+}
+
+/**
+ * A token for one conversation's three topics. The realtime address goes
+ * with it only for a local Inngest dev server, which the browser must be
+ * told of; deployed, the browser's SDK reaches Inngest Cloud on its own.
+ */
+export function createRealtimeTokens(
+  inngest: Inngest,
+  options: { readonly devServer: boolean },
+): RealtimeTokens {
+  return {
+    async token(conversationId) {
+      const token = await getSubscriptionToken(inngest, {
+        channel: conversationChannel(conversationId),
+        topics: ['text', 'status', 'saved'],
+      });
+      // The SDK's type allows no key; its request parses one or throws.
+      if (token.key === undefined)
+        throw new InvariantViolationError(
+          'Inngest answered a realtime token request without a key',
+        );
+      return {
+        token: token.key,
+        ...(options.devServer && token.apiBaseUrl !== undefined
+          ? { apiBaseUrl: token.apiBaseUrl }
+          : {}),
+      };
+    },
+  };
+}

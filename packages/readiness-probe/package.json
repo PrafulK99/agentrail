@@ -1,0 +1,101 @@
+{
+  "name": "@agentrail/readiness-probe",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "pnpm run build:dependencies && pnpm run build:raw",
+    "build:dependencies": "pnpm --filter '@agentrail/readiness-contracts' build && pnpm --filter '@agentrail/agent-readiness' build",
+    "build:raw": "tsc -p tsconfig.build.json",
+    "lint": "pnpm run build && pnpm run lint:raw",
+    "lint:raw": "eslint .",
+    "test": "pnpm run build && pnpm run test:raw",
+    "test:raw": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "typecheck": "pnpm run build && pnpm run typecheck:raw",
+    "typecheck:raw": "tsc --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "scope:readiness-probe",
+      "license:apache-2.0",
+      "type:library"
+    ],
+    "targets": {
+      "build": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build"
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ],
+        "options": {
+          "command": "pnpm run build:raw",
+          "cwd": "agentrail/packages/readiness-probe"
+        }
+      },
+      "lint": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run lint:raw",
+          "cwd": "agentrail/packages/readiness-probe"
+        }
+      },
+      "test": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run test:raw",
+          "cwd": "agentrail/packages/readiness-probe"
+        },
+        "cache": false
+      },
+      "typecheck": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run typecheck:raw",
+          "cwd": "agentrail/packages/readiness-probe"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@agentrail/agent-readiness": "workspace:*",
+    "@agentrail/readiness-contracts": "workspace:*",
+    "ipaddr.js": "2.5.0",
+    "undici": "7.30.1",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "playwright-core": "1.63.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@types/node": "24.13.3",
+    "playwright-core": "1.63.0"
+  }
+}

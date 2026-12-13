@@ -1,0 +1,25 @@
+name: Readiness check dispute / improvement
+description: Dispute a check verdict or report a spec edge case in Agent Readiness
+labels: ['readiness', 'check-dispute']
+body:
+  - type: input
+    id: check_id
+    attributes:
+      label: Check ID or family
+      placeholder: e.g. mcp-oauth-metadata, openapi-spec, llms-txt-formatting
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Observed vs. expected verdict
+      description: What did the check return, and what should it return according to the relevant specification?
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Specification reference & minimal synthetic example
+      description: Link to the RFC/spec section and include a minimal synthetic HTTP/JSON/HTML example (using example.com).
+    validations:
+      required: true

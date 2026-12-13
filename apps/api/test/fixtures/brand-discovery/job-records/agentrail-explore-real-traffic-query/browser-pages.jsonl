@@ -1,0 +1,17 @@
+{"seq":1,"t":"2026-11-21T16:50:00.809Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":2,"t":"2026-11-21T16:50:01.017Z","targetId":"D1707F896D0C420A05336690C27EE8E0","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":3,"t":"2026-11-21T16:50:01.217Z","targetId":"D1707F896D0C420A05336690C27EE8E0","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/"}
+{"seq":4,"t":"2026-11-21T16:50:01.254Z","targetId":"D1707F896D0C420A05336690C27EE8E0","event":"Page.domContentEventFired"}
+{"seq":5,"t":"2026-11-21T16:50:01.254Z","targetId":"D1707F896D0C420A05336690C27EE8E0","event":"Page.loadEventFired","screenshot":1}
+{"seq":6,"t":"2026-11-21T16:50:01.662Z","targetId":"D1707F896D0C420A05336690C27EE8E0","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/home"}
+{"seq":7,"t":"2026-11-21T16:50:01.938Z","targetId":"D1707F896D0C420A05336690C27EE8E0","event":"Page.domContentEventFired"}
+{"seq":8,"t":"2026-11-21T16:50:02.814Z","targetId":"D1707F896D0C420A05336690C27EE8E0","event":"Page.loadEventFired","screenshot":2}
+{"seq":9,"t":"2026-11-21T16:50:03.231Z","targetId":"D1707F896D0C420A05336690C27EE8E0","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/home","screenshot":3}
+{"seq":10,"t":"2026-11-21T16:50:10.479Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/command-centre"}
+{"seq":11,"t":"2026-11-21T16:50:10.591Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Page.domContentEventFired"}
+{"seq":12,"t":"2026-11-21T16:50:11.286Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/command-centre","screenshot":4}
+{"seq":13,"t":"2026-11-21T16:50:11.298Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Page.loadEventFired","screenshot":5}
+{"seq":14,"t":"2026-11-21T16:50:21.006Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/analytics?view=agent-tools"}
+{"seq":15,"t":"2026-11-21T16:50:21.127Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Page.domContentEventFired"}
+{"seq":16,"t":"2026-11-21T16:50:21.373Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/analytics?view=agent-tools","screenshot":6}
+{"seq":17,"t":"2026-11-21T16:50:21.443Z","targetId":"C1F8B13469304BA07255016328826ACB","event":"Page.loadEventFired","screenshot":7}

@@ -1,0 +1,13 @@
+# The xAI model in this image's `models` file, on the Responses API. For an
+# xAI run the entrypoint points Grok at the run's gateway
+# (GROK_MODELS_BASE_URL), and a custom endpoint drops Grok's built-in model
+# table, so the model would otherwise come from the endpoint's own list with
+# Grok's default backend, Chat Completions -- and the gateway reads a run's
+# usage from the Responses API's `response.completed`. Measured on 1.0.77:
+# without this, grok-4.7's turn went to /v1/chat/completions; with it, to
+# /v1/responses. No address and no key here: the base URL is the endpoint's,
+# and the key is XAI_API_KEY from the environment. The other providers'
+# models are defined per run by the entrypoint, with their address.
+[model."grok-4.7"]
+model = "grok-4.7"
+api_backend = "responses"

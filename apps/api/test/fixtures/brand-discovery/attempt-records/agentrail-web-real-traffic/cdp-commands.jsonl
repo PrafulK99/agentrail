@@ -1,0 +1,8 @@
+{"seq":1,"t":"2026-11-21T16:44:03.966Z","connection":2,"sessionId":null,"id":1,"method":"Target.createTarget","params":{"url":"about:blank"}}
+{"seq":2,"t":"2026-11-21T16:44:04.133Z","connection":2,"sessionId":"A8185017C389D92E628F74CDC877AA45","id":6,"method":"Page.navigate","params":{"url":"https://app-dev.useagentrail.test/"}}
+{"seq":3,"t":"2026-11-21T16:44:04.300Z","connection":2,"sessionId":"A8185017C389D92E628F74CDC877AA45","id":11,"method":"Page.navigate","params":{"url":"https://app-dev.useagentrail.test/home"}}
+{"seq":4,"t":"2026-11-21T16:44:15.578Z","connection":3,"sessionId":"5137C2C071D5B3BE38C4AB52E052B10A","id":42,"method":"Page.navigate","params":{"url":"https://app-dev.useagentrail.test/analytics","frameId":"2A69E5459A6EEC265F215E681AD351B3","referrerPolicy":"unsafeUrl"}}
+{"seq":5,"t":"2026-11-21T16:44:22.566Z","connection":3,"sessionId":"5137C2C071D5B3BE38C4AB52E052B10A","id":73,"method":"DOM.scrollIntoViewIfNeeded","params":{"objectId":"-2092036797001367597.7.6"}}
+{"seq":6,"t":"2026-11-21T16:44:22.572Z","connection":3,"sessionId":"5137C2C071D5B3BE38C4AB52E052B10A","id":77,"method":"Input.dispatchMouseEvent","params":{"type":"mouseMoved","button":"none","buttons":0,"x":427.05,"y":104,"modifiers":0,"force":0}}
+{"seq":7,"t":"2026-11-21T16:44:22.573Z","connection":3,"sessionId":"5137C2C071D5B3BE38C4AB52E052B10A","id":78,"method":"Input.dispatchMouseEvent","params":{"type":"mousePressed","button":"left","buttons":1,"x":427.05,"y":104,"modifiers":0,"clickCount":1,"force":0.5}}
+{"seq":8,"t":"2026-11-21T16:44:22.574Z","connection":3,"sessionId":"5137C2C071D5B3BE38C4AB52E052B10A","id":79,"method":"Input.dispatchMouseEvent","params":{"type":"mouseReleased","button":"left","buttons":0,"x":427.05,"y":104,"modifiers":0,"clickCount":1}}

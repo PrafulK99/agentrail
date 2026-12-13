@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "linear-event": "OAuthApp",
+    "linear-delivery": "00000000-0000-4000-8000-000000000003",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "type": "OAuthApp",
+    "action": "revoked",
+    "createdAt": "2026-10-26T02:28:21.506Z",
+    "organizationId": "00000000-0000-4000-8000-000000000001",
+    "oauthClientId": "synthetic0000000000000000000000c",
+    "webhookTimestamp": 1792981701511,
+    "webhookId": "00000000-0000-4000-8000-000000000002"
+  }
+}

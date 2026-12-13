@@ -1,0 +1,421 @@
+{
+  "report": 1,
+  "agent": [
+    {
+      "t": 1791782880875,
+      "stream": "stdout",
+      "line": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/vercel\",\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"tools\":[\"WebFetch\",\"WebSearch\"],\"mcp_servers\":[],\"model\":\"claude-haiku-4-5-20251001\",\"permissionMode\":\"default\",\"slash_commands\":[\"deep-research\",\"design\",\"design-sync\",\"dataviz\",\"update-config\",\"verify\",\"debug\",\"code-review\",\"simplify\",\"batch\",\"fewer-permission-prompts\",\"doctor\",\"loop\",\"claude-api\",\"workflow-authoring\",\"run\",\"run-skill-generator\",\"advisor\",\"agents\",\"auto-mode-setup\",\"autocompact\",\"clear\",\"color\",\"compact\",\"config\",\"output-style\",\"context\",\"effort\",\"fast\",\"focus\",\"heapdump\",\"init\",\"mcp\",\"import\",\"model\",\"__remote-workflow\",\"workflow-launch-exec\",\"reload-plugins\",\"reload-skills\",\"rename\",\"security-review\",\"usage\",\"insights\",\"recap\",\"skill-doctor\",\"goal\",\"design-consent\",\"design-revoke\",\"list-agents\",\"team-onboarding\"],\"terminal_slash_commands\":[\"doctor\",\"color\",\"focus\",\"reload-plugins\"],\"apiKeySource\":\"ANTHROPIC_API_KEY\",\"claude_code_version\":\"2.1.283\",\"output_style\":\"default\",\"agents\":[\"claude\",\"Explore\",\"general-purpose\",\"Plan\",\"statusline-setup\"],\"skills\":[\"deep-research\",\"design\",\"design-sync\",\"dataviz\",\"update-config\",\"verify\",\"debug\",\"code-review\",\"simplify\",\"batch\",\"fewer-permission-prompts\",\"doctor\",\"loop\",\"claude-api\",\"workflow-authoring\",\"run\",\"run-skill-generator\"],\"plugins\":[{\"name\":\"agents-md\",\"path\":\"builtin\",\"source\":\"agents-md@builtin\"},{\"name\":\"telemetry\",\"path\":\"builtin\",\"source\":\"telemetry@builtin\"}],\"capabilities\":[\"interrupt_receipt_v1\",\"interrupt_cancel_queued_v1\",\"msg_lifecycle_v1\",\"mcp_read_resource_v1\",\"mcp_tool_ui_meta_v1\"],\"analytics_disabled\":false,\"product_feedback_disabled\":false,\"uuid\":\"00000000-0000-4000-8000-000000000002\",\"memory_paths\":{\"auto\":\"/vercel/.claude/projects/-vercel/memory/\"},\"messaging_socket_path\":\"/tmp/cc-socks/925.sock\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"per_turn_effort_active\":false,\"view_mode\":\"default\"}"
+    },
+    {
+      "t": 1791782881890,
+      "stream": "stdout",
+      "line": "{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_synthetic0001\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"synthetic-signature-0001\"}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":8060,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":8060,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":4,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000003\",\"timestamp\":\"2026-10-12T05:28:01.888Z\",\"request_id\":\"req_synthetic0001\"}"
+    },
+    {
+      "t": 1791782882188,
+      "stream": "stdout",
+      "line": "{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_synthetic0001\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"I'll search for cal.test's API documentation and authentication details.\"}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":8060,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":8060,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":4,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000004\",\"timestamp\":\"2026-10-12T05:28:02.163Z\",\"request_id\":\"req_synthetic0001\"}"
+    },
+    {
+      "t": 1791782882541,
+      "stream": "stdout",
+      "line": "{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_synthetic0001\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_synthetic0001\",\"name\":\"WebSearch\",\"input\":{\"query\":\"cal.test API documentation authentication\",\"mode\":\"standard\"},\"caller\":{\"type\":\"direct\"}}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":10,\"cache_creation_input_tokens\":8060,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":8060,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":4,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000005\",\"timestamp\":\"2026-10-12T05:28:02.538Z\",\"request_id\":\"req_synthetic0001\",\"wire_tool_inputs\":{\"toolu_synthetic0001\":{\"query\":\"cal.test API documentation authentication\",\"mode\":\"standard\"}}}"
+    },
+    {
+      "t": 1791782889359,
+      "stream": "stdout",
+      "line": "{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_synthetic0001\",\"type\":\"tool_result\",\"content\":\"Web search results for query: \\\"cal.test API documentation authentication\\\"\\n\\nLinks: [{\\\"title\\\":\\\"cal.test API Documentation\\\",\\\"url\\\":\\\"https://mindcloud.test/docs/universal/rest/cal-com/0.0.11\\\"},{\\\"title\\\":\\\"cal.test\\\",\\\"url\\\":\\\"https://cal.test/docs/api-reference/v2\\\"},{\\\"title\\\":\\\"> ## Documentation Index\\\",\\\"url\\\":\\\"https://cal.test/docs/api-reference/v2/introduction.md\\\"},{\\\"title\\\":\\\"api reference\\\",\\\"url\\\":\\\"https://cal.test/docs/api-reference\\\"},{\\\"title\\\":\\\"website.cal.test\\\",\\\"url\\\":\\\"https://website.cal.test/docs/enterprise-features/api/authentication\\\"},{\\\"title\\\":\\\"www.mintlify-com.test\\\",\\\"url\\\":\\\"https://www.mintlify-com.test/calcom/cal.test/api/authentication\\\"},{\\\"title\\\":\\\"cal.test\\\",\\\"url\\\":\\\"https://cal.test/docs/api-reference/v1/authentication\\\"},{\\\"title\\\":\\\"cal.test\\\",\\\"url\\\":\\\"https://cal.test/docs/enterprise-features/api/authentication\\\"},{\\\"title\\\":\\\"cal com api auth\\\",\\\"url\\\":\\\"https://docs.nexla.test/user-guides/connectors/cal_com_api/cal_com_api_auth\\\"},{\\\"title\\\":\\\"cal.test API Documentation\\\",\\\"url\\\":\\\"https://mindcloud.test/docs/universal/rest/cal-com/latest\\\"}]\\n\\nBased on the search results, here's an overview of cal.test API authentication:\\n\\n## cal.test API Authentication Methods\\n\\nThe cal.test API has 3 authentication methods: API key, Platform OAuth client credentials, and Managed user access token. If you are a platform customer you don't need an API key and must instead use OAuth credentials or a managed user access token.\\n\\n### 1. API Key Authentication\\n\\nYou can view and manage your API keys in your settings page under the security tab in cal.test. Test mode secret keys have the prefix cal_ and live mode secret keys have the prefix cal_live_.\\n\\nAuthentication to the API is performed via the Authorization header. For example, the request would go something like: 'Authorization': 'Bearer YOUR_API_KEY'\\n\\n### 2. OAuth Client Credentials\\n\\nOAuth credentials can be accessed in the platform dashboard https://app.cal.test/settings/platform after you have created an OAuth client. Each one has an ID and secret. You then need to pass them as request headers: x-cal-client-id - ID of the OAuth client, and x-cal-secret-key - secret of the OAuth client.\\n\\n### 3. Managed User Access Token\\n\\nAfter you create a managed user you will receive its access and refresh tokens.\\n\\n### Security Considerations\\n\\nAll API requests must be made over HTTPS. Calls made over plain HTTP will fail. API requests without authentication will also fail.\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\"}]},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000006\",\"timestamp\":\"2026-10-12T05:28:09.357Z\",\"tool_use_result\":{\"query\":\"cal.test API documentation authentication\",\"results\":[{\"tool_use_id\":\"srvtoolu_synthetic0001\",\"content\":[{\"title\":\"cal.test API Documentation\",\"url\":\"https://mindcloud.test/docs/universal/rest/cal-com/0.0.11\"},{\"title\":\"cal.test\",\"url\":\"https://cal.test/docs/api-reference/v2\"},{\"title\":\"> ## Documentation Index\",\"url\":\"https://cal.test/docs/api-reference/v2/introduction.md\"},{\"title\":\"api reference\",\"url\":\"https://cal.test/docs/api-reference\"},{\"title\":\"website.cal.test\",\"url\":\"https://website.cal.test/docs/enterprise-features/api/authentication\"},{\"title\":\"www.mintlify-com.test\",\"url\":\"https://www.mintlify-com.test/calcom/cal.test/api/authentication\"},{\"title\":\"cal.test\",\"url\":\"https://cal.test/docs/api-reference/v1/authentication\"},{\"title\":\"cal.test\",\"url\":\"https://cal.test/docs/enterprise-features/api/authentication\"},{\"title\":\"cal com api auth\",\"url\":\"https://docs.nexla.test/user-guides/connectors/cal_com_api/cal_com_api_auth\"},{\"title\":\"cal.test API Documentation\",\"url\":\"https://mindcloud.test/docs/universal/rest/cal-com/latest\"}]},\"Based on the search results, here's an overview of cal.test API authentication:\\n\\n## cal.test API Authentication Methods\\n\\nThe cal.test API has 3 authentication methods: API key, Platform OAuth client credentials, and Managed user access token. If you are a platform customer you don't need an API key and must instead use OAuth credentials or a managed user access token.\\n\\n### 1. API Key Authentication\\n\\nYou can view and manage your API keys in your settings page under the security tab in cal.test. Test mode secret keys have the prefix cal_ and live mode secret keys have the prefix cal_live_.\\n\\nAuthentication to the API is performed via the Authorization header. For example, the request would go something like: 'Authorization': 'Bearer YOUR_API_KEY'\\n\\n### 2. OAuth Client Credentials\\n\\nOAuth credentials can be accessed in the platform dashboard https://app.cal.test/settings/platform after you have created an OAuth client. Each one has an ID and secret. You then need to pass them as request headers: x-cal-client-id - ID of the OAuth client, and x-cal-secret-key - secret of the OAuth client.\\n\\n### 3. Managed User Access Token\\n\\nAfter you create a managed user you will receive its access and refresh tokens.\\n\\n### Security Considerations\\n\\nAll API requests must be made over HTTPS. Calls made over plain HTTP will fail. API requests without authentication will also fail.\"],\"durationSeconds\":6.805902991999999,\"searchCount\":1}}"
+    },
+    {
+      "t": 1791782890467,
+      "stream": "stdout",
+      "line": "{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_synthetic0002\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"synthetic-signature-0002\"}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":834,\"cache_read_input_tokens\":8060,\"cache_creation\":{\"ephemeral_5m_input_tokens\":834,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000007\",\"timestamp\":\"2026-10-12T05:28:10.466Z\",\"request_id\":\"req_synthetic0002\"}"
+    },
+    {
+      "t": 1791782890993,
+      "stream": "stdout",
+      "line": "{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_synthetic0002\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_synthetic0002\",\"name\":\"WebFetch\",\"input\":{\"url\":\"https://cal.test/docs/api-reference/v2\",\"prompt\":\"API documentation overview and how to get started\"},\"caller\":{\"type\":\"direct\"}}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":834,\"cache_read_input_tokens\":8060,\"cache_creation\":{\"ephemeral_5m_input_tokens\":834,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000008\",\"timestamp\":\"2026-10-12T05:28:10.992Z\",\"request_id\":\"req_synthetic0002\",\"wire_tool_inputs\":{\"toolu_synthetic0002\":{\"url\":\"https://cal.test/docs/api-reference/v2\",\"prompt\":\"API documentation overview and how to get started\"}}}"
+    },
+    {
+      "t": 1791782891510,
+      "stream": "stdout",
+      "line": "{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_synthetic0002\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_synthetic0003\",\"name\":\"WebFetch\",\"input\":{\"url\":\"https://cal.test/docs/api-reference/v2/introduction.md\",\"prompt\":\"authentication methods and API key setup\"},\"caller\":{\"type\":\"direct\"}}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":834,\"cache_read_input_tokens\":8060,\"cache_creation\":{\"ephemeral_5m_input_tokens\":834,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000009\",\"timestamp\":\"2026-10-12T05:28:11.509Z\",\"request_id\":\"req_synthetic0002\",\"wire_tool_inputs\":{\"toolu_synthetic0003\":{\"url\":\"https://cal.test/docs/api-reference/v2/introduction.md\",\"prompt\":\"authentication methods and API key setup\"}}}"
+    },
+    {
+      "t": 1791782895848,
+      "stream": "stdout",
+      "line": "{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_synthetic0002\",\"type\":\"tool_result\",\"content\":\"# cal.test API v2 Overview\\n\\n## Authentication Methods\\n\\nCal.com offers three authentication approaches:\\n\\n1. **OAuth** - Recommended for integrations and official App Store partners\\n2. **API Keys** - Simpler to set up but less secure for production use\\n3. **Platform OAuth** - For enterprise managed users (deprecated for new signups as of December 15, 2025)\\n\\n## Key Authentication Details\\n\\nFor API key authentication, include this header: `\\\"Authorization: Bearer YOUR_API_KEY\\\"`. The documentation emphasizes that \\\"API keys carry many privileges, so be sure to keep them secure!\\\" and warns against exposing them in public repositories or client-side code.\\n\\nAll requests require HTTPS; unencrypted HTTP calls will fail.\\n\\n## Rate Limiting\\n\\nStandard API key requests are capped at **120 requests per minute**. This can be increased to approximately 200 RPM, with higher limits (up to 800 RPM) available through support, potentially requiring additional fees.\\n\\n## Plan-Based Access\\n\\nDifferent subscription tiers have distinct endpoint availability:\\n- **Teams** - All endpoints except Platform and Orgs\\n- **Organizations** - All except Platform, Teams, and child Org endpoints\\n- **Platform** - Full access, but new signups are closed\\n\\nBefore exploring specific endpoints, consult the complete documentation index at the URL provided.\"}]},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000010\",\"timestamp\":\"2026-10-12T05:28:15.764Z\",\"tool_use_result\":{\"bytes\":6202,\"code\":200,\"codeText\":\"OK\",\"result\":\"# cal.test API v2 Overview\\n\\n## Authentication Methods\\n\\nCal.com offers three authentication approaches:\\n\\n1. **OAuth** - Recommended for integrations and official App Store partners\\n2. **API Keys** - Simpler to set up but less secure for production use\\n3. **Platform OAuth** - For enterprise managed users (deprecated for new signups as of December 15, 2025)\\n\\n## Key Authentication Details\\n\\nFor API key authentication, include this header: `\\\"Authorization: Bearer YOUR_API_KEY\\\"`. The documentation emphasizes that \\\"API keys carry many privileges, so be sure to keep them secure!\\\" and warns against exposing them in public repositories or client-side code.\\n\\nAll requests require HTTPS; unencrypted HTTP calls will fail.\\n\\n## Rate Limiting\\n\\nStandard API key requests are capped at **120 requests per minute**. This can be increased to approximately 200 RPM, with higher limits (up to 800 RPM) available through support, potentially requiring additional fees.\\n\\n## Plan-Based Access\\n\\nDifferent subscription tiers have distinct endpoint availability:\\n- **Teams** - All endpoints except Platform and Orgs\\n- **Organizations** - All except Platform, Teams, and child Org endpoints\\n- **Platform** - Full access, but new signups are closed\\n\\nBefore exploring specific endpoints, consult the complete documentation index at the URL provided.\",\"durationMs\":4766,\"url\":\"https://cal.test/docs/api-reference/v2\"}}"
+    },
+    {
+      "t": 1791782896005,
+      "stream": "stdout",
+      "line": "{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"tool_use_id\":\"toolu_synthetic0003\",\"type\":\"tool_result\",\"content\":\"# cal.test API Authentication Methods & API Key Setup\\n\\n## Three Authentication Options\\n\\nCal.com provides three approaches for API authentication:\\n\\n1. **OAuth** - Recommended for integrations and applications; required for official App Store listing\\n2. **API Key** - Easier to set up but less secure for production use\\n3. **Platform** - Deprecated as of December 15, 2025\\n\\n## API Key Authentication\\n\\nYou can manage API keys through your cal.test account settings under the security tab. The system uses prefixes to distinguish environments: test mode keys begin with `cal_`, while live mode keys start with `cal_live_`.\\n\\n**Security is critical:** As the documentation warns, \\\"Your API keys carry many privileges, so be sure to keep them secure!\\\" Never share them publicly or in client-side code.\\n\\n### Implementation\\n\\nPass your key via the Authorization header in this format:\\n\\n```\\n'Authorization': 'Bearer YOUR_API_KEY'\\n```\\n\\nAll requests must use HTTPS; HTTP calls will fail, as will requests lacking proper authentication.\\n\\n## Rate Limiting\\n\\nAPI keys allow **120 requests per minute** by default. This limit can be increased upon request\u2014up to 200 requests/minute for reasonable use cases, or higher (potentially with additional charges) for demanding applications. Contact cal.test support to discuss your specific needs.\"}]},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000011\",\"timestamp\":\"2026-10-12T05:28:16.003Z\",\"tool_use_result\":{\"bytes\":6202,\"code\":200,\"codeText\":\"OK\",\"result\":\"# cal.test API Authentication Methods & API Key Setup\\n\\n## Three Authentication Options\\n\\nCal.com provides three approaches for API authentication:\\n\\n1. **OAuth** - Recommended for integrations and applications; required for official App Store listing\\n2. **API Key** - Easier to set up but less secure for production use\\n3. **Platform** - Deprecated as of December 15, 2025\\n\\n## API Key Authentication\\n\\nYou can manage API keys through your cal.test account settings under the security tab. The system uses prefixes to distinguish environments: test mode keys begin with `cal_`, while live mode keys start with `cal_live_`.\\n\\n**Security is critical:** As the documentation warns, \\\"Your API keys carry many privileges, so be sure to keep them secure!\\\" Never share them publicly or in client-side code.\\n\\n### Implementation\\n\\nPass your key via the Authorization header in this format:\\n\\n```\\n'Authorization': 'Bearer YOUR_API_KEY'\\n```\\n\\nAll requests must use HTTPS; HTTP calls will fail, as will requests lacking proper authentication.\\n\\n## Rate Limiting\\n\\nAPI keys allow **120 requests per minute** by default. This limit can be increased upon request\u2014up to 200 requests/minute for reasonable use cases, or higher (potentially with additional charges) for demanding applications. Contact cal.test support to discuss your specific needs.\",\"durationMs\":4490,\"url\":\"https://cal.test/docs/api-reference/v2/introduction.md\"}}"
+    },
+    {
+      "t": 1791782896845,
+      "stream": "stdout",
+      "line": "{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_synthetic0003\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"synthetic-signature-0003\"}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":899,\"cache_read_input_tokens\":8894,\"cache_creation\":{\"ephemeral_5m_input_tokens\":899,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000012\",\"timestamp\":\"2026-10-12T05:28:16.844Z\",\"request_id\":\"req_synthetic0003\"}"
+    },
+    {
+      "t": 1791782901338,
+      "stream": "stdout",
+      "line": "{\"type\":\"assistant\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_synthetic0003\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"## cal.test API Documentation\\n\\nHere are the key resources and authentication methods:\\n\\n### Official API Documentation\\n- **v2 API Reference**: https://cal.test/docs/api-reference/v2 (recommended)\\n- **v1 Authentication**: https://cal.test/docs/api-reference/v1/authentication\\n- **Enterprise Features**: https://cal.test/docs/enterprise-features/api/authentication\\n\\n### Three Authentication Methods\\n\\n1. **API Key (Simplest)**\\n   - Generate in your account settings under the security tab\\n   - Test keys start with `cal_`, live keys start with `cal_live_`\\n   - Include in requests: `Authorization: Bearer YOUR_API_KEY`\\n   - Rate limit: 120 requests/minute (upgradeable to 200 RPM or higher)\\n\\n2. **OAuth (Recommended for Production)**\\n   - More secure for integrations and apps\\n   - Create OAuth clients in the platform dashboard at https://app.cal.test/settings/platform\\n   - Pass headers: `x-cal-client-id` and `x-cal-secret-key`\\n\\n3. **Platform OAuth (Enterprise)**\\n   - For managed users with access/refresh tokens\\n   - Note: Being deprecated as of December 15, 2025\\n\\n### Important Notes\\n- All requests must be **HTTPS only** (HTTP will fail)\\n- API keys carry significant privileges\u2014keep them secure and never expose them publicly\\n- Different subscription tiers (Teams, Organizations, Platform) have different endpoint access\\n\\nStart with the [v2 API reference](https://cal.test/docs/api-reference/v2) for the latest endpoints and examples.\\n\\nSources:\\n- [cal.test API v2 Documentation](https://cal.test/docs/api-reference/v2)\\n- [cal.test API Authentication Guide](https://cal.test/docs/enterprise-features/api/authentication)\\n- [cal.test v1 Authentication](https://cal.test/docs/api-reference/v1/authentication)\"}],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":8,\"cache_creation_input_tokens\":899,\"cache_read_input_tokens\":8894,\"cache_creation\":{\"ephemeral_5m_input_tokens\":899,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"},\"input_transformations\":[],\"diagnostics\":null,\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"uuid\":\"00000000-0000-4000-8000-000000000013\",\"timestamp\":\"2026-10-12T05:28:21.335Z\",\"request_id\":\"req_synthetic0003\"}"
+    },
+    {
+      "t": 1791782901366,
+      "stream": "stdout",
+      "line": "{\"duration_api_ms\":24677,\"stop_reason\":\"end_turn\",\"session_id\":\"00000000-0000-4000-8000-000000000001\",\"total_cost_usd\":0.04952665,\"usage\":{\"input_tokens\":26,\"cache_creation_input_tokens\":9793,\"cache_read_input_tokens\":16954,\"output_tokens\":853,\"output_tokens_details\":{\"thinking_tokens\":129},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":9793},\"inference_geo\":\"not_available\",\"iterations\":[{\"input_tokens\":8,\"output_tokens\":496,\"cache_read_input_tokens\":8894,\"cache_creation_input_tokens\":899,\"cache_creation\":{\"ephemeral_5m_input_tokens\":899,\"ephemeral_1h_input_tokens\":0},\"type\":\"message\"}],\"speed\":\"standard\"},\"modelUsage\":{\"claude-haiku-4-5-20251001\":{\"inputTokens\":15785,\"outputTokens\":1961,\"cacheReadInputTokens\":16954,\"cacheCreationInputTokens\":9793,\"webSearchRequests\":1,\"costUSD\":0.04952665,\"contextWindow\":200000,\"maxOutputTokens\":32000,\"thinkingTokens\":129,\"canonicalModel\":\"claude-haiku-4-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"## cal.test API Documentation\\n\\nHere are the key resources and authentication methods:\\n\\n### Official API Documentation\\n- **v2 API Reference**: https://cal.test/docs/api-reference/v2 (recommended)\\n- **v1 Authentication**: https://cal.test/docs/api-reference/v1/authentication\\n- **Enterprise Features**: https://cal.test/docs/enterprise-features/api/authentication\\n\\n### Three Authentication Methods\\n\\n1. **API Key (Simplest)**\\n   - Generate in your account settings under the security tab\\n   - Test keys start with `cal_`, live keys start with `cal_live_`\\n   - Include in requests: `Authorization: Bearer YOUR_API_KEY`\\n   - Rate limit: 120 requests/minute (upgradeable to 200 RPM or higher)\\n\\n2. **OAuth (Recommended for Production)**\\n   - More secure for integrations and apps\\n   - Create OAuth clients in the platform dashboard at https://app.cal.test/settings/platform\\n   - Pass headers: `x-cal-client-id` and `x-cal-secret-key`\\n\\n3. **Platform OAuth (Enterprise)**\\n   - For managed users with access/refresh tokens\\n   - Note: Being deprecated as of December 15, 2025\\n\\n### Important Notes\\n- All requests must be **HTTPS only** (HTTP will fail)\\n- API keys carry significant privileges\u2014keep them secure and never expose them publicly\\n- Different subscription tiers (Teams, Organizations, Platform) have different endpoint access\\n\\nStart with the [v2 API reference](https://cal.test/docs/api-reference/v2) for the latest endpoints and examples.\\n\\nSources:\\n- [cal.test API v2 Documentation](https://cal.test/docs/api-reference/v2)\\n- [cal.test API Authentication Guide](https://cal.test/docs/enterprise-features/api/authentication)\\n- [cal.test v1 Authentication](https://cal.test/docs/api-reference/v1/authentication)\",\"ttft_ms\":1056,\"type\":\"result\",\"duration_ms\":20530,\"uuid\":\"00000000-0000-4000-8000-000000000014\",\"ttft_stream_ms\":617,\"time_to_request_ms\":83,\"first_content_frame_ms\":618,\"queued_turn_count\":0,\"result_index\":0}"
+    }
+  ],
+  "network": [
+    {
+      "seq": 0,
+      "t": 1791782880279,
+      "method": "GET",
+      "url": "https://api.anthropic.com/api/claude_code/settings",
+      "userAgent": "claude-code/2.1.283",
+      "status": 404,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 149,
+      "endedAt": 1791782880483,
+      "error": null
+    },
+    {
+      "seq": 1,
+      "t": 1791782880314,
+      "method": "GET",
+      "url": "https://api.anthropic.com/api/claude_code/policy_limits",
+      "userAgent": "claude-code/2.1.283",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 198,
+      "endedAt": 1791782880571,
+      "error": null
+    },
+    {
+      "seq": 2,
+      "t": 1791782880633,
+      "method": "POST",
+      "url": "https://api.anthropic.com/api/eval/sdk-synthetic0001",
+      "userAgent": "Bun/1.4.3",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 17456,
+      "endedAt": 1791782880715,
+      "error": null
+    },
+    {
+      "seq": 3,
+      "t": 1791782880937,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages?beta=true",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "text/event-stream; charset=utf-8",
+      "bytes": 1977,
+      "endedAt": 1791782882546,
+      "error": null
+    },
+    {
+      "seq": 4,
+      "t": 1791782880964,
+      "method": "POST",
+      "url": "https://api.anthropic.com/api/event_logging/v2/batch",
+      "userAgent": "claude-code/2.1.283",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 44,
+      "endedAt": 1791782881080,
+      "error": null
+    },
+    {
+      "seq": 5,
+      "t": 1791782880966,
+      "method": "GET",
+      "url": "https://api.anthropic.com/api/claude_cli/bootstrap?entrypoint=sdk-cli&model=claude-haiku-4-5-20251001",
+      "userAgent": "claude-code/2.1.283",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 295,
+      "endedAt": 1791782881083,
+      "error": null
+    },
+    {
+      "seq": 6,
+      "t": 1791782880969,
+      "method": "GET",
+      "url": "https://api.anthropic.com/api/claude_code_penguin_mode",
+      "userAgent": "axios/1.15.2",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 43,
+      "endedAt": 1791782881037,
+      "error": null
+    },
+    {
+      "seq": 7,
+      "t": 1791782880971,
+      "method": "GET",
+      "url": "https://api.anthropic.com/mcp-registry/v0/servers?version=latest&limit=100&visibility=commercial%2Cgsuite%2Centerprise%2Chealth",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 43121,
+      "endedAt": 1791782880988,
+      "error": null
+    },
+    {
+      "seq": 8,
+      "t": 1791782881002,
+      "method": "GET",
+      "url": "https://api.anthropic.com/mcp-registry/v0/servers?version=latest&limit=100&visibility=commercial%2Cgsuite%2Centerprise%2Chealth&cursor=com.box.mcp%2Fbox%3A1.0.0",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 39972,
+      "endedAt": 1791782881019,
+      "error": null
+    },
+    {
+      "seq": 9,
+      "t": 1791782881049,
+      "method": "GET",
+      "url": "https://api.anthropic.com/mcp-registry/v0/servers?version=latest&limit=100&visibility=commercial%2Cgsuite%2Centerprise%2Chealth&cursor=com.mercury.mcp%2Fmercury%3A1.0.0",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 38762,
+      "endedAt": 1791782881062,
+      "error": null
+    },
+    {
+      "seq": 10,
+      "t": 1791782881075,
+      "method": "GET",
+      "url": "https://api.anthropic.com/mcp-registry/v0/servers?version=latest&limit=100&visibility=commercial%2Cgsuite%2Centerprise%2Chealth&cursor=io.eraser%2Feraser%3A1.0.0",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 12642,
+      "endedAt": 1791782881093,
+      "error": null
+    },
+    {
+      "seq": 11,
+      "t": 1791782882574,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages?beta=true",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "text/event-stream; charset=utf-8",
+      "bytes": 29288,
+      "endedAt": 1791782889350,
+      "error": null
+    },
+    {
+      "seq": 12,
+      "t": 1791782885677,
+      "method": "POST",
+      "url": "https://api.anthropic.com/api/event_logging/v2/batch",
+      "userAgent": "Bun/1.4.3",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 43,
+      "endedAt": 1791782885776,
+      "error": null
+    },
+    {
+      "seq": 13,
+      "t": 1791782889379,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages?beta=true",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "text/event-stream; charset=utf-8",
+      "bytes": 2164,
+      "endedAt": 1791782891517,
+      "error": null
+    },
+    {
+      "seq": 14,
+      "t": 1791782891006,
+      "method": "GET",
+      "url": "https://api.anthropic.com/api/web/domain_info?domain=cal.test",
+      "userAgent": "axios/1.15.2",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 41,
+      "endedAt": 1791782891053,
+      "error": null
+    },
+    {
+      "seq": 15,
+      "t": 1791782891143,
+      "method": "GET",
+      "url": "https://cal.test/docs/api-reference/v2",
+      "userAgent": "Claude-User (claude-code/2.1.283; +https://support.anthropic.com/)",
+      "status": 307,
+      "location": "/docs/api-reference/v2/introduction.md",
+      "contentType": null,
+      "bytes": 0,
+      "endedAt": 1791782891369,
+      "error": null
+    },
+    {
+      "seq": 16,
+      "t": 1791782891376,
+      "method": "GET",
+      "url": "https://cal.test/docs/api-reference/v2/introduction.md",
+      "userAgent": "Claude-User (claude-code/2.1.283; +https://support.anthropic.com/)",
+      "status": 200,
+      "location": null,
+      "contentType": "text/markdown; charset=utf-8",
+      "bytes": 2440,
+      "endedAt": 1791782891442,
+      "error": null
+    },
+    {
+      "seq": 17,
+      "t": 1791782891456,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages?beta=true",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "text/event-stream; charset=utf-8",
+      "bytes": 3787,
+      "endedAt": 1791782895756,
+      "error": null
+    },
+    {
+      "seq": 18,
+      "t": 1791782891519,
+      "method": "GET",
+      "url": "https://cal.test/docs/api-reference/v2/introduction.md",
+      "userAgent": "Claude-User (claude-code/2.1.283; +https://support.anthropic.com/)",
+      "status": 200,
+      "location": null,
+      "contentType": "text/markdown; charset=utf-8",
+      "bytes": 2440,
+      "endedAt": 1791782891577,
+      "error": null
+    },
+    {
+      "seq": 19,
+      "t": 1791782891591,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages?beta=true",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "text/event-stream; charset=utf-8",
+      "bytes": 3760,
+      "endedAt": 1791782895999,
+      "error": null
+    },
+    {
+      "seq": 20,
+      "t": 1791782895852,
+      "method": "POST",
+      "url": "https://http-intake.logs.us5.datadoghq.test/api/v2/logs",
+      "userAgent": "axios/1.15.2",
+      "status": 202,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 2,
+      "endedAt": 1791782896071,
+      "error": null
+    },
+    {
+      "seq": 21,
+      "t": 1791782896023,
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages?beta=true",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "text/event-stream; charset=utf-8",
+      "bytes": 5058,
+      "endedAt": 1791782901344,
+      "error": null
+    },
+    {
+      "seq": 22,
+      "t": 1791782901392,
+      "method": "GET",
+      "url": "https://api.anthropic.com/api/claude_code/organizations/metrics_enabled",
+      "userAgent": "claude-cli/2.1.283 (external, sdk-cli)",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 36,
+      "endedAt": 1791782901471,
+      "error": null
+    },
+    {
+      "seq": 23,
+      "t": 1791782901484,
+      "method": "POST",
+      "url": "https://api.anthropic.com/api/claude_code/metrics",
+      "userAgent": "claude-code/2.1.283",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 44,
+      "endedAt": 1791782901602,
+      "error": null
+    },
+    {
+      "seq": 24,
+      "t": 1791782901622,
+      "method": "POST",
+      "url": "https://http-intake.logs.us5.datadoghq.test/api/v2/logs",
+      "userAgent": "axios/1.15.2",
+      "status": 202,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 2,
+      "endedAt": 1791782901851,
+      "error": null
+    },
+    {
+      "seq": 25,
+      "t": 1791782901623,
+      "method": "POST",
+      "url": "https://api.anthropic.com/api/event_logging/v2/batch",
+      "userAgent": "claude-code/2.1.283",
+      "status": 200,
+      "location": null,
+      "contentType": "application/json",
+      "bytes": 44,
+      "endedAt": 1791782901698,
+      "error": null
+    }
+  ],
+  "pages": [
+    {
+      "seq": 16,
+      "body": "> ## Documentation Index\n> Fetch the complete documentation index at: https://cal.test/docs/llms.txt\n> Use this file to discover all available pages before exploring further.\n\n# Introduction to API v2\n\n> Introduction to cal.test API v2 endpoints\n\n## Authentication\n\nThe cal.test API has 3 authentication methods:\n\n1. OAuth\n2. API key\n3. Platform (Deprecated)\n\n### 1. Create an OAuth client and \"Continue with cal.test\"\n\nIn order to be listed as an official partner and App in our App Store: cal.test/apps you need to create and get a verified OAuth client.\n\nYou can request it here: [https://cal.test/docs/api-reference/v2/oauth](https://cal.test/docs/api-reference/v2/oauth).\n\n### 2. API key\n\nWhile API keys can be created easily, bear in mind we almost always recommend using OAuth credentials, especially when building integrations or applications with cal.test.\n\nYou can view and manage your API keys in your settings page under the security tab in cal.test.\n\n<img src=\"https://mintcdn.test/calcom/IkOoHLoQaXp2NlhX/images/i1600x899-DllqhV6w_3Vj_oxtjov.png?fit=max&auto=format&n=IkOoHLoQaXp2NlhX&q=85&s=388e2e4de928e29b7b65a699a46e96d8\" width=\"1600\" height=\"899\" data-path=\"images/i1600x899-DllqhV6w_3Vj_oxtjov.png\" />\n\nAPI Keys are under Settings > Security\n\nTest mode secret keys have the prefix `cal_` and live mode secret keys have the prefix `cal_live_`.\n\nYour API keys carry many privileges, so be sure to keep them secure! Do not share your secret API keys in publicly accessible areas such as GitHub, client-side code, and so forth.\n\nAuthentication to the API is performed via the Authorization header. For example, the request would go something like:\n\n```\n'Authorization': 'Bearer YOUR_API_KEY'\n```\n\nin your request header.\n\nAll API requests must be made over HTTPS. Calls made over plain HTTP will fail. API requests without authentication will also fail.\n\n## Teams endpoints\n\nTeams customers have all the endpoints except the ones prefixed with \"Platform\" and \"Orgs\".\n\n## Organizations endpoints\n\nOrganizations customers have all the endpoints except the ones prefixed with \"Platform\" and \"Teams\" and \"Orgs / Orgs\" because\nchildren organizations are only allowed in the platform plan right now.\n\n## Rate limits\n\nThere are three authentication methods for the API, and each of them has the following rate limits:\n\n1. API Key - 120 requests per minute. This can be increased to a reasonable amount, such as 200 requests per minute. If you require a higher rate limit, such as 800 requests per minute, it is possible, but it may involve extra charges. To request this, please contact support.\n\nIf no authentication method is provided, the default rate limit is 120 requests per minute.\n\n## Deprecated & Maintenance for existing users only\n\nAs of 15th December 2025, we're currently undergoing a restructuring of our \"Platform\"-offering. Until further we continue to provide enterprise support for existing customers but no longer offer new signups for any \"Platform\" plan.\n\n### 2. Platform OAuth client credentials\n\nYou need to use OAuth credentials when:\n\n1. Managing managed users [API reference](https://cal.test/docs/api-reference/v2/platform-managed-users/create-a-managed-user)\n2. Creating OAuth client webhooks [API reference](https://cal.test/docs/api-reference/v2/platform-webhooks/create-a-webhook)\n3. Refreshing tokens of a managed user [API reference](https://cal.test/docs/api-reference/v2/platform-managed-users/refresh-managed-user-tokens)\n4. Teams related endpoints: Managing organization teams [API reference](https://cal.test/docs/api-reference/v2/orgs-teams/create-a-team), adding managed users as members to teams [API reference](https://cal.test/docs/api-reference/v2/orgs-teams-memberships/create-a-membership), creating team event types [API reference](https://cal.test/docs/api-reference/v2/orgs-event-types/create-an-event-type).\n\nOAuth credentials can be accessed in the platform dashboard [https://app.cal.test/settings/platform](https://app.cal.test/settings/platform) after you have created an OAuth client. Each one has an ID and secret. You then need to pass them as request headers:\n\n1. `x-cal-client-id` - ID of the OAuth client.\n2. `x-cal-secret-key` - secret of the OAuth client.\n\n### 3. Platform Managed user access token\n\nAfter you create a managed user you will receive its access and refresh tokens. The response also includes managed user's id, so we recommend you to add new properties to your users table calAccessToken, calRefreshToken and calManagedUserId to store this information.\n\nYou need to use access token when managing managed user's:\n\n1. Schedules [API reference](https://cal.test/docs/api-reference/v2/schedules/create-a-schedule)\n2. Event types [API reference](https://cal.test/docs/api-reference/v2/event-types/create-an-event-type)\n3. Bookings - some endpoints like creating a booking is public, but some like getting all managed user's bookings require managed user's access token [API reference](https://cal.test/docs/api-reference/v2/bookings/get-all-bookings)\n\nIt is passed as an authorization bearer request header Authorization: Bearer \\<access-token>.\n\nValidity period: access tokens are valid for 60 minutes and refresh tokens for 1 year, and tokens can be refreshed using the refresh endpoint [API reference](https://cal.test/docs/api-reference/v2/oauth/post-v2oauth-refresh). After refreshing you will receive the new access and refresh tokens that you have to store in your database.\n\nRecovering tokens: if you ever lose managed user's access or refresh tokens, you can force refresh them using the OAuth client credentials and store them in your database [API reference](https://cal.test/docs/api-reference/v2/platform-managed-users/force-refresh-tokens).\n\n## Platform endpoints\n\nPlatform customers have the following endpoints available:\n\n1. Endpoints prefixed with \"Platform\".\n2. Endpoints with no prefix e.g \"Bookings\", \"Event Types\".\n3. If you are at least on the ESSENTIALS plan, then all endpoints prefixed with \"Orgs\" except \"Orgs / Attributes\", \"Orgs / Attributes / Options\" and \"Orgs / Teams / Routing forms / Responses\".\n\n\nThis documentation is built and hosted on [Mintlify](https://mintlify-com.test), a developer documentation platform."
+    },
+    {
+      "seq": 18,
+      "body": "> ## Documentation Index\n> Fetch the complete documentation index at: https://cal.test/docs/llms.txt\n> Use this file to discover all available pages before exploring further.\n\n# Introduction to API v2\n\n> Introduction to cal.test API v2 endpoints\n\n## Authentication\n\nThe cal.test API has 3 authentication methods:\n\n1. OAuth\n2. API key\n3. Platform (Deprecated)\n\n### 1. Create an OAuth client and \"Continue with cal.test\"\n\nIn order to be listed as an official partner and App in our App Store: cal.test/apps you need to create and get a verified OAuth client.\n\nYou can request it here: [https://cal.test/docs/api-reference/v2/oauth](https://cal.test/docs/api-reference/v2/oauth).\n\n### 2. API key\n\nWhile API keys can be created easily, bear in mind we almost always recommend using OAuth credentials, especially when building integrations or applications with cal.test.\n\nYou can view and manage your API keys in your settings page under the security tab in cal.test.\n\n<img src=\"https://mintcdn.test/calcom/IkOoHLoQaXp2NlhX/images/i1600x899-DllqhV6w_3Vj_oxtjov.png?fit=max&auto=format&n=IkOoHLoQaXp2NlhX&q=85&s=388e2e4de928e29b7b65a699a46e96d8\" width=\"1600\" height=\"899\" data-path=\"images/i1600x899-DllqhV6w_3Vj_oxtjov.png\" />\n\nAPI Keys are under Settings > Security\n\nTest mode secret keys have the prefix `cal_` and live mode secret keys have the prefix `cal_live_`.\n\nYour API keys carry many privileges, so be sure to keep them secure! Do not share your secret API keys in publicly accessible areas such as GitHub, client-side code, and so forth.\n\nAuthentication to the API is performed via the Authorization header. For example, the request would go something like:\n\n```\n'Authorization': 'Bearer YOUR_API_KEY'\n```\n\nin your request header.\n\nAll API requests must be made over HTTPS. Calls made over plain HTTP will fail. API requests without authentication will also fail.\n\n## Teams endpoints\n\nTeams customers have all the endpoints except the ones prefixed with \"Platform\" and \"Orgs\".\n\n## Organizations endpoints\n\nOrganizations customers have all the endpoints except the ones prefixed with \"Platform\" and \"Teams\" and \"Orgs / Orgs\" because\nchildren organizations are only allowed in the platform plan right now.\n\n## Rate limits\n\nThere are three authentication methods for the API, and each of them has the following rate limits:\n\n1. API Key - 120 requests per minute. This can be increased to a reasonable amount, such as 200 requests per minute. If you require a higher rate limit, such as 800 requests per minute, it is possible, but it may involve extra charges. To request this, please contact support.\n\nIf no authentication method is provided, the default rate limit is 120 requests per minute.\n\n## Deprecated & Maintenance for existing users only\n\nAs of 15th December 2025, we're currently undergoing a restructuring of our \"Platform\"-offering. Until further we continue to provide enterprise support for existing customers but no longer offer new signups for any \"Platform\" plan.\n\n### 2. Platform OAuth client credentials\n\nYou need to use OAuth credentials when:\n\n1. Managing managed users [API reference](https://cal.test/docs/api-reference/v2/platform-managed-users/create-a-managed-user)\n2. Creating OAuth client webhooks [API reference](https://cal.test/docs/api-reference/v2/platform-webhooks/create-a-webhook)\n3. Refreshing tokens of a managed user [API reference](https://cal.test/docs/api-reference/v2/platform-managed-users/refresh-managed-user-tokens)\n4. Teams related endpoints: Managing organization teams [API reference](https://cal.test/docs/api-reference/v2/orgs-teams/create-a-team), adding managed users as members to teams [API reference](https://cal.test/docs/api-reference/v2/orgs-teams-memberships/create-a-membership), creating team event types [API reference](https://cal.test/docs/api-reference/v2/orgs-event-types/create-an-event-type).\n\nOAuth credentials can be accessed in the platform dashboard [https://app.cal.test/settings/platform](https://app.cal.test/settings/platform) after you have created an OAuth client. Each one has an ID and secret. You then need to pass them as request headers:\n\n1. `x-cal-client-id` - ID of the OAuth client.\n2. `x-cal-secret-key` - secret of the OAuth client.\n\n### 3. Platform Managed user access token\n\nAfter you create a managed user you will receive its access and refresh tokens. The response also includes managed user's id, so we recommend you to add new properties to your users table calAccessToken, calRefreshToken and calManagedUserId to store this information.\n\nYou need to use access token when managing managed user's:\n\n1. Schedules [API reference](https://cal.test/docs/api-reference/v2/schedules/create-a-schedule)\n2. Event types [API reference](https://cal.test/docs/api-reference/v2/event-types/create-an-event-type)\n3. Bookings - some endpoints like creating a booking is public, but some like getting all managed user's bookings require managed user's access token [API reference](https://cal.test/docs/api-reference/v2/bookings/get-all-bookings)\n\nIt is passed as an authorization bearer request header Authorization: Bearer \\<access-token>.\n\nValidity period: access tokens are valid for 60 minutes and refresh tokens for 1 year, and tokens can be refreshed using the refresh endpoint [API reference](https://cal.test/docs/api-reference/v2/oauth/post-v2oauth-refresh). After refreshing you will receive the new access and refresh tokens that you have to store in your database.\n\nRecovering tokens: if you ever lose managed user's access or refresh tokens, you can force refresh them using the OAuth client credentials and store them in your database [API reference](https://cal.test/docs/api-reference/v2/platform-managed-users/force-refresh-tokens).\n\n## Platform endpoints\n\nPlatform customers have the following endpoints available:\n\n1. Endpoints prefixed with \"Platform\".\n2. Endpoints with no prefix e.g \"Bookings\", \"Event Types\".\n3. If you are at least on the ESSENTIALS plan, then all endpoints prefixed with \"Orgs\" except \"Orgs / Attributes\", \"Orgs / Attributes / Options\" and \"Orgs / Teams / Routing forms / Responses\".\n\n\nThis documentation is built and hosted on [Mintlify](https://mintlify-com.test), a developer documentation platform."
+    }
+  ],
+  "ended": { "exitCode": 0, "error": null }
+}

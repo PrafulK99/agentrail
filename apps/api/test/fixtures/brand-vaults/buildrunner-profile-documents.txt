@@ -1,0 +1,574 @@
+<document source="https://www.buildrunner.test/" kind="homepage">
+# The Fastest Way to Run GitHub Actions | Buildrunner
+Announcing our Series C. [Read more](https://www.buildrunner.test/blog/series-c)
+MENU
+Close
+[Pricing](https://www.buildrunner.test/pricing) [Customers](https://www.buildrunner.test/customers)
+Resources
+/ Resources
+[Documentation How to use Buildrunner](https://docs.buildrunner.test/) [Blog Engineering, product, and news](https://www.buildrunner.test/blog) [Security Can you trust us?](https://www.buildrunner.test/security) [Self-hosting When to move to managed CI](https://www.buildrunner.test/self-hosting) [Guides Docker, GitHub Actions, and CI/CD](https://www.buildrunner.test/guides)
+/ Company
+[About Meet the team](https://www.buildrunner.test/company) [Careers We’re hiring](https://www.buildrunner.test/careers)
+[Support](https://www.buildrunner.test/support) [Log In](https://app.buildrunner.test/)
+[LOG IN](https://app.buildrunner.test/)
+Buildrunner wordmark Buildrunner wordmark
+### The fastest way to run your GitHub Actions
+A dead simple, drop-in replacement that costs 60% less than GitHub runners:
+- runs-on: ubuntu-latest
+█
+[Try for free](https://app.buildrunner.test/)
+No credit card required.
+[CONTACT OUR TEAM](https://www.buildrunner.test/contact-our-team)
+Trusted by 10,000+ world-class teams
+Customer G2 logo
+Customer L logo
+Customer M logo
+Customer E logo
+Customer B logo
+Customer E2 logo
+Customer U logo
+Customer M logo
+Trusted by 10,000+ world-class teams
+Customer O logo Customer Q logo
+Dbcloud logo Customer A logo
+Customer P logo Customer D logo
+Customer N logo Customer F logo
+Customer H logo Customer K logo
+Customer R logo Customer D2 logo
+Customer Y logo Customer E logo
+Customer B logo Customer J logo
+#### 2x faster hardware
+We run your GitHub Actions on bare metal gaming CPUs with the highest single-core performance.
+#### 4x faster cache downloads
+We co-locate your cache artifacts in the same data center where your jobs are running.
+##### 40x faster Docker Builds
+We persist your Docker layers across CI runs on our blazing-fast NVMe drives.
+/ Console
+■
+#### GitHub Actions, but actually observable
+We fill the gap GitHub left: quickly seeing what's happening in your CI pipeline when something goes wrong.
+[Explore console](https://app.buildrunner.test/)
+###### Spot failing and slow jobs
+You’ll be able to spot misconfigurations and fix performance regressions.
+Images of Buildrunner's dashboard
+###### Debug flaky tests and bugs
+You’ll be able to run a global search across all your CI logs.
+###### Fix failing tests on your PRs
+You’ll be able to see inline logs of failed tests posted as a GitHub comment.
+10,000+
+Organizations TRUST US
+100M+
+Jobs processed weekly
+200K+
+Happy developers
+×
+Customer D logo Play button icon
+[■ Read story Customer B slashes GitHub Actions costs by 75% and doubles deployment frequency](https://www.buildrunner.test/customer-stories/customer-b)
+["Buildrunner was such a low-effort way for us to instantly benefit from fast CI, allowing us to ship faster. We love Buildrunner." — Jordan Example, Co-founder](https://www.buildrunner.test/customer-stories/customer-r) [■ Read story Customer E2 deploys 2x faster while cutting GitHub Actions costs by 70%](https://www.buildrunner.test/customer-stories/customer-e2)
+[Meet our customers](https://www.buildrunner.test/customers)
+/ Tool
+■
+#### Buildrunner cuts the time it takes to merge code in half
+Nobody wants to review a PR that's still waiting for builds and tests to pass.
+[Read docs](https://docs.buildrunner.test/introduction/why-buildrunner)
+■ 01
+##### Instantly provision microVMs
+We work hard so you never have to see "Waiting for a runner to pick up this job" again.
+■ 02
+##### Absurdly fast CI
+We cut your build, test, and deploy time in half, so you get feedback on your PRs right away.
+■ 03
+##### 75% more cost-efficient
+We built faster CI in a way that doesn't break your bank. We aren't even asking you to spend more.
+Select your tech and compare Buildrunner.
+node.js [Github Actions]
+Down arrow icon
+Node.Js [GitHub Actions] Posthog [Docker Builds] Android [GitHub Actions] Trieve [Docker Builds] Rust [GitHub Actions] Quadratic [Docker Builds]
+Buildrunner GPU
+Tab 4
+Tab 2
+Tab 3
+Tab
+100M
+180M
+$0.44
+44¢
+$1.44
+1m 27s
+8m 38s
+$0.008
+0.8¢
+$0.072
+7.2¢
+3m
+9m
+$0.012
+1.2¢
+$0.072
+7.2¢
+2m 22s
+9m 32s
+$0.012
+1.2¢
+$0.08
+8¢
+5m
+9m
+$0.02
+2¢
+$0.072
+7.2¢
+5m 5s
+11m 54s
+$0.024
+2.4¢
+$0.096
+9.6¢
+Buildrunner
+GitHub
+/ Compare
+■
+#### Deploying with Buildrunner versus the rest
+Our product comes with batteries included and costs less than GitHub, and far less than what self-hosted really costs you.
+[Compare self-hosted](https://www.buildrunner.test/self-hosting)
+World globe
+Buildrunner
+Github
+Self-hosted
+##### Performance
+Collapse icon Expand icon
+Highest single-core performance
+Checkmark regular icon
+Instant provisioning
+Checkmark regular icon
+Unlimited concurrency
+Checkmark regular icon
+co-located dependency caching
+Checkmark regular icon
+Managed Docker pull caching
+Checkmark regular icon
+Managed Docker layer cache
+Checkmark regular icon
+##### Cost
+Collapse icon Expand icon
+Compute costs
+Low
+High
+Low
+Storage costs
+Low
+Operational costs
+Low
+High
+Buildrunner wordmark
+/ By the Numbers
+■
+#### Not just trusted by the best — backed by them too
+Including angel investors.
+Example Ventures Sample Capital
+[Meet the team](https://www.buildrunner.test/company)
+## 100M+
+Jobs processed weekly
+## 200K+
+Happy developers
+## 10,000+
+Organizations saving time
+World globe
+### Start with 3,000 free minutes per month or book a live demo with our engineers
+[Try for free](https://app.buildrunner.test/) [Contact Our Team](https://www.buildrunner.test/contact-our-team)
+We use cookies for performance and analytics. Accept or manage in Settings. View [Privacy Policy](https://docs.buildrunner.test/about/privacy-policy) .
+ACCEPT SETTINGS
+Close Cookie Preference Manager
+Cookie settings
+By clicking 'Accept all cookies', you agree to storing cookies on your device to enhance site navigation, analyze site usage and assist in our marketing efforts as outlined in our [privacy policy](https://docs.buildrunner.test/about/privacy-policy) .
+Strictly necessary (always active)
+Cookies required to enable basic website functionality.
+Marketing
+Cookies used to deliver advertising that is more relevant to you and your interests.
+Personalization
+Cookies allowing the website to remember choices you make (such as your user name, language, or the region you are in).
+Analytics
+Cookies helping understand how this website performs, how visitors interact with the site, and whether there may be technical issues.
+ACCEPT SAVE SETTINGS
+/ Sign up for news
+Thanks for subscribing!
+Oops! Something went wrong while submitting the form.
+/ Product
+[Pricing](https://www.buildrunner.test/pricing) [Docs](https://docs.buildrunner.test/introduction/why-buildrunner) [Security](https://www.buildrunner.test/security) [■ Status](https://status.buildrunner.test/)
+/ Resources
+[Support](https://www.buildrunner.test/support) [Customers](https://www.buildrunner.test/customers) [Blog](https://www.buildrunner.test/blog) [Guides](https://www.buildrunner.test/guides)
+/ Company
+[About](https://www.buildrunner.test/company) [Careers](https://www.buildrunner.test/careers) [Terms](https://docs.buildrunner.test/about/terms-of-service) [Privacy](https://docs.buildrunner.test/about/privacy-policy) Cookie settings
+© 2026 Buildrunner Software Inc
+</document>
+
+<document source="https://www.buildrunner.test/pricing" kind="pricing">
+# Pricing
+Announcing our Series C. [Read more](https://www.buildrunner.test/blog/series-c)
+MENU
+Close
+[Pricing](https://www.buildrunner.test/pricing) [Customers](https://www.buildrunner.test/customers)
+Resources
+/ Resources
+[Documentation How to use Buildrunner](https://docs.buildrunner.test/) [Blog Engineering, product, and news](https://www.buildrunner.test/blog) [Security Can you trust us?](https://www.buildrunner.test/security) [Self-hosting When to move to managed CI](https://www.buildrunner.test/self-hosting) [Guides Docker, GitHub Actions, and CI/CD](https://www.buildrunner.test/guides)
+/ Company
+[About Meet the team](https://www.buildrunner.test/company) [Careers We’re hiring](https://www.buildrunner.test/careers)
+[Support](https://www.buildrunner.test/support) [Log In](https://app.buildrunner.test/)
+[LOG IN](https://app.buildrunner.test/)
+[ pricing ]
+### Switch to Buildrunner and start saving up to 67% on your GitHub Actions
+Save time and money with Buildrunner. Built for startups, enterprises, and everyone in between.
+[Try for free](https://app.buildrunner.test/)
+No credit card required.
+[CONTACT OUR TEAM](https://www.buildrunner.test/contact-our-team)
+/ How THe math works
+■
+Cut runtime by 50%
+We are 2x faster than GitHub's runners.
+Cut per-minute cost by 33%
+We are 33% cheaper than GitHub per-minute pricing
+ic
+For ubuntu x64
+Together: 67% savings
+2x faster + 33% per-minute cost savings
+/ Plans
+■
+vCPU:
+2
+4
+8
+16
+32
+6
+12
+UBUNTU
+WINDOWS
+MACOS
+Ubuntu x64
+$0.004
+/min
+67%
+total cost savings
+Information icon
+Total cost savings is based on GitHub's per-minute rate and an estimated 2x faster runtime on Buildrunner.
+Checkmark regular icon
+3,000 free min/mo.
+Checkmark regular icon
+2x faster hardware
+Checkmark regular icon
+4x faster cache downloads
+Checkmark regular icon
+GitHub Actions observability
+Add-ons:
+Docker layer caching (+$0.50/GB/mo.)
+Sticky disks (+$0.50/GB/mo.)
+Static IPs (+$100/IP/mo.)
+[Try for free](https://app.buildrunner.test/)
+Ubuntu ARM
+$0.0025
+/min
+75%
+total cost savings
+Information icon
+Total cost savings is based on GitHub's per-minute rate and an estimated 2x faster runtime on Buildrunner.
+Checkmark regular icon
+3,000 free min/mo.
+Checkmark regular icon
+2x faster hardware
+Checkmark regular icon
+4x faster cache downloads
+Checkmark regular icon
+GitHub Actions observability
+Add-ons:
+Docker layer caching (+$0.50/GB/mo.)
+Sticky disks (+$0.50/GB/mo.)
+Static IPs (+$100/IP/mo.)
+[Try for free](https://app.buildrunner.test/)
+Windows x64
+$0.008
+/min
+60%
+total cost savings
+Information icon
+Total cost savings is based on GitHub's per-minute rate and an estimated 2x faster runtime on Buildrunner.
+Checkmark regular icon
+3,000 free min/mo.
+Checkmark regular icon
+2x faster hardware
+Checkmark regular icon
+4x faster cache downloads
+Checkmark regular icon
+GitHub Actions observability
+Add-ons:
+Static IPs (+$100/IP/mo.)
+[Try for free](https://app.buildrunner.test/)
+Customer
+Customer D logo
+”Buildrunner was the clear choice for our CI. It delivered faster builds, lower costs, a great dashboard, and greater reliability than any other provider we tested, with responsive support when we needed it.”
+Jordan Example, CTO █
+macOS M4
+$0.08
+/min
+35%
+total cost savings
+Information icon
+Total cost savings is based on GitHub's per-minute rate and an estimated 2x faster runtime on Buildrunner.
+Checkmark regular icon
+3,000 free min/mo.
+Checkmark regular icon
+2x faster hardware
+Checkmark regular icon
+4x faster cache downloads
+Checkmark regular icon
+GitHub Actions observability
+[Try for free](https://app.buildrunner.test/)
+Customer
+Customer E logo
+”We were worried about the resources needed to migrate to a different vendor, but switching to Buildrunner was incredibly easy.”
+Jordan Example, Software Engineer █
+Enterprise
+For enterprises that need to scale—premium SLAs and dedicated white-glove support.
+Checkmark with gradient icon
+All Pay-as-you-go features +
+Checkmark with gradient icon
+99.9% SLA
+Checkmark with gradient icon
+24/7 priority support
+Checkmark with gradient icon
+Dedicated Slack channel
+Checkmark with gradient icon
+White-glove onboarding
+Checkmark with gradient icon
+CI optimization support
+Checkmark with gradient icon
+Enterprise-grade concurrency
+[CONTACT OUR TEAM](https://www.buildrunner.test/contact-our-team)
+Customer
+Customer B logo
+”The Buildrunner team is super-responsive on Slack. We haven't had to wait more than 5 minutes for a response.”
+Jordan Example, SRE, Customer B █
+Customer C2 logo
+#### Buildrunner + Customer I2
+“The amount we pay an engineer per minute is far higher than any CI minute. Buildrunner helps us save where it really counts."
+Jordan Example, Director of Engineering
+Customer B logo
+#### Buildrunner + Customer B
+“Buildrunner was super easy to get started with. All we had to do was change a few lines of code, and boom, our CI was taking half the time it had been. Instant win.”
+Jordan Example, Founding Engineer
+Customer E2 logo
+#### Buildrunner + Customer E2
+“In tech there's almost always a tradeoff. When improving one metric, another one gets worse. Moving to Buildrunner was one of those rare success moments, where I saw no tradeoffs, only wins.”
+Jordan Example, Staff Software Engineer
+Customer D logo
+#### Buildrunner + Customer D
+“Buildrunner was the clear choice for our CI. It delivered faster builds, lower costs, a great dashboard, and greater reliability than any other provider we tested, with responsive support when we needed it.”
+Jordan Example, CTO
+Customer R logo
+#### Buildrunner + Customer R
+“Buildrunner was such a low-effort way for us to instantly benefit from fast CI, allowing us to ship faster. We love Buildrunner.”
+Jordan Example, Co-founder
+Customer E logo
+#### Buildrunner + Customer E
+"We were worried about the resources needed to migrate to a different vendor, but switching to Buildrunner was incredibly easy."
+Jordan Example, Software Engineer
+/ Startup Program
+■
+Startup discount
+We want everyone to benefit from fast CI with Buildrunner. After signing up, reach out for a discount.
+Checkmark regular icon
+Under 100 employees
+Checkmark regular icon
+Under $50 million raised
+Checkmark regular icon
+Under 5 years in business
+Thank you! You'll be hearing from us.
+Oops! Something went wrong while submitting the form.
+/ OSS Program
+■
+OSS
+We see GitHub's free plan falling short for many OSS projects. We want to help. Currently supporting [Project One](https://oss.example/project-one) and [Project Two](https://oss.example/project-two) .
+Checkmark regular icon
+Actively maintained public repo
+Checkmark regular icon
+Permissive OSS license
+Checkmark regular icon
+Clear community usage
+Thank you! You'll be hearing from us.
+Oops! Something went wrong while submitting the form.
+Customer R logo
+Customer G logo
+Dbcloud logo
+Customer D logo
+Customer E2 logo
+Customer E logo
+Customer B logo
+Customer I logo
+Customer V logo
+Customer B2 logo
+Customer Z logo
+Customer C logo
+Customer W logo
+Customer X logo
+Customer K2 logo
+Customer S logo
+Customer A2 logo
+Customer T logo
+World globe
+### Start with 3,000 free minutes per month or book a live demo with our engineers
+[Try for free](https://app.buildrunner.test/) [Contact Our Team](https://www.buildrunner.test/contact-our-team)
+/ Sign up for news
+Thanks for subscribing!
+Oops! Something went wrong while submitting the form.
+/ Product
+[Pricing](https://www.buildrunner.test/pricing) [Docs](https://docs.buildrunner.test/introduction/why-buildrunner) [Security](https://www.buildrunner.test/security) [■ Status](https://status.buildrunner.test/)
+/ Resources
+[Support](https://www.buildrunner.test/support) [Customers](https://www.buildrunner.test/customers) [Blog](https://www.buildrunner.test/blog) [Guides](https://www.buildrunner.test/guides)
+/ Company
+[About](https://www.buildrunner.test/company) [Careers](https://www.buildrunner.test/careers) [Terms](https://docs.buildrunner.test/about/terms-of-service) [Privacy](https://docs.buildrunner.test/about/privacy-policy) Cookie settings
+© 2026 Buildrunner Software Inc
+We use cookies for performance and analytics. Accept or manage in Settings. View [Privacy Policy](https://docs.buildrunner.test/about/privacy-policy) .
+ACCEPT SETTINGS
+Close Cookie Preference Manager
+Cookie settings
+By clicking 'Accept all cookies', you agree to storing cookies on your device to enhance site navigation, analyze site usage and assist in our marketing efforts as outlined in our [privacy policy](https://docs.buildrunner.test/about/privacy-policy) .
+Strictly necessary (always active)
+Cookies required to enable basic website functionality.
+Marketing
+Cookies used to deliver advertising that is more relevant to you and your interests.
+Personalization
+Cookies allowing the website to remember choices you make (such as your user name, language, or the region you are in).
+Analytics
+Cookies helping understand how this website performs, how visitors interact with the site, and whether there may be technical issues.
+ACCEPT SAVE SETTINGS
+</document>
+
+<document source="https://docs.buildrunner.test/llms.txt" kind="docs_index">
+# Buildrunner
+
+## Docs
+
+- [Quickstart](https://docs.buildrunner.test/introduction/quickstart.md): Try the fastest way to run your GitHub Actions in under 5 minutes
+- [GitHub Enterprise](https://docs.buildrunner.test/introduction/github-enterprise.md): Run Buildrunner on GitHub Enterprise Server and Cloud
+- [Instance Types](https://docs.buildrunner.test/buildrunner-runners/overview.md): Buildrunner runners are 2x faster and costs 67% less than GitHub-hosted runners
+- [Right-sizing](https://docs.buildrunner.test/buildrunner-runners/rightsizing.md): Find jobs on the wrong runner size and move them in one PR
+- [Unlimited concurrency](https://docs.buildrunner.test/buildrunner-runners/concurrency.md): Buildrunner never caps how many jobs or vCPUs you run at once
+- [Static IP](https://docs.buildrunner.test/buildrunner-runners/static-ip.md): Use Buildrunner runners with a dedicated static IP
+- [4x Faster Actions Cache](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions.md): Buildrunner automatically caches your dependencies to speed up your workflows
+- [40x Faster Docker Builds](https://docs.buildrunner.test/buildrunner-caching/docker-builds.md): Buildrunner can cache your Docker layers to speed up your workflows
+- [Faster Container Init](https://docs.buildrunner.test/buildrunner-caching/docker-container-caching.md): Buildrunner caches Docker images across runs to eliminate pull and extraction overhead
+- [Faster Git Checkouts](https://docs.buildrunner.test/buildrunner-caching/git-checkout-caching.md): Buildrunner can cache your Git repositories to speed up checkouts across runs
+- [Sticky Disks](https://docs.buildrunner.test/buildrunner-caching/dependencies-sticky-disks.md): Buildrunner optionally offers Sticky Disks to speed up your workflows
+- [Machine definitions](https://docs.buildrunner.test/buildrunner-caching/machine-definitions.md): Buildrunner bakes your setup steps into a machine image to speed up your workflows
+- [Bazel Build Caching](https://docs.buildrunner.test/buildrunner-caching/bazel-build-caching.md): Buildrunner transparently caches your Bazel build artifacts with zero configuration
+- [Go Build Caching](https://docs.buildrunner.test/buildrunner-caching/go-build-caching.md): Buildrunner caches your Go builds and test results across runs
+- [Turborepo Build Caching](https://docs.buildrunner.test/buildrunner-caching/turborepo-build-caching.md): Buildrunner keeps your Turborepo cache nearby, warm for the next run
+- [Testpods](https://docs.buildrunner.test/buildrunner-testpox/overview.md): Let coding agents run CI against local changes, instantly
+- [Overview](https://docs.buildrunner.test/buildrunner-cli/overview.md): Allow your agents to access Buildrunner usage data through the terminal
+- [Cache](https://docs.buildrunner.test/buildrunner-cli/cache.md): List and delete cache entries from the terminal
+- [Sticky disks](https://docs.buildrunner.test/buildrunner-cli/stickydisk.md): List and delete sticky disks from the terminal
+- [Jobs](https://docs.buildrunner.test/buildrunner-cli/jobs.md): Inspect job runs and aggregate CPU/memory metrics
+- [Logs](https://docs.buildrunner.test/buildrunner-cli/logs.md): Search and analyze CI logs across your organization from the terminal
+- [Usage and cost reporting](https://docs.buildrunner.test/buildrunner-cli/usage.md): Pull your Buildrunner usage and cost data programmatically for billing and cost reporting workflows
+- [Testbox](https://docs.buildrunner.test/buildrunner-cli/testbox.md): Testbox CLI commands and flags
+- [Run History](https://docs.buildrunner.test/buildrunner-observability/history.md): Fastest way to search, filter, and debug past CI runs on Buildrunner runners
+- [Logs](https://docs.buildrunner.test/buildrunner-observability/logs.md): Fastest way to search and filter logs across all CI jobs running on Buildrunner runners
+- [SSH Access](https://docs.buildrunner.test/buildrunner-observability/ssh-access.md): Fastest way to debug running jobs and inspect VM state
+- [Monitors](https://docs.buildrunner.test/buildrunner-observability/monitors.md): The fastest way to debug your CI jobs
+- [Metrics](https://docs.buildrunner.test/buildrunner-observability/metrics.md): Easiest way to monitor machine metrics on Buildrunner runners
+- [Test Analytics](https://docs.buildrunner.test/buildrunner-observability/test-analytics.md): Easiest way to monitor your test suite health across your team
+- [CI Analytics](https://docs.buildrunner.test/buildrunner-observability/dashboard.md): Fastest way to monitor your GitHub Actions performance and costs across your team
+- [Permissions](https://docs.buildrunner.test/buildrunner-administration/permissions.md): How GitHub permissions map to Buildrunner access
+- [GitHub App](https://docs.buildrunner.test/buildrunner-administration/github-app.md): Permissions the Buildrunner GitHub App requests, and which product features use them
+- [Network & IP Allowlisting](https://docs.buildrunner.test/buildrunner-administration/network-allowlisting.md): Control plane IPs to allowlist in GitHub for Buildrunner to register runners
+- [Scale Apps](https://docs.buildrunner.test/buildrunner-administration/scale-apps.md): Auxiliary GitHub Apps that raise per-org rate-limit headroom for runner provisioning
+- [Settings](https://docs.buildrunner.test/introduction/settings.md): Learn more about the Buildrunner Settings page
+- [Terms of Service](https://docs.buildrunner.test/about/terms-of-service.md)
+- [Privacy Policy](https://docs.buildrunner.test/about/privacy-policy.md)
+- [Support Terms](https://docs.buildrunner.test/about/support-terms.md)
+- [Data Processing Addendum](https://docs.buildrunner.test/about/data-processing-addendum.md)
+- [Sub-processors](https://docs.buildrunner.test/about/sub-processors.md)
+- [Why [code]forge](https://docs.buildrunner.test/codeforge/why.md): You handed the task to an agent. Why does it stop when you close your laptop?
+- [Wait, it can do that?](https://docs.buildrunner.test/codeforge/examples.md): Each example replays a [code]forge session and ends with a prompt you can try on your own code.
+- [Get started](https://docs.buildrunner.test/codeforge/get-started.md): Connect GitHub, then send your first task.
+- [Integrations](https://docs.buildrunner.test/codeforge/integrations.md): Extend [code]forge with external MCP servers to debug production systems and add context
+- [Machine definitions](https://docs.buildrunner.test/codeforge/machine-definitions.md): Let [code]forge run your tests before it opens a PR
+- [Pricing & FAQs](https://docs.buildrunner.test/codeforge/pricing-and-faqs.md): What [code]forge and Proof cost, and how to keep spend in check.
+- [Proof](https://docs.buildrunner.test/proof/overview.md): Runs your code change and posts visual evidence that you can check in seconds.
+- [Proof rules](https://docs.buildrunner.test/proof/proof-md.md): Tell Proof which pull requests are worth an automatic run.
+- [Pricing](https://docs.buildrunner.test/proof/pricing.md): What Proof costs and how to control how often it runs.
+
+## Optional
+
+- [Status](https://status.buildrunner.test)
+- [Support](https://app.buildrunner.test/?support=open)
+- [Security](https://www.buildrunner.test/security)
+- [Pricing](https://www.buildrunner.test/pricing)
+- [Console](https://app.buildrunner.test)
+</document>
+
+<document source="https://www.buildrunner.test/sitemap.xml" kind="sitemap (titles derived from the URL)">
+- [(home)](https://www.buildrunner.test)
+- [Pricing](https://www.buildrunner.test/pricing)
+- [Security](https://www.buildrunner.test/security)
+- [Customers](https://www.buildrunner.test/customers)
+- [Contact our team](https://www.buildrunner.test/contact-our-team)
+- [Company](https://www.buildrunner.test/company)
+- [Careers](https://www.buildrunner.test/careers)
+- [Blog](https://www.buildrunner.test/blog)
+- [Guides](https://www.buildrunner.test/guides)
+- [Support](https://www.buildrunner.test/support)
+- [Sandboxes](https://www.buildrunner.test/sandboxes)
+- [Self hosting](https://www.buildrunner.test/self-hosting)
+- [Cost](https://www.buildrunner.test/self-hosting/cost)
+- [Best practices for managing secrets in github actions](https://www.buildrunner.test/blog/best-practices-for-managing-secrets-in-github-actions)
+- [A guide to disk space management with docker how to clear your cache](https://www.buildrunner.test/blog/a-guide-to-disk-space-management-with-docker-how-to-clear-your-cache)
+- [Buildrunner seed announcement](https://www.buildrunner.test/blog/buildrunner-seed-announcement)
+- [Buildrunner is soc2 type 1 compliant](https://www.buildrunner.test/blog/buildrunner-is-soc2-type-1-compliant)
+- [Buildrunner achieves soc 2 type 2 compliance](https://www.buildrunner.test/blog/buildrunner-achieves-soc-2-type-2-compliance)
+- [Building multi platform docker images for arm64 in github actions](https://www.buildrunner.test/blog/building-multi-platform-docker-images-for-arm64-in-github-actions)
+- [Cache is king a guide for docker layer caching in github actions](https://www.buildrunner.test/blog/cache-is-king-a-guide-for-docker-layer-caching-in-github-actions)
+- [Deployments still suck but maybe they dont have to](https://www.buildrunner.test/blog/deployments-still-suck-but-maybe-they-dont-have-to)
+- [Faster docker builds using a remote buildkit instance](https://www.buildrunner.test/blog/faster-docker-builds-using-a-remote-buildkit-instance)
+- [The economics of operating a ci cloud](https://www.buildrunner.test/blog/the-economics-of-operating-a-ci-cloud)
+- [Docker architecture the components and processes part 1](https://www.buildrunner.test/blog/docker-architecture-the-components-and-processes-part-1)
+- [Docker architecture the components and processes part 2](https://www.buildrunner.test/blog/docker-architecture-the-components-and-processes-part-2)
+- [How to reduce spend in github actions](https://www.buildrunner.test/blog/how-to-reduce-spend-in-github-actions)
+- [Launch github actions analytics](https://www.buildrunner.test/blog/launch-github-actions-analytics)
+- [How to run jest tests faster in github actions](https://www.buildrunner.test/blog/how-to-run-jest-tests-faster-in-github-actions)
+- [How to optimize dockerfile faster docker builds](https://www.buildrunner.test/blog/how-to-optimize-dockerfile-faster-docker-builds)
+- [Matrix builds with github actions](https://www.buildrunner.test/blog/matrix-builds-with-github-actions)
+- [Protect prod cut costs concurrency in github actions](https://www.buildrunner.test/blog/protect-prod-cut-costs-concurrency-in-github-actions)
+- [Push cache repeat amazon ecr as a remote docker cache for github actions](https://www.buildrunner.test/blog/push-cache-repeat-amazon-ecr-as-a-remote-docker-cache-for-github-actions)
+- [The exodus from github actions to buildkite](https://www.buildrunner.test/blog/the-exodus-from-github-actions-to-buildkite)
+- [Going through yc winter 24](https://www.buildrunner.test/blog/going-through-yc-winter-24)
+- [Understanding multi stage docker builds](https://www.buildrunner.test/blog/understanding-multi-stage-docker-builds)
+- [Stacked diffs can be expensive why you should do it more](https://www.buildrunner.test/blog/stacked-diffs-can-be-expensive-why-you-should-do-it-more)
+- [You have 5 days before the new dockerhub limits f ck you over](https://www.buildrunner.test/blog/you-have-5-days-before-the-new-dockerhub-limits-f-ck-you-over)
+- [Rebrand](https://www.buildrunner.test/blog/rebrand)
+- [Logging](https://www.buildrunner.test/blog/logging)
+- [Cache](https://www.buildrunner.test/blog/cache)
+- [Ssh](https://www.buildrunner.test/blog/ssh)
+- [Tomorrow](https://www.buildrunner.test/blog/tomorrow)
+- [Actions pricing](https://www.buildrunner.test/blog/actions-pricing)
+- [Buildrunner x tailscale](https://www.buildrunner.test/blog/buildrunner-x-tailscale)
+- [How we shipped mac runners in 3 weeks](https://www.buildrunner.test/blog/how-we-shipped-mac-runners-in-3-weeks)
+- [Why i joined buildrunner to work on storage again](https://www.buildrunner.test/blog/why-i-joined-buildrunner-to-work-on-storage-again)
+- [What is your ci job talking to](https://www.buildrunner.test/blog/what-is-your-ci-job-talking-to)
+- [Buildrunner outage on july 21 2026](https://www.buildrunner.test/blog/buildrunner-outage-on-july-21-2026)
+- [The physics of docker build caching](https://www.buildrunner.test/blog/the-physics-of-docker-build-caching)
+- [Announcing buildrunners series b led by peak xv partners](https://www.buildrunner.test/blog/announcing-buildrunners-series-b-led-by-peak-xv-partners)
+- [Us west regional failure august 13 2026 postmortem](https://www.buildrunner.test/blog/us-west-regional-failure-august-13-2026-postmortem)
+- [Code smith code mode](https://www.buildrunner.test/blog/code-smith-code-mode)
+- [Does a coding agent need a face](https://www.buildrunner.test/blog/does-a-coding-agent-need-a-face)
+- [Series c](https://www.buildrunner.test/blog/series-c)
+- [How buildrunner runs 10 million jobs per day](https://www.buildrunner.test/blog/how-buildrunner-runs-10-million-jobs-per-day)
+- [Customer H2](https://www.buildrunner.test/customer-stories/customer-h2)
+- [Customer I2](https://www.buildrunner.test/customer-stories/customer-i2)
+- [Customer R](https://www.buildrunner.test/customer-stories/customer-r)
+- [Customer E](https://www.buildrunner.test/customer-stories/customer-e)
+- [Customer B](https://www.buildrunner.test/customer-stories/customer-b)
+- [Customer L](https://www.buildrunner.test/customer-stories/customer-l)
+- [Customer E2](https://www.buildrunner.test/customer-stories/customer-e2)
+- [Customer J2](https://www.buildrunner.test/customer-stories/customer-j2)
+- [Customer D](https://www.buildrunner.test/customer-stories/customer-d)
+</document>

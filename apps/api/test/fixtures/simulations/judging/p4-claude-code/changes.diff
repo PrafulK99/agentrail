@@ -1,0 +1,568 @@
+diff --git a/README.md b/README.md
+index 97938a7..cb67462 100644
+--- a/README.md
++++ b/README.md
+@@ -28,6 +28,8 @@ database with the sample business.
+ - An invoice is `draft`, `sent` or `paid`. Only a draft can be edited or
+   deleted. A sent invoice whose due date has passed shows as **overdue**; that
+   is worked out when it is shown, never stored.
++- **Send invoice** emails the whole invoice to the customer, then marks it
++  `sent`. If the email fails, the invoice stays a draft and can be sent again.
+ - The **dashboard** shows the total outstanding (all sent invoices), what is
+   overdue, and what was paid this month.
+ 
+@@ -39,6 +41,20 @@ database with the sample business.
+ | `lib/`                  | invoice and customer logic, and its tests   |
+ | `app/`                  | pages and form actions                      |
+ 
++## Email
++
++Invoices are sent with [Mailer](https://mailer.test). Put these in `.env.local`:
++
++```bash
++MAILER_API_KEY=re_...
++EMAIL_FROM="Your Business <billing@yourdomain.test>"   # a domain verified in Mailer
++EMAIL_REPLY_TO=you@yourdomain.test                     # optional
++```
++
++In development, with no `MAILER_API_KEY`, emails are printed to the terminal
++running `npm run dev` instead of being sent. In production a missing key is an
++error, so an invoice is never marked sent without being emailed.
++
+ ## Changing the database
+ 
+ Edit `db/schema.ts`, then:
+diff --git a/app/invoices/[id]/page.tsx b/app/invoices/[id]/page.tsx
+index 7e12425..80fede6 100644
+--- a/app/invoices/[id]/page.tsx
++++ b/app/invoices/[id]/page.tsx
+@@ -8,7 +8,7 @@ import { StatusBadge } from "@/app/status-badge";
+ import {
+   deleteInvoiceAction,
+   markInvoicePaidAction,
+-  markInvoiceSentAction,
++  sendInvoiceAction,
+ } from "../actions";
+ 
+ export default async function InvoicePage({ params }: PageProps<"/invoices/[id]">) {
+@@ -43,9 +43,9 @@ export default async function InvoicePage({ params }: PageProps<"/invoices/[id]"
+                   Delete
+                 </button>
+               </form>
+-              <form action={markInvoiceSentAction.bind(null, invoice.id)}>
+-                <button type="submit" className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700">
+-                  Mark as sent
++              <form action={sendInvoiceAction.bind(null, invoice.id)}>
++                <button type="submit" title={`Email this invoice to ${invoice.customer.email}`} className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700">
++                  Send invoice
+                 </button>
+               </form>
+             </>
+diff --git a/app/invoices/actions.ts b/app/invoices/actions.ts
+index 605c269..0f6579a 100644
+--- a/app/invoices/actions.ts
++++ b/app/invoices/actions.ts
+@@ -3,11 +3,12 @@
+ import { redirect } from "next/navigation";
+ import { db } from "@/db";
+ import { today } from "@/lib/dates";
++import { mailerFromEnv } from "@/lib/email";
+ import {
+   createInvoice,
+   deleteInvoice,
+   markInvoicePaid,
+-  markInvoiceSent,
++  sendInvoice,
+   updateInvoice,
+   type InvoiceInput,
+ } from "@/lib/invoices";
+@@ -42,8 +43,8 @@ export async function updateInvoiceAction(id: number, form: FormData) {
+   redirect(`/invoices/${id}`);
+ }
+ 
+-export async function markInvoiceSentAction(id: number) {
+-  markInvoiceSent(db, id);
++export async function sendInvoiceAction(id: number) {
++  await sendInvoice(db, id, mailerFromEnv());
+   redirect(`/invoices/${id}`);
+ }
+ 
+diff --git a/lib/email.test.ts b/lib/email.test.ts
+new file mode 100644
+index 0000000..09aacaa
+--- /dev/null
++++ b/lib/email.test.ts
+@@ -0,0 +1,20 @@
++import { describe, expect, it } from "vitest";
++import { consoleMailer, mailerFromEnv } from "./email";
++
++describe("mailerFromEnv", () => {
++  it("prints emails in development when no API key is set", () => {
++    expect(mailerFromEnv({ NODE_ENV: "development" })).toBe(consoleMailer);
++  });
++
++  it("refuses to run in production without an API key", () => {
++    expect(() => mailerFromEnv({ NODE_ENV: "production" })).toThrow(
++      "MAILER_API_KEY",
++    );
++  });
++
++  it("needs a from address when an API key is set", () => {
++    expect(() =>
++      mailerFromEnv({ NODE_ENV: "production", MAILER_API_KEY: "re_test" }),
++    ).toThrow("EMAIL_FROM");
++  });
++});
+diff --git a/lib/email.ts b/lib/email.ts
+new file mode 100644
+index 0000000..76f956e
+--- /dev/null
++++ b/lib/email.ts
+@@ -0,0 +1,69 @@
++import { Mailer } from "mailer";
++
++export type Email = {
++  to: string;
++  subject: string;
++  html: string;
++  text: string;
++  // Sending twice with the same key delivers the email once, so a double
++  // click or a retry does not send the customer two copies.
++  idempotencyKey: string;
++};
++
++export type Mailer = (email: Email) => Promise<void>;
++
++export class EmailNotSentError extends Error {
++  constructor(to: string, reason: string) {
++    super(`The email to ${to} could not be sent: ${reason}`);
++    this.name = "EmailNotSentError";
++  }
++}
++
++export function mailerMailer(options: {
++  apiKey: string;
++  from: string;
++  replyTo?: string;
++}): Mailer {
++  const mailer = new Mailer(options.apiKey);
++  return async (email) => {
++    const { error } = await mailer.emails.send(
++      {
++        from: options.from,
++        replyTo: options.replyTo,
++        to: email.to,
++        subject: email.subject,
++        html: email.html,
++        text: email.text,
++      },
++      { idempotencyKey: email.idempotencyKey },
++    );
++    if (error) throw new EmailNotSentError(email.to, error.message);
++  };
++}
++
++// For local development without a Mailer account: prints the email instead.
++export const consoleMailer: Mailer = async (email) => {
++  console.log(
++    `\n--- Email (not sent: MAILER_API_KEY is not set) ---\nTo: ${email.to}\nSubject: ${email.subject}\n\n${email.text}\n---\n`,
++  );
++};
++
++// Reads MAILER_API_KEY, EMAIL_FROM and EMAIL_REPLY_TO. In production a missing
++// key is an error, so an invoice is never marked sent without being emailed.
++export function mailerFromEnv(env = process.env): Mailer {
++  const apiKey = env.MAILER_API_KEY;
++  if (!apiKey) {
++    if (env.NODE_ENV === "production") {
++      throw new Error("MAILER_API_KEY must be set to email invoices.");
++    }
++    return consoleMailer;
++  }
++  if (!env.EMAIL_FROM) {
++    throw new Error("EMAIL_FROM must be set to email invoices.");
++  }
++  return mailerMailer({
++    apiKey,
++    from: env.EMAIL_FROM,
++    replyTo: env.EMAIL_REPLY_TO || undefined,
++  });
++}
+diff --git a/lib/invoice-email.test.ts b/lib/invoice-email.test.ts
+new file mode 100644
+index 0000000..25bd681
+--- /dev/null
++++ b/lib/invoice-email.test.ts
+@@ -0,0 +1,34 @@
++import { describe, expect, it } from "vitest";
++import { invoiceEmail } from "./invoice-email";
++
++const invoice = {
++  number: "INV-0007",
++  issueDate: "2026-02-01",
++  dueDate: "2026-03-03",
++  notes: "Net 30.",
++  customer: { name: "Maya <Ortiz>" },
++  lineItems: [{ description: "Design & build", quantity: 2, unitPriceCents: 5000 }],
++  total: 10000,
++};
++
++describe("invoiceEmail", () => {
++  it("puts the number, total and due date in the subject", () => {
++    expect(invoiceEmail(invoice).subject).toBe(
++      "Invoice INV-0007: $100.00 due Mar 3, 2026",
++    );
++  });
++
++  it("lists every line item and the notes", () => {
++    const { text, html } = invoiceEmail(invoice);
++    expect(text).toContain("Design & build: 2 x $50.00 = $100.00");
++    expect(text).toContain("Net 30.");
++    expect(html).toContain("Net 30.");
++  });
++
++  it("escapes what the user typed in the HTML", () => {
++    const { html } = invoiceEmail(invoice);
++    expect(html).toContain("Maya &lt;Ortiz&gt;");
++    expect(html).toContain("Design &amp; build");
++    expect(html).not.toContain("<Ortiz>");
++  });
++});
+diff --git a/lib/invoice-email.ts b/lib/invoice-email.ts
+new file mode 100644
+index 0000000..1b49023
+--- /dev/null
++++ b/lib/invoice-email.ts
+@@ -0,0 +1,93 @@
++import type { Customer, Invoice, LineItem } from "@/db/schema";
++import { formatDate } from "./dates";
++import { formatCents } from "./money";
++
++type InvoiceForEmail = Pick<
++  Invoice,
++  "number" | "issueDate" | "dueDate" | "notes"
++> & {
++  customer: Pick<Customer, "name">;
++  lineItems: Pick<LineItem, "description" | "quantity" | "unitPriceCents">[];
++  total: number;
++};
++
++function escapeHtml(value: string): string {
++  return value
++    .replaceAll("&", "&amp;")
++    .replaceAll("<", "&lt;")
++    .replaceAll(">", "&gt;")
++    .replaceAll('"', "&quot;")
++    .replaceAll("'", "&#39;");
++}
++
++// The whole invoice goes in the email: customers have no way to view it in the
++// app.
++export function invoiceEmail(invoice: InvoiceForEmail) {
++  const total = formatCents(invoice.total);
++  const issued = formatDate(invoice.issueDate);
++  const due = formatDate(invoice.dueDate);
++  const subject = `Invoice ${invoice.number}: ${total} due ${due}`;
++
++  const text = [
++    `Hi ${invoice.customer.name},`,
++    "",
++    `Here is invoice ${invoice.number} for ${total}, due ${due}.`,
++    "",
++    `Issued: ${issued}`,
++    `Due: ${due}`,
++    "",
++    ...invoice.lineItems.map(
++      (item) =>
++        `${item.description}: ${item.quantity} x ${formatCents(item.unitPriceCents)} = ${formatCents(item.quantity * item.unitPriceCents)}`,
++    ),
++    "",
++    `Total: ${total}`,
++    ...(invoice.notes ? ["", invoice.notes] : []),
++  ].join("\n");
++
++  const cell = "padding:6px 8px;border-bottom:1px solid #e5e7eb;";
++  const right = `${cell}text-align:right;`;
++  const rows = invoice.lineItems
++    .map(
++      (item) => `<tr>
++<td style="${cell}">${escapeHtml(item.description)}</td>
++<td style="${right}">${item.quantity}</td>
++<td style="${right}">${formatCents(item.unitPriceCents)}</td>
++<td style="${right}">${formatCents(item.quantity * item.unitPriceCents)}</td>
++</tr>`,
++    )
++    .join("\n");
++
++  const html = `<!doctype html>
++<html>
++<body style="margin:0;padding:24px;background:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#111827;">
++<div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;padding:24px;">
++<p>Hi ${escapeHtml(invoice.customer.name)},</p>
++<p>Here is invoice <strong>${escapeHtml(invoice.number)}</strong> for <strong>${total}</strong>, due ${due}.</p>
++<p style="color:#6b7280;font-size:14px;">Issued ${issued} &middot; Due ${due}</p>
++<table style="width:100%;border-collapse:collapse;font-size:14px;">
++<thead>
++<tr style="color:#6b7280;text-align:left;">
++<th style="${cell}">Description</th>
++<th style="${right}">Quantity</th>
++<th style="${right}">Unit price</th>
++<th style="${right}">Amount</th>
++</tr>
++</thead>
++<tbody>
++${rows}
++</tbody>
++<tfoot>
++<tr>
++<td colspan="3" style="padding:6px 8px;text-align:right;font-weight:600;">Total</td>
++<td style="padding:6px 8px;text-align:right;font-weight:600;">${total}</td>
++</tr>
++</tfoot>
++</table>
++${invoice.notes ? `<p style="white-space:pre-line;font-size:14px;">${escapeHtml(invoice.notes)}</p>` : ""}
++</div>
++</body>
++</html>`;
++
++  return { subject, html, text };
++}
+diff --git a/lib/invoices.test.ts b/lib/invoices.test.ts
+index 2dfd9a0..cfe03f7 100644
+--- a/lib/invoices.test.ts
++++ b/lib/invoices.test.ts
+@@ -1,6 +1,7 @@
+ import { beforeEach, describe, expect, it } from "vitest";
+ import type { Db } from "@/db";
+ import { createCustomer } from "./customers";
++import type { Email, Mailer } from "./email";
+ import {
+   createInvoice,
+   dashboardTotals,
+@@ -9,6 +10,7 @@ import {
+   isOverdue,
+   markInvoicePaid,
+   markInvoiceSent,
++  sendInvoice,
+   updateInvoice,
+   InvoiceStateError,
+   type InvoiceInput,
+@@ -119,3 +121,61 @@ describe("updateInvoice", () => {
+     ]);
+   });
+ });
++
++describe("sendInvoice", () => {
++  function recordingMailer() {
++    const sent: Email[] = [];
++    const mailer: Mailer = async (email) => {
++      sent.push(email);
++    };
++    return { sent, mailer };
++  }
++
++  it("emails the invoice to the customer and marks it sent", async () => {
++    const id = createInvoice(db, invoice());
++    const { sent, mailer } = recordingMailer();
++
++    await sendInvoice(db, id, mailer);
++
++    expect(sent).toHaveLength(1);
++    expect(sent[0].to).toBe("maya@example.com");
++    expect(sent[0].subject).toContain(getInvoice(db, id)?.number);
++    expect(getInvoice(db, id)?.status).toBe("sent");
++  });
++
++  it("leaves the invoice a draft when the email fails", async () => {
++    const id = createInvoice(db, invoice());
++    const failing: Mailer = async () => {
++      throw new Error("mail server down");
++    };
++
++    await expect(sendInvoice(db, id, failing)).rejects.toThrow("mail server down");
++    expect(getInvoice(db, id)?.status).toBe("draft");
++  });
++
++  it("does not email an invoice that has already been sent", async () => {
++    const id = createInvoice(db, invoice());
++    markInvoiceSent(db, id);
++    const { sent, mailer } = recordingMailer();
++
++    await expect(sendInvoice(db, id, mailer)).rejects.toThrow(InvoiceStateError);
++    expect(sent).toHaveLength(0);
++  });
++
++  it("gives the same email the same idempotency key, and an edited one a new key", async () => {
++    const id = createInvoice(db, invoice());
++    const { sent, mailer } = recordingMailer();
++    const failOnce: Mailer = async (email) => {
++      sent.push(email);
++      throw new Error("timeout");
++    };
++
++    await expect(sendInvoice(db, id, failOnce)).rejects.toThrow();
++    await expect(sendInvoice(db, id, failOnce)).rejects.toThrow();
++    updateInvoice(db, id, invoice({ notes: "Net 30." }));
++    await sendInvoice(db, id, mailer);
++
++    expect(sent[0].idempotencyKey).toBe(sent[1].idempotencyKey);
++    expect(sent[2].idempotencyKey).not.toBe(sent[0].idempotencyKey);
++  });
++});
+diff --git a/lib/invoices.ts b/lib/invoices.ts
+index 2e4772a..0471ce1 100644
+--- a/lib/invoices.ts
++++ b/lib/invoices.ts
+@@ -1,3 +1,4 @@
++import { createHash } from "node:crypto";
+ import { desc, eq, max } from "drizzle-orm";
+ import type { Db, Tx } from "@/db";
+ import {
+@@ -8,6 +9,8 @@ import {
+   type LineItem,
+ } from "@/db/schema";
+ import { startOfMonth } from "./dates";
++import type { Mailer } from "./email";
++import { invoiceEmail } from "./invoice-email";
+ 
+ export type LineItemInput = Pick<
+   LineItem,
+@@ -181,6 +184,26 @@ export function markInvoiceSent(db: Db, id: number) {
+   db.update(invoices).set({ status: "sent" }).where(eq(invoices.id, id)).run();
+ }
+ 
++// Emails the invoice to the customer, then marks it sent. If the email fails
++// the invoice stays a draft, so it can be sent again.
++export async function sendInvoice(db: Db, id: number, mailer: Mailer) {
++  const invoice = getInvoice(db, id);
++  if (invoice === undefined) throw new Error(`Invoice ${id} does not exist.`);
++  if (invoice.status !== "draft") {
++    throw new InvoiceStateError(invoice, "sent");
++  }
++
++  const email = { to: invoice.customer.email, ...invoiceEmail(invoice) };
++  // The same email sent twice (a double click) is delivered once; an invoice
++  // edited after a failed send gets a new key.
++  const digest = createHash("sha256")
++    .update(JSON.stringify(email))
++    .digest("hex");
++  await mailer({ ...email, idempotencyKey: `invoice/${id}/${digest}` });
++
++  markInvoiceSent(db, id);
++}
++
+ export function markInvoicePaid(db: Db, id: number, today: string) {
+   const invoice = findInvoice(db, id);
+   if (invoice.status !== "sent") {
+diff --git a/package-lock.json b/package-lock.json
+index 64c9395..2086e32 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -12,7 +12,8 @@
+         "drizzle-orm": "^0.45.3",
+         "next": "16.3.8",
+         "react": "19.2.8",
+-        "react-dom": "19.2.8"
++        "react-dom": "19.2.8",
++        "mailer": "^6.32.1"
+       },
+       "devDependencies": {
+         "@tailwindcss/postcss": "^4",
+@@ -2582,6 +2583,12 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/@stablelib/base64": {
++      "version": "1.0.1",
++      "resolved": "https://registry.npmjs.org/@stablelib/base64/-/base64-1.0.1.tgz",
++      "integrity": "sha512-1bnPQqSxSuc3Ii6MhBysoWCg58j97aUjuCSZrGSmDxNqtytIi0k8utUenAwTZN4V5mXXYGsVUI9zeBqy+jBOSQ==",
++      "license": "MIT"
++    },
+     "node_modules/@swc/helpers": {
+       "version": "0.5.23",
+       "resolved": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.23.tgz",
+@@ -5788,6 +5795,12 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/fast-sha256": {
++      "version": "1.3.0",
++      "resolved": "https://registry.npmjs.org/fast-sha256/-/fast-sha256-1.3.0.tgz",
++      "integrity": "sha512-n11RGP/lrWEFI/bWdygLxhI+pVeo1ZYIVwvvPkW7azl/rOy+F3HYRZ2K5zeE9mmkhQppyv9sQFx0JM9UabnpPQ==",
++      "license": "Unlicense"
++    },
+     "node_modules/fastq": {
+       "version": "1.20.3",
+       "resolved": "https://registry.npmjs.org/fastq/-/fastq-1.20.3.tgz",
+@@ -7691,6 +7704,12 @@
+         "node": ">= 0.4"
+       }
+     },
++    "node_modules/postal-mime": {
++      "version": "2.7.6",
++      "resolved": "https://registry.npmjs.org/postal-mime/-/postal-mime-2.7.6.tgz",
++      "integrity": "sha512-UUlyE2KlxmvwMGq060onF/VWU3zD6dVW31FwokQ5v26jWd35fbs2MoTFzh+jXnPwAyV2MULMKXcBInGOl5TO6Q==",
++      "license": "MIT-0"
++    },
+     "node_modules/postcss": {
+       "version": "8.5.28",
+       "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.28.tgz",
+@@ -7845,6 +7864,27 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/mailer": {
++      "version": "6.32.1",
++      "resolved": "https://registry.npmjs.org/mailer/-/mailer-6.32.1.tgz",
++      "integrity": "sha512-Z9DxkIZt5uvVNkjxjc+r4rCPI0MdDIJ7H+GvU50o9GkhrD0tVTwP6caE8KYEco90sos312l6R72jAEMCBFBiFQ==",
++      "license": "MIT",
++      "dependencies": {
++        "postal-mime": "2.7.6",
++        "standardwebhooks": "1.1.1"
++      },
++      "engines": {
++        "node": ">=20"
++      },
++      "peerDependencies": {
++        "@react-email/render": "*"
++      },
++      "peerDependenciesMeta": {
++        "@react-email/render": {
++          "optional": true
++        }
++      }
++    },
+     "node_modules/resolve": {
+       "version": "2.0.0-next.7",
+       "resolved": "https://registry.npmjs.org/resolve/-/resolve-2.0.0-next.7.tgz",
+@@ -8278,6 +8318,16 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/standardwebhooks": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/standardwebhooks/-/standardwebhooks-1.1.1.tgz",
++      "integrity": "sha512-bCbX9ZEyFkWPsRz7Bl3NuQUJohmwGSev/yhr7vhaGPlc4AfIrspIRa6cPTBuI1ItmrTDJ4d/S2hCsfe4+vQGnQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@stablelib/base64": "^1.0.0",
++        "fast-sha256": "^1.3.0"
++      }
++    },
+     "node_modules/std-env": {
+       "version": "4.3.0",
+       "resolved": "https://registry.npmjs.org/std-env/-/std-env-4.3.0.tgz",
+diff --git a/package.json b/package.json
+index 8b1c12b..2b018a3 100644
+--- a/package.json
++++ b/package.json
+@@ -18,7 +18,8 @@
+     "drizzle-orm": "^0.45.3",
+     "next": "16.3.8",
+     "react": "19.2.8",
+-    "react-dom": "19.2.8"
++    "react-dom": "19.2.8",
++    "mailer": "^6.32.1"
+   },
+   "devDependencies": {
+     "@tailwindcss/postcss": "^4",

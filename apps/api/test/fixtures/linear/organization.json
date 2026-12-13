@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "data": {
+      "organization": {
+        "id": "synthetic-id-5",
+        "name": "synthetic-name-6"
+      }
+    }
+  }
+}

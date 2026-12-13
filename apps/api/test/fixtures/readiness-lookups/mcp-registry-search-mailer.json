@@ -1,0 +1,231 @@
+{
+  "servers": [
+    {
+      "server": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "com.mcparmory/mailer",
+        "description": "Send, track, and manage transactional emails at scale",
+        "repository": {
+          "url": "https://github.com/account-1/registry",
+          "source": "github"
+        },
+        "version": "1.0.2",
+        "packages": [
+          {
+            "registryType": "pypi",
+            "identifier": "mcparmory-mailer",
+            "version": "1.0.2",
+            "runtimeHint": "uvx",
+            "transport": {
+              "type": "stdio"
+            }
+          },
+          {
+            "registryType": "oci",
+            "identifier": "ghcr.io/mcparmory/mailer:1.0.2",
+            "runtimeHint": "docker",
+            "transport": {
+              "type": "stdio"
+            }
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "statusChangedAt": "2026-05-12T12:29:14.570116Z",
+          "publishedAt": "2026-05-12T12:29:14.570116Z",
+          "updatedAt": "2026-05-12T12:29:14.570116Z",
+          "isLatest": true
+        }
+      }
+    },
+    {
+      "server": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.account-2/mailer-mcp-server",
+        "description": "MCP server for Mailer \u2014 transactional email API for AI assistants...",
+        "repository": {
+          "url": "https://github.com/account-2/mailer-mcp-server",
+          "source": "github"
+        },
+        "version": "1.0.0",
+        "packages": [
+          {
+            "registryType": "npm",
+            "identifier": "@supernova123/mailer-mcp-server",
+            "version": "1.0.0",
+            "transport": {
+              "type": "stdio"
+            },
+            "environmentVariables": [
+              {
+                "description": "Your API key for the service",
+                "isRequired": true,
+                "format": "string",
+                "isSecret": true,
+                "name": "YOUR_API_KEY"
+              }
+            ]
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "statusChangedAt": "2026-06-06T15:09:56.665555Z",
+          "publishedAt": "2026-06-06T15:09:56.665555Z",
+          "updatedAt": "2026-06-06T15:09:56.665555Z",
+          "isLatest": true
+        }
+      }
+    },
+    {
+      "server": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.account-3/mailer-email-mcp",
+        "description": "Complete Mailer email MCP: full API coverage + debug layer (deliverability, DNS, bounces).",
+        "title": "Mailer Email MCP",
+        "repository": {
+          "url": "https://github.com/account-3/mailer-email-mcp",
+          "source": "github"
+        },
+        "version": "1.0.1",
+        "packages": [
+          {
+            "registryType": "npm",
+            "registryBaseUrl": "https://registry.npmjs.org",
+            "identifier": "mailer-email-mcp",
+            "version": "1.0.1",
+            "transport": {
+              "type": "stdio"
+            },
+            "environmentVariables": [
+              {
+                "description": "Mailer API key (https://mailer.test/api-keys)",
+                "isRequired": true,
+                "isSecret": true,
+                "name": "MAILER_API_KEY"
+              },
+              {
+                "description": "Default sender address (verified domain), e.g. 'Acme <email-redacted>'",
+                "name": "MAILER_FROM"
+              },
+              {
+                "description": "Default Reply-To address",
+                "name": "MAILER_REPLY_TO"
+              },
+              {
+                "description": "Set to 'true' to block every mutating tool",
+                "name": "MAILER_READONLY"
+              },
+              {
+                "description": "Directory that local-file attachments are restricted to (disk reads disabled unless set)",
+                "name": "MAILER_ATTACHMENTS_DIR"
+              }
+            ]
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "statusChangedAt": "2026-06-09T03:00:55.696918Z",
+          "publishedAt": "2026-06-09T03:00:55.696918Z",
+          "updatedAt": "2026-06-09T03:00:55.696918Z",
+          "isLatest": true
+        }
+      }
+    },
+    {
+      "server": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.account-4/mailer-mcp",
+        "description": "Query the Mailer API (key; set MAILER_API_KEY, Bearer): domains, domain details, email details.",
+        "repository": {
+          "url": "https://github.com/account-4/premium-mcps",
+          "source": "github"
+        },
+        "version": "1.1.0",
+        "packages": [
+          {
+            "registryType": "npm",
+            "identifier": "@mrfentmen/mailer-mcp",
+            "version": "1.1.0",
+            "transport": {
+              "type": "stdio"
+            }
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "statusChangedAt": "2026-10-17T06:52:52.732607Z",
+          "publishedAt": "2026-10-17T06:52:52.732607Z",
+          "updatedAt": "2026-10-17T06:52:52.732607Z",
+          "isLatest": true
+        }
+      }
+    },
+    {
+      "server": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.account-5/presend-deps",
+        "description": "Check an npm/PyPI package before an AI agent installs it: 5 focused supply-chain tools.",
+        "title": "Presend dependency checks",
+        "repository": {
+          "url": "https://github.com/account-5/presend-source",
+          "source": "github"
+        },
+        "version": "1.0.0",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://presend.pages.test/mcp-deps"
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "statusChangedAt": "2026-10-03T18:24:10.995057Z",
+          "publishedAt": "2026-10-03T18:24:10.995057Z",
+          "updatedAt": "2026-10-03T18:24:10.995057Z",
+          "isLatest": true
+        }
+      }
+    },
+    {
+      "server": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.account-5/presend-mcp",
+        "description": "Before an AI agent installs an npm/PyPI package: typosquat, vulnerability and existence checks.",
+        "title": "Presend MCP Server",
+        "repository": {
+          "url": "https://github.com/account-5/presend-source",
+          "source": "github"
+        },
+        "version": "3.1.2",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://presend.pages.test/mcp"
+          }
+        ]
+      },
+      "_meta": {
+        "io.modelcontextprotocol.registry/official": {
+          "status": "active",
+          "statusChangedAt": "2026-10-02T13:10:53.508989Z",
+          "publishedAt": "2026-10-02T13:10:53.508989Z",
+          "updatedAt": "2026-10-02T13:10:53.508989Z",
+          "isLatest": true
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "count": 6
+  }
+}

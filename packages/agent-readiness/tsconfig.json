@@ -1,0 +1,16 @@
+{
+  "extends": "@agentrail/config/typescript/library.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "vitest.config.ts",
+    "src/**/*.json",
+    "scripts/**/*.mts"
+  ],
+  "exclude": ["dist"]
+}

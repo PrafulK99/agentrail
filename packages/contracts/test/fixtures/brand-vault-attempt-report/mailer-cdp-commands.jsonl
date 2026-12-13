@@ -1,0 +1,2 @@
+{"seq":1,"t":"2026-11-20T05:03:29.947Z","connection":2,"sessionId":null,"id":2,"method":"Page.navigate","params":{"url":"https://mailer.test/"}}
+{"seq":2,"t":"2026-11-20T05:03:56.442Z","connection":2,"sessionId":null,"id":4,"method":"Page.navigate","params":{"url":"https://mailer.test/pricing"}}

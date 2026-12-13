@@ -1,0 +1,43 @@
+{
+  "name": "@agentrail/simulation-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./found-secrets": {
+      "types": "./dist/found-secrets.d.ts",
+      "import": "./dist/found-secrets.js"
+    },
+    "./provider-refusal": {
+      "types": "./dist/provider-refusal.d.ts",
+      "import": "./dist/provider-refusal.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "scope:simulation-tokens",
+      "type:library"
+    ]
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@types/node": "24.13.3"
+  },
+  "dependencies": {
+    "@secretlint/core": "13.1.0",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
+    "@secretlint/types": "13.1.0"
+  }
+}

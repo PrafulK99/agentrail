@@ -1,0 +1,48 @@
+{
+  "name": "@agentrail/db-testing",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "test": "pnpm build && pnpm run test:raw",
+    "test:raw": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "scope:db",
+      "type:library"
+    ],
+    "targets": {
+      "test": {
+        "dependsOn": [
+          "build"
+        ],
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "pnpm run test:raw",
+          "cwd": "agentrail/packages/db-testing"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@testcontainers/postgresql": "12.1.0",
+    "pg": "8.23.0"
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@types/node": "24.13.3",
+    "@types/pg": "8.21.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "error": {
+    "message": "Incorrect API key provided: sk-argus************************hape. You can find your API key at https://platform.openai.test/account/api-keys.",
+    "type": "invalid_request_error",
+    "code": "invalid_api_key",
+    "param": null
+  },
+  "status": 401
+}

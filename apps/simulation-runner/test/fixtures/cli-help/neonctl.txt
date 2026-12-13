@@ -1,0 +1,144 @@
+neonctl <command> [options]
+
+Commands:
+neonctl api [path]
+└────────────────>    Call any Neon API route directly (authenticated
+                      passthrough)
+neonctl api-keys
+└────────────────>    Manage API keys [aliases: api-key]
+neonctl ask
+└────────────────>    Ask a question about Neon
+neonctl bootstrap [directory]
+└────────────────>    Scaffold a new project from a Neon starter template,
+                      then install agent tooling and link a Neon project
+neonctl branches
+└────────────────>    Manage branches [aliases: branch]
+neonctl buckets
+└────────────────>    Manage branch object-storage buckets and their objects
+                      [aliases: bucket]
+neonctl checkout [id|name]
+└────────────────>    Pin a branch in the local context (.neon) so
+                      subsequent commands target it
+neonctl claim
+└────────────────>    Create and claim temporary Neon projects [aliases:
+                      claimable]
+neonctl completion
+└────────────────>    generate completion script
+neonctl config
+└────────────────>    Manage a branch with a neon.ts policy
+neonctl connection-string [branch]
+└────────────────>    Get connection string [aliases: cs]
+neonctl credentials
+└────────────────>    Manage branch credentials [aliases: credential]
+neonctl data-api
+└────────────────>    Manage the Neon Data API for a database
+neonctl databases
+└────────────────>    Manage databases [aliases: database, db]
+neonctl deploy
+└────────────────>    Apply a neon.ts policy to a branch (alias for `config
+                      apply`)
+neonctl dev
+└────────────────>    Run Neon Functions locally with a dev server
+neonctl diff [compare-branch]
+└────────────────>    Show a git-style schema diff between the current
+                      branch and another branch
+neonctl docs
+└────────────────>    Search neon.test docs, guides, and more
+neonctl env
+└────────────────>    Manage a branch's Neon env variables locally
+neonctl feedback
+└────────────────>    Send feedback to Neon
+neonctl functions
+└────────────────>    Manage Neon Functions [aliases: function]
+neonctl git
+└────────────────>    Sync the checked-out Neon branch to your git branch
+                      (Preview)
+neonctl init
+└────────────────>    Set up coding agents and this directory for Neon. -y
+                      is Recommended. -y with Custom flags applies those
+                      answers without prompts.
+neonctl inspect
+└────────────────>    Inspect a branch's Postgres health and configuration
+                      [aliases: inspection]
+neonctl ip-allow
+└────────────────>    Manage IP Allow
+neonctl link
+└────────────────>    Link the current directory to a Neon project
+neonctl login
+└────────────────>    Sign in with a browser. See --help for API keys and
+                      profiles [aliases: auth]
+neonctl logs
+└────────────────>    Query branch logs
+neonctl mcp
+└────────────────>    Install the Neon MCP server into coding agents
+neonctl me
+└────────────────>    Show current user
+neonctl neon-auth
+└────────────────>    Manage Neon Auth
+neonctl open
+└────────────────>    Open the linked project in the Neon Console
+neonctl operations
+└────────────────>    Manage operations [aliases: operation]
+neonctl orgs
+└────────────────>    Manage organizations [aliases: org]
+neonctl plugins
+└────────────────>    Install the Neon plugin into coding agents [aliases:
+                      plugin]
+neonctl postgres
+└────────────────>    Manage Postgres computes, databases, and roles, and
+                      connect with psql or a connection string [aliases: pg,
+                      lakebase]
+neonctl profile
+└────────────────>    Manage named sets of Neon credentials [aliases:
+                      profiles]
+neonctl projects
+└────────────────>    Manage projects [aliases: project]
+neonctl psql [branch]
+└────────────────>    Connect to a database via psql
+neonctl realtime
+└────────────────>    Manage Neon Realtime for a branch
+neonctl roles
+└────────────────>    Manage roles [aliases: role]
+neonctl set-context
+└────────────────>    Deprecated: use `neonctl link`. Set the .neon context
+                      (raw write).
+neonctl skills
+└────────────────>    Install Neon agent skills into coding agents [aliases:
+                      skill]
+neonctl snapshots
+└────────────────>    Manage snapshots [aliases: snapshot]
+neonctl status
+└────────────────>    Show the branch's live Neon state (alias of `config
+                      status`)
+neonctl triggers
+└────────────────>    Manage function triggers [aliases: trigger]
+neonctl vpc
+└────────────────>    Manage VPC endpoints and project VPC restrictions
+
+Global options:
+-o, --output
+└────────────────>  Set output format [string] [choices: "json", "yaml",
+                    "table"] [default: "table"]
+--config-dir
+└────────────────>  Path to config directory [string] [default:
+                    "/home/agent/.config/neon"]
+--profile
+└────────────────>  Named credentials to use, from profiles.json (default:
+                    NEON_PROFILE, else DEFAULT) [string]
+--api-key
+└────────────────>  API key [string] [default: NEON_API_KEY]
+--context-file
+└────────────────>  Context file [string] [default:
+                    (current-context-file)]
+--color
+└────────────────>  Colorize the output. Example: --no-color, --color
+                    false [boolean] [default: true]
+--analytics
+└────────────────>  Manage analytics. Example: --no-analytics, --analytics
+                    false [boolean] [default: true]
+-h, --help
+└────────────────>  Show help [boolean] [default: false]
+-v, --version
+└────────────────>  Show version number [boolean]
+
+For more information, visit https://neon.test/docs/reference/neon-cli

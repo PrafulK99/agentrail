@@ -1,0 +1,8 @@
+{
+  "kind": "job",
+  "surface": "mcp_server",
+  "product_key": "jobboard",
+  "capability_key": "jobboard/apply-to-a-gig",
+  "started_at": "2026-11-21T07:06:42.808Z",
+  "result": "located"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "mailer",
+  "description": "Email API for developers. Send transactional and marketing emails at scale, plus contacts, broadcasts, templates, domains, and webhooks.",
+  "version": "1.0.0",
+  "url": "https://mcp.mailer.test/mcp",
+  "transport": "streamable-http",
+  "documentation": "https://mailer.test/docs/mcp-server",
+  "repository": "https://github.com/mailer/mailer-mcp",
+  "authentication": {
+    "type": "oauth2",
+    "authorization_server": "https://api.mailer.test",
+    "resource": "https://mcp.mailer.test/mcp",
+    "protected_resource_metadata": "https://mcp.mailer.test/.well-known/oauth-protected-resource",
+    "bearer_methods_supported": ["header"]
+  }
+}

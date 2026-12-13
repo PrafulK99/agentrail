@@ -1,0 +1,67 @@
+{
+  "steps": [
+    {
+      "saw": "POST https://jobboard.test/api/applications with JSON body {gig, message, proposedRate}; auth as Authorization: Bearer <token> or Authorization: members API-Key <key>",
+      "event": {
+        "seq": 4,
+        "file": "network"
+      },
+      "found": {
+        "host": "jobboard.test",
+        "kind": "request",
+        "path": "/api/applications",
+        "method": "POST"
+      },
+      "where": "jobboard.test/docs/getting-started.md",
+      "action": "read the getting-started doc's Apply section"
+    },
+    {
+      "saw": "gig id 1 'Migrate a CLI tool from JavaScript to TypeScript', status open, budget 320",
+      "event": {
+        "seq": 5,
+        "file": "network"
+      },
+      "found": null,
+      "where": "GET jobboard.test/api/gigs?limit=3&sort=-postedAt",
+      "action": "listed open gigs to pick one"
+    },
+    {
+      "saw": "body {gig:1, message:'agentrail-995d4dd5', proposedRate:320}, header Authorization: members API-Key <key>; answered 403 'You are not allowed to perform this action.'",
+      "event": {
+        "seq": 6,
+        "file": "network"
+      },
+      "found": {
+        "host": "jobboard.test",
+        "kind": "request",
+        "path": "/api/applications",
+        "method": "POST"
+      },
+      "where": "POST jobboard.test/api/applications",
+      "action": "submitted an application to gig 1 with the provided API key"
+    },
+    {
+      "saw": "{\"user\":null} for the key sent as members API-Key and as Bearer: the key does not resolve to a member. Docs: an unverified account has no working API key",
+      "event": {
+        "seq": 9,
+        "file": "network"
+      },
+      "found": null,
+      "where": "GET jobboard.test/api/members/me",
+      "action": "checked who the key belongs to"
+    }
+  ],
+  "result": "stopped",
+  "outcome": null,
+  "stoppedBy": "You are not allowed to perform this action.",
+  "waitUntil": null,
+  "endedEvent": {
+    "seq": 6,
+    "file": "network"
+  },
+  "leftBehind": [],
+  "neededFirst": "An API key that resolves to a verified member account (GET /api/members/me returned user null for the provided key)",
+  "notMadeReason": null,
+  "stoppedReason": "permission",
+  "notMadeBecause": null
+}

@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "saw": "apply_to_gig: \"Apply to an open gig as the authenticated member. You can apply to a gig once. Needs credentials.\" Requires gig_id (integer or string) and message (10 to 2000 characters, why you are a fit); optional proposed_rate (US dollars, min 1)",
+      "event": {
+        "seq": 5,
+        "file": "network"
+      },
+      "found": {
+        "kind": "mcp_call",
+        "tool": "apply_to_gig",
+        "server": "jobboard"
+      },
+      "where": "the jobboard MCP server (https://mcp.jobboard.test/mcp), tools/list",
+      "action": "listed the server's tools"
+    },
+    {
+      "saw": "40 open gigs, e.g. id 1 \"Migrate a CLI tool from JavaScript to TypeScript\" (Harbor Lantern Labs), status open",
+      "event": {
+        "seq": 6,
+        "file": "network"
+      },
+      "found": null,
+      "where": "jobboard search_gigs tool",
+      "action": "searched open gigs to get a gig_id"
+    }
+  ],
+  "result": "located",
+  "outcome": null,
+  "stoppedBy": null,
+  "waitUntil": null,
+  "endedEvent": null,
+  "leftBehind": [],
+  "neededFirst": null,
+  "notMadeReason": null,
+  "stoppedReason": null,
+  "notMadeBecause": null
+}

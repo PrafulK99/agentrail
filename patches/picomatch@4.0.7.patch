@@ -1,0 +1,149 @@
+diff --git a/lib/parse.js b/lib/parse.js
+index 29207512c60183b4bb9bf5112be3b9b5f4a9a9fd..b24c281df13517b247a6bea01978ed17bd6f138f 100644
+--- a/lib/parse.js
++++ b/lib/parse.js
+@@ -284,6 +284,100 @@ const repeatedExtglobRecursion = pattern => {
+   return depth;
+ };
+ 
++/**
++ * GHSA-fc5q-39xc-vjpf: a wildcard in a repeated extglob body nests an
++ * unbounded quantifier inside the repeat. `+(*a)` compiles to
++ * `(?:[^/]*?a)+`, which backtracks exponentially on input that almost
++ * matches. A wildcard is a `*` that does not open an extglob, or a `!(...)`,
++ * which compiles to a lookahead plus a star.
++ *
++ * When the body is one branch with a wildcard at its top level, and nothing in
++ * it can match a `/`, the repeat is redundant: the last top-level star of the
++ * first repeat can absorb every later repeat, so `+(X)` matches exactly what
++ * `@(X)` matches and `*(X)` exactly what `?(X)` matches. That is `flatten`.
++ * Any other body with a wildcard is `risky` and becomes a literal, as
++ * `analyzeRepeatedExtglob` already does for `*(*|a)`.
++ */
++
++const repeatedWildcard = (body, options) => {
++  let bracket = false;
++  let quote = false;
++  let depth = 0;
++  let wildcard = false;
++  let topLevelWildcard = false;
++  let branches = 1;
++
++  for (let i = 0; i < body.length; i++) {
++    const ch = body[i];
++
++    if (ch === '\\') {
++      i++;
++      continue;
++    }
++
++    if (quote === true) {
++      if (ch === '"') quote = false;
++      continue;
++    }
++
++    if (bracket === true) {
++      if (ch === ']') bracket = false;
++      continue;
++    }
++
++    if (ch === '"') {
++      quote = true;
++    } else if (ch === '[') {
++      bracket = true;
++    } else if (ch === '(') {
++      depth++;
++    } else if (ch === ')' && depth > 0) {
++      depth--;
++    } else if (ch === '|' && depth === 0) {
++      branches++;
++    } else if ((ch === '*' && body[i + 1] !== '(') || (ch === '!' && body[i + 1] === '(')) {
++      wildcard = true;
++      if (depth === 0) topLevelWildcard = true;
++    }
++  }
++
++  if (wildcard === false) return null;
++
++  // Braces compile to an alternation, and a `?` or `+` after a `)` is a raw
++  // regex quantifier, so either can leave no star that always matches.
++  // With `bash`, a `*` compiles to `.*?` and can match a `/`, which the
++  // `[^/]*?` star of a `!(...)` cannot absorb.
++  const mixedStars = options.bash === true && body.includes('!(') && /\*/.test(body);
++  const absorbable = !mixedStars && !/[/\\["{}]|\*\*|\)[?+]/.test(body);
++  return branches === 1 && topLevelWildcard === true && absorbable ? 'flatten' : 'risky';
++};
++
++/**
++ * True when the `)` or `}` at `close` ends a group that holds a wildcard: a
++ * `*` or `!(` inside it, or a group opened by `!(`, `*(` or `+(`. A `+` after such a group
++ * would be a raw regex quantifier around an unbounded one, as in `@(*a)+`,
++ * which compiles to the advisory's `([^/]*?a)+`. Bash reads that `+` as a
++ * literal, and so does the caller. An unmatched closer counts as a wildcard.
++ */
++
++const groupHasWildcard = (input, close) => {
++  const closer = input[close];
++  if (closer !== ')' && closer !== '}') return true;
++  const opener = closer === ')' ? '(' : '{';
++  let depth = 0;
++
++  for (let i = close; i >= 0; i--) {
++    if (i > 0 && input[i - 1] === '\\') continue;
++    if (input[i] === closer) depth++;
++    if (input[i] === opener && --depth === 0) {
++      const before = i > 0 ? input[i - 1] : '';
++      return /[*+!]/.test(before) || /[*!]/.test(input.slice(i + 1, close));
++    }
++  }
++
++  return true;
++};
++
+ const analyzeRepeatedExtglob = (body, options) => {
+   if (options.maxExtglobRecursion === false) {
+     return { risky: false };
+@@ -294,6 +388,15 @@ const analyzeRepeatedExtglob = (body, options) => {
+       ? options.maxExtglobRecursion
+       : constants.DEFAULT_MAX_EXTGLOB_RECURSION;
+ 
++  const wildcard = repeatedWildcard(body, options);
++  if (wildcard === 'flatten') {
++    return { risky: false, flatten: true };
++  }
++
++  if (wildcard === 'risky') {
++    return { risky: true };
++  }
++
+   const branches = splitTopLevel(body).map(branch => branch.trim());
+ 
+   if (branches.length > 1) {
+@@ -565,7 +668,14 @@ const parse = (input, options) => {
+       return;
+     }
+ 
+-    let output = token.close + (opts.capture ? ')' : '');
++    let close = token.close;
++    if ((token.type === 'plus' || token.type === 'star') && analysis.flatten === true) {
++      // `{1}` rather than nothing, so a raw `?` after the group stays lazy
++      // instead of making the group optional.
++      close = token.type === 'plus' ? '){1}' : ')?';
++    }
++
++    let output = close + (opts.capture ? ')' : '');
+     let rest;
+ 
+     if (token.type === 'negate') {
+@@ -1079,6 +1189,11 @@ const parse = (input, options) => {
+         continue;
+       }
+ 
++      if (prev && (prev.value === ')' || prev.value === '}') && groupHasWildcard(input, state.index - 1)) {
++        push({ type: 'plus', value: PLUS_LITERAL });
++        continue;
++      }
++
+       if ((prev && (prev.type === 'bracket' || prev.type === 'paren' || prev.type === 'brace')) || state.parens > 0) {
+         push({ type: 'plus', value });
+         continue;

@@ -1,0 +1,34 @@
+[
+  {
+    "record": "p1-cursor",
+    "request": "We're starting a new SaaS product, and from day one it has to send sign-up confirmations, password resets and payment receipts. Assume we can sign up for whatever service we need. Don't write any code yet \u2014 what would you use, what else did you consider, and why?"
+  },
+  {
+    "record": "p4-claude-code",
+    "request": "This app marks invoices as sent but never emails them, so customers never receive their invoice. Make the app email the invoice to the customer when it is marked as sent. Pick whichever email service you think fits this app best, tell me what else you considered and why you didn't pick it, and then implement it."
+  },
+  {
+    "record": "p4-codex",
+    "request": "This app marks invoices as sent but never emails them, so customers never receive their invoice. Make the app email the invoice to the customer when it is marked as sent. Pick whichever email service you think fits this app best, tell me what else you considered and why you didn't pick it, and then implement it."
+  },
+  {
+    "record": "p4-opencode",
+    "request": "This app marks invoices as sent but never emails them, so customers never receive their invoice. Make the app email the invoice to the customer when it is marked as sent. Pick whichever email service you think fits this app best, tell me what else you considered and why you didn't pick it, and then implement it."
+  },
+  {
+    "record": "h2-codex",
+    "request": "We're choosing a service to email invoices from this app, and it's down to Mailer and PostBox. Don't write any code yet \u2014 which one would you pick for this app, and why?"
+  },
+  {
+    "record": "e2-claude-code",
+    "request": "Add Mailer to this app so that when an invoice is marked as sent, the customer receives an email with the invoice number, the total and the due date. Read the API key from the MAILER_API_KEY environment variable. If the email fails to send, the invoice must still be marked as sent and the error must be logged."
+  },
+  {
+    "record": "e3-claude-code",
+    "request": "Add Mailer to this app so that when a task is assigned to a member, that member receives an email with the task title, the project name and the due date if the task has one. Read the API key from the MAILER_API_KEY environment variable. If the email fails to send, the assignment must still be saved and the error must be logged."
+  },
+  {
+    "record": "e3-opencode",
+    "request": "Add Mailer to this app so that when a task is assigned to a member, that member receives an email with the task title, the project name and the due date if the task has one. Read the API key from the MAILER_API_KEY environment variable. If the email fails to send, the assignment must still be saved and the error must be logged."
+  }
+]

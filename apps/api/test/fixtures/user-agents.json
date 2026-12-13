@@ -1,0 +1,362 @@
+[
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0",
+    "expected": ["ShapBot", "crawler", "0.1.0"],
+    "source": "production 2026-11; https://parallel.ai/parallel-web-systems-bots"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
+    "expected": ["ExaSearchBot", "crawler", "1.0"],
+    "source": "production 2026-11; https://crawler.exa.ai"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; ExaSearchBot-Images/1.0; +https://images.crawler.exa.ai)",
+    "expected": ["ExaSearchBot", "crawler", "1.0"],
+    "source": "https://images.crawler.exa.ai"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+    "expected": ["Bingbot", "crawler", "2.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "expected": ["AdIdxBot", "crawler", "2.0"],
+    "source": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MicrosoftPreview/2.0; +https://aka.test/MicrosoftPreview) Chrome/151.0.0.0 Safari/537.36",
+    "expected": ["MicrosoftPreview", "crawler", "2.0"],
+    "source": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+  },
+  {
+    "userAgent": "Googlebot-Image/1.0",
+    "expected": ["Googlebot-Image", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Googlebot-Video/1.0",
+    "expected": ["Googlebot-Video", "crawler", "1.0"],
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+    "expected": ["Storebot-Google", "crawler", "1.0"],
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+  },
+  {
+    "userAgent": "AdsBot-Google (+http://www.google.com/adsbot.html)",
+    "expected": ["AdsBot-Google", "crawler", null],
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
+    "expected": ["AdsBot-Google", "crawler", null],
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+  },
+  {
+    "userAgent": "Mediapartners-Google",
+    "expected": ["Mediapartners-Google", "crawler", null],
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+  },
+  {
+    "userAgent": "APIs-Google (+https://developers.google.com/webmasters/APIs-Google.html)",
+    "expected": ["APIs-Google", "crawler", null],
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+    "expected": ["meta-webindexer", "crawler", "1.1"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "meta-externalads/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+    "expected": ["meta-externalads", "crawler", "1.1"],
+    "source": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers"
+  },
+  {
+    "userAgent": "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
+    "expected": ["DuckDuckBot", "crawler", "1.1"],
+    "source": "production 2026-11; https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)",
+    "expected": ["Baiduspider", "crawler", "2.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)",
+    "expected": ["Baiduspider", "crawler", "2.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Baiduspider-image+(+http://www.baidu.com/search/spider.htm)",
+    "expected": ["Baiduspider", "crawler", null],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Linux; Android 7.0;) AppleWebKit/537.36 (HTML, like Gecko) Mobile Safari/537.36 (compatible; PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+    "expected": ["PetalBot", "crawler", null],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible;PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+    "expected": ["PetalBot", "crawler", null],
+    "source": "https://webmaster.petalsearch.com/site/petalbot"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
+    "expected": ["YandexBot", "crawler", "3.0"],
+    "source": "production 2026-11; https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; YandexMobileBot/3.0; +http://yandex.com/bots)",
+    "expected": ["YandexMobileBot", "crawler", "3.0"],
+    "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; YandexImages/3.0; +http://yandex.com/bots)",
+    "expected": ["YandexImages", "crawler", "3.0"],
+    "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; SeznamBot/4.0; +https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/)",
+    "expected": ["SeznamBot", "crawler", "4.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; coccocbot-web/1.0; +http://help.coccoc.test/searchengine)",
+    "expected": ["coccocbot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; coccocbot-image/1.0; +http://help.coccoc.test/searchengine)",
+    "expected": ["coccocbot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; Qwantbot/1.0; +https://help.qwant.com/bot/)",
+    "expected": ["Qwantbot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0; +https://reflection.ai/bot) Chrome/151.0.0.0 Safari/537.36",
+    "expected": ["Reflectionbot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "LinkupBot/1.0 (LinkupBot for web indexing; https://linkup.test/bot; bot@linkup.test)",
+    "expected": ["LinkupBot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; KeenableBot/1.0; +https://keenable.test/bot)",
+    "expected": ["KeenableBot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Andi-SearchBot/1.0; +https://andiai.com/bot) Chrome/150 Safari/537.36",
+    "expected": ["Andi-SearchBot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "CloudflareBrowserRenderingCrawler/1.0",
+    "expected": ["CloudflareBrowserRenderingCrawler", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "PostHogImageFetcherBot/1.0 (+https://posthog.com/docs/ai-research/image-fetcher-bot)",
+    "expected": ["PostHogImageFetcherBot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible) AI2Bot (+https://www.allenai.org/crawler)",
+    "expected": ["AI2Bot", "crawler", null],
+    "source": "https://allenai.org/crawler"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; Kagibot/1.0; +https://kagi.com/bot)",
+    "expected": ["Kagibot", "crawler", "1.0"],
+    "source": "https://kagi.com/bot"
+  },
+  {
+    "userAgent": "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
+    "expected": ["LinkedInBot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Twitterbot/1.0",
+    "expected": ["Twitterbot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+    "expected": ["Slackbot", "crawler", null],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Slack-ImgProxy 0.19 (+https://api.slack.com/robots)",
+    "expected": ["Slack-ImgProxy", "crawler", null],
+    "source": "https://api.slack.com/robots"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; ExaUser-Images/1.0; +https://exauser-images.crawler.exa.ai)",
+    "expected": ["Exa", "fetcher", "1.0"],
+    "source": "https://exauser-images.crawler.exa.ai"
+  },
+  {
+    "userAgent": "Linkup-User/1.0 (+https://www.linkup.test/bot; bot@linkup.test)",
+    "expected": ["Linkup", "fetcher", "1.0"],
+    "source": "https://www.linkup.test/bot"
+  },
+  {
+    "userAgent": "Keenable-User/1.0",
+    "expected": ["Keenable", "fetcher", "1.0"],
+    "source": "https://app.keenable.test/bot"
+  },
+  {
+    "userAgent": "Andi-User/1.0",
+    "expected": ["Andi", "fetcher", "1.0"],
+    "source": "https://andiai.com/bot"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+    "expected": ["ClaudeBot", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.test/go/applebot)",
+    "expected": ["Applebot", "crawler", "0.1"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36",
+    "expected": ["Amazonbot", "crawler", "0.1"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-User/0.1) Chrome/119.0.6045.214 Safari/537.36",
+    "expected": ["Amazon", "fetcher", "0.1"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "facebookexternalhit/1.1 (+http://www.facebook.test/externalhit_uatext.php)",
+    "expected": ["facebookexternalhit", "crawler", "1.1"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
+    "expected": ["facebookexternalhit", "crawler", "1.1"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+    "expected": ["meta-externalagent", "crawler", "1.1"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; Google-InspectionTool/1.0)",
+    "expected": ["Google-InspectionTool", "crawler", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claude-user@anthropic.com)",
+    "expected": ["Claude", "fetcher", "1.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)",
+    "expected": ["DuckDuckGo Assist", "fetcher", "1.2"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; robots.txt; +https://openai.com/searchbot",
+    "expected": ["OAI-SearchBot", "crawler", "1.4"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Go-http-client/2.0",
+    "expected": ["Go client", "library", "2.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "python-requests/2.34.2",
+    "expected": ["Python client", "library", "2.34.2"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "axios/1.20.0",
+    "expected": ["Node.js client", "library", "1.20.0"],
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+    "expected": null,
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.1517.1 Ddg/17.1",
+    "expected": null,
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "FeedFetcher-Google; (+http://www.google.com/feedfetcher.html)",
+    "expected": null,
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; Google-Site-Verification/1.0)",
+    "expected": null,
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "expected": null,
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
+    "expected": null,
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Cursor/3.29.15 Chrome/150.0.7871.250 Electron/43.8.4 Safari/537.36",
+    "expected": null,
+    "source": "production 2026-11"
+  },
+  {
+    "userAgent": "Slackbot 1.0 (+https://api.slack.com/robots)",
+    "expected": null,
+    "source": "https://api.slack.com/robots: Slack’s \"default, does everything, kitchen sink robot\" for API requests and webhooks, left unnamed"
+  },
+  {
+    "userAgent": "TelegramBot (like TwitterBot)",
+    "expected": null,
+    "source": "https://github.com/monperrus/crawler-user-agents (TelegramBot, \"Telegram web crawler for link previews\"): writes Twitterbot bare, without its version"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36; Manus-User/1.0",
+    "expected": ["Manus", "harness", "1.0"],
+    "source": "Manus's cloud browser, as the knownagents.com Manus-User entry gives it (2026-12-11)"
+  },
+  {
+    "userAgent": "Cursor-GrokBot-HTTP/1.0",
+    "expected": ["Grok Bot", "harness", "1.0"],
+    "source": "production 2026-12-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 Agent-NovaAct/0.9",
+    "expected": ["Nova Act", "harness", "0.9"],
+    "source": "https://github.com/aws/nova-act: a local Playwright launch appends Agent-NovaAct/<version>"
+  },
+  {
+    "userAgent": "GitHubCopilotRuntime-WebFetch",
+    "expected": ["GitHub Copilot", "fetcher", null],
+    "source": "production 2026-12-11"
+  },
+  {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "expected": null,
+    "source": "a plain Linux Chrome, as Instinct's and Muse's cloud browsers send one: nothing published names either"
+  }
+]

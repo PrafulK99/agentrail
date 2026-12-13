@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "metadata",
+      "attemptId": "synthetic-discovery-commerce",
+      "resourceId": "metadata",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/robots.txt",
+      "finalUrl": "https://example.com/robots.txt",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "text": "User-agent: *\nDisallow: /private/\nUser-agent: GPTBot\nAllow: /"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "schemaVersion": 1
+      }
+    }
+  ]
+}

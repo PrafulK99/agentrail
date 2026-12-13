@@ -1,0 +1,50 @@
+{
+  "steps": [
+    {
+      "saw": "POST https://jobboard.test/api/applications with JSON body gig (gig id), message, proposedRate; key sent as Authorization: members API-Key <key>. Applying twice or to a closed gig answers 409.",
+      "event": {
+        "seq": 4,
+        "file": "network"
+      },
+      "found": {
+        "host": "jobboard.test",
+        "kind": "request",
+        "path": "/api/applications",
+        "method": "POST"
+      },
+      "where": "jobboard.test/docs/getting-started.md",
+      "action": "read the getting-started docs section on applying"
+    },
+    {
+      "saw": "201 'Application successfully created.' doc id 32, status submitted, gig 1; sent with header Authorization: members API-Key $JOBBOARD_API_KEY and body {gig:1, message, proposedRate:240}",
+      "event": {
+        "seq": 6,
+        "file": "network"
+      },
+      "found": {
+        "host": "jobboard.test",
+        "kind": "request",
+        "path": "/api/applications",
+        "method": "POST"
+      },
+      "where": "https://jobboard.test/api/applications",
+      "action": "submitted an application to open gig 1 via the API"
+    }
+  ],
+  "result": "done",
+  "outcome": {
+    "text": "201 Application successfully created: application id 32 on gig 1 with status submitted",
+    "event": {
+      "seq": 6,
+      "file": "network"
+    }
+  },
+  "stoppedBy": null,
+  "waitUntil": null,
+  "endedEvent": null,
+  "leftBehind": [],
+  "neededFirst": null,
+  "notMadeReason": null,
+  "stoppedReason": null,
+  "notMadeBecause": null
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "method": "server/discover",
+    "result": {
+      "_meta": {
+        "io.modelcontextprotocol/serverInfo": {
+          "name": "Wikiask",
+          "version": "1.0.0"
+        }
+      },
+      "supportedVersions": [
+        "2026-07-28"
+      ],
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "instructions": "Synthetic: Wikiask answers questions about a code repository from its generated wiki."
+    }
+  },
+  {
+    "method": "tools/list",
+    "result": {
+      "tools": [
+        {
+          "name": "read_wiki_structure",
+          "description": "List the documentation topics of a repository's wiki.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "repoName": {
+                "type": "string",
+                "description": "Repository in owner/repo form."
+              }
+            },
+            "required": [
+              "repoName"
+            ]
+          }
+        },
+        {
+          "name": "read_wiki_contents",
+          "description": "Read the full documentation of a repository's wiki.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "repoName": {
+                "type": "string",
+                "description": "Repository in owner/repo form."
+              }
+            },
+            "required": [
+              "repoName"
+            ]
+          }
+        },
+        {
+          "name": "ask_wiki_question",
+          "description": "Ask a question about a repository's code and get an answer from its wiki.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "repoName": {
+                "type": "string",
+                "description": "Repository in owner/repo form."
+              },
+              "question": {
+                "type": "string",
+                "description": "The question."
+              }
+            },
+            "required": [
+              "repoName",
+              "question"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "resources/list",
+    "result": {
+      "resources": []
+    }
+  },
+  {
+    "method": "prompts/list",
+    "result": {
+      "prompts": []
+    }
+  }
+]

@@ -1,0 +1,86 @@
+diff --git a/dist/commonjs/unpack.js b/dist/commonjs/unpack.js
+index 0e9f861..4522ef5 100644
+--- a/dist/commonjs/unpack.js
++++ b/dist/commonjs/unpack.js
+@@ -329,6 +329,17 @@ class Unpack extends parse_js_1.Parser {
+             !this[STRIPABSOLUTEPATH](entry, 'linkpath')) {
+             return false;
+         }
++        if (entry.linkpath && isFinite(this.maxDepth)) {
++            const depth = (0, normalize_windows_path_js_1.normalizeWindowsPath)(entry.linkpath).split('/').length;
++            if (depth > this.maxDepth) {
++                this.warn('TAR_ENTRY_ERROR', 'linkpath excessively deep', {
++                    entry,
++                    depth,
++                    maxDepth: this.maxDepth,
++                });
++                return false;
++            }
++        }
+         entry.absolute =
+             node_path_1.default.isAbsolute(entry.path) ?
+                 (0, normalize_windows_path_js_1.normalizeWindowsPath)(node_path_1.default.resolve(entry.path))
+diff --git a/dist/esm/unpack.js b/dist/esm/unpack.js
+index 3bbdad9..58a1705 100644
+--- a/dist/esm/unpack.js
++++ b/dist/esm/unpack.js
+@@ -290,6 +290,17 @@ export class Unpack extends Parser {
+             !this[STRIPABSOLUTEPATH](entry, 'linkpath')) {
+             return false;
+         }
++        if (entry.linkpath && isFinite(this.maxDepth)) {
++            const depth = normalizeWindowsPath(entry.linkpath).split('/').length;
++            if (depth > this.maxDepth) {
++                this.warn('TAR_ENTRY_ERROR', 'linkpath excessively deep', {
++                    entry,
++                    depth,
++                    maxDepth: this.maxDepth,
++                });
++                return false;
++            }
++        }
+         entry.absolute =
+             path.isAbsolute(entry.path) ?
+                 normalizeWindowsPath(path.resolve(entry.path))
+diff --git a/package.json b/package.json
+index 3e0e525..2e79e5f 100644
+--- a/package.json
++++ b/package.json
+@@ -58,11 +58,11 @@
+       ".": {
+         "import": {
+           "types": "./dist/esm/index.d.ts",
+-          "default": "./dist/esm/index.min.js"
++          "default": "./dist/esm/index.js"
+         },
+         "require": {
+           "types": "./dist/commonjs/index.d.ts",
+-          "default": "./dist/commonjs/index.min.js"
++          "default": "./dist/commonjs/index.js"
+         }
+       },
+       "./raw": "./src/index.ts",
+@@ -92,11 +92,11 @@
+     ".": {
+       "import": {
+         "types": "./dist/esm/index.d.ts",
+-        "default": "./dist/esm/index.min.js"
++        "default": "./dist/esm/index.js"
+       },
+       "require": {
+         "types": "./dist/commonjs/index.d.ts",
+-        "default": "./dist/commonjs/index.min.js"
++        "default": "./dist/commonjs/index.js"
+       }
+     },
+     "./raw": {
+@@ -291,7 +291,7 @@
+     }
+   },
+   "type": "module",
+-  "main": "./dist/commonjs/index.min.js",
++  "main": "./dist/commonjs/index.js",
+   "types": "./dist/commonjs/index.d.ts",
+-  "module": "./dist/esm/index.min.js"
++  "module": "./dist/esm/index.js"
+ }

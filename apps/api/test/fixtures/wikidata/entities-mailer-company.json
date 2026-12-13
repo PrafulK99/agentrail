@@ -1,0 +1,161 @@
+{
+  "method": "GET",
+  "path": "/w/api.php",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "entities": {
+      "Q123921042": {
+        "type": "item",
+        "id": "Q123921042",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Mailer"
+          }
+        },
+        "claims": {
+          "P31": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P31",
+                "hash": "b7fc6c9f46efeede3bf483f3a5b0c45c7be77936",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 783794,
+                    "id": "Q783794"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q123921042$53e8352d-4592-955a-e965-9a13d3bd6a32",
+              "rank": "normal"
+            }
+          ],
+          "P571": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P571",
+                "hash": "492001bbd2d3f28b4b2682dde80b06b05035b54f",
+                "datavalue": {
+                  "value": {
+                    "time": "+2023-00-00T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q123921042$01782e76-47b0-7fba-050a-46624997498f",
+              "rank": "normal"
+            }
+          ],
+          "P856": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P856",
+                "hash": "22f299540684dcb72ad34c521e94c9ebf1c77e8f",
+                "datavalue": {
+                  "value": "https://mailer.test",
+                  "type": "string"
+                },
+                "datatype": "url"
+              },
+              "type": "statement",
+              "id": "Q123921042$4228e07b-4be8-ecf8-73e5-fcf7dec07169",
+              "rank": "normal"
+            }
+          ],
+          "P159": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P159",
+                "hash": "f277496f6fed5e9a19c40dcbb7737063a99b4e06",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 62,
+                    "id": "Q62"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q123921042$1289b7a1-4ab1-c845-8301-02fd59912869",
+              "rank": "normal"
+            }
+          ],
+          "P154": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P154",
+                "hash": "aacc4c41f057b9f7f4b493e6993575873a718d59",
+                "datavalue": {
+                  "value": "Mailer Logo.svg",
+                  "type": "string"
+                },
+                "datatype": "commonsMedia"
+              },
+              "type": "statement",
+              "id": "Q123921042$9c25f7b6-4f23-5fe8-c5a6-26239ef9ad94",
+              "rank": "normal"
+            }
+          ],
+          "P452": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P452",
+                "hash": "3947a1ffc7446141a5c2f6d01785b7c1ab69750d",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 11024,
+                    "id": "Q11024"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q123921042$1bf17eab-4353-0bfb-d547-4646c8318731",
+              "rank": "normal"
+            }
+          ],
+          "P9138": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P9138",
+                "hash": "f6ca67949f2f2923e89a8cc1eed52a0b27516856",
+                "datavalue": {
+                  "value": "https://mailer-status.test",
+                  "type": "string"
+                },
+                "datatype": "url"
+              },
+              "type": "statement",
+              "id": "Q123921042$6f2e3d2e-4cec-4003-d0f6-6b05def32e53",
+              "rank": "normal"
+            }
+          ]
+        }
+      }
+    },
+    "success": 1
+  }
+}

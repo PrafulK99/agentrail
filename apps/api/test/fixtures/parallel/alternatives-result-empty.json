@@ -1,0 +1,37 @@
+{
+  "method": "GET",
+  "path": "/v1/tasks/runs/trun_00000000000000000000000000000003/result",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "run": {
+      "run_id": "trun_00000000000000000000000000000003",
+      "interaction_id": "trun_00000000000000000000000000000003",
+      "status": "completed",
+      "is_active": false,
+      "warnings": [
+        {
+          "type": "warning",
+          "message": "enable_events unset for pro. Setting to true by default. Consider setting to false explicitly if you do not want to track events for streaming."
+        }
+      ],
+      "processor": "pro",
+      "metadata": {},
+      "created_at": "2026-11-21T01:55:31.427002Z",
+      "modified_at": "2026-11-21T01:57:19.807470Z"
+    },
+    "output": {
+      "basis": [
+        {
+          "field": "alternatives",
+          "citations": [],
+          "confidence": "medium"
+        }
+      ],
+      "type": "json",
+      "content": {
+        "alternatives": []
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "access_token": "synthetic-access-token",
+    "token_type": "Bearer",
+    "expires_in": 86399,
+    "refresh_token": "synthetic-refresh-token",
+    "scope": "issues:create read"
+  }
+}

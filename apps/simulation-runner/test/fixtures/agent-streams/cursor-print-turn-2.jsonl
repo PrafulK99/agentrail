@@ -1,0 +1,4 @@
+{"type":"system","subtype":"init","apiKeySource":"env","cwd":"/workspace","session_id":"3777f009-177a-410c-8621-ef7be1427cec","model":"Composer 2.5","permissionMode":"default"}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"What word did I ask you to remember? Reply with only the word."}]},"session_id":"3777f009-177a-410c-8621-ef7be1427cec"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"orca-77"}]},"session_id":"3777f009-177a-410c-8621-ef7be1427cec"}
+{"type":"result","subtype":"success","duration_ms":1859,"duration_api_ms":1859,"is_error":false,"result":"orca-77","session_id":"3777f009-177a-410c-8621-ef7be1427cec","request_id":"4f70dcc1-ace6-4087-8085-39d9aeb993a9","usage":{"inputTokens":483,"outputTokens":41,"cacheReadTokens":9664,"cacheWriteTokens":0}}

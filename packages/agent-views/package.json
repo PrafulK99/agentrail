@@ -1,0 +1,38 @@
+{
+  "name": "@agentrail/agent-views",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./simulation-run.html": "./dist/simulation-run.html"
+  },
+  "scripts": {
+    "build": "VIEW=simulation-run vite build",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "scope:agent-views",
+      "type:library"
+    ]
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@agentrail/contracts": "workspace:*",
+    "@modelcontextprotocol/client": "2.3.1",
+    "@modelcontextprotocol/ext-apps": "2.0.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.5",
+    "jsdom": "30.1.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "vite": "8.2.1",
+    "vite-plugin-singlefile": "2.3.3",
+    "zod": "4.6.7"
+  }
+}

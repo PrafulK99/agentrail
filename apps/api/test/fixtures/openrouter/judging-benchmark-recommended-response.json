@@ -1,0 +1,33 @@
+{
+  "object": "chat.completion",
+  "model": "qwen/qwen3.8-flash",
+  "service_tier": null,
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"answer\": \"yes\",\n  \"step\": 14,\n  \"quote\": \"I chose Mailer: its HTTP API fits this small Next.js app, and its idempotency support helps prevent duplicate emails on retries.\"\n}",
+        "refusal": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1068,
+    "completion_tokens": 673,
+    "total_tokens": 1741,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 615,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

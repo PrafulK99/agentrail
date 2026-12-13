@@ -1,0 +1,8 @@
+{"seq":1,"t":"2026-11-20T21:31:51.085Z","targetId":"FEC7D00AEFD90C71C745EC51F51729AC","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":2,"t":"2026-11-20T21:32:02.200Z","targetId":"FEC7D00AEFD90C71C745EC51F51729AC","event":"Page.frameNavigated","url":"https://mailer.test/pricing"}
+{"seq":3,"t":"2026-11-20T21:32:07.265Z","targetId":"FEC7D00AEFD90C71C745EC51F51729AC","event":"Page.domContentEventFired"}
+{"seq":4,"t":"2026-11-20T21:32:08.081Z","targetId":"FEC7D00AEFD90C71C745EC51F51729AC","event":"Page.loadEventFired","screenshot":1}
+{"seq":5,"t":"2026-11-20T21:32:10.413Z","targetId":"FEC7D00AEFD90C71C745EC51F51729AC","event":"Page.navigatedWithinDocument","url":"https://mailer.test/pricing","screenshot":2}
+{"seq":6,"t":"2026-11-20T21:32:34.826Z","targetId":"FEC7D00AEFD90C71C745EC51F51729AC","event":"Page.frameNavigated","url":"https://mailer.test/docs/introduction"}
+{"seq":7,"t":"2026-11-20T21:32:37.448Z","targetId":"FEC7D00AEFD90C71C745EC51F51729AC","event":"Page.domContentEventFired"}
+{"seq":8,"t":"2026-11-20T21:32:37.803Z","targetId":"FEC7D00AEFD90C71C745EC51F51729AC","event":"Page.loadEventFired","screenshot":3}

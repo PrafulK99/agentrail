@@ -1,0 +1,9 @@
+{
+  "scanId": "41c603e3-ca1e-4375-9340-89c05b563254",
+  "surfaces": [
+    { "id": "website-0", "kind": "website", "url": "https://example.com/" }
+  ],
+  "referenceTime": "2026-10-11T07:51:03.108Z",
+  "deadlineAt": "2026-10-11T08:01:03.108Z",
+  "pageConcurrency": 4
+}

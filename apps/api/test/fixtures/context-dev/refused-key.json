@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "path": "/v1/web/answers",
+  "status": 401,
+  "headers": {
+    "x-request-id": "00000000-0000-4000-8000-000000000004"
+  },
+  "body": {
+    "message": "API key not found, are you sure you have the correct API key? Please check your API key on https://context.dev/dashboard or contact hello@context.dev if the error persists.",
+    "error_code": "NOT_FOUND",
+    "request_id": "00000000-0000-4000-8000-000000000004"
+  }
+}

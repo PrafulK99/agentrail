@@ -1,0 +1,180 @@
+{
+  "name": "Mailer",
+  "description": "Email API for developers. Send transactional and marketing emails at scale.",
+  "homepage": "https://mailer.test",
+  "documentation": "https://mailer.test/docs/mcp-server",
+  "repository": "https://github.com/mailer/mailer-mcp",
+  "remote": {
+    "url": "https://mcp.mailer.test/mcp",
+    "transport": "streamable-http",
+    "authentication": {
+      "type": "oauth2",
+      "authorization_server": "https://api.mailer.test",
+      "resource": "https://mcp.mailer.test/mcp",
+      "protected_resource_metadata": "https://mcp.mailer.test/.well-known/oauth-protected-resource",
+      "bearer_methods_supported": ["header"],
+      "api_key": {
+        "description": "Alternatively, send a Mailer API key as a Bearer token: `Authorization: Bearer re_...`. Get one at https://mailer.test/api-keys",
+        "required": false
+      }
+    }
+  },
+  "server": {
+    "package": "mailer-mcp",
+    "command": "npx",
+    "args": ["-y", "mailer-mcp"],
+    "environment": {
+      "MAILER_API_KEY": {
+        "description": "Your Mailer API key. Get one at https://mailer.test/api-keys",
+        "required": true
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "emails",
+      "description": "Send, list, get, cancel, update, and batch send emails with HTML, attachments, CC/BCC, reply-to, scheduling, and tags"
+    },
+    {
+      "name": "received-emails",
+      "description": "List and read inbound emails and manage attachments"
+    },
+    {
+      "name": "contacts",
+      "description": "Create, list, get, update, and remove contacts with custom properties, segments, and topics"
+    },
+    {
+      "name": "broadcasts",
+      "description": "Create, send, list, get, update, and remove marketing campaigns with scheduling and personalization"
+    },
+    {
+      "name": "domains",
+      "description": "Create, list, get, update, remove, and verify sender domains with tracking, TLS, and DNS configuration"
+    },
+    {
+      "name": "segments",
+      "description": "Create, list, get, and remove audience segments"
+    },
+    {
+      "name": "topics",
+      "description": "Create, list, get, update, and remove subscription topics"
+    },
+    {
+      "name": "contact-properties",
+      "description": "Create, list, get, update, and remove custom contact attributes"
+    },
+    {
+      "name": "api-keys",
+      "description": "Create, list, and remove API keys"
+    },
+    {
+      "name": "templates",
+      "description": "Create, list, get, update, remove, publish, and duplicate email templates"
+    },
+    {
+      "name": "logs",
+      "description": "List and inspect API request logs for debugging, auditing, and reviewing recent API activity"
+    },
+    {
+      "name": "webhooks",
+      "description": "Create, list, get, update, and remove webhooks for event notifications"
+    }
+  ],
+  "clients": {
+    "claude-web": {
+      "setup": "Settings → Connectors → Add custom connector → https://mcp.mailer.test/mcp"
+    },
+    "claude-code": {
+      "command": "claude mcp add --transport http mailer https://mcp.mailer.test/mcp"
+    },
+    "claude-desktop": {
+      "setup": "Settings → Connectors → Add custom connector → https://mcp.mailer.test/mcp"
+    },
+    "cursor": {
+      "config": {
+        "mcpServers": {
+          "mailer": {
+            "url": "https://mcp.mailer.test/mcp"
+          }
+        }
+      }
+    },
+    "codex": {
+      "command": "codex mcp add mailer --url https://mcp.mailer.test/mcp"
+    },
+    "github-copilot": {
+      "config": {
+        "mcp": {
+          "servers": {
+            "mailer": {
+              "type": "http",
+              "url": "https://mcp.mailer.test/mcp"
+            }
+          }
+        }
+      }
+    },
+    "devin": {
+      "config": {
+        "mcpServers": {
+          "mailer": {
+            "transport": "HTTP",
+            "url": "https://mcp.mailer.test/mcp"
+          }
+        }
+      }
+    },
+    "zed": {
+      "config": {
+        "context_servers": {
+          "mailer": {
+            "url": "https://mcp.mailer.test/mcp"
+          }
+        }
+      }
+    },
+    "antigravity": {
+      "config": {
+        "mcpServers": {
+          "mailer": {
+            "serverUrl": "https://mcp.mailer.test/mcp"
+          }
+        }
+      }
+    },
+    "gemini": {
+      "config": {
+        "mcpServers": {
+          "mailer": {
+            "httpUrl": "https://mcp.mailer.test/mcp"
+          }
+        }
+      }
+    },
+    "opencode": {
+      "config": {
+        "$schema": "https://opencode.test/config.json",
+        "mcp": {
+          "mailer": {
+            "type": "remote",
+            "url": "https://mcp.mailer.test/mcp",
+            "enabled": true
+          }
+        }
+      }
+    },
+    "warp": {
+      "config": {
+        "mailer": {
+          "serverUrl": "https://mcp.mailer.test/mcp"
+        }
+      }
+    },
+    "hermes": {
+      "command": "hermes plugins install mailer/mailer-skills --enable"
+    },
+    "openclaw": {
+      "command": "openclaw mcp add mailer --url https://mcp.mailer.test/mcp --transport streamable-http"
+    }
+  }
+}

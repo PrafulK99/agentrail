@@ -1,0 +1,168 @@
+name: Release
+
+on:
+  # Restore pushes to main after verifying the first CLI 0.3.0 release and v1 tag.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing CLI release tag to resume (cli-vX.Y.Z). Leave blank to run release-please.'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      recovery-tag: ${{ steps.recovery.outputs.tag }}
+      recovery-version: ${{ steps.recovery.outputs.version }}
+      recovery-sha: ${{ steps.recovery.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve the CLI tag to resume
+        id: recovery
+        if: github.event_name == 'workflow_dispatch' && inputs.tag != ''
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^cli-v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Expected a CLI release tag in the form cli-vX.Y.Z (optional pre-release suffix)."
+            exit 1
+          fi
+          sha="$(git rev-parse --verify "refs/tags/${TAG}^{commit}")"
+          if ! git merge-base --is-ancestor "$sha" HEAD; then
+            echo "::error::$TAG must point to a commit on main."
+            exit 1
+          fi
+          version="${TAG#cli-v}"
+          case "$version" in
+            *-*) ;;
+            *)
+              if git show-ref --verify --quiet refs/tags/v1 && ! git merge-base --is-ancestor refs/tags/v1 "$sha"; then
+                echo "::error::Resuming $TAG would move v1 backward or to a different release history."
+                exit 1
+              fi
+              ;;
+          esac
+          {
+            echo "tag=$TAG"
+            echo "version=$version"
+            echo "sha=$sha"
+          } >> "$GITHUB_OUTPUT"
+
+  release-please:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      released: ${{ needs.prepare.outputs.recovery-tag != '' && 'true' || steps.release.outputs['cli--release_created'] }}
+      tag: ${{ needs.prepare.outputs.recovery-tag || steps.release.outputs['cli--tag_name'] }}
+      version: ${{ needs.prepare.outputs.recovery-version || steps.release.outputs['cli--version'] }}
+      ref: ${{ needs.prepare.outputs.recovery-sha || steps.release.outputs['cli--tag_name'] }}
+    steps:
+      - id: release
+        if: needs.prepare.outputs.recovery-tag == ''
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.released == 'true'
+    name: Publish agentrail-cli ${{ needs.release-please.outputs.version }}
+    runs-on: ubuntu-24.04
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.ref }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - name: The tag names this version
+        env:
+          TAG: ${{ needs.release-please.outputs.tag }}
+        run: |
+          version="$(node -p "require('./cli/package.json').version")"
+          if [ "cli-v${version}" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match cli/package.json version ${version}"
+            exit 1
+          fi
+      - name: npm can publish with trusted publishing
+        run: |
+          npm_version="$(npm --version)"
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)" "$npm_version" \
+            || { echo "::error::npm ${npm_version} is older than 11.5.1, which trusted publishing needs"; exit 1; }
+      # The same gate CI runs, on the tagged commit, before anything reaches npm.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm verify:notice
+      - run: pnpm check:catalog-docs
+      - run: pnpm e2e:packed
+      - name: Publish
+        working-directory: cli
+        env:
+          RECOVERY_TAG: ${{ inputs.tag }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ -n "$RECOVERY_TAG" ] && [ "$(npm view "agentrail-cli@${version}" version 2>/dev/null)" = "$version" ]; then
+            echo "agentrail-cli@${version} is already available on npm."
+            exit 0
+          fi
+          case "$version" in
+            *-*) npm publish --provenance --access public --tag next ;;
+            *) npm publish --provenance --access public ;;
+          esac
+
+  action-tag:
+    needs: [release-please, publish]
+    name: Move the v1 Action tag
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.ref }}
+      - name: Wait until npm serves the version
+        env:
+          VERSION: ${{ needs.release-please.outputs.version }}
+        run: |
+          for _attempt in $(seq 1 30); do
+            if [ "$(npm view "agentrail-cli@${VERSION}" version 2>/dev/null)" = "$VERSION" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::npm does not serve agentrail-cli@${VERSION}; v1 stays where it was."
+          exit 1
+      - name: Point v1 at the release
+        env:
+          VERSION: ${{ needs.release-please.outputs.version }}
+        run: |
+          case "$VERSION" in *-*) echo "Pre-release: v1 stays where it was."; exit 0 ;; esac
+          git tag -f v1 HEAD
+          git push origin refs/tags/v1 --force

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "/",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/",
+      "finalUrl": "https://example.com/",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          }
+        ],
+        "text": "<html><body><main><h1>Example</h1><p>Public documentation explains how to use Example.</p><a href=\"/docs\">Documentation</a><button aria-label=\"Search\"></button></main><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Example\",\"url\":\"https://example.com/\"}</script></body></html>"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/docs",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/docs",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/docs",
+      "finalUrl": "https://example.com/docs",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          }
+        ],
+        "text": "<main><h1>Documentation</h1><p>Read these instructions.</p></main>"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/robots.txt",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/robots.txt",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/robots.txt",
+      "finalUrl": "https://example.com/robots.txt",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/plain"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/plain"
+          }
+        ],
+        "text": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/sitemap.xml",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/sitemap.xml",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/sitemap.xml",
+      "finalUrl": "https://example.com/sitemap.xml",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "application/xml"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/xml"
+          }
+        ],
+        "text": "<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://example.com/docs</loc></url></urlset>"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/llms.txt",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/llms.txt",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/llms.txt",
+      "finalUrl": "https://example.com/llms.txt",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/plain"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/plain"
+          }
+        ],
+        "text": "﻿# Example\n\n[Docs](/docs)"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/docs.md",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/docs.md",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/docs.md",
+      "finalUrl": "https://example.com/docs.md",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/markdown"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/markdown"
+          }
+        ],
+        "text": "# Documentation\n\nRead these instructions."
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    }
+  ]
+}

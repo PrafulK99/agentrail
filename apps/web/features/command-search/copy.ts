@@ -1,0 +1,17 @@
+export const commandSearchCopy = {
+  label: 'Search',
+  title: 'Search',
+  description: 'Jump to a page, or open a workflow or a recommendation.',
+  placeholder: 'Search workflows, recommendations and pages…',
+  noResults: (query: string) => `No results for "${query}"`,
+  go: 'Go to',
+  workflows: 'Workflows',
+  workflow: 'Workflow',
+  searchingWorkflows: 'Searching workflows…',
+  recommendations: 'Recommendations',
+  searchingRecommendations: 'Searching recommendations…',
+  retry: 'Try again',
+  move: 'Move',
+  open: 'Open',
+  close: 'Close',
+} as const;

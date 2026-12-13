@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "ok": true,
+    "app_id": "synthetic-app_id-7",
+    "authed_user": {
+      "id": "synthetic-id-8"
+    },
+    "scope": "chat:write,chat:write.public,channels:read",
+    "token_type": "bot",
+    "access_token": "synthetic-access-token",
+    "bot_user_id": "synthetic-bot_user_id-9",
+    "team": {
+      "id": "synthetic-id-10",
+      "name": "synthetic-name-11"
+    },
+    "enterprise": null,
+    "is_enterprise_install": false
+  }
+}

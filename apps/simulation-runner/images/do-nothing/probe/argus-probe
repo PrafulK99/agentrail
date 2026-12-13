@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# The install probe's entrypoint (runtime LLD 11): trusts the probe's CA, so
+# the install and the CLI reach the internet through the probe's proxy, then
+# hands over to argus-probe.ts, which installs the CLI and reads its help.
+#
+# Usage: argus-probe <cli> <install command>
+set -u -o pipefail
+
+source /usr/local/lib/argus-trust-run-ca.sh
+# A CA that will not install is ours: exit 1, with the reason on stderr.
+trust_run_ca || exit 1
+exec node /usr/local/lib/argus/probe/argus-probe.ts "$@"

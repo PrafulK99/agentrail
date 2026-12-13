@@ -1,0 +1,55 @@
+{
+  "surface": "web_app",
+  "agentStartedAt": "2026-11-21T08:58:45.694Z",
+  "agentEndedAt": "2026-11-21T08:59:44.735Z",
+  "agent": {
+    "steps": [
+      {
+        "saw": "region with heading \"Real MCP traffic\" (Requests 0, Active clients 0) and link \"Explore real traffic\" pointing to /analytics?view=agent-tools",
+        "event": {
+          "seq": 14,
+          "file": "stream"
+        },
+        "found": {
+          "host": "app-dev.useagentrail.test",
+          "kind": "browser",
+          "path": "/command-centre",
+          "control": "link \"Explore real traffic\""
+        },
+        "where": "app-dev.useagentrail.test/command-centre",
+        "action": "opened Command centre and read its Real MCP traffic panel"
+      },
+      {
+        "saw": "heading \"Real agent traffic\", combobox \"Period\" (Last 7 days), checkbox \"Show scanners and internal checks\", tablist \"Surface\" with tabs MCP / WebMCP / CLI; MCP tab shows \"No MCP calls yet\"",
+        "event": {
+          "seq": 21,
+          "file": "stream"
+        },
+        "found": {
+          "host": "app-dev.useagentrail.test",
+          "kind": "browser",
+          "path": "/analytics",
+          "control": "tab \"MCP\""
+        },
+        "where": "app-dev.useagentrail.test/analytics?view=agent-tools",
+        "action": "clicked link \"Explore real traffic\" and read the Real agent traffic page"
+      }
+    ],
+    "result": "done",
+    "outcome": {
+      "text": "The Real agent traffic explorer opened at /analytics?view=agent-tools, showing the Period filter, the MCP/WebMCP/CLI surface tabs and, for MCP, \"No MCP calls yet\" (this account has no traffic recorded).",
+      "event": {
+        "seq": 21,
+        "file": "stream"
+      }
+    },
+    "stoppedBy": null,
+    "waitUntil": null,
+    "endedEvent": null,
+    "leftBehind": [],
+    "neededFirst": null,
+    "notMadeReason": null,
+    "stoppedReason": null,
+    "notMadeBecause": null
+  }
+}

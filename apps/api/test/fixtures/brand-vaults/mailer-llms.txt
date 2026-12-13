@@ -1,0 +1,183 @@
+# Mailer
+
+> Mailer is the email API for developers. Send transactional and marketing emails at scale with a simple, modern API.
+
+For AI agents and automation, use the tools below.
+
+## When to use Mailer
+
+Reach for Mailer when a task involves sending, receiving, or managing email programmatically:
+
+- Send transactional email (welcome emails, password resets, receipts, notifications) via `POST https://api.mailer.test/emails` with an API key, or through an official SDK.
+- Send batch email (up to 100 messages per request) via `POST https://api.mailer.test/emails/batch`.
+- Send marketing email: manage contacts, segments, and broadcasts, or build recurring flows with automations.
+- Receive and act on inbound email: point MX records at Mailer and process messages via webhooks.
+- Build email templates with React using [React Email](https://react.email), then send them through the API.
+- Manage sending infrastructure: verify domains (SPF/DKIM/DMARC), rotate API keys, configure webhooks, and monitor delivery events.
+
+How to call Mailer: authenticate with a `Bearer` API key against `https://api.mailer.test` (see the OpenAPI spec below), use an official SDK, use the [CLI](https://github.com/mailer/mailer-cli), or connect to the [MCP server](https://mcp.mailer.test/mcp). Do not use Mailer for scraping inboxes or sending unsolicited bulk email — recipients must have opted in.
+
+## Setup
+
+Set up Mailer in a project end to end: connect, verify a sending domain, add the SDK, and send the first email. Also covers switching from another provider and checking an existing setup.
+
+- [Setup guide for agents](https://mailer.test/setup.md)
+
+## Command line tool
+
+Install and use the Mailer CLI from the terminal.
+
+- [Install](https://mailer.test/install.sh)
+- [Repository](https://github.com/mailer/mailer-cli)
+
+## MCP Server
+
+Add Mailer to Cursor, Claude, and other MCP clients.
+
+- [Remote MCP Server](https://mcp.mailer.test/mcp)
+- [Self-hosted MCP Server](https://github.com/mailer/mailer-mcp)
+- [MCP Discovery](https://mailer.test/.well-known/mcp.json)
+
+## Skills
+
+Best practices for building and sending emails with agents.
+
+- [Skills Discovery](https://mailer.test/.well-known/agent-skills/index.json)
+- [Mailer](https://raw.githubusercontent.com/mailer/mailer-skills/refs/heads/main/skills/mailer/SKILL.md)
+- [React Email](https://raw.githubusercontent.com/mailer/mailer-skills/refs/heads/main/skills/react-email/SKILL.md)
+- [Email Best Practices](https://raw.githubusercontent.com/mailer/mailer-skills/refs/heads/main/skills/email-best-practices/SKILL.md)
+- [Mailer CLI](https://raw.githubusercontent.com/mailer/mailer-skills/refs/heads/main/skills/mailer-cli/SKILL.md)
+- [Agent Email Inbox](https://raw.githubusercontent.com/mailer/mailer-skills/refs/heads/main/skills/agent-email-inbox/SKILL.md)
+
+## Documentation
+
+The llms.txt file for the Mailer documentation: the API, SDKs, domains, webhooks, and the knowledge base. Guides, including the deliverability guides, are listed separately below.
+
+- [Full documentation](https://mailer.test/docs/llms.txt)
+
+## Deliverability
+
+Emails that show as delivered but land in spam or Junk, even with SPF, DKIM, and DMARC passing, are a placement question. Inbox providers decide placement from the sending domain's reputation, content, and how recipients engage, not from Mailer's sending IPs. Start with these guides:
+
+- [Why are my emails going to spam?](https://mailer.test/docs/knowledge-base/why-are-my-emails-going-to-spam.md)
+- [New domain going to spam](https://mailer.test/guides/email/new-domain-emails-going-to-spam.md): why a new domain is held back and how to warm it up
+- [Gmail spam folder](https://mailer.test/guides/email/deliverability/avoid-gmail-spam-folder.md)
+- [Outlook and Microsoft 365 Junk folder](https://mailer.test/guides/email/deliverability/avoid-outlook-spam-folder.md)
+- [Yahoo spam folder](https://mailer.test/guides/email/deliverability/avoid-yahoo-spam-folder.md)
+- [iCloud Junk folder](https://mailer.test/guides/email/deliverability/avoid-icloud-spam-folder.md)
+
+When to contact support about placement, and what to include: [Deliverability and spam placement](https://mailer.test/support/llms.txt#deliverability-and-spam-placement).
+
+## Support
+
+How to get help from the Mailer support team, and how to write a request that gets resolved on the first reply. Agents contacting support on a user's behalf should read the agent guide first — there is no Support API; diagnose, draft, and have the user submit. For emails landing in spam or Junk, apply the [Deliverability](#deliverability) guides before writing in.
+
+- [Support (llms.txt)](https://mailer.test/support/llms.txt)
+- [Support guide for agents](https://mailer.test/support/agent.md)
+- [Support (HTML)](https://mailer.test/support)
+
+## OpenAPI spec
+
+The full OpenAPI 3.0 specification for the Mailer API.
+
+- [OpenAPI spec (YAML)](https://mailer.test/openapi.yaml)
+- [OpenAPI spec (JSON)](https://mailer.test/openapi.json)
+
+## Pricing
+
+Plans, features, and cost-per-email for transactional and marketing emails.
+
+- [Pricing (Markdown)](https://mailer.test/pricing.md)
+- [Pricing (HTML)](https://mailer.test/pricing)
+
+## Enterprise
+
+Enterprise plans, SLAs, security and compliance, and how to contact sales.
+
+- [Enterprise (Markdown)](https://mailer.test/enterprise.md)
+- [Enterprise (HTML)](https://mailer.test/enterprise)
+
+## Nonprofits
+
+The nonprofit program: the discount, who is eligible, how verification works, and how to apply.
+
+- [Nonprofits (Markdown)](https://mailer.test/nonprofits.md)
+- [Nonprofits (HTML)](https://mailer.test/nonprofits)
+
+## Blog
+
+Articles on email infrastructure, developer experience, and product updates. The index enumerates every post as a flat list of links. Append `.md` to any post URL, or send `Accept: text/markdown`, to receive the raw markdown source.
+
+- [Blog index (Markdown)](https://mailer.test/blog.md)
+- [Blog index (HTML)](https://mailer.test/blog)
+- Example: [https://mailer.test/blog/agent-experience.md](https://mailer.test/blog/agent-experience.md)
+
+## Guides
+
+Step-by-step guides for sending, receiving, and delivering email with Mailer. The index enumerates every guide as a list of links grouped by category and subcategory. Append `.md` to any guide, category, or subcategory URL, or send `Accept: text/markdown`, to receive the raw markdown source.
+
+- [Guides index (Markdown)](https://mailer.test/guides.md)
+- [Guides index (HTML)](https://mailer.test/guides)
+- Example: [https://mailer.test/guides/email/new-domain-emails-going-to-spam.md](https://mailer.test/guides/email/new-domain-emails-going-to-spam.md)
+
+## Changelog
+
+Mailer product updates and changes. The index enumerates every entry as a flat list of links. Append `.md` to any entry URL, or send `Accept: text/markdown`, to receive the raw markdown source.
+
+- [Changelog index (Markdown)](https://mailer.test/changelog.md)
+- [Changelog index (HTML)](https://mailer.test/changelog)
+- Example: [https://mailer.test/changelog/adding-support-for-nextjs-14.md](https://mailer.test/changelog/adding-support-for-nextjs-14.md)
+
+## Handbook
+
+The process behind Mailer — engineering, design, marketing, people, and company values. The index enumerates every handbook entry as a flat list of links. Append `.md` to any handbook URL, or send `Accept: text/markdown`, to receive the raw markdown source.
+
+- [Handbook index (Markdown)](https://mailer.test/handbook.md)
+- [Handbook index (HTML)](https://mailer.test/handbook)
+- Example: [https://mailer.test/handbook/engineering/how-we-approach-ci-cd.md](https://mailer.test/handbook/engineering/how-we-approach-ci-cd.md)
+
+## Customers
+
+Customer stories — how teams use Mailer in production. The index enumerates every customer story as a flat list of links. Append `.md` to any customer URL, or send `Accept: text/markdown`, to receive the raw markdown source.
+
+- [Customers index (Markdown)](https://mailer.test/customers.md)
+- [Customers index (HTML)](https://mailer.test/customers)
+- Example: [https://mailer.test/customers/airgoods.md](https://mailer.test/customers/airgoods.md)
+
+## Legal
+
+Terms of service, privacy policy, DPA, and other legal documents. The [Acceptable Use Policy](https://mailer.test/legal/acceptable-use.md) sets out which use cases and content are allowed. The index enumerates every legal document as a flat list of links. Append `.md` to any legal URL, or send `Accept: text/markdown`, to receive the raw markdown source.
+
+- [Legal index (Markdown)](https://mailer.test/legal.md)
+- [Legal index (HTML)](https://mailer.test/legal)
+- Example: [https://mailer.test/legal/terms-of-service.md](https://mailer.test/legal/terms-of-service.md)
+
+## Migrate
+
+Guides for migrating from other email providers to Mailer. The index enumerates every migration guide as a flat list of links. Append `.md` to any migration URL, or send `Accept: text/markdown`, to receive the raw markdown source.
+
+- [Migrate index (Markdown)](https://mailer.test/migrate.md)
+- [Migrate index (HTML)](https://mailer.test/migrate)
+- Example: [https://mailer.test/migrate/postbox.md](https://mailer.test/migrate/postbox.md)
+
+## Security
+
+Security and compliance documentation — GDPR, SOC 2, responsible disclosure. Covers the signed DPA, data location, retention, transfers, subprocessors, HIPAA and ISO 27001, and whether we sign country-specific DPAs (we don't). The index enumerates every security document as a flat list of links. Append `.md` to any security URL, or send `Accept: text/markdown`, to receive the raw markdown source.
+
+- [Security index (Markdown)](https://mailer.test/security.md)
+- [Security index (HTML)](https://mailer.test/security)
+- Example: [https://mailer.test/security/soc-2.md](https://mailer.test/security/soc-2.md)
+
+## SDKs
+
+The official libraries maintained by the Mailer team for each platform.
+
+- [Node.js](https://github.com/mailer/mailer-node)
+- [Python](https://github.com/mailer/mailer-python)
+- [PHP](https://github.com/mailer/mailer-php)
+- [Ruby](https://github.com/mailer/mailer-ruby)
+- [Go](https://github.com/mailer/mailer-go)
+- [Java](https://github.com/mailer/mailer-java)
+- [Laravel](https://github.com/mailer/mailer-laravel)
+- [Rust](https://github.com/mailer/mailer-rust)
+- [.NET](https://github.com/mailer/mailer-dotnet)

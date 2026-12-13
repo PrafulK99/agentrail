@@ -1,0 +1,18 @@
+{
+  "result": {
+    "model": "clef",
+    "answers": {
+      "answer": {
+        "type": "noul",
+        "noul": 0.0091
+      }
+    },
+    "usage": {
+      "input_tokens": 337,
+      "output_tokens": 0
+    }
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "@agentrail/config/typescript/node.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "resolveJsonModule": true,
+    // RegExp.escape: in Node 24 (the API's runtime), typed from ES2025.
+    "lib": ["ES2024", "ES2025.RegExp"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.json",
+    "test/**/*.ts",
+    "vitest.config.ts",
+    "scripts/**/*.mts"
+  ],
+  "exclude": ["dist"]
+}

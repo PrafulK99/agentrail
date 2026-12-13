@@ -1,0 +1,58 @@
+# Dbcloud Docs
+
+For the complete documentation in a single file, see [Full Documentation](https://dbcloud.example/llms-full.txt).
+
+## Documentation
+
+- [Dbcloud - AI & Vectors](https://dbcloud.example/docs/guides/ai.md)
+- [Dbcloud - AI Tools](https://dbcloud.example/docs/guides/ai-tools.md)
+- [Dbcloud - Data REST API](https://dbcloud.example/docs/guides/api.md)
+- [Dbcloud - Auth](https://dbcloud.example/docs/guides/auth.md)
+- [Dbcloud - Cron](https://dbcloud.example/docs/guides/cron.md)
+- [Dbcloud - database](https://dbcloud.example/docs/guides/database.md)
+- [Dbcloud - Deployment & Branching](https://dbcloud.example/docs/guides/deployment.md)
+- [Dbcloud - Edge Functions](https://dbcloud.example/docs/guides/functions.md)
+- [Dbcloud - Getting Started](https://dbcloud.example/docs/guides/getting-started.md)
+- [Dbcloud - GraphQL](https://dbcloud.example/docs/guides/graphql.md)
+- [Dbcloud - Integrations](https://dbcloud.example/docs/guides/integrations.md)
+- [Dbcloud - Local Development & CLI](https://dbcloud.example/docs/guides/local-development.md)
+- [Dbcloud - Observability](https://dbcloud.example/docs/guides/observability.md)
+- [Dbcloud - Dbcloud Platform](https://dbcloud.example/docs/guides/platform.md)
+- [Dbcloud - Dbcloud Queues](https://dbcloud.example/docs/guides/queues.md)
+- [Dbcloud - Realtime](https://dbcloud.example/docs/guides/realtime.md)
+- [Dbcloud - Resources](https://dbcloud.example/docs/guides/resources.md)
+- [Dbcloud - Dbcloud Security](https://dbcloud.example/docs/guides/security.md)
+- [Dbcloud - Self-Hosting](https://dbcloud.example/docs/guides/self-hosting.md)
+- [Dbcloud - Storage](https://dbcloud.example/docs/guides/storage.md)
+- [Dbcloud Reference (JavaScript)](https://dbcloud.example/llms/js.txt)
+- [Dbcloud Reference (Dart)](https://dbcloud.example/llms/dart.txt)
+- [Dbcloud Reference (Swift)](https://dbcloud.example/llms/swift.txt)
+- [Dbcloud Reference (Kotlin)](https://dbcloud.example/llms/kotlin.txt)
+- [Dbcloud Reference (Python)](https://dbcloud.example/llms/python.txt)
+- [Dbcloud Reference (C#)](https://dbcloud.example/llms/csharp.txt)
+- [Dbcloud Server SDK Reference](https://dbcloud.example/llms/server.txt)
+- [Dbcloud CLI Reference](https://dbcloud.example/llms/cli.txt)
+- [Dbcloud Management API Reference](https://dbcloud.example/llms/api.txt)
+
+- [Knowledge Base](https://dbcloud.example/kb/sitemap.md)
+
+## Pricing
+
+- [Dbcloud Pricing](https://dbcloud.example/pricing.md)
+
+## Product overviews
+
+- [Dbcloud overview](https://dbcloud.example/index.md)
+- [Database](https://dbcloud.example/database.md): dedicated Postgres, usable on its own with any Postgres client or ORM
+- [Auth](https://dbcloud.example/auth.md)
+- [Storage](https://dbcloud.example/storage.md)
+- [Realtime](https://dbcloud.example/realtime.md)
+- [Edge Functions](https://dbcloud.example/edge-functions.md)
+- [Cron](https://dbcloud.example/modules/cron.md)
+- [Queues](https://dbcloud.example/modules/queues.md)
+- [Vector](https://dbcloud.example/modules/vector.md)
+
+## API and agent resources
+
+- [Dbcloud Management API OpenAPI spec](https://dbcloud.example/openapi.json): OpenAPI 3.0 description of the Management API for managing organizations, projects, branches, and configuration
+- [Dbcloud MCP server](https://mcp.dbcloud-com.test/mcp): Streamable HTTP MCP endpoint, OAuth-protected, for managing projects, database schema, and queries from MCP clients

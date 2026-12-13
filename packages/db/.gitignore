@@ -1,0 +1,4 @@
+# Compiled migration artifact for the deployment image. Built by
+# `build:migrations` inside agentrail/packages/db/Dockerfile, never committed. The root
+# ignore only covers `dist`.
+migration-dist

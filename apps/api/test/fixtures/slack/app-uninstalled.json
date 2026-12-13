@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-slack-request-timestamp": "1792994220"
+  },
+  "body": {
+    "team_id": "T00000000A0",
+    "api_app_id": "A00000000A0",
+    "event": {
+      "type": "app_uninstalled",
+      "event_ts": "1792994220.200140"
+    },
+    "type": "event_callback",
+    "event_id": "Ev00000000A1",
+    "event_time": 1792994220
+  }
+}

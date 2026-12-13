@@ -1,0 +1,284 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./.github/assets/logo-light.svg" />
+    <img alt="Agentrail" src="./.github/assets/logo-light.svg" width="260" />
+  </picture>
+</p>
+
+<h3 align="center">Test whether AI agents can actually discover, read, and use your site, docs, API, and MCP server.</h3>
+
+<p align="center">
+  One command, no signup. Run it on localhost, a PR preview, or production — on your laptop or in CI.
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0" /></a>
+  <a href="https://www.npmjs.com/package/agentrail-cli"><img src="https://img.shields.io/npm/v/agentrail-cli" alt="npm" /></a>
+  <a href="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml"><img src="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://www.agentrail.co/leaderboard"><img src="https://img.shields.io/badge/leaderboard-live-0E1A3A" alt="Leaderboard" /></a>
+</p>
+
+---
+
+## Check your site
+
+```bash
+npx agentrail-cli check http://localhost:3000
+```
+
+Prints an overall score, the top fixes ranked by score gain, and a ready-to-paste prompt for your coding agent (`--fix-prompt`).
+
+Works on your local dev server, a PR preview, or production (`npx agentrail-cli check https://docs.example.com`). Prefer a global install? `npm i -g agentrail-cli`, then `agentrail check <url>`. Node.js 22.12.0 or newer.
+
+Real output of `agentrail check` 0.3.0 against the synthetic demo site in [`examples/demo-site`](./examples/demo-site/server.mjs) (`node examples/demo-site/server.mjs` to try it yourself). "35 of 93 counted" is expected: a local HTTP scan leaves out site facts Agentrail Cloud decides with a model, external registry lookups, and rendered-page checks, and never penalizes you for them.
+
+```text
+$ agentrail check http://127.0.0.1:4321
+
+  Agentrail Readiness 0.3.0   http://127.0.0.1:4321/
+  Profile   local · HTTP only · User-Agent Agentrail-Readiness/0.3.0 (+https://www.agentrail.co/docs/readiness)
+  Catalog   139 checks: 93 scored · 46 emerging (run and shown, never scored)
+  Counted   35 of 93 scored checks; the rest are listed below and left out of the score
+
+  Score 69/100 (C)   local profile; not comparable with Cloud leaderboard scores
+
+  Layer      Weight  Score  Passed  Not counted
+  discovery     20     67     2/3  2 not applicable · 2 need Cloud site facts · 3 Cloud-only lookups
+  access        30     79   11/18  2 need Cloud site facts · 2 need --emulate-agents
+  usability     40     63    8/14  22 not applicable · 6 need Cloud site facts · 1 Cloud-only lookup · 11 need a rendered page (Cloud; --browser planned) · 1 not observed · 1 not judged
+  payments      10      —     0/0  5 not applicable
+
+  Falling short (14; top 5 by score gain)
+  ✗ ard-catalog             +8  No /.well-known/ard.json, no same-site rel="ard" link, and no legacy /.well-known/ai-catalog.json.
+  ✗ oauth-support           +5  No OAuth or OpenID Connect server metadata found.
+  ! content-no-js           +4  1 of 3 other pages read have almost no text without JavaScript, such as http://127.0.0.1:4321/pricing.
+  ✗ api-error-model         +3  No error schema and no typed error responses in the API description.
+  ✗ api-versioning-policy   +3  No versioning in the URL or headers and no deprecation markers.
+
+  Not counted   29 not applicable · 10 need site facts Agentrail Cloud decides with a model · 4 Cloud-only lookups · 11 need a rendered page (Cloud; --browser planned) · 2 need --emulate-agents · 1 not observed by this run · 1 not judged by the scoring method
+  Emerging      7 of 46 passed (not scored)
+  More          --format markdown for the full list · --format json for CI · --fix-prompt for a coding agent
+```
+
+- **Contacts only the site you scan.** `agentrail check` makes no request to Agentrail, needs no account, runs no update check, and loads none of the CLI's telemetry. Its traffic goes to the URLs you give it (and hosts that site publishes for agents, such as its API or MCP server) and to your own DNS resolver for those names. CI runs the packed CLI with every DNS lookup and connection recorded to prove it.
+- **Honest by default.** Requests identify as `Agentrail-Readiness/<version>`, which tests the standards and agent surfaces your site publishes. To test how your `robots.txt` rules or WAF treat specific agents, opt in with `--emulate-agents`.
+- **Explicit profile and coverage.** Every output — table, JSON, and Markdown — says what ran, what was counted, and why the rest was not: site facts Agentrail Cloud decides with a model, registry and search lookups that run only in Cloud, rendered-page checks, and checks that judge named agents. A local score is never presented as comparable with Cloud leaderboard scores.
+- **A prompt your coding agent can act on.** `--fix-prompt` adds fix steps for every check that fell short, rendered from the engine's maintained templates (no model involved), with the captured evidence quoted as data.
+
+<details>
+<summary>JSON output and exit codes</summary>
+
+An abridged excerpt of the full `--format json` report from the same run: some top-level fields (`tool`, `targets`, `unscored`, `collection`, `failBelow`) and some per-check fields are left out, and `layers` and `checks` are cut to one entry each.
+
+```json
+{
+  "url": "http://127.0.0.1:4321/",
+  "score": 69,
+  "grade": "C",
+  "comparable": false,
+  "profile": {
+    "kind": "local",
+    "browser": false,
+    "userAgent": "Agentrail-Readiness/0.3.0 (+https://www.agentrail.co/docs/readiness)",
+    "emulateAgents": false,
+    "siteFacts": "decided by code; model facts undecided",
+    "lookups": "not asked (Agentrail Cloud only)",
+    "method": 3
+  },
+  "coverage": {
+    "catalog": 139,
+    "scored": 93,
+    "emerging": 46,
+    "counted": 35,
+    "notCounted": {
+      "notApplicable": 29,
+      "needsSiteFacts": 10,
+      "cloudOnlyLookup": 4,
+      "needsBrowser": 11,
+      "needsEmulateAgents": 2,
+      "notObserved": 1,
+      "notJudged": 1
+    },
+    "emergingPassed": 7
+  },
+  "layers": [
+    {
+      "id": "discovery",
+      "weight": 20,
+      "score": 67,
+      "passed": 2,
+      "counted": 3,
+      "notCounted": {
+        "notApplicable": 2,
+        "needsSiteFacts": 2,
+        "cloudOnlyLookup": 3
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "ard-catalog",
+      "layer": "discovery",
+      "status": "failed",
+      "counted": true,
+      "fixGain": 8,
+      "detail": "No /.well-known/ard.json, no same-site rel=\"ard\" link, and no legacy /.well-known/ai-catalog.json."
+    }
+  ],
+  "exitCode": 0
+}
+```
+
+| Exit code | Meaning                                                        |
+| :-------: | :------------------------------------------------------------- |
+|    `0`    | Scan finished at or above `--fail-below` (default `0`)         |
+|    `1`    | Scan finished below `--fail-below`                             |
+|    `2`    | Usage error: bad flag, or a URL the local URL policy refuses   |
+|    `4`    | The target could not be reached (DNS, connection, or timeout)  |
+|    `5`    | Unexpected error: a bug to report (`DEBUG=1` prints the stack) |
+
+`check` never signs in, so it never returns `3` (the CLI's "not signed in" code).
+
+</details>
+
+<details>
+<summary>All <code>check</code> options</summary>
+
+```text
+--docs <url>          Also read your docs site (a second surface).
+--api <url>           Also read your app or API origin (the "app" surface).
+--emulate-agents      Ask as named AI agents (ChatGPT-User and others) too.
+--format <format>     table (default), json, or markdown.
+--fail-below <n>      Exit 1 when the score is below n (0-100). Default 0.
+--fix-prompt          Add a template-rendered fix-steps prompt for a coding agent.
+--json-file <path>    Also write the JSON report to this file (for CI
+                      artifacts), whatever --format prints.
+--timeout <seconds>   Stop reading after this long. Default 120.
+--no-color            No ANSI colors (also NO_COLOR=1, or when not a terminal).
+--browser             Not available yet: rendering pages in a local Chrome waits
+                      until Chrome's connections pass the same address check as
+                      every HTTP read (the probe refuses an unguarded browser).
+```
+
+**Ports.** A local or private target (`http://localhost:3000`, `http://127.0.0.1:4321`, a private address) may be read on any explicit port. A public target is read only on the standard ports, `80` for HTTP and `443` for HTTPS; a public URL that names any other port (`https://example.com:8443`) is refused with exit code `2`. For a public target, every URL the scan discovers — links, redirects, OpenAPI `servers`, MCP endpoints — is also held to public addresses only, so a site can never steer the scan into your network. Cloud metadata and link-local addresses are always refused.
+
+</details>
+
+See real reports for public sites on the [live leaderboard](https://www.agentrail.co/leaderboard).
+
+## Add it to every pull request
+
+Runs against a preview server in the same job, so it tests the PR's changes. Safe on fork PRs: with the default read-only token the result is the exit code, the Job Summary (site text is escaped before it is written there), and a JSON artifact.
+
+```yaml
+name: Agent readiness
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: npm ci && npm run build
+      - run: npm run preview -- --port 4321 &
+      - run: curl --retry 30 --retry-connrefused --retry-delay 1 -sf http://127.0.0.1:4321 > /dev/null
+      - uses: agentrail-co/agentrail/action@v1
+        # Supply-chain strict? Pin the commit instead:
+        # uses: agentrail-co/agentrail/action@<40-character-commit-sha> # cli-v0.3.0
+        with:
+          url: http://127.0.0.1:4321
+          fail-below: 70
+```
+
+Want a PR comment too? Grant `pull-requests: write` and set `comment: true`: the Action keeps one comment per pull request and edits it in place on every push. Without that permission (as on fork PRs) it skips the comment and still reports through the Job Summary. Running it more than once in a workflow (a matrix, several sites)? Give each run its own `artifact-name` (default `agentrail-readiness-report`) so the uploaded reports and comments do not collide.
+
+## What it checks
+
+<!-- prettier-ignore-start -->
+<!-- readiness-counts:start -->
+
+**139 checks · 4 layers · 93 scored, 46 emerging** (emerging checks run and are shown, never scored).
+
+| Layer (scored + emerging) | Weight | Examples | Code |
+| :-- | --: | :-- | :-- |
+| **Discovery (10 + 5)** | 20 | ARD discovery (`ard-catalog`), robots.txt AI crawler policy (`robots-ai-policy-quality`), Homepage not hidden from search (`noindex-directives`), Listed in MCP registries (`mcp-registry-listed`), Wikipedia / Wikidata entity presence (`wikipedia-presence`) | [`agent-interfaces/`](./packages/agent-readiness/src/checks/agent-interfaces/), [`foundations/`](./packages/agent-readiness/src/checks/foundations/), [`lookups/`](./packages/agent-readiness/src/checks/lookups/) |
+| **Access (22 + 18)** | 30 | Sitemap exists (`sitemap`), llms.txt exists (`llms-txt-exists`), Content without JavaScript (`content-no-js`), Not blocked by bot detection (`bot-detection`), JSON-LD structured data (`json-ld`), OpenAPI spec published (`openapi-spec`), Markdown agent docs (`markdown-negotiation`) | [`foundations/`](./packages/agent-readiness/src/checks/foundations/), [`pages/`](./packages/agent-readiness/src/checks/pages/), [`api-auth/`](./packages/agent-readiness/src/checks/api-auth/) |
+| **Usability (56 + 23)** | 40 | MCP server / manifest (`mcp-server`), MCP tool descriptions (`mcp-tool-descriptions`), MCP OAuth metadata (`mcp-oauth-metadata`), OAuth 2.0 support (`oauth-support`), JSON error responses (`json-error-responses`), REST pagination pattern (`pagination-shape`), WebMCP support (`webmcp`) | [`agent-interfaces/`](./packages/agent-readiness/src/checks/agent-interfaces/), [`api-auth/`](./packages/agent-readiness/src/checks/api-auth/), [`pages/`](./packages/agent-readiness/src/checks/pages/) |
+| **Payments (5 + 0)** | 10 | x402 payment protocol (`x402-support`), UCP - Universal Commerce Protocol (`ucp-support`), ACP - Agentic Commerce Protocol (`acp-support`) | [`discovery-commerce/`](./packages/agent-readiness/src/checks/discovery-commerce/) |
+
+<!-- readiness-counts:end -->
+<!-- prettier-ignore-end -->
+
+Every check is a pure TypeScript function over recorded observations, with synthetic fixtures. Scoring weights, layers, and the score cap are documented in [`packages/agent-readiness/src/domain/score.ts`](./packages/agent-readiness/src/domain/score.ts); changes to them go through a public [RFC](./rfcs/).
+
+## Self-host Agentrail Core
+
+This repository contains the Core API and web app, the Agent Readiness engine,
+the CLI, and the GitHub Action. Start the self-hosted stack from the repository
+root:
+
+```sh
+cp .env.example .env
+docker compose up -d --wait
+```
+
+See the [self-hosting guide](./docs/self-hosting.md) for requirements, first
+sign-in, and operation.
+
+Use `agentrail login --server http://localhost:3000` to sign in to a local Core stack.
+
+The same `agentrail` binary signs in to Cloud: `agentrail login`, then `agentrail readiness …` and the other Cloud tools. `check` never needs it. Signed-in commands send their requests to Agentrail's MCP server with an `x-agentrail-cli` header naming the command and run (`DO_NOT_TRACK=1` removes it), and check npm for a newer version once a day (`AGENTRAIL_NO_UPDATE_CHECK=1` or `--no-update-check` turns that off).
+
+## Contribute
+
+Think a check misread your OpenAPI, MCP server, or docs? Every check is a pure function with synthetic fixtures — no Docker, database, or API keys, and a fast local loop. You need Node 24 and pnpm 11 (`corepack enable` sets up the pinned pnpm).
+
+```bash
+git clone https://github.com/agentrail-co/agentrail.git && cd agentrail
+corepack enable && pnpm install && pnpm test
+node examples/demo-site/server.mjs &                   # a synthetic site to scan
+node cli/dist/cli.js check http://127.0.0.1:4321       # your local build
+pnpm scaffold:check <family> <check-id>                # stub a check and its 5 synthetic cases
+```
+
+Core, engine, CLI, Action, and documentation changes are reviewed and merged
+here. See
+[CONTRIBUTING.md](./CONTRIBUTING.md) for the DCO sign-off and local checks.
+
+### First issues to pick up
+
+- `--format junit` for GitLab, Jenkins, and Buildkite
+- GitLab CI and CircleCI recipes
+- `--baseline <result.json>` to fail only on regressions
+- Docusaurus, Mintlify, Nextra, and Starlight recipes
+- `agentrail explain <check-id>`
+- `NO_COLOR` in every command, and `--quiet`
+- Windows CI for the packed CLI end-to-end test
+- A spec-version page generated from `specifications/lock.json`
+
+Browse them under [`good first issue`](https://github.com/agentrail-co/agentrail/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+
+## Repository layout
+
+```text
+apps/                         Core API, web app, and supporting services
+docker/                       self-hosted bootstrap assets
+cli/                          agentrail-cli (npm): check, plus the signed-in Cloud commands
+action/                       GitHub Action (agentrail-co/agentrail/action@v1)
+packages/agent-readiness/     check engine, catalog, scoring, fix-step templates
+packages/readiness-probe/     HTTP and MCP collection, local URL policy, honest User-Agent
+packages/readiness-contracts/ shared schemas
+packages/config/              shared TypeScript presets
+examples/demo-site/           a synthetic site to try the CLI on
+scripts/                      verify:notice, check:catalog-docs, scaffold:check, packed-CLI end-to-end test
+rfcs/                         check and scoring method proposals
+LICENSES/                     license texts of the specifications the engine vendors
+```
+
+## Security and license
+
+Report vulnerabilities privately via [SECURITY.md](./SECURITY.md). Agentrail Core is licensed under [Apache-2.0](./LICENSE). Third-party software, fonts and artwork retain their own terms. See the [distribution notes](./docs/third-party-notices.md). See [LICENSE](LICENSE) and [NOTICE](NOTICE) with [LICENSES/](./LICENSES/) for the vendored specifications' attributions. "Agentrail" is a trademark; see [TRADEMARKS.md](./TRADEMARKS.md).

@@ -1,0 +1,257 @@
+# Exact public hosts referenced by Core. Each entry records its purpose.
+168.63.129.16 # Azure platform endpoint in the destination deny policy
+169.254.169.254 # Instance metadata endpoint used by the runner
+1secmail.com # Public service or documentation reference in disposable_domains.py
+a2a-protocol.org # Public service or documentation reference in templates.ts
+accounts.google.com # Google OAuth authorization endpoint
+agent-plugins.org # Public service or documentation reference in templates.ts
+agent.bot.goog # Public agent or crawler reference in known-agents.ts
+agenticresourcediscovery.org # Public protocol reference in ard-context.json
+agentmail.to # Public service or documentation reference in getting-in-task.ts
+agentrail.co # Agentrail product website and contact domain
+agents.md # Public service or documentation reference in templates.ts
+agentskills.io # Public service or documentation reference in templates.ts
+ai-catalog.io # Public service or documentation reference in templates.ts
+ai.google.dev # Public protocol reference in a2a.proto
+ajv.js.org # Public protocol reference in README.md
+allenai.org # Public agent or crawler reference in known-agents.ts
+andiai.com # Public agent or crawler reference in known-agents.ts
+anthropic.com # Public agent or crawler reference in known-agents.ts
+antigravity.google # Public service or documentation reference in Dockerfile
+api # Internal Docker Compose service hostname in docker-compose.yml
+api-docs.inngest.com # Public service or documentation reference in run-status.ts
+api.agentmail.to # Public service or documentation reference in agentmail-client.ts
+api.agentrail.co # Agentrail public API endpoint
+api.anthropic.com # Anthropic provider API
+api.cloudflare.com # Public service or documentation reference in workers-ai-adapter.ts
+api.context.dev # Public service or documentation reference in context-dev-scrape.ts
+api.customer.io # Public service or documentation reference in customer-io-adapter.ts
+api.deepseek.com # DeepSeek provider API
+api.exa.ai # Public service or documentation reference in exa-adapter.ts
+api.github.com # GitHub REST API
+api.inngest.com # Inngest event API
+api.linear.app # Linear public API
+api.manus.im # Public agent or crawler reference in known-agents.ts
+api.meta.ai # Public service or documentation reference in provider-endpoint.ts
+api.openai.com # OpenAI provider API
+api.parallel.ai # Public service or documentation reference in parallel-adapter.ts
+api.resend.com # Resend email API
+api.slack.com # Slack API reference
+api.stripe.com # Stripe payments API
+api.supabase.com # Supabase public management API
+api.workos.com # WorkOS public API
+api.x.ai # xAI provider API
+api2.cursor.sh # Cursor provider gateway endpoint
+app.agentrail.co # Agentrail web application
+app.keenable.ai # Public agent or crawler reference in known-agents.ts
+auth.agentid.com # Public service or documentation reference in templates.ts
+aws.amazon.com # Public service or documentation reference in provider-domain.ts
+azure.microsoft.com # Public service or documentation reference in provider-domain.ts
+bing.com # Public service or documentation reference in outside.ts
+bitbucket.org # Public service or documentation reference in outside.ts
+blog.cloudflare.com # Public protocol reference in README.md
+chatgpt.com # OpenAI ChatGPT surface
+claude.ai # Public agent or crawler reference in known-agents.ts
+claude.com # Public agent or crawler reference in known-agents.ts
+cloudflare.com # Public service or documentation reference in provider-domain.ts
+cloudflareinsights.com # Public service or documentation reference in product-resolution.ts
+co.uk # Public suffix example used by organization setup
+coccoc.com # Public agent or crawler reference in known-agents.ts
+cognitiveservices.azure.com # Public service or documentation reference in site_hosts.py
+cohere.ai # Public service or documentation reference in site_hosts.py
+cohere.com # Public service or documentation reference in site_hosts.py
+commoncrawl.org # Public agent or crawler reference in known-agents.ts
+context.dev # Public service or documentation reference in brand-research.ts
+crates.io # Public service or documentation reference in outside.ts
+crawler.exa.ai # Public agent or crawler reference in known-agents.ts
+creativecommons.org # Public protocol reference in LICENSE-MCP.txt
+cursor.com # Public service or documentation reference in model-prices.ts
+cursorusercontent.com # Public agent or crawler reference in known-agents.ts
+customer.io # Public service or documentation reference in email-sender.ts
+datatracker.ietf.org # Public protocol reference in a2a.proto
+db-ip.com # Public service or documentation reference in download-ip-locations.mts
+deepseek.com # Public service or documentation reference in site_hosts.py
+dev.meta.ai # Public service or documentation reference in Dockerfile
+developer.amazon.com # Public agent or crawler reference in known-agents.ts
+developer.chrome.com # Public service or documentation reference in webmcp-rows.ts
+developers.cloudflare.com # Public agent or crawler reference in known-agents.ts
+developers.facebook.com # Public agent or crawler reference in known-agents.ts
+developers.google.com # Public agent or crawler reference in known-agents.ts
+developers.openai.com # Public agent or crawler reference in known-agents.ts
+djangoproject.com # Public service or documentation reference in model.ts
+docs.agentmail.to # Public service or documentation reference in agentmail-client.ts
+docs.aws.amazon.com # AWS technical documentation
+docs.context.dev # Public service or documentation reference in context-dev-scrape.ts
+docs.github.com # GitHub technical documentation
+docs.mistral.ai # Public agent or crawler reference in known-agents.ts
+docs.npmjs.com # Public service or documentation reference in templates.ts
+docs.parallel.ai # Public service or documentation reference in parallel-adapter.ts
+docs.perplexity.ai # Public agent or crawler reference in known-agents.ts
+docs.slack.dev # Public service or documentation reference in slack.ts
+docs.stripe.com # Public service or documentation reference in lookups-service.ts
+download.db-ip.com # Public service or documentation reference in download-ip-locations.mts
+duckduckgo.com # Public agent or crawler reference in known-agents.ts
+en.wikipedia.org # Public service or documentation reference in wikimedia.ts
+euploading.com # Public service or documentation reference in disposable_domains.py
+exa.ai # Public service or documentation reference in exa-adapter.ts
+exauser-images.crawler.exa.ai # Public agent or crawler reference in known-agents.ts
+exauser.crawler.exa.ai # Public agent or crawler reference in known-agents.ts
+files.pythonhosted.org # Public service or documentation reference in product-steps.ts
+fireworks.ai # Public service or documentation reference in site_hosts.py
+fly.io # Public agent or crawler reference in known-agents.ts
+fonts.googleapis.com # Google Fonts stylesheets
+fonts.gstatic.com # Google Fonts resources
+formulae.brew.sh # Public service or documentation reference in registries.ts
+gemini.google.com # Public service or documentation reference in provider-domain.ts
+generativelanguage.googleapis.com # Public service or documentation reference in chat-judges.ts
+gin-gonic.com # Public service or documentation reference in model.ts
+github.com # Public source, issue and release links
+gitlab.com # Public service or documentation reference in outside.ts
+go.dev # Public service or documentation reference in Dockerfile
+google.com # Public agent or crawler reference in known-agents.ts
+googleapis.com # Public service or documentation reference in product-resolution.ts
+grok.com # Public service or documentation reference in NOTICE.md
+groq.com # Public service or documentation reference in site_hosts.py
+gstatic.com # Public service or documentation reference in product-resolution.ts
+guerrillamail.com # Public service or documentation reference in disposable_domains.py
+help.baidu.com # Public agent or crawler reference in known-agents.ts
+help.qwant.com # Public agent or crawler reference in known-agents.ts
+html.spec.whatwg.org # Public service or documentation reference in templates.ts
+hugeicons.com # Third-party attribution in NOTICE
+images.crawler.exa.ai # Public agent or crawler reference in known-agents.ts
+img.logo.dev # Public service or documentation reference in logo-dev.ts
+img.shields.io # README status badges
+impact.com # Public protocol reference in acp-schema.json.upstream
+index.crates.io # Public service or documentation reference in product-steps.ts
+inngest # Internal Docker Compose service hostname in docker-compose.yml
+jsdelivr.net # Public service or documentation reference in product-resolution.ts
+json-schema.org # JSON Schema dialect identifiers
+json.schemastore.org # Public service or documentation reference in base.json
+kagi.com # Public agent or crawler reference in known-agents.ts
+linear.app # Public service or documentation reference in linear.ts
+linkedin.com # Public service or documentation reference in outside.ts
+llama.meta.com # Public service or documentation reference in provider-domain.ts
+llmstxt.org # Public service or documentation reference in templates.ts
+mail.com # Public protocol reference in valid-acp.json
+mcp.agentrail.co # Agentrail public MCP endpoint
+mcp.asana.com # Public service or documentation reference in mcp-auth-checks.ts
+medium.com # Public service or documentation reference in outside.ts
+meta-models.github.io # Public service or documentation reference in adapter.ts
+meta.com # Public service or documentation reference in provider-domain.ts
+microsoft.com # Public service or documentation reference in provider-domain.ts
+mimesniff.spec.whatwg.org # Public service or documentation reference in http.ts
+mistral.ai # Public service or documentation reference in site_hosts.py
+modelcontextprotocol.io # Public service or documentation reference in rules.ts
+mozilla.org # Public service or documentation reference in outside.ts
+mpp.dev # Public service or documentation reference in templates.ts
+muse.ai # Public agent or crawler reference in known-agents.ts
+nextjs.org # Next.js technical documentation
+npmjs.com # Public npm package pages
+npmjs.org # Public service or documentation reference in outside.ts
+o-seznam.cz # Public agent or crawler reference in known-agents.ts
+ogp.me # Public service or documentation reference in templates.ts
+openai.azure.com # Public service or documentation reference in site_hosts.py
+openai.com # OpenAI public product references
+openclaw.ai # Public service or documentation reference in NOTICE.md
+openid.net # Public protocol reference in a2a.proto
+openrouter.ai # Public service or documentation reference in chat-judges.ts
+parallel.ai # Public agent or crawler reference in known-agents.ts
+paymentauth.org # Public protocol reference in lock.json
+perplexity.ai # Public agent or crawler reference in known-agents.ts
+personalagentprotocol.org # Public service or documentation reference in pap-checks.ts
+pi.dev # Public service or documentation reference in NOTICE.md
+pkg.pr.new # Public service or documentation reference in npm-metadata.ts
+platform.claude.com # Public service or documentation reference in brand-vault-model.ts
+posthog.com # Public agent or crawler reference in known-agents.ts
+proxy.golang.org # Public service or documentation reference in product-steps.ts
+pypi.org # Python package registry
+pythonhosted.org # Public service or documentation reference in product-resolution.ts
+query.wikidata.org # Public service or documentation reference in wikimedia.ts
+raw.githubusercontent.com # Public GitHub raw source
+react.dev # Public service or documentation reference in model.ts
+react.email # Public service or documentation reference in resolve.ts
+reddit.com # Public service or documentation reference in outside.ts
+reflection.ai # Public agent or crawler reference in known-agents.ts
+registry.modelcontextprotocol.io # Public MCP server registry
+registry.npmjs.org # npm package registry
+registry.yarnpkg.com # Public service or documentation reference in npm-metadata.ts
+repo.yarnpkg.com # Public service or documentation reference in javascript.ts
+ruby-lang.org # Public service or documentation reference in model.ts
+rubygems.org # Public service or documentation reference in outside.ts
+rubyonrails.org # Public service or documentation reference in model.ts
+rust-lang.org # Public service or documentation reference in model.ts
+schema.org # Structured-data vocabulary identifiers
+schemas.agentskills.io # Public service or documentation reference in discovery-file-checks.ts
+scripts.sil.org # Public service or documentation reference in OFL-outfit.txt
+sentry.io # Public service or documentation reference in product-resolution.ts
+services.ai.azure.com # Public service or documentation reference in site_hosts.py
+shap-user.parallel.ai # Public agent or crawler reference in known-agents.ts
+shapbot.parallel.ai # Public agent or crawler reference in known-agents.ts
+sharklasers.com # Public service or documentation reference in disposable_domains.py
+skills.sh # Public service or documentation reference in registries.ts
+slack.com # Public service or documentation reference in slack.ts
+spec.commonmark.org # CommonMark specification
+spec.graphql.org # GraphQL specification
+spec.openapis.org # OpenAPI specification
+stackexchange.com # Public service or documentation reference in outside.ts
+stackoverflow.com # Public service or documentation reference in outside.ts
+static.crates.io # Public service or documentation reference in product-steps.ts
+static.modelcontextprotocol.io # Public protocol reference in mcp-card.json
+static.rust-lang.org # Public service or documentation reference in Dockerfile
+stripe.com # Public service or documentation reference in lookups-service.ts
+supabase.co # Public service or documentation reference in workflow-evaluation.ts
+supabase.com # Public service or documentation reference in lists.ts
+support.anthropic.com # Public agent or crawler reference in known-agents.ts
+support.apple.com # Public agent or crawler reference in known-agents.ts
+support.claude.com # Public agent or crawler reference in known-agents.ts
+swagger.io # Public protocol reference in swagger-2.json
+t.co # Public service or documentation reference in product-resolution.ts
+tailwindcss.com # Public service or documentation reference in model.ts
+temp-mail.org # Public service or documentation reference in disposable_domains.py
+together.xyz # Together AI provider domain in sandbox routing
+trustee.ietf.org # IETF Trust license reference in LICENSES/LicenseRef-IETF-Trust.txt
+truststore.pki.rds.amazonaws.com # Public service or documentation reference in Dockerfile
+twitter.com # Public service or documentation reference in outside.ts
+ucp.dev # Public protocol reference in capability.json
+ui.shadcn.com # Public service or documentation reference in components.json
+unpkg.com # Public service or documentation reference in product-resolution.ts
+us-assets.i.posthog.com # Public service or documentation reference in posthog.ts
+us.i.posthog.com # Public service or documentation reference in posthog.ts
+us.posthog.com # Public service or documentation reference in posthog.ts
+valyu.ai # Public service or documentation reference in product-resolution.ts
+vercel.app # Vercel deployment domain used for subdomain classification
+w3.org # Public service or documentation reference in outside.ts
+webmaster.petalsearch.com # Public agent or crawler reference in known-agents.ts
+wikipedia.org # Public service or documentation reference in outside.ts
+workos.com # Public protocol reference in README.md
+www.affectui.com # Third-party attribution in NOTICE
+www.agentid.com # Public service or documentation reference in agentid-directory.ts
+www.agentrail.co # Agentrail product website
+www.allenai.org # Public agent or crawler reference in known-agents.ts
+www.apache.org # Apache license and project references
+www.baidu.com # Public agent or crawler reference in known-agents.ts
+www.bing.com # Public agent or crawler reference in known-agents.ts
+www.chromium.org # Public service or documentation reference in user-agents.ts
+www.contributor-covenant.org # Contributor Covenant reference in CODE_OF_CONDUCT.md
+www.github.com # Public service or documentation reference in outside-checks.ts
+www.google.com # Public agent or crawler reference in known-agents.ts
+www.iana.org # Public protocol reference in a2a.proto
+www.ietf.org # Public protocol reference in lock.json
+www.inngest.com # Public service or documentation reference in research-cancelled.ts
+www.jsonrpc.org # Public service or documentation reference in templates.ts
+www.linkedin.com # Public agent or crawler reference in known-agents.ts
+www.linkup.so # Public agent or crawler reference in known-agents.ts
+www.npmjs.com # Public service or documentation reference in verifier.ts
+www.rfc-editor.org # Published RFC specifications
+www.schemastore.org # Public service or documentation reference in schemastore.ts
+www.sitemaps.org # Sitemap XML namespace
+www.stripe.com # Public service or documentation reference in 202610121000_leaderboard_public_addresses.ts
+www.w3.org # W3C namespaces and specifications
+www.wikidata.org # Public service or documentation reference in wikimedia.ts
+x.ai # Public service or documentation reference in site_hosts.py
+x.com # Public service or documentation reference in outside.ts
+x402.org # Public service or documentation reference in templates.ts
+yandex.com # Public agent or crawler reference in known-agents.ts
+youtube.com # Public service or documentation reference in outside.ts
+zhanzhang.toutiao.com # Public agent or crawler reference in known-agents.ts
+ziyuan.baidu.com # Public agent or crawler reference in known-agents.ts

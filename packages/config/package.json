@@ -1,0 +1,22 @@
+{
+  "name": "@agentrail/config",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": [
+    "typescript"
+  ],
+  "exports": {
+    "./typescript/base.json": "./typescript/base.json",
+    "./typescript/library.json": "./typescript/library.json",
+    "./typescript/node.json": "./typescript/node.json",
+    "./typescript/nextjs.json": "./typescript/nextjs.json"
+  },
+  "nx": {
+    "tags": [
+      "scope:config",
+      "license:apache-2.0",
+      "type:config"
+    ]
+  }
+}

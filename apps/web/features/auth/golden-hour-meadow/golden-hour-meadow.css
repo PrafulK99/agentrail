@@ -1,0 +1,123 @@
+/* Golden Hour Meadow component. Give the container a height (e.g. height: 80vh). */
+.ghm {
+  --ghm-bg: #120f17;
+  --ghm-panel: rgba(18, 15, 23, 0.72);
+  --ghm-line: rgba(255, 214, 170, 0.18);
+  --ghm-fg: #f3e6d6;
+  --ghm-muted: #b7a593;
+  --ghm-accent: #ffb35c;
+  --ghm-font:
+    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-height: 240px;
+  font-family: var(--ghm-font);
+  color: var(--ghm-fg);
+}
+.ghm-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.ghm-canvas {
+  display: block;
+}
+.ghm--contain .ghm-canvas {
+  max-width: 100%;
+  border: 1px solid var(--ghm-line);
+  border-radius: 4px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  background: var(--ghm-bg);
+}
+/* cover: fills the box edge to edge and crops, good for hero sections */
+.ghm--cover {
+  gap: 0;
+}
+.ghm--cover .ghm-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ghm--cover .ghm-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.ghm--cover .ghm-console {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.ghm-fallback {
+  background: center / contain no-repeat;
+}
+.ghm--cover .ghm-fallback {
+  background-size: cover;
+}
+
+.ghm-console {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+  padding: 8px 14px;
+  max-width: calc(100% - 32px);
+  background: var(--ghm-panel);
+  border: 1px solid var(--ghm-line);
+  border-radius: 4px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 12px;
+  color: var(--ghm-muted);
+}
+.ghm-play {
+  font: inherit;
+  font-weight: 500;
+  color: var(--ghm-fg);
+  background: transparent;
+  border: 1px solid var(--ghm-line);
+  border-radius: 3px;
+  padding: 5px 10px;
+  cursor: pointer;
+  min-width: 78px;
+  letter-spacing: 0.04em;
+}
+.ghm-play:hover {
+  border-color: var(--ghm-accent);
+  color: var(--ghm-accent);
+}
+.ghm-play:focus-visible,
+.ghm-ctl input:focus-visible {
+  outline: 2px solid var(--ghm-accent);
+  outline-offset: 2px;
+}
+.ghm-ctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ghm-ctl label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+}
+.ghm-ctl input {
+  width: 110px;
+  accent-color: var(--ghm-accent);
+}
+.ghm-ctl output {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+  color: var(--ghm-fg);
+}

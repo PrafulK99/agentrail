@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "access_token": "synthetic-access-token",
+    "expires_in": 28800,
+    "refresh_token": "synthetic-refresh-token",
+    "refresh_token_expires_in": 15724800,
+    "token_type": "bearer",
+    "scope": ""
+  }
+}

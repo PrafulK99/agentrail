@@ -1,0 +1,57 @@
+diff --git "a/caf\303\251.txt" "b/caf\303\251.txt"
+new file mode 100644
+index 0000000..1cd909e
+--- /dev/null
++++ "b/caf\303\251.txt"
+@@ -0,0 +1 @@
++bonjour
+diff --git a/has space.txt b/has space.txt
+new file mode 100644
+index 0000000..bd4269f
+--- /dev/null
++++ b/has space.txt	
+@@ -0,0 +1 @@
++spaced
+diff --git a/kept.txt b/kept.txt
+index 4cb29ea..ea14db2 100644
+--- a/kept.txt
++++ b/kept.txt
+@@ -1,3 +1,4 @@
+ one
+-two
++2
+ three
++four
+diff --git a/logo.png b/logo.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..029ace0fcbb58feb758971feed0457fd34dbb60b
+GIT binary patch
+literal 16
+XcmeAS@N?(olHy`uVBq!ia0vnc8m<D~
+
+literal 0
+HcmV?d00001
+
+diff --git a/old-name.txt b/new-name.txt
+similarity index 80%
+rename from old-name.txt
+rename to new-name.txt
+index 2209255..a425bb2 100644
+--- a/old-name.txt
++++ b/new-name.txt
+@@ -2,4 +2,4 @@ line a
+ line b
+ line c
+ line d
+-line e
++line E
+diff --git a/removed.txt b/removed.txt
+deleted file mode 100644
+index 286c5f5..0000000
+--- a/removed.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-gone
+diff --git a/run.bash b/run.bash
+old mode 100644
+new mode 100755

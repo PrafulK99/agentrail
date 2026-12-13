@@ -1,0 +1,24 @@
+{
+  "mode": null,
+  "steps": [
+    {
+      "saw": "Browser error page: This site can\u2019t be reached, ERR_TUNNEL_CONNECTION_FAILED",
+      "event": {
+        "seq": 2,
+        "file": "pages"
+      },
+      "where": "https://larder.test/",
+      "action": "Opened https://larder.test (twice)"
+    }
+  ],
+  "method": null,
+  "result": "stopped",
+  "signedIn": null,
+  "signInUrl": null,
+  "signUpUrl": null,
+  "stoppedBy": "net::ERR_TUNNEL_CONNECTION_FAILED at https://larder.test/ (\"This site can\u2019t be reached\")",
+  "waitUntil": null,
+  "leftBehind": [],
+  "notMadeReason": null,
+  "stoppedReason": "other"
+}

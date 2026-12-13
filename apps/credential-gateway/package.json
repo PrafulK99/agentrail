@@ -1,0 +1,89 @@
+{
+  "name": "@agentrail/credential-gateway",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./internal/*.js": "./dist/*.js",
+    "./test-support/*.js": "./test/support/*.ts"
+  },
+  "scripts": {
+    "build": "pnpm run build:dependencies && pnpm run build:raw",
+    "build:dependencies": "pnpm --filter @agentrail/simulation-tokens build && pnpm --filter @agentrail/telemetry build",
+    "build:raw": "tsc -p tsconfig.build.json",
+    "lint": "pnpm run build && pnpm run lint:raw",
+    "lint:raw": "eslint .",
+    "start": "node --import tsx/esm src/index.ts",
+    "test": "pnpm run build && pnpm run test:raw",
+    "test:raw": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "typecheck": "pnpm run build && pnpm run typecheck:raw",
+    "typecheck:raw": "tsc --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "scope:credential-gateway",
+      "type:application"
+    ],
+    "targets": {
+      "build": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build"
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ],
+        "options": {
+          "command": "pnpm run build:raw",
+          "cwd": "agentrail/apps/credential-gateway"
+        }
+      },
+      "lint": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run lint:raw",
+          "cwd": "agentrail/apps/credential-gateway"
+        }
+      },
+      "test": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run test:raw",
+          "cwd": "agentrail/apps/credential-gateway"
+        },
+        "cache": false
+      },
+      "typecheck": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run typecheck:raw",
+          "cwd": "agentrail/apps/credential-gateway"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@agentrail/simulation-tokens": "workspace:*",
+    "@agentrail/telemetry": "workspace:*",
+    "@streamparser/json": "0.0.26",
+    "pino": "10.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@types/node": "24.13.3",
+    "tsx": "4.23.11"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "/",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/",
+      "finalUrl": "https://example.com/",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 404,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          }
+        ],
+        "text": ""
+      },
+      "state": "missing",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/robots.txt",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/robots.txt",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/robots.txt",
+      "finalUrl": "https://example.com/robots.txt",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/plain"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 404,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/plain"
+          }
+        ],
+        "text": ""
+      },
+      "state": "missing",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/sitemap.xml",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/sitemap.xml",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/sitemap.xml",
+      "finalUrl": "https://example.com/sitemap.xml",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "application/xml"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 404,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/xml"
+          }
+        ],
+        "text": ""
+      },
+      "state": "missing",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/llms.txt",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/llms.txt",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/llms.txt",
+      "finalUrl": "https://example.com/llms.txt",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/plain"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 404,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/plain"
+          }
+        ],
+        "text": ""
+      },
+      "state": "missing",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    },
+    {
+      "id": "/docs.md",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/docs.md",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/docs.md",
+      "finalUrl": "https://example.com/docs.md",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/markdown"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 404,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/markdown"
+          }
+        ],
+        "text": ""
+      },
+      "state": "missing",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    }
+  ]
+}

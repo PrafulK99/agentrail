@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "metadata",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "metadata",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/metadata",
+      "finalUrl": "https://example.com/metadata",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "protocol",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 401,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "text": "{\"errors\": [{\"message\": \"Authentication required\"}]}"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "schemaVersion": 1,
+        "metadata": {
+          "operation": "graphql.introspection",
+          "sourceObservationId": "entry",
+          "contextUrl": "https://example.com/",
+          "expectedIdentifier": null,
+          "advertised": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{"seq":1,"t":"2026-11-21T16:44:03.781Z","targetId":"B32406E7298A3DAFC9D4F94B7DC4B93D","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":2,"t":"2026-11-21T16:44:03.988Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":3,"t":"2026-11-21T16:44:04.224Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/"}
+{"seq":4,"t":"2026-11-21T16:44:04.270Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.domContentEventFired"}
+{"seq":5,"t":"2026-11-21T16:44:04.270Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.loadEventFired","screenshot":1}
+{"seq":6,"t":"2026-11-21T16:44:04.786Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/home"}
+{"seq":7,"t":"2026-11-21T16:44:05.037Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.domContentEventFired"}
+{"seq":8,"t":"2026-11-21T16:44:05.693Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.loadEventFired","screenshot":2}
+{"seq":9,"t":"2026-11-21T16:44:06.054Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/home","screenshot":3}
+{"seq":10,"t":"2026-11-21T16:44:15.721Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/analytics"}
+{"seq":11,"t":"2026-11-21T16:44:16.077Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.domContentEventFired"}
+{"seq":12,"t":"2026-11-21T16:44:16.114Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.loadEventFired","screenshot":4}
+{"seq":13,"t":"2026-11-21T16:44:16.571Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/analytics","screenshot":5}
+{"seq":14,"t":"2026-11-21T16:44:22.716Z","targetId":"2A69E5459A6EEC265F215E681AD351B3","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/analytics?view=agent-tools","screenshot":6}

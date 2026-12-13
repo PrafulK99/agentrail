@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FAQ bots you can set up in minutes - AcmeBot</title>
+<meta name="description" content="AcmeBot hosts FAQ bots. Add questions and answers once, then let customers and AI agents ask over a public API or MCP.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="28" height="28"><span>AcmeBot</span></a>
+    <nav aria-label="Main">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+      <a href="/docs/api-reference">API</a>
+      <a href="/docs/mcp">MCP</a>
+      <a class="cta" href="/docs/getting-started">Get started</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <h1>Answer the same questions once, then let a bot do it forever.</h1>
+  <p>AcmeBot hosts simple FAQ bots. Write down the questions people keep asking, publish the bot, and anyone (or any AI agent) can ask it over a plain HTTP call or the Model Context Protocol.</p>
+  <div class="actions">
+    <a class="btn" href="/docs/getting-started">Create your first bot</a>
+    <a class="btn alt" href="/pricing">See pricing</a>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Sign up</h3><p>Register with your email and a password, then confirm with the one-time code we email you. No dashboard needed; it is all API.</p></div>
+    <div class="card"><h3>2. Write answers</h3><p>Create a bot and add question and answer pairs. Keyword matching picks the best one for each question that comes in.</p></div>
+    <div class="card"><h3>3. Let people ask</h3><p>Public bots answer at <code>/v1/bots/&lt;slug&gt;/ask</code>. Your own agents can also manage and ask bots through our MCP server.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Try a live example</h2>
+  <p>Two example bots are public. Ask the bookshop about its opening hours:</p>
+<pre><code>curl "https://acmebot.test/v1/bots/quillfeather-books/ask?q=opening+hours"</code></pre>
+  <p>The answer comes back as JSON with the matched question, the answer text, a score, and a few alternatives.</p>
+</section>
+
+<section>
+  <h2>Built for people and for agents</h2>
+  <div class="grid">
+    <div class="card"><h3>Plain JSON API</h3><p>Everything you can do in an app you can do over REST, with owner-only access rules on every bot and answer.</p></div>
+    <div class="card"><h3>MCP server</h3><p>Connect an AI agent at <code>https://mcp.acmebot.test/mcp</code> and use <code>list_bots</code>, <code>create_bot</code>, <code>add_answer</code> and <code>ask_bot</code>.</p></div>
+    <div class="card"><h3>Readable docs</h3><p>Every guide is available as markdown, and <a href="/llms.txt">llms.txt</a> lists them for language models.</p></div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong>Product</strong>
+        <a href="/features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/docs/getting-started">Getting started</a>
+      </div>
+      <div>
+        <strong>Developers</strong>
+        <a href="/docs">Docs</a>
+        <a href="/docs/api-reference">API reference</a>
+        <a href="/docs/auth">Authentication</a>
+        <a href="/docs/mcp">MCP server</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+      <div>
+        <strong>Legal</strong>
+        <a href="/license">License</a>
+        <a href="/source">Source</a>
+      </div>
+    </div>
+    <p class="demo-note">AcmeBot is a demo product run for testing. Nothing here is real or paid.</p>
+  </div>
+</footer>
+</body>
+</html>

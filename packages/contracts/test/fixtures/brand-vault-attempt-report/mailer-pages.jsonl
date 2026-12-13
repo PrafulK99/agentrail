@@ -1,0 +1,3 @@
+{"seq":1,"t":"2026-11-20T05:03:12.750Z","targetId":"CACA2AF1BFEF5FCC1B15397B36123559","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":2,"t":"2026-11-20T05:03:32.646Z","targetId":"CACA2AF1BFEF5FCC1B15397B36123559","event":"Page.frameNavigated","url":"https://mailer.test/"}
+{"seq":3,"t":"2026-11-20T05:03:58.346Z","targetId":"CACA2AF1BFEF5FCC1B15397B36123559","event":"Page.frameNavigated","url":"https://mailer.test/pricing"}

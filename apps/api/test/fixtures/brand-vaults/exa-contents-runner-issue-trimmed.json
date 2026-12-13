@@ -1,0 +1,29 @@
+{
+  "note": "Synthetic: a search provider's /contents answer for one issue page, in Exa's response shape, text trimmed to its heading block and first comment",
+  "response": {
+    "requestId": "00000000000000000000000000000000",
+    "results": [
+      {
+        "id": "https://github.com/acme-ci/runner/issues/101?timeline_page=1",
+        "title": "Self-hosted runner stays on \"Waiting for a runner to pick up this job...\" between steps",
+        "url": "https://github.com/acme-ci/runner/issues/101?timeline_page=1",
+        "author": null,
+        "text": "# Self-hosted runner stays on \"Waiting for a runner to pick up this job...\" between steps\n\n- State: open\n- Author: example-user-1\n- Created: 2026-01-05T10:00:00Z\n- Repository: acme-ci/runner\n- Number: #101\n\n## Labels\n\n- bug\n\n---\n\n  I see this too, and turning off updates did not help\n\n**example-user-2** commented on 2026-01-05T11:00:00Z:\n\n> Same here. Restarting the runner service moves it on to the next job. That is not a fix we can live with.\n> \n> v2.1.0 Linux Arm64"
+      }
+    ],
+    "statuses": [
+      {
+        "id": "https://github.com/acme-ci/runner/issues/101?timeline_page=1",
+        "status": "success",
+        "source": "cached"
+      }
+    ],
+    "costDollars": {
+      "total": 0.001,
+      "contents": {
+        "text": 0.001
+      }
+    },
+    "searchTime": 1.0
+  }
+}

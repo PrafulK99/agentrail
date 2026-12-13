@@ -1,0 +1,581 @@
+<document>
+<source>https://docs.buildrunner.test/introduction/quickstart</source>
+<document_contents>
+> ## Documentation Index
+>
+> Fetch the complete documentation index at: [/llms.txt](https://docs.buildrunner.test/llms.txt)
+>
+> Use this file to discover all available pages before exploring further.
+
+[Skip to main content](https://docs.buildrunner.test/introduction/quickstart#content-area)
+
+1
+
+Set up our GitHub integration
+
+Start by going to [app.buildrunner.test](https://app.buildrunner.test/) and follow the steps to grant Buildrunner the necessary permissions to execute your GitHub Action jobs on Buildrunner’s infrastructure.
+
+Buildrunner is limited to GitHub organizations and not available for personal repositories.
+
+If your GitHub organization uses **IP allowlists** or network restrictions, you may need to allowlist
+Buildrunner’s control plane IPs so we can communicate with GitHub.
+See [Network & IP Allowlisting](https://docs.buildrunner.test/buildrunner-administration/network-allowlisting) for details.
+
+2
+
+Use our Migration Wizard to update your GitHub Actions workflow files
+
+Don't see your organization in the Buildrunner dashboard?
+
+This could be because of a few reasons:
+
+1. The GitHub organization has SSO enabled, but the current session is not authenticated. Make sure you authenticate with the SSO provider within GitHub and then refresh the Buildrunner dashboard.
+2. The GitHub organization does not have the Buildrunner app installed. Verify that the Buildrunner app is correctly installed in the organization.
+3. The GitHub user is not a member of the organization. Double-check that the user is a member of the organization.
+
+If you are still having issues, reach out to us at [support@buildrunner.test](mailto:support@buildrunner.test).
+
+If you’ve chosen to ignore the Migration Wizard (don’t, really), continue reading this step. To switch to a Buildrunner runner, just manually replace the current tag with the appropriate [Buildrunner runner tag](https://docs.buildrunner.test/buildrunner-runners/overview#runner-tags).Common mappings:
+
+| GitHub-hosted tag | Buildrunner tag |
+| --- | --- |
+| `ubuntu-latest` | `buildrunner-2vcpu-ubuntu-2404` |
+| `windows-latest` | `buildrunner-2vcpu-windows-2025` |
+| `macos-latest` | `buildrunner-6vcpu-macos-latest` |
+
+.github/workflows/ci.yml
+
+```
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    runs-on: buildrunner-2vcpu-ubuntu-2404
+```
+
+If you want a pinned macOS image instead of `macos-latest`, use `buildrunner-6vcpu-macos-15`, `buildrunner-6vcpu-macos-26`, or `buildrunner-6vcpu-macos-27`.
+
+Workflow files may contain multiple jobs. Ensure you update all `runs-on` fields to utilize Buildrunner runners.
+
+3
+
+Cache dependencies and build outputs to run even faster (recommended)
+
+When you run jobs on Buildrunner, all official GitHub and popular third-party cache actions transparently interact
+with our 4x faster, colocated cache, instead of GitHub’s backend. Plus, enjoy **25GB** of free storage per repository each week, 2.5x what GitHub offers.
+
+.github/workflows/ci.yml
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Cache Cargo dependencies
+uses: actions/cache@v5
+```
+
+To learn more about how we achieve this, checkout our [dependencies cache page](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions).
+
+4
+
+Cache Docker layers to make your Docker builds even faster (recommended)
+
+Buildrunner lets your Docker builds in GitHub Actions reuse cached layers, rebuilding only what’s changed and speeding up your builds by up to 40x.
+
+.github/workflows/ci.yml
+
+```
+name: Set up Docker Buildx
+uses: docker/setup-buildx-action@v4
+uses: usebuildrunner/setup-docker-builder@v1
+
+name: Build and Push Docker Image
+uses: docker/build-push-action@v7
+uses: usebuildrunner/build-push-action@v2
+with:
+  push: true
+  tags: user/app:latest
+  cache-from: type=registry,ref=user/app:latest
+  cache-to: type=inline
+```
+
+To learn more about how we achieve this, checkout our [Docker builds cache page](https://docs.buildrunner.test/buildrunner-caching/docker-builds).
+
+5
+
+Debug your CI pipeline using our observability features
+
+We fill the gap GitHub left: quickly seeing what’s happening in your CI pipeline when something goes wrong.
+
+[**Run History** \\
+\\
+Search, filter, and debug past CI runs](https://docs.buildrunner.test/buildrunner-observability/history)
+
+[**Logs** \\
+\\
+Search and filter logs across your entire CI/CD pipeline](https://docs.buildrunner.test/buildrunner-observability/logs)
+
+[**SSH Access** \\
+\\
+Debug running jobs and inspect VM state](https://docs.buildrunner.test/buildrunner-observability/ssh-access)
+
+[**Test Analytics** \\
+\\
+Quickly identify test failures and fix them](https://docs.buildrunner.test/buildrunner-observability/test-analytics)
+
+[**CI Analytics** \\
+\\
+Monitor your GitHub Actions across your team](https://docs.buildrunner.test/buildrunner-observability/dashboard)
+
+Assistant
+
+Responses are generated using AI and may contain mistakes.
+
+Buildrunner docs embed
+
+GitHub ActionsBazel
+
+Entries
+
+6
+
+Storage
+
+5.8 GB
+
+Org share
+
+41.6%
+
+Hits (30d)
+
+2,045
+
+Usage
+
+Hits
+
+Evictions
+
+## Cache entries
+
+| Key | Version | Scope | Size | Architecture | Last hit time | Evict all cache entries |
+| --- | --- | --- | --- | --- | --- | --- |
+| node-cache-Linux-x64-npm-9c41e07b | 5e3a9c1d47b2e | main | 412 MB | amd64 | 9m ago | Evict cache entry |
+| node-cache-Linux-arm64-npm-9c41e07b | 5e3c8fed47b2e | main | 405 MB | arm64 | 26m ago | Evict cache entry |
+| playwright-Linux-x64-1.49.1 | 5e3e83bd47b2e | main | 538 MB | amd64 | 47m ago | Evict cache entry |
+| setup-go-Linux-x64-go-1.24-5d2f8a13 | 5e40778d47b2e | main | 286 MB | amd64 | 1h ago | Evict cache entry |
+| pip-Linux-x64-3.12-b7e30c44 | 5e426b5d47b2e | main | 74 MB | amd64 | 3h ago | Evict cache entry |
+| docker-buildx-Linux-x64-1f8d92e6 | 5e445f2d47b2e | main | 1310 MB | amd64 | 5h ago | Evict cache entry |
+
+GitHub ActionsBazel
+
+Entries
+
+6
+
+Storage
+
+5.8 GB
+
+Org share
+
+41.6%
+
+Hits (30d)
+
+2,045
+
+Usage
+
+10-0910-1410-1910-2410-2911-0311-080248
+
+Hits
+
+10-0910-1410-1910-2410-2911-0311-0802550100
+
+Evictions
+
+10-0910-1410-1910-2410-2911-0311-0800.512
+
+## Cache entries
+
+| Key | Version | Scope | Size | Architecture | Last hit time | Evict all cache entries |
+| --- | --- | --- | --- | --- | --- | --- |
+| node-cache-Linux-x64-npm-9c41e07b | 5e3a9c1d47b2e | main | 412 MB | amd64 | 9m ago | Evict cache entry |
+| node-cache-Linux-arm64-npm-9c41e07b | 5e3c8fed47b2e | main | 405 MB | arm64 | 26m ago | Evict cache entry |
+| playwright-Linux-x64-1.49.1 | 5e3e83bd47b2e | main | 538 MB | amd64 | 47m ago | Evict cache entry |
+| setup-go-Linux-x64-go-1.24-5d2f8a13 | 5e40778d47b2e | main | 286 MB | amd64 | 1h ago | Evict cache entry |
+| pip-Linux-x64-3.12-b7e30c44 | 5e426b5d47b2e | main | 74 MB | amd64 | 3h ago | Evict cache entry |
+| docker-buildx-Linux-x64-1f8d92e6 | 5e445f2d47b2e | main | 1310 MB | amd64 | 5h ago | Evict cache entry |
+
+GitHub ActionsBazel
+
+Performance
+
+10-0910-1910-2911-0802K4K6K8K0%50%100%Hit rate
+
+HitsMissesHit rate
+
+Transfers
+
+10-0910-1910-2911-08051015GB
+
+DownloadedUploaded
+
+Build duration
+
+CI
+
+10-0910-1910-2911-080102030010m20m30m
+
+P503m 6s
+
+P904m 30s
+
+P995m 53s
+
+JobsP50P90P99
+
+Total jobs
+
+765
+
+Hit rate
+
+84.2%
+
+Median build time
+
+3m 6s
+
+Last used
+
+14 minutes ago
+
+Recent jobs
+
+[CI › build\\
+\\
+amd64\\
+\\
+3m 34s14m ago](https://docs.buildrunner.test/introduction/quickstart "View job details: CI › build") [CI › test\\
+\\
+amd64\\
+\\
+4m 8s22m ago](https://docs.buildrunner.test/introduction/quickstart "View job details: CI › test") [CI › build\\
+\\
+arm64\\
+\\
+3m 51s1h ago](https://docs.buildrunner.test/introduction/quickstart "View job details: CI › build") [Deploy › build\\
+\\
+amd64\\
+\\
+3m 16s1h ago](https://docs.buildrunner.test/introduction/quickstart "View job details: Deploy › build") [CI › test\\
+\\
+amd64\\
+\\
+4m 22s2h ago](https://docs.buildrunner.test/introduction/quickstart "View job details: CI › test")
+
+Showing the 5 most recent jobs.
+</document_contents>
+</document>
+<document>
+<source>https://docs.buildrunner.test/buildrunner-caching/dependencies-actions</source>
+<document_contents>
+> ## Documentation Index
+>
+> Fetch the complete documentation index at: [/llms.txt](https://docs.buildrunner.test/llms.txt)
+>
+> Use this file to discover all available pages before exploring further.
+
+[Skip to main content](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions#content-area)
+
+## [​](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions\#overview)  Overview
+
+When you run jobs on Buildrunner, all official GitHub and popular third-party cache actions
+transparently interact with our 4x faster, colocated cache, instead of GitHub’s backend.**Zero code changes are required.**
+
+actions-cache@v5
+
+actions-cache-save@v5
+
+actions-cache-restore@v5
+
+setup-go@v6
+
+setup-node@v6
+
+setup-python@v6
+
+setup-ruby@v1
+
+setup-java@v5
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Cache Cargo dependencies
+uses: actions/cache@v5
+```
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Save cache
+uses: actions/cache/save@v5
+with:
+  path: node_modules
+  key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+```
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Restore cache
+uses: actions/cache/restore@v5
+with:
+  path: node_modules
+  key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+```
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Setup go
+uses: actions/setup-go@v6
+with:
+  go-version: '>=1.17.0'
+```
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Setup node
+uses: actions/setup-node@v6
+with:
+  node-version: 20
+  cache: 'npm'
+```
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Setup python
+uses: actions/setup-python@v6
+with:
+  python-version: '3.9'
+  cache: 'pip'
+```
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Setup ruby
+uses: ruby/setup-ruby@v1
+with:
+  ruby-version: '3.3'
+  bundler-cache: true
+```
+
+```
+# If it's running on Buildrunner, it will use our cache
+name: Setup java
+uses: actions/setup-java@v5
+with:
+  distribution: 'temurin'
+  java-version: '21'
+```
+
+Currently, the Rust `sccache` and the GitHub Actions cache option in the `docker/build-push-action` are still redirected to GitHub’s backend. For 40x faster Docker builds, please use our Buildrunner Docker actions. For more information, refer to the [Docker builds](https://docs.buildrunner.test/buildrunner-caching/docker-builds) page.
+
+## [​](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions\#basics)  Basics
+
+GitHub’s cache action stores artifacts in Azure Blob Storage. When your runner isn’t in the same availability zone,
+downloads are often slow and unreliable.Buildrunner fixes this by storing cache artifacts in the same datacenter as your runners. Our approach removes network
+latency and almost saturates the NIC. As a result, your downloads complete around 4x faster, with no code changes required.
+
+### [​](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions\#branch-protected-caches)  Branch Protected Caches
+
+When using our colocated cache, each cache entry will be scoped to its branch or tag to
+ensure cache entries are only accessible to the appropriate workflow runs. This enhances the
+security of our cache offering by creating a logical boundary between cache artifacts. These access
+restrictions are consistent with [GitHub’s\\
+implementation](https://docs.github.com/en/actions/reference/dependency-caching-reference#restrictions-for-accessing-a-cache).
+If you would rather share cache artifacts across branches in a repository, you can toggle this
+feature `off` in the settings page of your Buildrunner dashboard.
+
+### [​](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions\#managing-cache-entries)  Managing cache entries
+
+You can browse and delete cache entries from the repository’s cache page in the Buildrunner dashboard, or from the terminal with the [Buildrunner CLI](https://docs.buildrunner.test/buildrunner-cli/cache) (`buildrunner cache list | delete | clear`).
+
+### [​](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions\#opt-out)  Opt out
+
+If you’d rather not use our cache for any reason, just let us know by opening a [support ticket](https://app.buildrunner.test/?support=open) and we’ll disable it for you.
+
+## [​](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions\#pricing)  Pricing
+
+There is no additional cost for using our cache. For all other pricing, please visit our [pricing page](https://www.buildrunner.test/pricing).
+
+## [​](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions\#faq)  FAQ
+
+How much free storage do I get?
+
+By default, we provide 25GB of free storage per repo per week, a substantial increase from GitHub’s 10GB to maximize your cache hits.
+
+How can I increase the allowed cache size for my organization?
+
+If you’d like us to increase the allowed cache size for your organization, contact us at
+[support@buildrunner.test](mailto:support@buildrunner.test).
+
+What is the eviction policy?
+
+Like GitHub, our cache evicts the least recently used cache entries that were last accessed more than 7 days ago.
+
+Didn't you support another actions cache?
+
+Our `usebuildrunner/cache` action and all language-specific cache actions (e.g. `usebuildrunner/setup-go`, `usebuildrunner/setup-node`, `usebuildrunner/setup-python`, `usebuildrunner/setup-ruby`, `usebuildrunner/setup-java`, `usebuildrunner/rust-cache`, etc.) are archived and will no longer be maintained by Buildrunner.Our [new cache](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions) requires no code changes and works automatically with GitHub’s native cache actions. We recommend migrating any workflows still referencing `usebuildrunner/*` cache forks to the upstream versions of those actions.
+
+Assistant
+
+Responses are generated using AI and may contain mistakes.
+
+Buildrunner docs embed
+
+GitHub ActionsBazel
+
+Entries
+
+6
+
+Storage
+
+5.8 GB
+
+Org share
+
+41.6%
+
+Hits (30d)
+
+2,045
+
+Usage
+
+Hits
+
+Evictions
+
+## Cache entries
+
+| Key | Version | Scope | Size | Architecture | Last hit time | Evict all cache entries |
+| --- | --- | --- | --- | --- | --- | --- |
+| node-cache-Linux-x64-npm-9c41e07b | 5e3a9c1d47b2e | main | 412 MB | amd64 | 9m ago | Evict cache entry |
+| node-cache-Linux-arm64-npm-9c41e07b | 5e3c8fed47b2e | main | 405 MB | arm64 | 26m ago | Evict cache entry |
+| playwright-Linux-x64-1.49.1 | 5e3e83bd47b2e | main | 538 MB | amd64 | 47m ago | Evict cache entry |
+| setup-go-Linux-x64-go-1.24-5d2f8a13 | 5e40778d47b2e | main | 286 MB | amd64 | 1h ago | Evict cache entry |
+| pip-Linux-x64-3.12-b7e30c44 | 5e426b5d47b2e | main | 74 MB | amd64 | 3h ago | Evict cache entry |
+| docker-buildx-Linux-x64-1f8d92e6 | 5e445f2d47b2e | main | 1310 MB | amd64 | 5h ago | Evict cache entry |
+
+GitHub ActionsBazel
+
+Entries
+
+6
+
+Storage
+
+5.8 GB
+
+Org share
+
+41.6%
+
+Hits (30d)
+
+2,045
+
+Usage
+
+10-0810-1310-1810-2310-2811-0211-070248
+
+Hits
+
+10-0810-1310-1810-2310-2811-0211-0702550100
+
+Evictions
+
+10-0810-1310-1810-2310-2811-0211-0700.512
+
+## Cache entries
+
+| Key | Version | Scope | Size | Architecture | Last hit time | Evict all cache entries |
+| --- | --- | --- | --- | --- | --- | --- |
+| node-cache-Linux-x64-npm-9c41e07b | 5e3a9c1d47b2e | main | 412 MB | amd64 | 9m ago | Evict cache entry |
+| node-cache-Linux-arm64-npm-9c41e07b | 5e3c8fed47b2e | main | 405 MB | arm64 | 26m ago | Evict cache entry |
+| playwright-Linux-x64-1.49.1 | 5e3e83bd47b2e | main | 538 MB | amd64 | 47m ago | Evict cache entry |
+| setup-go-Linux-x64-go-1.24-5d2f8a13 | 5e40778d47b2e | main | 286 MB | amd64 | 1h ago | Evict cache entry |
+| pip-Linux-x64-3.12-b7e30c44 | 5e426b5d47b2e | main | 74 MB | amd64 | 3h ago | Evict cache entry |
+| docker-buildx-Linux-x64-1f8d92e6 | 5e445f2d47b2e | main | 1310 MB | amd64 | 5h ago | Evict cache entry |
+
+GitHub ActionsBazel
+
+Performance
+
+10-0810-1810-2811-0702K4K6K8K0%50%100%Hit rate
+
+HitsMissesHit rate
+
+Transfers
+
+10-0810-1810-2811-07051015GB
+
+DownloadedUploaded
+
+Build duration
+
+CI
+
+10-0810-1810-2811-070102030010m20m30m
+
+P503m 6s
+
+P904m 30s
+
+P995m 53s
+
+JobsP50P90P99
+
+Total jobs
+
+765
+
+Hit rate
+
+84.2%
+
+Median build time
+
+3m 6s
+
+Last used
+
+14 minutes ago
+
+Recent jobs
+
+[CI › build\\
+\\
+amd64\\
+\\
+3m 34s14m ago](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions "View job details: CI › build") [CI › test\\
+\\
+amd64\\
+\\
+4m 8s22m ago](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions "View job details: CI › test") [CI › build\\
+\\
+arm64\\
+\\
+3m 51s1h ago](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions "View job details: CI › build") [Deploy › build\\
+\\
+amd64\\
+\\
+3m 16s1h ago](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions "View job details: Deploy › build") [CI › test\\
+\\
+amd64\\
+\\
+4m 22s2h ago](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions "View job details: CI › test")
+
+Showing the 5 most recent jobs.
+</document_contents>
+</document>

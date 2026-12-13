@@ -1,0 +1,844 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Dbcloud API (v1)",
+    "description": "Dbcloud API generated from the OpenAPI specification.<br>Visit [https://dbcloud.example/docs](https://dbcloud.example/docs) for a complete documentation.",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Advisors",
+      "description": "Advisors related endpoints"
+    },
+    {
+      "name": "Analytics",
+      "description": "Analytics related endpoints"
+    },
+    {
+      "name": "Auth",
+      "description": "Auth related endpoints"
+    },
+    {
+      "name": "Billing",
+      "description": "Billing related endpoints"
+    },
+    {
+      "name": "Database",
+      "description": "Database related endpoints"
+    },
+    {
+      "name": "Domains",
+      "description": "Domains related endpoints"
+    },
+    {
+      "name": "Edge Functions",
+      "description": "Edge related endpoints"
+    },
+    {
+      "name": "Environments",
+      "description": "Environments related endpoints"
+    },
+    {
+      "name": "OAuth",
+      "description": "OAuth related endpoints"
+    },
+    {
+      "name": "Organizations",
+      "description": "Organizations related endpoints"
+    },
+    {
+      "name": "Projects",
+      "description": "Projects related endpoints"
+    },
+    {
+      "name": "Rest",
+      "description": "Rest related endpoints"
+    },
+    {
+      "name": "Secrets",
+      "description": "Secrets related endpoints"
+    },
+    {
+      "name": "Storage",
+      "description": "Visit [https://dbcloud.github-io.test/storage/](https://dbcloud.github-io.test/storage/) for complete documentation."
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://api.dbcloud.example"
+    }
+  ],
+  "paths": {
+    "/v1/projects": {
+      "get": {
+        "description": "Returns a list of all projects you've previously created.",
+        "operationId": "v1-list-all-projects",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/V1ProjectWithDatabaseResponse_Output"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List all projects",
+        "tags": ["Projects"],
+        "x-badges": [
+          {
+            "name": "OAuth scope: projects:read",
+            "position": "after"
+          }
+        ],
+        "x-endpoint-owners": ["control-plane"],
+        "x-fga-permissions": [["projects_read"]],
+        "x-oauth-scope": "projects:read"
+      },
+      "post": {
+        "operationId": "v1-create-a-project",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/V1CreateProjectBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V1ProjectResponse_Output"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a project",
+        "tags": ["Projects"],
+        "x-badges": [
+          {
+            "name": "OAuth scope: projects:write",
+            "position": "after"
+          }
+        ],
+        "x-endpoint-owners": ["control-plane", "infra"],
+        "x-fga-permissions": [["organization_projects_create"]],
+        "x-oauth-scope": "projects:write"
+      }
+    },
+    "/v1/organizations": {
+      "get": {
+        "description": "Returns a list of organizations that you currently belong to.",
+        "operationId": "v1-list-all-organizations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganizationResponseV1_Output"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error listing organizations"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List all organizations",
+        "tags": ["Organizations"],
+        "x-badges": [
+          {
+            "name": "OAuth scope: organizations:read",
+            "position": "after"
+          }
+        ],
+        "x-endpoint-owners": ["control-plane"],
+        "x-fga-permissions": [["organizations_read"]],
+        "x-oauth-scope": "organizations:read"
+      },
+      "post": {
+        "operationId": "v1-create-an-organization",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrganizationV1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationResponseV1_Output"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Unexpected error creating an organization"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create an organization",
+        "tags": ["Organizations"],
+        "x-endpoint-owners": ["control-plane", "billing"],
+        "x-fga-permissions": [["organizations_create"]]
+      }
+    },
+    "/v1/snippets/{id}": {
+      "get": {
+        "operationId": "v1-get-a-snippet",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "example": "44444444-4444-4444-8444-444444444444",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnippetResponse_Output"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Failed to retrieve SQL snippet"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Gets a specific SQL snippet",
+        "tags": ["Database"],
+        "x-badges": [
+          {
+            "name": "OAuth scope: database:read",
+            "position": "after"
+          }
+        ],
+        "x-endpoint-owners": ["control-plane"],
+        "x-fga-permissions": [["snippets_read"]],
+        "x-oauth-scope": "database:read"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      },
+      "oauth2": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://api.dbcloud.example/v1/oauth/authorize",
+            "tokenUrl": "https://api.dbcloud.example/v1/oauth/token",
+            "scopes": {
+              "analytics:read": "Read access to analytics",
+              "analytics:write": "Write access to analytics",
+              "analytics_config:read": "Read access to analytics config",
+              "analytics_config:write": "Write access to analytics config",
+              "auth:read": "Read access to auth",
+              "auth:write": "Write access to auth",
+              "database:read": "Read access to database",
+              "database:write": "Write access to database",
+              "domains:read": "Read access to domains",
+              "domains:write": "Write access to domains",
+              "edge_functions:read": "Read access to edge functions",
+              "edge_functions:write": "Write access to edge functions",
+              "environment:read": "Read access to environment",
+              "environment:write": "Write access to environment",
+              "organizations:read": "Read access to organizations",
+              "organizations:write": "Write access to organizations",
+              "projects:read": "Read access to projects",
+              "projects:write": "Write access to projects",
+              "rest:read": "Read access to rest",
+              "rest:write": "Write access to rest",
+              "secrets:read": "Read access to secrets",
+              "secrets:write": "Write access to secrets",
+              "storage:read": "Read access to storage",
+              "storage:write": "Write access to storage"
+            }
+          }
+        },
+        "description": "OAuth 2.0 authorization code flow for Dbcloud OAuth apps. Tokens carry the scopes approved for the app by the organization."
+      }
+    },
+    "schemas": {
+      "CreateOrganizationV1": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "required": ["name"],
+        "example": {
+          "name": "Acme"
+        },
+        "additionalProperties": false
+      },
+      "OrganizationResponseV1_Output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Deprecated: Use `slug` instead.",
+            "deprecated": true
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[\\w-]+$",
+            "description": "Organization slug",
+            "example": "tsrqponmlkjihgfedcba"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "slug", "name"]
+      },
+      "SnippetResponse_Output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "inserted_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["sql"]
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["user", "project", "org", "public"]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "project": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "name"]
+          },
+          "owner": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "username"]
+          },
+          "updated_by": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "username"]
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": "object",
+            "properties": {
+              "favorite": {
+                "deprecated": true,
+                "description": "Deprecated: Rely on root-level favorite property instead.",
+                "type": "boolean"
+              },
+              "schema_version": {
+                "type": "string"
+              },
+              "sql": {
+                "type": "string"
+              }
+            },
+            "required": ["sql"]
+          }
+        },
+        "required": [
+          "id",
+          "inserted_at",
+          "updated_at",
+          "type",
+          "visibility",
+          "name",
+          "description",
+          "project",
+          "owner",
+          "updated_by",
+          "favorite",
+          "content"
+        ]
+      },
+      "V1CreateProjectBody": {
+        "type": "object",
+        "properties": {
+          "db_pass": {
+            "type": "string",
+            "description": "Database password"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Name of your project"
+          },
+          "organization_id": {
+            "deprecated": true,
+            "description": "Deprecated: Use `organization_slug` instead.",
+            "type": "string"
+          },
+          "organization_slug": {
+            "type": "string",
+            "pattern": "^[\\w-]+$",
+            "description": "Organization slug",
+            "example": "tsrqponmlkjihgfedcba"
+          },
+          "plan": {
+            "deprecated": true,
+            "description": "Subscription Plan is now set on organization level and is ignored in this request",
+            "type": "string",
+            "enum": ["free", "pro"]
+          },
+          "region": {
+            "description": "Region you want your server to reside in. Use region_selection instead.",
+            "deprecated": true,
+            "enum": [
+              "us-east-1",
+              "us-east-2",
+              "us-west-1",
+              "us-west-2",
+              "ap-east-1",
+              "ap-southeast-1",
+              "ap-northeast-1",
+              "ap-northeast-2",
+              "ap-southeast-2",
+              "eu-west-1",
+              "eu-west-2",
+              "eu-west-3",
+              "eu-north-1",
+              "eu-central-1",
+              "eu-central-2",
+              "ca-central-1",
+              "ap-south-1",
+              "sa-east-1"
+            ],
+            "type": "string"
+          },
+          "region_selection": {
+            "description": "Region selection. Only one of region or region_selection can be specified.",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": ["specific"]
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "Specific region code. The codes supported are not a stable API, and should be retrieved from the /available-regions endpoint.",
+                    "enum": [
+                      "us-east-1",
+                      "us-east-2",
+                      "us-west-1",
+                      "us-west-2",
+                      "ap-east-1",
+                      "ap-southeast-1",
+                      "ap-northeast-1",
+                      "ap-northeast-2",
+                      "ap-southeast-2",
+                      "eu-west-1",
+                      "eu-west-2",
+                      "eu-west-3",
+                      "eu-north-1",
+                      "eu-central-1",
+                      "eu-central-2",
+                      "ca-central-1",
+                      "ap-south-1",
+                      "sa-east-1"
+                    ]
+                  }
+                },
+                "required": ["type", "code"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": ["smartGroup"]
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": ["americas", "emea", "apac"],
+                    "description": "The Smart Region Group's code. The codes supported are not a stable API, and should be retrieved from the /available-regions endpoint."
+                  }
+                },
+                "required": ["type", "code"]
+              }
+            ]
+          },
+          "kps_enabled": {
+            "deprecated": true,
+            "description": "This field is deprecated and is ignored in this request",
+            "type": "boolean"
+          },
+          "desired_instance_size": {
+            "description": "Desired instance size. Omit this field to always default to the smallest possible size.",
+            "type": "string",
+            "enum": [
+              "nano",
+              "micro",
+              "small",
+              "medium",
+              "large",
+              "xlarge",
+              "2xlarge",
+              "4xlarge",
+              "8xlarge",
+              "12xlarge",
+              "16xlarge",
+              "24xlarge",
+              "24xlarge_optimized_memory",
+              "24xlarge_optimized_cpu",
+              "24xlarge_high_memory",
+              "48xlarge",
+              "48xlarge_optimized_memory",
+              "48xlarge_optimized_cpu",
+              "48xlarge_high_memory"
+            ]
+          },
+          "template_url": {
+            "description": "Template URL used to create the project from the CLI.",
+            "type": "string",
+            "format": "uri"
+          },
+          "release_channel": {
+            "deprecated": true,
+            "type": "null"
+          },
+          "postgres_engine": {
+            "deprecated": true,
+            "type": "null"
+          },
+          "high_availability": {
+            "description": "[Experimental] Whether to enable high availability for the project.",
+            "type": "boolean"
+          }
+        },
+        "required": ["db_pass", "name", "organization_slug"],
+        "example": {
+          "db_pass": "correct-horse-battery-staple",
+          "name": "acme-prod",
+          "organization_slug": "tsrqponmlkjihgfedcba",
+          "region": "us-east-1"
+        },
+        "additionalProperties": false
+      },
+      "V1ProjectResponse_Output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "deprecated": true,
+            "description": "Deprecated: Use `ref` instead."
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 20,
+            "pattern": "^[a-z]+$",
+            "description": "Project ref",
+            "example": "abcdefghijklmnopqrst"
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Deprecated: Use `organization_slug` instead.",
+            "deprecated": true
+          },
+          "organization_slug": {
+            "type": "string",
+            "pattern": "^[\\w-]+$",
+            "description": "Organization slug",
+            "example": "tsrqponmlkjihgfedcba"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of your project"
+          },
+          "region": {
+            "type": "string",
+            "description": "Region of your project"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Creation timestamp"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "INACTIVE",
+              "ACTIVE_HEALTHY",
+              "ACTIVE_UNHEALTHY",
+              "COMING_UP",
+              "UNKNOWN",
+              "GOING_DOWN",
+              "INIT_FAILED",
+              "REMOVED",
+              "RESTORING",
+              "UPGRADING",
+              "PAUSING",
+              "RESTORE_FAILED",
+              "RESTARTING",
+              "PAUSE_FAILED",
+              "RESIZING",
+              "PROMOTING"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "ref",
+          "organization_id",
+          "organization_slug",
+          "name",
+          "region",
+          "created_at",
+          "status"
+        ]
+      },
+      "V1ProjectWithDatabaseResponse_Output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "deprecated": true,
+            "description": "Deprecated: Use `ref` instead."
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 20,
+            "pattern": "^[a-z]+$",
+            "description": "Project ref",
+            "example": "abcdefghijklmnopqrst"
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Deprecated: Use `organization_slug` instead.",
+            "deprecated": true
+          },
+          "organization_slug": {
+            "type": "string",
+            "pattern": "^[\\w-]+$",
+            "description": "Organization slug",
+            "example": "tsrqponmlkjihgfedcba"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of your project"
+          },
+          "region": {
+            "type": "string",
+            "description": "Region of your project"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Creation timestamp"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "INACTIVE",
+              "ACTIVE_HEALTHY",
+              "ACTIVE_UNHEALTHY",
+              "COMING_UP",
+              "UNKNOWN",
+              "GOING_DOWN",
+              "INIT_FAILED",
+              "REMOVED",
+              "RESTORING",
+              "UPGRADING",
+              "PAUSING",
+              "RESTORE_FAILED",
+              "RESTARTING",
+              "PAUSE_FAILED",
+              "RESIZING",
+              "PROMOTING"
+            ]
+          },
+          "database": {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string",
+                "description": "Database host"
+              },
+              "version": {
+                "type": "string",
+                "description": "Database version"
+              },
+              "postgres_engine": {
+                "type": "string",
+                "description": "Database engine"
+              },
+              "release_channel": {
+                "type": "string",
+                "description": "Release channel"
+              }
+            },
+            "required": [
+              "host",
+              "version",
+              "postgres_engine",
+              "release_channel"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "ref",
+          "organization_id",
+          "organization_slug",
+          "name",
+          "region",
+          "created_at",
+          "status",
+          "database"
+        ]
+      }
+    }
+  }
+}

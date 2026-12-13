@@ -1,0 +1,24 @@
+node_modules
+dist
+build
+coverage
+pnpm-lock.yaml
+.next
+.nx
+out
+**/test-results/**
+# Written by ESLint (bulk suppressions); ESLint owns its format.
+**/eslint-suppressions.json
+# Build copies of the root files (cli/scripts/build.mjs).
+cli/NOTICE
+cli/LICENSE
+cli/LICENSES/
+patches/
+**/migration-dist/**
+**/next-env.d.ts
+**/test/fixtures/**
+apps/api/openapi.json
+apps/api/agent-tools.json
+apps/api/sdk-contract.json
+apps/web/test/executions/fixtures/
+apps/web/public/third-party-notices.txt

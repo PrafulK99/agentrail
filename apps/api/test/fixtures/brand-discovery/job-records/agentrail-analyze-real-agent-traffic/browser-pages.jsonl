@@ -1,0 +1,17 @@
+{"seq":1,"t":"2026-11-21T08:53:51.848Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":2,"t":"2026-11-21T08:53:52.053Z","targetId":"D938118D12E57EB2C8A435710CD55024","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":3,"t":"2026-11-21T08:53:52.273Z","targetId":"D938118D12E57EB2C8A435710CD55024","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/"}
+{"seq":4,"t":"2026-11-21T08:53:52.320Z","targetId":"D938118D12E57EB2C8A435710CD55024","event":"Page.domContentEventFired"}
+{"seq":5,"t":"2026-11-21T08:53:52.321Z","targetId":"D938118D12E57EB2C8A435710CD55024","event":"Page.loadEventFired","screenshot":1}
+{"seq":6,"t":"2026-11-21T08:53:52.744Z","targetId":"D938118D12E57EB2C8A435710CD55024","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/home"}
+{"seq":7,"t":"2026-11-21T08:53:52.975Z","targetId":"D938118D12E57EB2C8A435710CD55024","event":"Page.domContentEventFired"}
+{"seq":8,"t":"2026-11-21T08:53:53.956Z","targetId":"D938118D12E57EB2C8A435710CD55024","event":"Page.loadEventFired","screenshot":2}
+{"seq":9,"t":"2026-11-21T08:53:54.051Z","targetId":"D938118D12E57EB2C8A435710CD55024","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/home","screenshot":3}
+{"seq":10,"t":"2026-11-21T08:54:01.304Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/analytics"}
+{"seq":11,"t":"2026-11-21T08:54:01.418Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Page.domContentEventFired"}
+{"seq":12,"t":"2026-11-21T08:54:02.122Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/analytics","screenshot":4}
+{"seq":13,"t":"2026-11-21T08:54:02.137Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Page.loadEventFired","screenshot":5}
+{"seq":14,"t":"2026-11-21T08:54:12.385Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/analytics?view=agent-tools"}
+{"seq":15,"t":"2026-11-21T08:54:12.546Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Page.domContentEventFired"}
+{"seq":16,"t":"2026-11-21T08:54:12.843Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Page.loadEventFired","screenshot":6}
+{"seq":17,"t":"2026-11-21T08:54:12.886Z","targetId":"9C4DD1314BC118B014CC8BB0B7ED2454","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/analytics?view=agent-tools","screenshot":7}

@@ -1,0 +1,138 @@
+<document source="https://parcelbox.test/" kind="homepage">
+parcelbox
+
+ 
+
+This page needs JavaScript. For agents, the same site as Markdown: https://parcelbox.test/llms.txt (below), every page at its URL plus .md.
+
+# ParcelBox
+
+> ParcelBox gives each agent a Linux machine of its own in the cloud. Start with one command, then read only the page you need.
+
+## Key facts
+
+- API base URL: https://api.parcelbox.test. Every body is JSON. Lifecycle calls (create, start, stop, suspend, resume, delete) and the other endpoints that list it need an `Idempotency-Key` header (any unique string); `exec` and Secrets take none. Deleting a machine or snapshot also takes an `X-Confirm-Delete` header, its ID or exact name: any other value is `409 delete_confirmation_required` and nothing is deleted. Send it on every machine delete: API keys created from the rollout on get the same 409 without it.
+- Exec: `POST /v1/machines/{id}/exec` takes `cmd` (a shell string, run with `bash -lc`) or `argv` (a program and its arguments, run with no shell), not both: `{"argv": ["printf", "%s|", "a b", "$X"]}` prints `a b|$X|`. Send `Accept: text/event-stream` to get the output as it is written: `stdout`/`stderr` events (`{"data"}`), then an `exit` event with the result (or `error`); the CLI does this with `parcelbox exec --stream`. Exec returns when the command exits, even if it left a server running in the background; redirect that server’s stdout and stderr to a file (`nohup ./server >server.log 2>&1 &`), since its later writes to exec’s output fail with a broken pipe. Exec output is UTF-8 text: without streaming each stream is cut at 1 MiB (`truncated`), and bytes that are not UTF-8 become U+FFFD (`invalidUtf8`), so read files with `GET /v1/machines/{id}/files/content` or `parcelbox pull`/`cp`, not `exec cat`; `parcelbox exec` exits 65 when the command exited 0 but its output was binary.
+- Auth: send an API key (`ibk_...`) as `X-API-Key: <key>` or `Authorization: Bearer <key>`, for example `curl -H "X-API-Key: $PARCELBOX_API_KEY" https://api.parcelbox.test/v1/machines`. Create one in the dashboard (**API keys**) or with `parcelbox keys create --name N`; the CLI uses `PARCELBOX_API_KEY` from the environment. A bad key gets a 401 whose `error.code` says why: `missing_key`, `malformed_key`, `invalid_key`, `expired_key` or `revoked_key`; a key without the scope a route needs gets `403 missing_scope`. Details: https://parcelbox.test/docs/api.md
+- API key workspace and limits: every key belongs to one workspace and reaches nothing outside it (other workspaces' machines and snapshots are `404`, and what it creates lands in its workspace). `parcelbox keys create --name N` makes a key of your personal workspace, `--org W` one of workspace `W` (its owner or an admin, signed in); `GET /v1/orgs` (`parcelbox workspace ls`) called with a key lists only its workspace. To work in another workspace, use a key of that workspace. A key cannot use the sign-in-only routes, which answer `403 permission_denied`: making, listing or revoking API keys, your Vault, GitHub CI installations and jobs, changing billing, creating or deleting workspaces, and sessions. Details: https://parcelbox.test/docs/api-keys.md
+- Errors: branch on `error.code`, not the message; `retryable` says whether the same request may succeed later, and `retryAfterSeconds` (the `Retry-After` header) how long to wait. Every code with its HTTP status, whether to retry and what to do (the 402 billing codes with the dashboard page and CLI command that fix them): https://parcelbox.test/docs/errors.md; each error body's `docs_url` links its entry.
+- Quick start: `npx parcelbox@latest sh` signs in, installs the `parcelbox` CLI and the parcelbox agent skills (`~/.claude/skills`, `~/.agents/skills`, `~/.gemini/config/skills`), and starts a machine; `--no-skills` installs no skills. Without a terminal it signs in with `PARCELBOX_API_KEY` (no browser, no device code) or exits at once with status 3; `npx parcelbox@latest skills install -y` installs only the skills, with no sign-in. Or `npm install -g parcelbox` for the CLI alone, which with `PARCELBOX_API_KEY` set needs no sign-in. Or call the HTTP API directly with the API key.
+- Default template: `agent-browser` (Debian, Docker, Node.js, Bun, Python, Go, Rust, OpenJDK 21, a desktop and Chromium); the free plan creates from `agent-browser`, `android`, `omarchy` or `ci` only (or from a snapshot).
+- Android: the `android` template (every plan, free included) is `agent-browser` plus Android 14 as a container on the machine's own kernel (no emulator, no nested VM), with adb inside the box (`adb install app.apk`) and the phone on the desktop (Computer tab); pause, idle pause and fork work. No Google Play or Google services; x86_64 only (ARM-only apps need translation, not included). Details: https://parcelbox.test/docs/android.md
+- Omarchy desktop: the `omarchy` template (every plan, free included) is Arch Linux with Omarchy, its Hyprland desktop (Wayland) logged in from boot and shown on the Computer tab, on its own guest kernel (`6.18.60-parcelbox-drm`); install software with `sudo pacman -S`. No computer-use agents.
+- Not every common CLI is preinstalled: GNU `time`, `rg` (ripgrep) and `htpasswd` need `sudo apt-get update && sudo apt-get install -y time ripgrep apache2-utils` (the image ships without apt lists, so run `apt-get update` first). `herdr`/`orca` omit Docker.
+- Machine: a Firecracker microVM, Debian 13 (trixie) amd64 (`ci`: Ubuntu 24.04; `omarchy`: Arch Linux), kernel 6.18.60, 4 vCPUs / 8 GiB by default, a 16 GiB root disk (8 GiB on `herdr` and `orca`, 24 GiB on `omarchy`) and a 20 GiB persistent disk at `/data` (home is `/data/home`). Python 3.13 with `python3 -m venv` and pip on every template but `ci` (Python 3.12 with `python3 -m venv` and pip) and `omarchy` (Arch's Python). Per-template specs: the Machine specs table in Limits.
+- `/tmp`: RAM tmpfs, not the `/data` disk (~1M inodes). Current templates: login shells set `TMPDIR=/data/tmp` (persistent disk, unused files deleted after 10 days, in snapshots; your own `TMPDIR` is kept) and `/tmp` is capped at a quarter of guest RAM (~1 GiB on 2/4, ~2 GiB on 4/8). Older machines (`echo $TMPDIR` empty): `/tmp` is about half guest RAM (~2 GiB on 2/4, ~4 GiB on 4/8); for big staging set `TMPDIR=$HOME/tmp` (home is `/data/home`; on `agent-browser`, `universal` and `t3` the top of `/data` is the user's too) or remount `/tmp`. Details: Limits → `/tmp` and shared memory.
+- Guest defaults: soft `ulimit -n` is 1024; `fs.inotify.max_user_watches` is about 32k–64k (`sysctl -w` raises inotify machine-wide until restart; `ulimit -n` raises nofile for that shell and its children only, so run it in the same exec as the workload). Details: Limits → File watches and open files.
+- Snapshots: `create --snapshot` without an explicit size uses the plan `machineSpec` (often 4/8), not the source size — pass `--vcpus`/`--mem-mib`. `rootSizeBytes`/`dataSizeBytes` are logical disk sizes, not stored bytes. Details: Limits → Snapshot create size.
+- Swap: every machine gets `/data/swapfile` at its first boot, the size of its memory up to 4 GiB (2/4: 4 GiB), listed in `/etc/fstab` so it stays on across stop and start; it is skipped (and the guest agent logs why) when `/data` would keep under 1 GiB, or a tenth of the disk, free. `swapon`, `swapoff` and `mkswap` are on the user PATH (changing swap takes `sudo`). Removed (`sudo swapoff /data/swapfile && sudo rm /data/swapfile`), it is not made again; `sudo touch /etc/parcelbox/no-swap` opts out. Details: Limits → Swap.
+- OOM: the guest kernel kills the victim (often exit 137); the machine stays running. `GET /v1/machines/{id}` (`parcelbox get`, `ls --json`) counts the kills in `oomKills` (the newest in `lastOom`), and an exec it killed returns `oomKilled: true` (from the first control release after 2026-10-29.2; before it both are absent). Details: Limits → Out-of-memory (OOM).
+- App builds on `universal` / `agent-browser` (and `t3`): `/data` is the user's (`mkdir /data/build` without `sudo`); the Rust toolchain in `/opt/rust` is the user's, so `rustup toolchain install`, `rustup default` and `rustup target add` need no `sudo`, and a rustup of your own in `~/.cargo/bin` takes over the `cargo`/`rustc` wrappers; `zip` and `unzip` are installed; the JDK is OpenJDK 21 (`openjdk-21-jdk-headless`, `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`; Debian 13 has no `openjdk-17`). Template versions built after release 259 also have `python3-dev` (`Python.h`, for C extensions) and `libicu76` (for the GitHub Actions runner); on an older one, `sudo apt-get update && sudo apt-get install -y python3-dev libicu76`. Versions built after release 203 also have `certutil` (`libnss3-tools`), so Chromium trusts the Secret proxy's CA without the desktop; on an older one, `sudo apt-get install -y libnss3-tools`. Details: Limits → App builds on `universal` / `agent-browser`.
+- Global npm packages: on every template but `ci` and `omarchy`, npm's global prefix `/opt/npm` is the machine user's, so `npm install -g` needs no `sudo`; `sudo npm install -g` leaves root-owned files there that break the next install. Details: Limits → Machine specs.
+- Upload speed: what a VM sends is capped at ~50 Mbit/s per VM (~6 MB/s), so ~100 MB out (`parcelbox pull`, a release upload, a public-port response) is ~15–20 s; downloads into the VM are not capped. Not the monthly egress quota. Keep big artifacts on `/data` or in a snapshot. Details: Limits → Outbound bandwidth.
+- Sizes (vCPU/GiB): Free 4/8 only; Pro 2/4, 4/8, 8/16; Builder 2/4 up to 16/32; Team 2/4 up to 32/64. `GET /v1/orgs` (`parcelbox workspace ls --json`) lists each workspace's as `allowedSpecs`. A paid machine moves to another of them while stopped: `parcelbox resize <machine> --vcpus N --mem-mib M` (on a running or paused one add `--restart`, from outside the machine) or `PATCH /v1/machines/{id}` `{"vcpus": N, "memMiB": M}`, applied at its next start (files stay; a start its host has no room for fails with `no_capacity` and the machine stays stopped at the new size). Another size, or a free machine, is `400 spec_not_allowed` in any state (checked first); a running one is then `409 operation_conflict`: stop it first; a paused one is too (it cannot be stopped: resume it, then stop it, which is what `--restart` does).
+- Disk: one per machine, `/data`, 20 GiB by default; at create it comes with the size, so leave `persistentDiskGiB` out (another size is `400 spec_not_allowed`; `diskGiB` is the TypeScript SDK option name, and in a REST body it is `400 unknown_field`). A paid machine changes its size with `parcelbox resize <machine> --disk N [--restart]` or `PATCH /v1/machines/{id}` `{"persistentDiskGiB": N}`: 1-1024 GiB; it grows while running (no restart) or at the next start, and shrinks only while stopped when the data plus 10% (at least 1 GiB) fits (else `409 disk_too_small`); at most 200 GiB on Pro, 500 GiB on Builder, 1024 GiB on Team and Enterprise (`429 quota_exceeded`). The system disk is the template's; only admins grow it (`rootDiskGiB` is `400 spec_not_allowed`). PATCH refuses fields it does not know too, so `diskGiB` there is `400 unknown_field` and nothing changes.
+- Plan limits: Free 1 machine, 5 snapshots, 200 GiB stored data, idle pause fixed at 30 min, max run 480 min. Pro 500 machines, 100 running. Builder 1,000 machines, 200 running. Team unlimited machines, 500 running. Paid plans choose the idle time (5-30 min in whole minutes; a part minute, below 5 or above 30 is refused) or turn it off; the free plan refuses another value (https://parcelbox.test/docs/machines/auto-pause).
+- Plans: Free $0, Pro $20/month + usage, Builder $100/month + usage, Team $500/month + usage, Enterprise Custom.
+- Usage prices: vCPU $0.004 per vCPU-hour, Memory $0.00225 per GiB-hour, Storage $0.00011 per GiB-hour, Egress $0.02 per GiB. Runtime is billed per second, only while running. Details: https://parcelbox.test/docs/pricing.md
+
+## CLI cheat sheet
+
+```
+parcelbox login                                sign in with a device code (or set PARCELBOX_API_KEY)
+parcelbox templates                            list templates
+parcelbox create --name N [--template T | --snapshot S]
+parcelbox create --name N --setup-file PATH    then run a script in it (at most 64 KB)
+parcelbox create --devcontainer [PATH|DIR]     from a devcontainer.json: workspace, env, features, lifecycle commands
+parcelbox ls [--json]                          your machines
+parcelbox get <machine> [--json]
+parcelbox exec <machine> -- <cmd...>           run one command; exits with its code
+parcelbox exec --stream <machine> -- <cmd...>  print the output as it is written
+parcelbox exec --stdin <machine> -- <cmd> <f   pipe input up to 5 GiB (a CLI before 2026-10-26: 1 MiB; parcelbox update)
+parcelbox exec --background <machine> -- <cmd> start a detached job, print its ID
+parcelbox jobs ls|logs|wait|kill <machine>     background jobs (a CLI feature over exec)
+parcelbox agent prompt|events|steer|interrupt|ls <machine>  drive Claude Code or Codex in the machine (a CLI feature over exec)
+parcelbox logs <machine> [-f]                  console log + recent operations; never wakes it
+parcelbox ps <machine> [--all] [--json]        list its processes
+parcelbox history <machine> [--json]           commands run in it through exec, with exit codes (also stopped)
+parcelbox output <machine> [<command-id>]      a past command's stored output (default: the last one)
+parcelbox ssh <machine>                        a shell over SSH
+parcelbox files <machine> [PATH]               list a directory or print a file
+parcelbox cp ./x.tgz <machine>:/data/home/x.tgz copy a file in (or out: cp <machine>:PATH .)
+parcelbox push <machine> ./big.tar            large uploads: push/cp (HTTP API, parallel), not scp/rsync over SSH
+parcelbox suspend|resume <machine>             pause and resume, memory kept
+parcelbox stop|start|rm <machine>
+parcelbox restart <machine>                    power-cycle a hung machine (stop, start), disks kept
+parcelbox resize <machine> --disk N [--restart]  disk full? resize /data to N GB (paid plans; a shrink needs --restart)
+parcelbox resize <machine> --vcpus N --mem-mib M [--restart]  another of your plan's sizes (paid plans; applies while stopped, --restart from outside the machine)
+parcelbox auto-suspend <machine> 10m|0         idle time before pause (0: off, paid plans)
+parcelbox snapshot save <machine> --name N     then create --snapshot N
+parcelbox snapshot import IMAGE --name N      a snapshot from a Docker/OCI image, then create --snapshot N
+parcelbox restore <machine> --snapshot N --yes disks back to snapshot N in place; same ID, name, URLs
+parcelbox fork <machine> [--count N]           copy on its host in seconds (no snapshot)
+parcelbox port publish <machine> <port>        a public HTTPS URL for a port (--private: token-gated link)
+parcelbox port-forward <machine> <port>        a private localhost tunnel until Ctrl-C (or LOCAL:REMOTE)
+parcelbox keys create --name N                 an API key, printed once
+parcelbox usage                                counts and limits
+```
+
+Each page below is Markdown. The same page for people is at the URL without .md. Every page in one file: https://parcelbox.test/llms-full.txt
+The same docs over MCP, no sign-in: https://parcelbox.test/mcp (Streamable HTTP; how to add it: https://parcelbox.test/docs/mcp.md).
+
+## Get started
+
+- [Quick start](https://parcelbox.test/docs/start.md): Install the CLI and start your first machine.
+- [Concepts](https://parcelbox.test/docs/concepts.md): The few words the dashboard, the CLI and the API use.
+- [Integrate with the SDK](https://parcelbox.test/docs/integrate.md): The calls an app needs: create, pause and resume, delete, a shell, the desktop, and usage.
+
+## Guides
+
+- [Machines](https://parcelbox.test/docs/machines.md): Lifecycle, sizes, auto-pause, logs, labels, environment variables and secrets.
+- [Snapshots](https://parcelbox.test/docs/snapshots.md): Save a machine once, start new ones from it.
+- [Fork](https://parcelbox.test/docs/fork.md): Copy a machine's disks into new machines on its host, in seconds.
+- [Custom images](https://parcelbox.test/docs/custom-images.md): Turn a Docker or OCI image into a snapshot, then start machines from it.
+- [Connecting over SSH](https://parcelbox.test/docs/ssh.md): With the CLI, or one ssh line for any terminal.
+- [Public and private ports](https://parcelbox.test/docs/ports.md): Give a web server in a machine an HTTPS URL, for anyone or only for people with the link.
+- [Desktop: see it and control it](https://parcelbox.test/docs/desktop.md): Watch a machine's desktop, let an agent drive it, and, as the machine's creator, share a link to it.
+- [Org Secrets](https://parcelbox.test/docs/secrets.md): Credentials added to HTTPS headers by the outbound proxy, scoped to your org.
+- [Webhooks](https://parcelbox.test/docs/webhooks.md): Signed POSTs when a sandbox is ready, pauses, stops, fails or is deleted.
+- [Agent sign-up](https://parcelbox.test/docs/agent-auth.md): An agent with no browser signs itself up; the account owner approves later with a code.
+- [MCP](https://parcelbox.test/docs/mcp.md): Sandbox tools for Claude Code, Cursor, Codex, OpenCode and Antigravity over the Model Context Protocol, and a public server that reads these docs.
+- [API keys and SDK](https://parcelbox.test/docs/keys-sdk.md): Drive machines from code: TypeScript, Python, HTTP, or the CLI with a key.
+
+## Reference
+
+- [SDK reference](https://parcelbox.test/docs/sdk.md): Every class, method and option of @insforge/parcelbox-sdk.
+- [Python SDK](https://parcelbox.test/docs/python-sdk.md): Create machines, run commands, move files and delete machines from Python: pip install parcelbox-sdk.
+- [CLI reference](https://parcelbox.test/docs/cli.md): Every command. Add --help to any of them for the details.
+- [API keys](https://parcelbox.test/docs/api-keys.md): How to send a key, make one, what its scopes allow, which workspace it reaches, and what needs a sign-in instead.
+- [Idle pause and max-run](https://parcelbox.test/docs/idle-suspend.md): When a machine pauses by itself, what wakes it, and the cooldown after a maximum runtime.
+- [Pricing](https://parcelbox.test/docs/pricing.md): Plans, what each includes, and the unit prices of usage.
+- [Billing and usage](https://parcelbox.test/docs/billing.md): This month's cost and credit balance: where to read them and how they are computed.
+- [Limits](https://parcelbox.test/docs/limits.md): What each plan allows, and the machine specs. Account and GET /v1/usage show yours.
+- [Errors](https://parcelbox.test/docs/errors.md): Every API error code: its HTTP status, whether to retry, when it happens and what to do.
+
+## API reference
+
+- [API overview](https://parcelbox.test/docs/api.md): Authentication, operations, idempotency and errors: what every endpoint shares.
+- [Machines](https://parcelbox.test/docs/api/machines.md): Create, list, change and delete machines.
+- [Lifecycle](https://parcelbox.test/docs/api/lifecycle.md): Start, stop, pause and resume machines.
+- [Commands and files](https://parcelbox.test/docs/api/commands.md): Run a command in a machine, and read, upload and download its files.
+- [Snapshots](https://parcelbox.test/docs/api/snapshots.md): Save a machine, then start new machines from it.
+- [Operations](https://parcelbox.test/docs/api/operations.md): Follow a change to a machine until it is done.
+- [SSH](https://parcelbox.test/docs/api/ssh.md): Log in to a machine with ssh or mosh.
+- [Public ports](https://parcelbox.test/docs/api/ports.md): Give a web server in a machine an HTTPS URL.
+- [Secrets](https://parcelbox.test/docs/api/secrets.md): Org credentials, sandbox selections and delivery status.
+- [Account](https://parcelbox.test/docs/api/account.md): Templates, your usage and limits, and who a key belongs to.
+
+## Use cases
+
+- [CI with parcelbox](https://parcelbox.test/docs/ci.md): Send GitHub Actions jobs to parcelbox with runs-on: parcelbox-medium, or run a command on parcelbox from any CI.
+- [Android apps](https://parcelbox.test/docs/android.md): A machine with Android 14 in it: install and test apps with adb, see the phone on the desktop. Every plan, free included.
+
+## Optional
+
+- [OpenAPI document](https://api.parcelbox.test/v1/openapi.json): every endpoint an API key calls, as OpenAPI 3.1 JSON
+- [Blog](https://parcelbox.test/blog.md): launches and engineering notes, each post linked as Markdown
+- [Changelog](https://parcelbox.test/changelog.md): what changed in ParcelBox, newest first, every entry in full
+</document>

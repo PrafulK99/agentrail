@@ -1,0 +1,331 @@
+[
+  {
+    "family": "mcp-card",
+    "specVersion": "experimental-v1",
+    "sourceUrl": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/526201bbc80231daa40ffcdecfc9da4e54e5dc93/schema.json",
+    "sha256": "2c772b51edb367f154771d84ddbae87ddba00a624422c8e46f218a9ac03bf042",
+    "license": "Apache-2.0",
+    "artifactPath": "agent-interfaces/mcp-card.json.upstream",
+    "consumerPath": "agent-interfaces/mcp-card.json",
+    "consumerSha256": "2c772b51edb367f154771d84ddbae87ddba00a624422c8e46f218a9ac03bf042"
+  },
+  {
+    "family": "mcp-runtime",
+    "specVersion": "2026-07-28",
+    "sourceUrl": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/docs/specification/2026-07-28/basic/transports/streamable-http.mdx",
+    "sha256": "22574bf11e004068493787203ce92be1162107cad717bcb805a15780d4fa69c9",
+    "license": "Apache-2.0 AND MIT (upstream contribution transition; LICENSE-MCP.txt)",
+    "artifactPath": "../../../readiness-probe/src/protocols/mcp.ts",
+    "artifactKind": "authored-structural-validator",
+    "artifactSha256": "c5a1ce7507d3e50cd42f474f0259e21793e040910f00c2bcf2cf0e00a2321101"
+  },
+  {
+    "family": "mcp-runtime",
+    "specVersion": "2026-07-28",
+    "sourceUrl": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/docs/specification/2026-07-28/basic/versioning.mdx",
+    "sha256": "bc02f271700bdecd88034f2d7801eb09110a71d65876487378d94e48dfeb90dc",
+    "license": "Apache-2.0 AND MIT (upstream contribution transition; LICENSE-MCP.txt)",
+    "artifactPath": "../../../readiness-probe/src/protocols/mcp.ts",
+    "artifactKind": "authored-structural-validator",
+    "artifactSha256": "c5a1ce7507d3e50cd42f474f0259e21793e040910f00c2bcf2cf0e00a2321101"
+  },
+  {
+    "family": "mcp-runtime",
+    "specVersion": "2025-11-25",
+    "sourceUrl": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/docs/specification/2025-11-25/basic/transports.mdx",
+    "sha256": "a247fdbb3cc25c805ef43124db18d9b60a56669b3e65bd163dffb76f4129dfc0",
+    "license": "Apache-2.0 AND MIT (upstream contribution transition; LICENSE-MCP.txt)",
+    "artifactPath": "../../../readiness-probe/src/protocols/mcp.ts",
+    "artifactKind": "authored-structural-validator",
+    "artifactSha256": "c5a1ce7507d3e50cd42f474f0259e21793e040910f00c2bcf2cf0e00a2321101"
+  },
+  {
+    "family": "mcp-runtime",
+    "specVersion": "2025-11-25",
+    "sourceUrl": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/schema/2025-11-25/schema.json",
+    "sha256": "268a5f82ba70fd7e4b6dc4aa1e64f116f74b4d0edcb69dc046829c79dd4e97e7",
+    "license": "Apache-2.0 AND MIT (upstream contribution transition; LICENSE-MCP.txt)",
+    "artifactPath": "agent-interfaces/mcp-2025.json.upstream",
+    "consumerPath": "agent-interfaces/mcp-2025.json",
+    "consumerSha256": "482d66217b76fc92b0efa03196f6ec6c1bf847b7f7b6c19997ae31c5b5e0296f"
+  },
+  {
+    "family": "mcp-runtime",
+    "specVersion": "2026-07-28",
+    "sourceUrl": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/schema/2026-07-28/schema.json",
+    "sha256": "ef70b61f99b6d2e5e3b46863822eab08dff6a45bedc7a08914e0e5b133f40203",
+    "license": "Apache-2.0 AND MIT (upstream contribution transition; LICENSE-MCP.txt)",
+    "artifactPath": "agent-interfaces/mcp-2026.json.upstream",
+    "consumerPath": "agent-interfaces/mcp-2026.json",
+    "consumerSha256": "b27506236dc0626154441ce13b102055a448174c22ee0091fa5c0784e1d3e252"
+  },
+  {
+    "family": "a2a",
+    "specVersion": "1.0",
+    "sourceUrl": "https://raw.githubusercontent.com/a2aproject/A2A/6d6640c29b102f7a8d23784901351b5d2454fe71/specification/a2a.proto",
+    "sha256": "945df6e34001b2bfd0fd62d9484b63094dfad9d78705e41e2873441c419ae2d1",
+    "license": "Apache-2.0",
+    "artifactPath": "agent-interfaces/a2a.proto"
+  },
+  {
+    "family": "ard",
+    "specVersion": "0.91",
+    "sourceUrl": "https://raw.githubusercontent.com/ards-project/ard-spec/aa3e598bb7752a9175897823234311216acfa864/spec/schemas/ard-entry.schema.json",
+    "sha256": "011b86d55fd5d2883dffae3f0577d26f5efb56ca866eb079edbc78a628f95499",
+    "license": "Apache-2.0",
+    "artifactPath": "agent-interfaces/ard.json.upstream",
+    "consumerPath": "agent-interfaces/ard.json",
+    "consumerSha256": "acf3cf8500c466bb993cbf25c14adb87bd59598b90901df861a4a4bdd401b646"
+  },
+  {
+    "family": "ard",
+    "specVersion": "0.91-base-context",
+    "sourceUrl": "https://raw.githubusercontent.com/ards-project/ard-spec/aa3e598bb7752a9175897823234311216acfa864/spec/schemas/ard.context.jsonld",
+    "sha256": "bd80a73de23c4279409a429f43edcf944e07c09511678511bc9467924067c093",
+    "license": "Apache-2.0",
+    "artifactPath": "agent-interfaces/ard-context.json.upstream",
+    "consumerPath": "agent-interfaces/ard-context.json",
+    "consumerSha256": "8f82303486816a942dbf1cbd43ac4337afdcdd57e0c16b7ec5943dac8ff8adab"
+  },
+  {
+    "family": "agent-skills",
+    "specVersion": "2026-09-11",
+    "sourceUrl": "https://raw.githubusercontent.com/agentskills/agentskills/69ef37e9424c0a7ea9dd2293b559e43ec8176379/docs/specification.mdx",
+    "sha256": "b9079c0c10b7930e8c6a20ff2bc10cda2a3343c55185120e3f1116a1a529b220",
+    "license": "CC-BY-4.0",
+    "artifactPath": "../checks/agent-interfaces/agent-skills.ts",
+    "artifactKind": "authored-structural-validator",
+    "artifactSha256": "ced06d0dab91663f2860222215e9245d4289b31ccfe3d8adf4d2147125ec8704"
+  },
+  {
+    "family": "webmcp",
+    "specVersion": "2026-09-09",
+    "sourceUrl": "https://raw.githubusercontent.com/webmachinelearning/webmcp/97da8f515427594c856307e3476c0a0db9698fbb/index.bs",
+    "sha256": "417c057e768e5dcc9612cd01f2fe90e6e4a501fc39a9b4b97f23bb75f8e5f031",
+    "license": "W3C-20230101",
+    "artifactPath": "../checks/agent-interfaces/webmcp.ts",
+    "artifactKind": "authored-structural-validator",
+    "artifactSha256": "6ff8a316531b55f87f012703c6702616e3fc4e46977edafdd35dc8035a703ed0"
+  },
+  {
+    "family": "a2a",
+    "specVersion": "1.0",
+    "sourceUrl": "https://raw.githubusercontent.com/a2aproject/A2A/6d6640c29b102f7a8d23784901351b5d2454fe71/specification/a2a.proto",
+    "sha256": "945df6e34001b2bfd0fd62d9484b63094dfad9d78705e41e2873441c419ae2d1",
+    "license": "Apache-2.0",
+    "artifactPath": "agent-interfaces/a2a-card.json",
+    "artifactKind": "authored-structural-validator",
+    "artifactSha256": "0108afc3ae24b9b1486b120a78306c514c9101b878809285b365daac873cf09a"
+  },
+  {
+    "family": "dns-aid",
+    "specVersion": "draft-mozleywilliams-dnsop-dnsaid-02",
+    "sourceUrl": "https://www.ietf.org/archive/id/draft-mozleywilliams-dnsop-dnsaid-02.txt",
+    "sha256": "aab6b8bbd3aa45f24a29702cf96854328dab51ef37c851d73c81daf4b6ced494",
+    "license": "IETF Trust Legal Provisions; authored validator, no draft text copied",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/dns-aid.ts",
+    "artifactSha256": "0982bac9780ba03f6352c25131912e4506a433e78ff70930437bf15b9af05d0c"
+  },
+  {
+    "family": "web-bot-auth",
+    "specVersion": "draft-ietf-webbotauth-httpsig-protocol-00",
+    "sourceUrl": "https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-00.txt",
+    "sha256": "3021fd94cdffdb2eb030dec68b1a5c968f2348502dd94c481e2085ec7ddd90a0",
+    "license": "IETF Trust Legal Provisions; authored validator, no draft text copied",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/web-bot-auth.ts",
+    "artifactSha256": "c53c600422b499dcb80bcbe7e260c1be46b29c4c7c9e896666d1102a1675eefe"
+  },
+  {
+    "family": "content-signals",
+    "specVersion": "cloudflare-content-signals-2026-09-11",
+    "sourceUrl": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/3dcb728cb29f4239e08ba894f0a40650d51ba4f6/src/content/docs/fundamentals/reference/markdown-for-agents.mdx",
+    "sha256": "9ae256cc33ce0df8abb945eb9023175e7dd1b3f3ab9c52f193d473b68d22b70a",
+    "license": "CC-BY-4.0; Cloudflare documentation; authored parser",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/content-signals.ts",
+    "artifactSha256": "87e51c9781ee8709e6b6b9a38354800676c5f56bcffcc89f6c856e4e8111a302"
+  },
+  {
+    "family": "x402",
+    "specVersion": "2+agentrail-x402-extension-subset-v1",
+    "sourceUrl": "https://raw.githubusercontent.com/x402-foundation/x402/04c750e32e2c4dce658289a901710fd721e5d1a9/specs/x402-specification-v2.md",
+    "sha256": "cb66bdef710298233316b02d48fce4a9417ec5449ed9cab7f5d9fe6a454920cd",
+    "license": "Apache-2.0",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/x402.ts",
+    "artifactSha256": "c4b8f6914aa9de22cb01ae7e582137fc50486b4f5d4513daeab2a7c314c15bc1"
+  },
+  {
+    "family": "x402",
+    "specVersion": "http-v2",
+    "sourceUrl": "https://raw.githubusercontent.com/x402-foundation/x402/04c750e32e2c4dce658289a901710fd721e5d1a9/specs/transports-v2/http.md",
+    "sha256": "4f0298aaa23ac75de0eb49b1e96e6e67a5b910d7527b3a71c63e426b3bf5bdfb",
+    "license": "Apache-2.0",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/x402.ts",
+    "artifactSha256": "c4b8f6914aa9de22cb01ae7e582137fc50486b4f5d4513daeab2a7c314c15bc1"
+  },
+  {
+    "family": "mpp",
+    "specVersion": "draft-httpauth-payment-01",
+    "sourceUrl": "https://paymentauth.org/draft-httpauth-payment-01.html",
+    "sha256": "f56842a908599721e32e556d46f08e3e4b15f6b482d8d3a1f79b63ba0276886b",
+    "license": "IETF Trust Legal Provisions; authored validator, no draft text copied",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/mpp.ts",
+    "artifactSha256": "3e7cb0206e472754c3724e1fb04484cb44538d8826c1949690cb2cd2f27fd7c8"
+  },
+  {
+    "family": "mpp",
+    "specVersion": "draft-payment-discovery-01",
+    "sourceUrl": "https://paymentauth.org/draft-payment-discovery-01.html",
+    "sha256": "8542c66c942707925b49045b32458ac3c3f5e0176284edfebbfe92702d23d06e",
+    "license": "IETF Trust Legal Provisions; authored validator, no draft text copied",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/mpp.ts",
+    "artifactSha256": "3e7cb0206e472754c3724e1fb04484cb44538d8826c1949690cb2cd2f27fd7c8"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/docs/specification/overview/index.md",
+    "sha256": "a565a9f1f009e8c9741c04b931798e9a292d61a0f4b223544c3951ea0c49451a",
+    "license": "Apache-2.0",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/ucp.ts",
+    "artifactSha256": "502ebf8534a246206c467a3bf6b7dfe7a976c9e61160c611e43ebc6321dfb50b"
+  },
+  {
+    "family": "acp",
+    "specVersion": "2026-01-30",
+    "sourceUrl": "https://raw.githubusercontent.com/agentic-commerce-protocol/agentic-commerce-protocol/7fdd78df677a94dce04c770644b0fbbb1401272b/spec/2026-01-30/openapi/openapi.agentic_checkout.yaml",
+    "sha256": "68605a020b632f0257626a9404e56bce37695ea7f3435a21302627cff0ba5d8a",
+    "license": "Apache-2.0",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/acp.ts",
+    "artifactSha256": "3ebcf233a2ae8751cb66e0c2403f4c14d29a21884632cbdf86fbbd265eb2fb9a"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/capability.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/capability.json",
+    "sha256": "2bbed66b5adbc3d77d3b5e0c9e87687da3d8bf159755ba95d89e88cd3420ef39",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/capability.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/capability.json",
+    "consumerSha256": "2bbed66b5adbc3d77d3b5e0c9e87687da3d8bf159755ba95d89e88cd3420ef39"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/common/types/available_payment_instrument.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/common/types/available_payment_instrument.json",
+    "sha256": "d32ca30a463a647a53c806d8ee236be739741f015db9ba0ab13f4b67003f6507",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/common/types/available_payment_instrument.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/common/types/available_payment_instrument.json",
+    "consumerSha256": "d32ca30a463a647a53c806d8ee236be739741f015db9ba0ab13f4b67003f6507"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/common/types/constraint_expression.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/common/types/constraint_expression.json",
+    "sha256": "8c0fcbfabc3f8038c89a86b7f6b9fa32c2754eba727328c6d90062584855ade2",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/common/types/constraint_expression.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/common/types/constraint_expression.json",
+    "consumerSha256": "1c9d732a84823a177378381728a25bf2a157ad14b39fada834f207684f7383db"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/common/types/request_constraints.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/common/types/request_constraints.json",
+    "sha256": "987eaa192930a0ea8d1c7b6a7cc947153e1d9da32b46d61aa49eaf782c166edf",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/common/types/request_constraints.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/common/types/request_constraints.json",
+    "consumerSha256": "104dff6efeccf6069ddc9b29cedad380ed2accb51ddbb83e20b0a3801c825fb1"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/common/types/reverse_domain_name.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/common/types/reverse_domain_name.json",
+    "sha256": "a5d616402d47c602196e6e455053ee3683bc9a6e90192330297bb13abd3326eb",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/common/types/reverse_domain_name.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/common/types/reverse_domain_name.json",
+    "consumerSha256": "a5d616402d47c602196e6e455053ee3683bc9a6e90192330297bb13abd3326eb"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/payment_handler.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/payment_handler.json",
+    "sha256": "5ea09bb44a6dd5a7696150e220eae2b3b4a8eacda176793fb816a9f8240a50a6",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/payment_handler.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/payment_handler.json",
+    "consumerSha256": "02eac911b279624496777dd9722898161431b6ffff338e22c612b8350b98a513"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/profile.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/profile.json",
+    "sha256": "720a4e676bd4aaa5cbdcef2f89a4d0b776c4f0e141f1911da7514227ecb5c239",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/profile.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/profile.json",
+    "consumerSha256": "a4228e67efc90b7b50b2ecc470a7c38d89139e37a448446dce76ad6b32d46b56"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/service.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/service.json",
+    "sha256": "4f8453ee67d82d53f05b06fb7ea03dec0e0600faea1098b3184b71cdf0fc2423",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/service.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/service.json",
+    "consumerSha256": "4f8453ee67d82d53f05b06fb7ea03dec0e0600faea1098b3184b71cdf0fc2423"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/transports/embedded_config.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/transports/embedded_config.json",
+    "sha256": "00381600d1d5b6ce832499c00712f6192b12674b3c2c833420c0e9d3f8f196a2",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/transports/embedded_config.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/transports/embedded_config.json",
+    "consumerSha256": "00381600d1d5b6ce832499c00712f6192b12674b3c2c833420c0e9d3f8f196a2"
+  },
+  {
+    "family": "ucp",
+    "specVersion": "2026-08-25:ucp/ucp.json",
+    "sourceUrl": "https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/ucp.json",
+    "sha256": "05329a3ae4546f97efcf381c3b0cb279d21063e351bcf4edd00950dc14d67c9c",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/ucp/ucp.json.upstream",
+    "consumerPath": "discovery-commerce/ucp/ucp.json",
+    "consumerSha256": "05329a3ae4546f97efcf381c3b0cb279d21063e351bcf4edd00950dc14d67c9c"
+  },
+  {
+    "family": "acp",
+    "specVersion": "2026-01-30-checkout-schema-reference",
+    "sourceUrl": "https://raw.githubusercontent.com/agentic-commerce-protocol/agentic-commerce-protocol/7fdd78df677a94dce04c770644b0fbbb1401272b/spec/2026-01-30/json-schema/schema.agentic_checkout.json",
+    "sha256": "c038aedd2b39ab6ddc8275392021c60cc966b612d866498ce4d708421b49101b",
+    "license": "Apache-2.0",
+    "artifactPath": "discovery-commerce/acp-schema.json.upstream"
+  },
+  {
+    "family": "content-signals",
+    "specVersion": "policy-snapshot-2026-09-11",
+    "sourceUrl": "https://blog.cloudflare.com/content-signals-policy/",
+    "sourceRequestHeaders": {
+      "accept": "text/markdown"
+    },
+    "sha256": "931b79f4aeef0a59b3c8bb42ff1bf2ea32206f4bbb213bdca844ed6bd727666c",
+    "license": "CC0-1.0 policy; authored parser, no article prose copied",
+    "artifactKind": "authored-structural-validator",
+    "artifactPath": "../checks/discovery-commerce/content-signals.ts",
+    "artifactSha256": "87e51c9781ee8709e6b6b9a38354800676c5f56bcffcc89f6c856e4e8111a302"
+  }
+]

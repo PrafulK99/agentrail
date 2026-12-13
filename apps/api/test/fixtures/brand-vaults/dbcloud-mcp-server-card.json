@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.dbcloud/mcp",
+  "title": "Dbcloud",
+  "version": "0.15.0",
+  "description": "MCP server for interacting with the Dbcloud platform",
+  "websiteUrl": "https://dbcloud.example/mcp",
+  "repository": {
+    "url": "https://github.com/dbcloud/mcp",
+    "source": "github",
+    "subfolder": "packages/mcp-server-dbcloud"
+  },
+  "icons": [
+    {
+      "src": "https://dbcloud.example/favicon/android-icon-192x192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
+    {
+      "src": "https://dbcloud.example/images/dbcloud-logo-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.dbcloud-com.test/mcp"
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+# Self-hosted Agentrail Core. Quickstart and operations: docs/self-hosting.md.
+#
+#   cp .env.example .env
+#   docker compose up -d --wait
+#
+# Start order, each step gated on the one before:
+#
+#   init-secrets (completed) ─┬─> postgres (healthy) ─┬─> migrate (completed) ─┐
+#                             ├─> redis (healthy) ────┼─> inngest (healthy) ───┼─> api (healthy) ─> web
+#                             └───────────────────────┴─> mailpit (healthy) ───┘
+#
+# `init-secrets` generates the stack secrets on first start into the `secrets_data` volume and keeps them across
+# restarts and upgrades. It writes one env file per service, and each service
+# mounts only its own directory of that volume (`subpath`), so it reads only
+# the secrets it uses.
+#
+# `docker compose --profile simulations up -d` registers agent images and starts
+# the credential gateway and simulation runner. The runner mounts the host's Docker socket, which is
+# root on the host: see docs/self-hosting.md before enabling it.
+name: agentrail
+
+# One service's directory of the secrets volume, mounted read-only at
+# /secrets: each use adds `volume: {subpath: <service>}`.
+x-secrets-volume: &secrets-volume
+  type: volume
+  source: secrets_data
+  target: /secrets
+  read_only: true
+
+x-api-build: &api-build
+  context: ${AGENTRAIL_BUILD_CONTEXT:-.}
+  dockerfile: ${AGENTRAIL_SOURCE:-.}/apps/api/Dockerfile
+  args:
+    AGENTRAIL_SOURCE: ${AGENTRAIL_SOURCE:-.}
+
+services:
+  init-secrets:
+    image: alpine:3.22
+    # Root, to set the files' owner; it exits once the files are written.
+    user: '0:0'
+    command: ['sh', '/opt/agentrail/init-secrets.sh']
+    volumes:
+      - type: volume
+        source: secrets_data
+        target: /secrets
+      - type: bind
+        source: ./docker/init-secrets.sh
+        target: /opt/agentrail/init-secrets.sh
+        read_only: true
+    network_mode: none
+    restart: 'no'
+
+  postgres:
+    image: postgres:18-alpine
+    # The image's entrypoint starts as root, initializes the data directory,
+    # then runs PostgreSQL as the unprivileged `postgres` user.
+    entrypoint:
+      - sh
+      - -c
+      - . /secrets/env && export POSTGRES_PASSWORD && exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_USER: agentrail
+      POSTGRES_DB: agentrail
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: postgres
+      - postgres_data:/var/lib/postgresql
+      - type: bind
+        source: ./docker/postgres-init
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+    # Over TCP: while it runs the init scripts on a new volume, the server
+    # listens only on its socket, so a socket check passes before 5432 opens.
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -h 127.0.0.1 -p 5432 -U agentrail -d agentrail',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    # Inngest's queue and run state. Append-only persistence keeps queued
+    # work across a restart. The entrypoint drops to the `redis` user.
+    entrypoint:
+      - sh
+      - -c
+      - . /secrets/env && exec docker-entrypoint.sh redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: redis
+      - redis_data:/data
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          '. /secrets/env && REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  migrate:
+    build: *api-build
+    image: agentrail-self-hosted/api:local
+    # Applies pending Core migrations, then exits. Safe to run on every start.
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        set -a && . /secrets/env && set +a &&
+        exec node /opt/agentrail/migrate/migration-dist/src/cli/migrate.js
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: migrate
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    restart: 'no'
+
+  inngest:
+    image: inngest/inngest:v1.22.0
+    user: '1001:1001'
+    # The self-hosted Inngest server: state in its own `inngest` database,
+    # queue in Redis. It polls the API's serve URL, so it syncs the API's
+    # functions as soon as the API is up, and again after each API restart.
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        set -a && . /secrets/env && set +a &&
+        exec inngest start --host 0.0.0.0 --port 8288
+        --sdk-url http://api:3001/api/inngest --poll-interval 10
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: inngest
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # The image ships no curl or wget; perl's socket client asks /health.
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          "perl -MIO::Socket::INET -e '$$s=IO::Socket::INET->new(PeerAddr=>\"127.0.0.1\",PeerPort=>8288,Proto=>\"tcp\")or exit 1;print $$s \"GET /health HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n\";$$_=<$$s>;exit($$_ =~ m{ 200 } ? 0 : 1)'",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  mailpit:
+    # Catches the API's sign-in email (verification, password reset,
+    # invitations) so a first install works with no mail server. Read it at
+    # http://127.0.0.1:${AGENTRAIL_MAILPIT_PORT:-8025}. Point SMTP_* in .env at
+    # a real relay before inviting anyone (docs/self-hosting.md).
+    image: axllent/mailpit:v1.29
+    user: '1001:1001'
+    ports:
+      - '127.0.0.1:${AGENTRAIL_MAILPIT_PORT:-8025}:8025'
+    healthcheck:
+      test: ['CMD', '/mailpit', 'readyz']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  api:
+    build: *api-build
+    image: agentrail-self-hosted/api:local
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        set -a && . /secrets/env && set +a &&
+        exec node --enable-source-maps --import ./dist/instrument.js dist/server.js
+    environment: &api-environment
+      - APP_ENV=self-hosted
+      - HOST=0.0.0.0
+      - PORT=3001
+      - WEB_APP_URL=${AGENTRAIL_PUBLIC_URL:-http://localhost:3000}
+      - CORS_ALLOWED_ORIGINS=${AGENTRAIL_PUBLIC_URL:-http://localhost:3000}
+      - INNGEST_BASE_URL=http://inngest:8288
+      # The API requires pool sizing. See apps/api/.env.example.
+      - DATABASE_POOL_MAX=5
+      - DATABASE_CONNECTION_TIMEOUT_MS=5000
+      - DATABASE_IDLE_TIMEOUT_MS=30000
+      - SMTP_HOST=${SMTP_HOST:-mailpit}
+      - SMTP_PORT=${SMTP_PORT:-1025}
+      - SMTP_FROM=${SMTP_FROM:-Agentrail <no-reply@localhost>}
+      - SMTP_SECURE=${SMTP_SECURE:-false}
+      # Set in .env only when used: an empty value is refused.
+      - SMTP_USER
+      - SMTP_PASS
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - SIMULATION_RECORD_ROOT=/var/lib/agentrail/blobs/records
+      - READINESS_EVIDENCE_ROOT=/var/lib/agentrail/blobs/readiness
+      - AGENT_TOOL_PAYLOADS_ROOT=/var/lib/agentrail/blobs/agent-tool-payloads
+      # Handed to the runner for a run's containers (profile `simulations`).
+      - SIMULATION_GATEWAY_BASE_URL=http://host.docker.internal:${AGENTRAIL_GATEWAY_PORT:-3002}
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: api
+      - blobs_data:/var/lib/agentrail/blobs
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      inngest:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'node', 'dist/healthcheck.js']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ${AGENTRAIL_BUILD_CONTEXT:-.}
+      dockerfile: ${AGENTRAIL_SOURCE:-.}/apps/web/Dockerfile
+      args:
+        AGENTRAIL_SOURCE: ${AGENTRAIL_SOURCE:-.}
+    image: agentrail-self-hosted/web:local
+    # Sees only its own session secret, not the API's.
+    entrypoint:
+      - sh
+      - -c
+      - set -a && . /secrets/env && set +a && exec node server.js
+    environment:
+      WEB_ORIGIN: ${AGENTRAIL_PUBLIC_URL:-http://localhost:3000}
+      # The web server forwards browser API traffic and MCP/OAuth here.
+      API_INTERNAL_URL: http://api:3001
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: web
+    ports:
+      - '${AGENTRAIL_WEB_PORT:-3000}:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/',{redirect:'manual'}).then(r=>process.exit([200,307,308].includes(r.status)?0:1),()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  # --- Profile `simulations` -------------------------------------------------
+
+  simulation-catalogue:
+    profiles: ['simulations']
+    build: *api-build
+    image: agentrail-self-hosted/api:local
+    environment: *api-environment
+    entrypoint:
+      - sh
+      - -c
+      - set -a && . /secrets/env && set +a && exec sh /register-simulation-images.sh
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: api
+      - ./docker/register-simulation-images.sh:/register-simulation-images.sh:ro
+      - ./apps/simulation-runner/images:/images:ro
+      - type: bind
+        source: ./.env.simulation-images
+        target: /simulation-images
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: 'no'
+
+  credential-gateway:
+    profiles: ['simulations']
+    build:
+      context: ${AGENTRAIL_BUILD_CONTEXT:-.}
+      dockerfile: ${AGENTRAIL_SOURCE:-.}/apps/credential-gateway/Dockerfile
+      args:
+        AGENTRAIL_SOURCE: ${AGENTRAIL_SOURCE:-.}
+    image: agentrail-self-hosted/credential-gateway:local
+    # Holds the model provider keys; a run's agent reaches providers only
+    # through it, with a token the API minted for that run.
+    entrypoint:
+      - sh
+      - -c
+      - set -a && . /secrets/env && set +a && exec node --enable-source-maps dist/index.js
+    environment:
+      - AGENTRAIL_CONTROL_URL=http://api:3001
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - GEMINI_API_KEY
+      - XAI_API_KEY
+      - DEEPSEEK_API_KEY
+      - CURSOR_API_KEY
+      - META_API_KEY
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: gateway
+    # Run containers start on the host's Docker daemon, outside this network,
+    # and reach the gateway through the host (host.docker.internal:3002).
+    # 127.0.0.1 is right for Docker Desktop; on Linux, set
+    # AGENTRAIL_CREDENTIAL_GATEWAY_BIND to the Docker bridge gateway address
+    # (docs/self-hosting.md).
+    ports:
+      - '${AGENTRAIL_CREDENTIAL_GATEWAY_BIND:-127.0.0.1}:${AGENTRAIL_GATEWAY_PORT:-3002}:3002'
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3002/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  simulation-runner:
+    profiles: ['simulations']
+    build:
+      context: ${AGENTRAIL_BUILD_CONTEXT:-.}
+      dockerfile: ${AGENTRAIL_SOURCE:-.}/apps/simulation-runner/Dockerfile
+      args:
+        AGENTRAIL_SOURCE: ${AGENTRAIL_SOURCE:-.}
+    image: agentrail-self-hosted/simulation-runner:local
+    # SECURITY: the Docker socket below is root on this host. Anything that
+    # can drive the runner can start a privileged container and own the
+    # machine. Enable this profile only on a host dedicated to Agentrail.
+    # The API's uid: the runner writes each run's record into the shared blob
+    # volume, and the filesystem store accepts only a root its own uid owns.
+    # It reaches the socket through the group that owns the socket: 0 on
+    # Docker Desktop; on Linux, `stat -c %g /var/run/docker.sock`.
+    user: '1001:1001'
+    group_add:
+      - '${AGENTRAIL_DOCKER_SOCKET_GID:-0}'
+    entrypoint:
+      - sh
+      - -c
+      - set -a && . /secrets/env && set +a && exec node --enable-source-maps dist/index.js
+    environment:
+      - AGENTRAIL_WORKER_MODE=service
+      - AGENTRAIL_CONTROL_URL=http://api:3001
+      - AGENTRAIL_RECORD_ROOT=/var/lib/agentrail/blobs/records
+      - AGENTRAIL_RUN_ROOT=${AGENTRAIL_SIMULATION_RUN_ROOT:-/var/lib/agentrail/runs}
+      # Required, from .env: the run base image (images/build.sh) and the
+      # registry repository prepared images are pushed to. No default exists;
+      # the runner refuses to start without both.
+      - AGENTRAIL_RUN_BASE_IMAGE
+      - AGENTRAIL_PREPARED_IMAGE_REPOSITORY
+      - AGENTRAIL_BROWSER_IMAGE
+      # Linux only: `host.docker.internal=<bridge gateway address>`, so a
+      # run's containers resolve the gateway's host (docs/self-hosting.md).
+      - AGENTRAIL_RUN_EXTRA_HOSTS
+    volumes:
+      - <<: *secrets-volume
+        volume:
+          subpath: runner
+      - blobs_data:/var/lib/agentrail/blobs
+      - /var/run/docker.sock:/var/run/docker.sock
+      # The same path inside and out: the runner bind-mounts a run's folders
+      # into the run's containers, and the host daemon resolves those paths.
+      # Create it first, owned by uid 1001 (docs/self-hosting.md).
+      - type: bind
+        source: ${AGENTRAIL_SIMULATION_RUN_ROOT:-/var/lib/agentrail/runs}
+        target: ${AGENTRAIL_SIMULATION_RUN_ROOT:-/var/lib/agentrail/runs}
+    depends_on:
+      api:
+        condition: service_healthy
+      simulation-catalogue:
+        condition: service_completed_successfully
+      credential-gateway:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  secrets_data:
+  blobs_data:

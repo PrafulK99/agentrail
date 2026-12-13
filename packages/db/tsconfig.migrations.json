@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": false,
+    "declarationMap": false,
+    "rootDir": ".",
+    "outDir": "./migration-dist",
+    "tsBuildInfoFile": "./migration-dist/tsconfig.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts", "migrations/**/*.ts"],
+  "exclude": ["dist", "migration-dist", "test", "vitest.config.ts"]
+}

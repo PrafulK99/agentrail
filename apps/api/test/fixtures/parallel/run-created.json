@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-09-22T00:00:00.000000Z",
+  "interaction_id": "trun_00000000000000000000000000000001",
+  "is_active": true,
+  "metadata": {},
+  "modified_at": "2026-09-22T00:00:00.000000Z",
+  "processor": "base",
+  "run_id": "trun_00000000000000000000000000000001",
+  "status": "queued",
+  "warnings": [
+    {
+      "detail": {
+        "documentation_url": "https://docs.parallel.ai/task-api/guides/specify-a-task",
+        "recommended_max_properties": 5.0,
+        "total_properties": 24.0
+      },
+      "message": "This task may be too complex for base processor. Consider using https://platform.parallel.test/play to optimize your task schema.",
+      "type": "spec_validation_warning"
+    }
+  ]
+}

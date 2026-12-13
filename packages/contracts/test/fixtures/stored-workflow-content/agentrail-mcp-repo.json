@@ -1,0 +1,44 @@
+{
+  "seed": [],
+  "steps": [
+    {
+      "key": "s1",
+      "cites": [
+        "01a1d8b8-5b1d-7b7a-a7fa-2f8574efe384",
+        "01a1d8b8-5b20-72b9-97c0-270bfb88bc0a"
+      ],
+      "title": "Collect agent feedback on product blockers through the Agentrail MCP server",
+      "alternatives": [
+        {
+          "key": "s1a",
+          "match": {
+            "kind": "mcp_call",
+            "tool": "*",
+            "server": "co.agentrail/agentrail"
+          },
+          "surface": "mcp_server"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "key": "r1",
+      "title": "Agent feedback on a product blocker is recorded",
+      "signals": [
+        {
+          "key": "r1a",
+          "file": "agent-feedback.md",
+          "kind": "repo",
+          "check": {
+            "kind": "text_matches",
+            "pattern": "blocker"
+          }
+        }
+      ],
+      "confirms": "s1"
+    }
+  ],
+  "claimKeys": [],
+  "schemaVersion": 1
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Synthetic: a third-party guide that names Dbcloud and writes only its project host. -->
+<html><head><title>Dbcloud vs Firebase | DevGuides Community</title></head><body><main>
+<p>Choosing a backend-as-a-service platform shapes how a team builds a web application. This guide compares two of them: Firebase and Dbcloud.</p>
+<p>Firebase builds on Google&#39;s NoSQL document database technology with Firestore, while Dbcloud gives you a full PostgreSQL database with all the relational power you&#39;d expect. Firebase uses its own APIs, whereas Dbcloud gives direct SQL access.</p>
+<pre class='highlight language-javascript'><code>// dbcloud-config.js
+import { createClient } from &#39;@dbcloud/dbcloud-js&#39;;
+
+const dbcloudUrl = &#39;https://project.dbcloud.test&#39;;
+const dbcloudKey = &#39;your-anon-key&#39;;
+
+export const dbcloud = createClient(dbcloudUrl, dbcloudKey);
+</code></pre>
+</main></body></html>

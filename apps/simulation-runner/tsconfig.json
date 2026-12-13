@@ -1,0 +1,11 @@
+{
+  "extends": "@agentrail/config/typescript/node.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // The tests import the run images' drivers by the `.ts` names Node loads
+    // them by; images/tsconfig.json is where the drivers themselves are checked.
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "vitest.config.ts"],
+  "exclude": ["dist"]
+}

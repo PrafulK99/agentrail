@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "/",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "https://example.com/",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/",
+      "finalUrl": "https://example.com/",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          }
+        ],
+        "text": "<html><body><div id=\"app\"></div><script>render()</script></body></html>"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "provenance": "synthetic fixture"
+      }
+    }
+  ]
+}

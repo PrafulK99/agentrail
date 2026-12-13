@@ -1,0 +1,340 @@
+# gitleaks rules for this repository: the defaults, plus exact example and test values.
+[extend]
+useDefault = true
+
+# The Agentic Commerce Protocol's own example tokens (an affiliate token and a
+# shared payment token), quoted verbatim in its published OpenAPI and JSON
+# Schema (hash-locked upstream copies pinned in specifications/lock.json).
+# Only these exact literals, only in those two files.
+#
+# `targetRules` matters: a global allowlist with `paths` skips the whole file
+# whatever `condition` says, so any other secret in these files would be
+# missed. Scoped to the rule that matches them, both conditions must hold.
+[[allowlists]]
+description = "ACP specification example tokens"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^atp_01J8Z3WXYZ9ABC$''', '''^spt_1234567890$''']
+paths = ['''^packages/agent-readiness/src/specifications/discovery-commerce/acp-(openapi\.txt|schema\.json\.upstream)$''']
+
+# Stripe-shaped test identifiers and placeholders.
+
+[[allowlists]]
+description = "Stripe fixture values"
+targetRules = ["stripe-access-token"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^sk_test_placeholderQm4vT8x2$''']
+paths = [
+  '''^apps/api/test/fixtures/simulations/judging/phased-proxy/network\.jsonl$''',
+  '''^apps/api/test/fixtures/simulations/network\.jsonl$''',
+  '''^apps/simulation-runner/test/network-proxy\.integration\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "Stripe fixture values"
+targetRules = ["stripe-access-token"]
+condition = "AND"
+regexTarget = "secret"
+regexes = [
+  '''^sk_test_51HxLedgerlineKey00$''',
+  '''^sk_test_51HxRealKey$''',
+  '''^sk_test_Qm4vPLACEHOLDER$''',
+]
+paths = ['''^apps/api/test/modules/simulation-assignment-rules\.test\.ts$''']
+
+[[allowlists]]
+description = "Stripe fixture values"
+targetRules = ["stripe-access-token"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^sk_test_51HxLedgerlinePayouts00$''']
+paths = [
+  '''^apps/api/test/modules/simulation-credentials\.integration\.test\.ts$''',
+  '''^apps/simulation-runner/test/agent-container\.test\.ts$''',
+  '''^packages/simulation-tokens/test/secret-marker\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "Stripe fixture values"
+targetRules = ["stripe-access-token"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^sk_test_51HxRealKeyNeverInTheRecord$''']
+paths = ['''^apps/simulation-runner/test/network-proxy\.integration\.test\.ts$''']
+
+[[allowlists]]
+description = "Stripe fixture values"
+targetRules = ["stripe-access-token"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^sk_test_Qm4vPLACEHOLDER0000$''']
+paths = ['''^apps/simulation-runner/test/run-images\.integration\.test\.ts$''']
+
+# Fabricated JWTs used to exercise token detection and redaction.
+
+[[allowlists]]
+description = "Synthetic JWT fixtures"
+targetRules = ["jwt"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U$''']
+paths = ['''^apps/api/test/modules/feedback-redaction\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic JWT fixtures"
+targetRules = ["jwt"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiJ9\.eyJtYWRlX3VwIjp0cnVlfQ\.bWFkZS11cA$''']
+paths = ['''^apps/simulation-runner/test/attempt-masking\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic JWT fixtures"
+targetRules = ["jwt"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJpZCI6MCwiY29sbGVjdGlvbiI6Im1lbWJlcnMiLCJlbWFpbCI6Im1lbWJlckBleGFtcGxlLmNvbSIsIm1hZGVfdXAiOnRydWV9\.bWFkZS11cC1zaWduYXR1cmUtZm9yLWEtdGVzdA\\$''']
+paths = ['''^apps/simulation-runner/test/fixtures/network/jobboard-sign-in-token\.jsonl$''']
+
+[[allowlists]]
+description = "Synthetic JWT fixtures"
+targetRules = ["jwt"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiJtYWRlLXVwIn0\.made_up_bearer_signature_0123$''']
+paths = ['''^apps/simulation-runner/test/fixtures/network/larder-signed-in-headers\.jsonl$''']
+
+[[allowlists]]
+description = "Synthetic JWT fixtures"
+targetRules = ["jwt"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiJ1c2VyXzEifQ\.bWFkZS11cC1zaWduYXR1cmUtMDEyMzQ1$''']
+paths = ['''^apps/simulation-runner/test/found-secrets\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic JWT fixtures"
+targetRules = ["jwt"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiJ1c2VyXzEiLCJvcmciOiJhY21lIn0\.bWFkZS11cC1zaWduYXR1cmUtMDEyMzQ1$''']
+paths = ['''^apps/simulation-runner/test/record-writer\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic JWT fixtures"
+targetRules = ["jwt"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiJ1c2VyXzEifQ\.bWFkZS11cC1zaWduYXR1cmU$''']
+paths = ['''^apps/simulation-runner/test/recorded-headers\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic JWT fixtures"
+targetRules = ["jwt"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJzdWIiOiJ1c2VyXzEiLCJlbWFpbCI6ImphbmVAZXhhbXBsZS5jb20ifQ\.c2lnbmF0dXJlLW9mLWV4YW1wbGUtand0LTAxMjM$''']
+paths = ['''^packages/simulation-tokens/test/found-secrets\.test\.ts$''']
+
+# The PEM samples have incomplete payloads. Gitleaks reports the text
+# from the first opening marker into the second example as one match.
+
+[[allowlists]]
+description = "Truncated PEM redaction fixture"
+targetRules = ["private-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^[-]{5}BEGIN RSA PRIVATE KEY[-]{5}\\nMIIEow\\nIBAAK\\n[-]{5}END RSA PRIVATE KEY[-]{5} in the config\.',\n      `Signing failed with \$\{REDACTED\} in the config\.`,\n    \],\n    \[\n      'private_key',\n      'Pasted: [-]{5}BEGIN PRIVATE KEY[-]{5}$''']
+paths = ['''^apps/api/test/modules/feedback-redaction\.test\.ts$''']
+
+# Deterministic test data, protocol examples, and the documented local-only
+# integration key. Each entry binds the exact value to its source file.
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = [
+  '''^5b02649063662e9ac7a5c645ef8d900e$''',
+  '''^ecb1b0aa83071b5602c8a32cb602b1f8$''',
+]
+paths = [
+  '''^apps/api/sdk-contract\.json$''',
+  '''^apps/api/test/support/cli-header-vectors\.ts$''',
+]
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^YXJndXMtbG9jYWwtaW50ZWdyYXRpb24ta2V5LTAwMDE=$''']
+paths = ['''^apps/api/src/plugins/config\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^0123456789abcdef0123456789abcdef$''']
+paths = ['''^apps/api/test/config\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^enterprise-plan-includes-a-99-9-sla$''']
+paths = ['''^apps/api/test/fixtures/brand-vaults/buildrunner-snapshot-local-chain\.json$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^01a20270-96e4-76e8-a28d-23decfd06997$''']
+paths = ['''^apps/api/test/modules/ask-agentrail-view\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^re_test_0195b2aa_key$''']
+paths = [
+  '''^apps/api/test/modules/brand-vaults/attempt-access\.integration\.test\.ts$''',
+  '''^apps/api/test/modules/brand-vaults/keys-report\.integration\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^re_live_4f2a9c$''']
+paths = ['''^apps/api/test/modules/brand-vaults/job-task\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^re_test_1234567890abcdef$''']
+paths = ['''^apps/api/test/modules/customer-api-endpoints\.integration\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^abcdefghijk0123$''']
+paths = ['''^apps/api/test/modules/feedback-redaction\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^abcdefgh12345678$''']
+paths = ['''^apps/api/test/modules/feedback-signing\.integration\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^sk-argus-v1\.body\.signature$''']
+paths = ['''^apps/api/test/modules/sdk-setup/sdk-setup-runner\.integration\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^re_test_9Hq2LmVwXc4RtYb8NpKs3Df$''']
+paths = ['''^apps/api/test/modules/simulation-run-now\.integration\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^t/3mP1HWgUlm4ksdEWwLzw==$''']
+paths = [
+  '''^apps/credential-gateway/test/gateway-process\.integration\.test\.ts$''',
+  '''^apps/credential-gateway/test/gateway-refusals\.integration\.test\.ts$''',
+  '''^apps/credential-gateway/test/websocket-relay\.integration\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^dGhlIHNhbXBsZSBub25jZQ==$''']
+paths = [
+  '''^apps/credential-gateway/test/provider-refusals\.integration\.test\.ts$''',
+  '''^apps/credential-gateway/test/usage-forwarding\.integration\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^v1\.0123456789\.selftestsignature$''']
+paths = ['''^apps/simulation-runner/test/record-secret-values\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiJ1c2VyXzEifQ\.bWFkZS11cC1zaWduYXR1cmU$''']
+paths = ['''^apps/simulation-runner/test/recorded-headers\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^ajp_3fJ9sQ2xLk8mN0pR7tV1wY4zA6bC$''']
+paths = ['''^apps/web/features/journeys/install\.test\.ts$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = [
+  '''^ajh_9sQ2xLk8mN0pR7tV1wY4zA6bCdEfG3fJ$''',
+  '''^ajs_3fJ9sQ2xLk8mN0pR7tV1wY4zA6bCdEfG$''',
+]
+paths = ['''^apps/web/test/journeys/list-pages\.test\.tsx$''']
+
+[[allowlists]]
+description = "Synthetic or published example value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^am_us_8f2c1d9e0b7a4c3f9e1d2b8a7c6f5e4d$''']
+paths = ['''^packages/simulation-tokens/test/found-secrets\.test\.ts$''']
+
+[[allowlists]]
+description = "Stripe fixture also matched as a generic key"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^sk_test_Qm4vPLACEHOLDER$''']
+paths = ['''^apps/api/test/modules/simulation\-assignment\-rules\.test\.ts$''']
+
+[[allowlists]]
+description = "Stripe fixture also matched as a generic key"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^sk_test_Qm4vPLACEHOLDER0000$''']
+paths = ['''^apps/simulation\-runner/test/run\-images\.integration\.test\.ts$''']

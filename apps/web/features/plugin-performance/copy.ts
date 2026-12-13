@@ -1,0 +1,187 @@
+import type {
+  WorkflowAttempt,
+  AttemptProducerRole,
+  PluginEnvironment,
+  PluginPlatform,
+} from '@agentrail/contracts';
+export const performanceCopy = {
+  journeyStates: {
+    proven: 'Proven link',
+    inferred: 'Inferred link',
+    ambiguous: 'Ambiguous link',
+  },
+  openJourney: 'Open journey',
+  show: 'View production tracking',
+  hide: 'Hide production tracking',
+  addProducer: 'Add producer',
+  authorizeProducers: 'Authorize producers',
+  producersSaved: 'Producer permissions saved.',
+  authorizeHint:
+    'Add permissions for a backend source in this namespace. Existing permissions stay in place. Revoke a source in Sources to stop future evidence, then authorize its replacement here.',
+  saved: 'Tracking saved',
+  title: 'Production tracking',
+  plugins: 'Plugins',
+  pluginTitle: 'Plugins',
+  tabs: {
+    deployments: 'Deployments',
+    tracking: 'Production tracking',
+  },
+  pluginKind: (directory: string) => `${directory} plugin`,
+  list: {
+    name: 'Plugin',
+    directory: 'Directory',
+    server: 'Server',
+    updated: 'Updated',
+  },
+  noServer: '—',
+  deployment: {
+    name: 'Deployment',
+    environment: 'Environment',
+    server: 'MCP server',
+    release: 'Package',
+  },
+  attemptTitle: 'Workflow attempt',
+  separate:
+    'Observed traffic is counted apart from Agentrail’s test runs. You can set this up for any workflow.',
+  loading: 'Loading workflow tracking',
+  failed: 'Workflow tracking could not be loaded. Try again.',
+  configure: 'Configure tracking',
+  save: 'Save tracking',
+  saving: 'Saving…',
+  refresh: 'Refresh',
+  more: 'Load more',
+  loadingMore: 'Loading…',
+  noConfiguration: 'Production tracking is not configured.',
+  noAttempts: 'No attempts have been observed for these rules yet.',
+  noRelated: 'No workflow attempts have eligible evidence in this journey.',
+  noPlugins: 'No plugins have been registered.',
+  noBindings: 'No deployments have been connected.',
+  noRate: 'Not available',
+  rate: 'Finished in time',
+  rateHint:
+    'Share of started attempts that finished before their time limit ended. Attempts with no result count as not finished.',
+  immature: 'Recent attempts are left out until their time limit ends.',
+  stale:
+    'New evidence is being processed. Displayed rates reflect the last completed evaluation.',
+  overdue:
+    'Some attempts are due for evaluation. Completion rates will return when tracking catches up.',
+  limited:
+    'An operation exceeds the current processing capacity. Its evidence is retained, but this view may be incomplete. Contact support.',
+  current: 'Current rules',
+  ruleVersion: (version: number) => `Rules ${String(version)}`,
+  definitionVersion: (version: number) => `Definition ${String(version)}`,
+  counts: {
+    starts: 'Started',
+    mature: 'Started, time limit over',
+    pending: 'Pending',
+    completedEventually: 'Completed eventually',
+    unknown: 'Unknown',
+    failed: 'Failed',
+  },
+  status: {
+    pending: 'Pending',
+    completed: 'Completed',
+    failed: 'Failed',
+    unknown: 'Unknown',
+  } satisfies Record<WorkflowAttempt['state'], string>,
+  diagnostics: {
+    conflicting_terminal: 'Conflicting backend outcomes',
+    late_evidence: 'Some evidence arrived too late to count',
+    late_start: 'The start arrived too late to count',
+  } satisfies Record<NonNullable<WorkflowAttempt['diagnostic']>, string>,
+  environments: { production: 'Production', test: 'Test' } satisfies Record<
+    PluginEnvironment,
+    string
+  >,
+  platforms: { chatgpt: 'ChatGPT', claude: 'Claude' } satisfies Record<
+    PluginPlatform,
+    string
+  >,
+  roles: {
+    start: 'Start attempts',
+    progress: 'Report progress',
+    terminal: 'Report backend outcomes',
+  } satisfies Record<AttemptProducerRole, string>,
+  workflow: 'Workflow',
+  started: 'Started',
+  outcome: 'Outcome',
+  elapsed: 'Start to outcome',
+  inspect: 'Inspect evidence',
+  evidence: 'Evidence across journeys',
+  occurred: 'Occurred',
+  received: 'Received',
+  event: 'Business event',
+  journey: 'Current journey',
+  plugin: 'Plugin',
+  release: 'Package release',
+  duration: 'Server event duration',
+  unlinked: 'Not linked to a journey',
+  excluded: 'Not used for the result',
+  included: 'Included',
+  noEventName: 'Plugin invocation',
+  noPlugin: 'Backend event',
+  unknownPackage: 'Unknown package',
+  evidenceHint:
+    'A tool reply shows the plugin was used. Only your backend’s success event proves the attempt finished. How steps group into journeys can change without changing the attempt.',
+  participation: 'Attempts that used this plugin',
+  participationHint:
+    'These attempts used this plugin. That doesn’t mean the plugin made them finish. Each attempt keeps its own workflow rules and package details.',
+  unassigned: (count: number) =>
+    `${String(count)} plugin calls in this period don’t belong to any tracked workflow.`,
+  range: (from: string, to: string) => `Observed starts: ${from} – ${to}`,
+  freshness: (pending: number, overdue: number) =>
+    `${String(pending)} evidence or deadline items pending · ${String(overdue)} attempts due for evaluation`,
+  projected: 'Evaluated through',
+  backPlugins: 'Back to plugins',
+  fields: {
+    definition: 'Workflow definition',
+    namespace: 'Operation namespace',
+    start: 'Start event',
+    success: 'Backend success event',
+    failure: 'Backend failure event (optional)',
+    observation: 'Time limit (seconds)',
+    correction: 'Late-event allowance (seconds)',
+    step: 'Workflow step',
+    progress: 'Progress event',
+    environment: 'Environment',
+    name: 'Name',
+    platform: 'Platform',
+    source: 'Authenticated source',
+    deployment: 'Deployment reference',
+    url: 'MCP server URL',
+    releaseLabel: 'Package label',
+    digest: 'Package SHA-256 digest',
+  },
+  progress: 'Progress milestones',
+  addProgress: 'Add progress milestone',
+  remove: 'Remove',
+  configHint:
+    'Use explicit business-event names emitted after your application validates the operation. A new save applies to new attempts; active attempts keep their existing rules.',
+  namespaceHint:
+    'Use the same operation namespace and hash key across authorized backend sources. Each new business attempt needs its own operation-instance reference.',
+  createNamespace: 'Create operation namespace',
+  sourcePermissions: 'Allowed producers',
+  sourceHint:
+    'Choose which backend sources may start, advance or complete an attempt. Public browser sources cannot supply authoritative outcomes.',
+  sourcesLink: 'Set up sources',
+  noSources: 'Connect a backend source before configuring tracking.',
+  namespaceId: 'Instrumentation namespace ID',
+  createPlugin: 'Register plugin',
+  pluginHint:
+    'Register the plugin your users install, then connect its authenticated server deployment. Publishing remains under your control.',
+  bind: 'Connect deployment',
+  bindings: 'Connected deployments',
+  bindingId: 'Instrumentation binding ID',
+  releaseHint:
+    'Leave both package fields empty if the installed package is unknown. A server deployment does not prove which package a host installed.',
+  releaseFields:
+    'Provide both the package label and digest, or leave both empty.',
+  noDefinitions:
+    'Create a workflow definition before configuring its production events.',
+  correctionEnds: 'Correction closes',
+  observationEnds: 'Observation ends',
+} as const;
+export const performanceDate = new Intl.DateTimeFormat(undefined, {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+});

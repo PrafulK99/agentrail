@@ -1,0 +1,113 @@
+#!/bin/bash
+# The browser container's start (runtime LLD 6): trust the run's CA, start
+# the screen, Chromium behind the CDP proxy, the screen recording and the
+# page recorder, then say on stdout that CDP is up. The runner waits for that
+# one line; nothing else is written to stdout.
+#
+# On SIGTERM the recorder is stopped first and takes the screenshots still
+# waiting while Chromium shows their pages, ffmpeg is sent `q`, so the video
+# is finished, then the proxy closes Chromium. A browser that stops by
+# itself ends this container non-zero, which the runner reads as the browser
+# stopping under the run.
+set -euo pipefail
+source /usr/local/lib/argus-trust-run-ca.sh
+
+# The video's frame rate, constant (LLD 6.3).
+readonly FRAME_RATE=10
+readonly SCREEN=:99
+
+trust_run_ca
+mkdir -p /browser/screenshots
+
+Xvfb "$SCREEN" -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 &
+xvfb=$!
+until [[ -S /tmp/.X11-unix/X${SCREEN#:} ]]; do
+  kill -0 "$xvfb" 2>/dev/null || { echo 'Xvfb ended before its screen was up' >&2; exit 1; }
+  sleep 0.1
+done
+export DISPLAY=$SCREEN
+
+profile=$(mktemp -d)
+# Each part is a job of this shell, so `wait -n` can watch all three; the
+# proxy's and the recorder's one line each are read through a FIFO.
+mkfifo /tmp/proxy-out /tmp/recorder-out /tmp/ffmpeg-control
+# Chromium's own background traffic is off: component and extension updates,
+# safe browsing, sync, metrics, crash reports and the optimization guide.
+# Before, one run's network record was 12.8 MB of a component update
+# (measured 2026-11-08). The flags are the background-networking set of
+# chrome-launcher's chrome-flags-for-tools.md; hyperlink-auditing pings stay,
+# since a page sends those, not the browser.
+# In a run the kernel sends Chromium's traffic to the proxy. A brand discovery
+# attempt runs on one machine with no such rule, so it names the proxy's
+# browser listener here and Chromium is pointed at it. Unset, as in every run,
+# the command is the one it was.
+proxy_server=()
+if [[ -z "${AGENTRAIL_BROWSER_PROXY+x}" && -n "${ARGUS_BROWSER_PROXY+x}" ]]; then export AGENTRAIL_BROWSER_PROXY="$ARGUS_BROWSER_PROXY"; fi
+
+if [[ -n ${AGENTRAIL_BROWSER_PROXY:-} ]]; then
+  proxy_server=(--proxy-server="$AGENTRAIL_BROWSER_PROXY")
+fi
+node /usr/local/lib/argus/browser/cdp-proxy.ts /usr/local/bin/argus-chromium \
+  --no-sandbox --disable-quic --no-first-run --no-default-browser-check \
+  --disable-background-networking --disable-component-update --disable-sync \
+  --disable-domain-reliability --disable-breakpad --metrics-recording-only \
+  --disable-features=OptimizationHints,AutofillServerCommunication,CertificateTransparencyComponentUpdater,DialMediaRouteProvider \
+  ${proxy_server[@]+"${proxy_server[@]}"} \
+  --user-data-dir="$profile" --window-position=0,0 --window-size=1280,800 \
+  about:blank >/tmp/proxy-out &
+proxy_pid=$!
+exec {proxy_out}</tmp/proxy-out
+read -r listening <&"$proxy_out" || { echo 'the CDP proxy ended before it was listening' >&2; wait "$proxy_pid"; exit 1; }
+
+# When the video starts, in UTC to the millisecond: ffmpeg starts its own
+# clock at zero (`-reset_timestamps 1`), so this is what lines a moment of
+# the video up with the run's other times. Written just before ffmpeg
+# starts; a run without it has a video nothing can align.
+date -u +%Y-%m-%dT%H:%M:%S.%3NZ >/browser/video-started.txt
+
+# The ffmpeg arguments are Kernel's (server/lib/recorder/ffmpeg.go), without
+# its size and duration limits: the record has no ceiling.
+ffmpeg -loglevel error -f x11grab -framerate "$FRAME_RATE" -i "$SCREEN" \
+  -vf 'pad=ceil(iw/2)*2:ceil(ih/2)*2' -c:v libx264 -profile:v high -pix_fmt yuv420p \
+  -use_wallclock_as_timestamps 1 -reset_timestamps 1 -avoid_negative_ts make_zero \
+  -movflags +frag_keyframe+empty_moov -frag_duration 2000000 /browser/video.mp4 \
+  </tmp/ffmpeg-control &
+ffmpeg_pid=$!
+exec 5>/tmp/ffmpeg-control
+
+node /usr/local/lib/argus/browser/recorder.ts >/tmp/recorder-out &
+recorder_pid=$!
+exec {recorder_out}</tmp/recorder-out
+read -r _ <&"$recorder_out" || { echo 'the recorder ended before it attached' >&2; wait "$recorder_pid"; exit 1; }
+
+stopping=false
+stop() {
+  stopping=true
+  # The recorder first, while Chromium still shows the pages its waiting
+  # screenshots name; it exits once they are taken.
+  kill -TERM "$recorder_pid" 2>/dev/null
+  wait "$recorder_pid" || echo "the recorder exited $? while finishing its screenshots" >&2
+  # `q` has ffmpeg finish the video. A write to an ffmpeg that has already
+  # ended fails rather than ending this shell (PIPE is ignored below).
+  printf 'q' >&5 || echo 'ffmpeg had ended before the stop' >&2
+  wait "$ffmpeg_pid" || echo "ffmpeg exited $? while finishing the video" >&2
+  kill -TERM "$proxy_pid"
+}
+trap '' PIPE
+trap stop TERM INT
+
+printf '%s\n' "$listening"
+
+# Whichever of the three ends first. A stop interrupts the wait and runs
+# `stop`: the recorder finishes its screenshots, ffmpeg the video, and the
+# proxy closes Chromium and is waited for, so the command log is whole. Any
+# of them ending before a stop is the browser stopping under the run.
+set +e
+wait -n "$proxy_pid" "$recorder_pid" "$ffmpeg_pid"
+first=$?
+if [[ $stopping == true ]]; then
+  wait "$proxy_pid"
+  exit 0
+fi
+echo "the browser stopped by itself (exit $first)" >&2
+exit 1

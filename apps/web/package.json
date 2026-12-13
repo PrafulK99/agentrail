@@ -1,0 +1,77 @@
+{
+  "name": "@agentrail/web",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/notices.mjs && next build",
+    "dev": "next dev",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "nx": {
+    "implicitDependencies": [
+      "@agentrail/contracts"
+    ],
+    "targets": {
+      "build": {
+        "outputs": [
+          "{projectRoot}/.next"
+        ]
+      },
+      "typecheck": {
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      "lint": {
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      "test": {
+        "dependsOn": [
+          "^build"
+        ]
+      }
+    },
+    "tags": [
+      "scope:web",
+      "type:app"
+    ]
+  },
+  "dependencies": {
+    "@agentrail/contracts": "workspace:*",
+    "@agentrail/ui": "workspace:*",
+    "@agentrail/web-auth": "workspace:*",
+    "@hookform/resolvers": "5.9.1",
+    "@tanstack/react-query": "5.102.8",
+    "axios": "1.20.0",
+    "diff": "9.0.0",
+    "inngest": "4.18.0",
+    "iron-session": "8.0.4",
+    "lucide-react": "0.544.0",
+    "next": "16.4.6",
+    "next-themes": "0.4.6",
+    "posthog-js": "1.438.13",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-hook-form": "7.87.0",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@eslint/compat": "2.1.0",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "eslint-config-next": "16.4.6",
+    "jsdom": "30.1.0",
+    "tailwindcss": "4.3.3"
+  }
+}

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+     <url>
+       <loc>https://parcelbox-com.test/sv-SE</loc>
+        
+           <xhtml:link rel="alternate" hreflang="dk" href="https://parcelbox-com.test/da-DK"/>
+           <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO"/>
+     </url>
+     
+       <url>
+           <loc>https://parcelbox-com.test/sv-SE/about</loc>
+           
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/about"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/about"/>
+      </url>
+     
+       <url>
+           <loc>https://parcelbox-com.test/sv-SE/help</loc>
+           
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help"/>
+      </url>
+     
+       <url>
+           <loc>https://parcelbox-com.test/sv-SE/places</loc>
+           
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/places"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/places"/>
+      </url>
+     
+       <url>
+           <loc>https://parcelbox-com.test/sv-SE/returns</loc>
+           
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/returns"/>
+      </url>
+     
+       <url>
+           <loc>https://parcelbox-com.test/sv-SE/sustainability</loc>
+           
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/sustainability"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/sustainability"/>
+      </url>
+     
+       
+       <url>
+         <loc>https://parcelbox-com.test/sv-SE/help/category/returns</loc>
+         
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/category/returns"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/category/returns"/>
+       </url>
+      
+       <url>
+         <loc>https://parcelbox-com.test/sv-SE/help/category/about-parcelbox</loc>
+         
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/category/about-parcelbox"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/category/about-parcelbox"/>
+       </url>
+      
+       <url>
+         <loc>https://parcelbox-com.test/sv-SE/help/category/mobile-apps</loc>
+         
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/category/mobile-apps"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/category/mobile-apps"/>
+       </url>
+      
+       <url>
+         <loc>https://parcelbox-com.test/sv-SE/help/category/delivery</loc>
+         
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/category/delivery"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/category/delivery"/>
+       </url>
+      
+       <url>
+         <loc>https://parcelbox-com.test/sv-SE/help/category/eid</loc>
+         
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/category/eid"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/category/eid"/>
+       </url>
+      
+       <url>
+         <loc>https://parcelbox-com.test/sv-SE/help/category/our-lockers</loc>
+         
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/category/our-lockers"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/category/our-lockers"/>
+       </url>
+      
+       <url>
+         <loc>https://parcelbox-com.test/sv-SE/help/category/other</loc>
+         
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/category/other"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/category/other"/>
+       </url>
+      
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/what-is-parcelbox</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/what-is-parcelbox"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/what-is-parcelbox"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/why-do-i-need-to-verify-my-identity-with-bankid</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/why-do-i-need-to-verify-my-identity-with-bankid"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/why-do-i-need-to-verify-my-identity-with-bankid"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/how-much-does-parcelbox-cost</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/how-much-does-parcelbox-cost"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/how-much-does-parcelbox-cost"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/youre-not-delivering-at-all-today-are-you</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/youre-not-delivering-at-all-today-are-you"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/youre-not-delivering-at-all-today-are-you"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/i-cant-pick-up-my-package-today-how-long-will-it-be-there</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/i-cant-pick-up-my-package-today-how-long-will-it-be-there"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/i-cant-pick-up-my-package-today-how-long-will-it-be-there"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/i-entered-the-wrong-phone-number-what-do-i-do-now</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/i-entered-the-wrong-phone-number-what-do-i-do-now"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/i-entered-the-wrong-phone-number-what-do-i-do-now"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/where-do-i-find-the-code-for-collecting-my-package</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/where-do-i-find-the-code-for-collecting-my-package"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/where-do-i-find-the-code-for-collecting-my-package"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/the-package-has-arrived-but-i-never-received-a-code-what-should-i-do</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/the-package-has-arrived-but-i-never-received-a-code-what-should-i-do"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/the-package-has-arrived-but-i-never-received-a-code-what-should-i-do"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/my-delivery-time-has-been-changed-why</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/my-delivery-time-has-been-changed-why"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/my-delivery-time-has-been-changed-why"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/i-would-like-to-change-to-a-different-locker-can-i-do-that</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/i-would-like-to-change-to-a-different-locker-can-i-do-that"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/i-would-like-to-change-to-a-different-locker-can-i-do-that"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/does-it-take-longer-than-usual-if-you-use-parcelbox-to-have-your-package-delivered</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/does-it-take-longer-than-usual-if-you-use-parcelbox-to-have-your-package-delivered"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/does-it-take-longer-than-usual-if-you-use-parcelbox-to-have-your-package-delivered"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/how-big-a-package-can-the-boxes-hold</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/how-big-a-package-can-the-boxes-hold"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/how-big-a-package-can-the-boxes-hold"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/how-do-i-get-directions-to-the-box-ive-chosen</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/how-do-i-get-directions-to-the-box-ive-chosen"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/how-do-i-get-directions-to-the-box-ive-chosen"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/where-can-i-find-the-opening-hours-for-the-boxes</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/where-can-i-find-the-opening-hours-for-the-boxes"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/where-can-i-find-the-opening-hours-for-the-boxes"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/where-are-you-located</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/where-are-you-located"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/where-are-you-located"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/why-doesnt-my-favorite-shop-offer-parcelbox</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/why-doesnt-my-favorite-shop-offer-parcelbox"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/why-doesnt-my-favorite-shop-offer-parcelbox"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/create-a-return</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/create-a-return"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/create-a-return"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/do-you-charge-extra-for-returns</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/do-you-charge-extra-for-returns"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/do-you-charge-extra-for-returns"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/i-wont-be-able-to-get-to-the-locker-for-my-return-within-60-minutes-what-to-do</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/i-wont-be-able-to-get-to-the-locker-for-my-return-within-60-minutes-what-to-do"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/i-wont-be-able-to-get-to-the-locker-for-my-return-within-60-minutes-what-to-do"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/i-havent-heard-back-from-the-merchant-regarding-my-return-what-should-i-do</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/i-havent-heard-back-from-the-merchant-regarding-my-return-what-should-i-do"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/i-havent-heard-back-from-the-merchant-regarding-my-return-what-should-i-do"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/when-will-my-parcel-arrive</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/when-will-my-parcel-arrive"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/when-will-my-parcel-arrive"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/why-eid</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/why-eid"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/why-eid"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/i-dont-have-eid</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/i-dont-have-eid"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/i-dont-have-eid"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/i-already-authenticated</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/i-already-authenticated"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/i-already-authenticated"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/how-do-i-know-its-safe</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/how-do-i-know-its-safe"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/how-do-i-know-its-safe"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/i-have-shopped-many-times-without-eid</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/i-have-shopped-many-times-without-eid"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/i-have-shopped-many-times-without-eid"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/tobacco-snus-authentication</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/tobacco-snus-authentication"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/tobacco-snus-authentication"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/delete-user-account</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/delete-user-account"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/delete-user-account"/>
+        </url>
+       
+        <url>
+          <loc>https://parcelbox-com.test/sv-SE/help/biometric-age-verification-for-tobacco</loc>
+          
+      <xhtml:link rel="alternate" hreflang="da" href="https://parcelbox-com.test/da-DK/help/biometric-age-verification-for-tobacco"/>
+      <xhtml:link rel="alternate" hreflang="no" href="https://parcelbox-com.test/no-NO/help/biometric-age-verification-for-tobacco"/>
+        </url>
+       
+   </urlset>
+ 

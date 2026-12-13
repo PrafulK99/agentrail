@@ -1,0 +1,56 @@
+{
+  "job": {
+    "text": "find gigs to apply for",
+    "outcome": "JobBoard displayed a list of open gigs available for applications."
+  },
+  "seed": [],
+  "steps": [
+    {
+      "key": "s1",
+      "cites": [
+        {
+          "id": "01a1ff53-9a11-77bb-8488-67d3af91d8e1",
+          "seq": 8,
+          "file": "stream",
+          "record": "attempt"
+        }
+      ],
+      "title": "Browse open gigs",
+      "alternatives": [
+        {
+          "key": "s1a",
+          "match": {
+            "host": "jobboard.test",
+            "kind": "browser",
+            "path": "/",
+            "action": "Browse open gigs",
+            "leadsTo": "/gigs"
+          },
+          "surface": "website"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "key": "r1",
+      "title": "JobBoard displayed a list of open gigs available for applications.",
+      "signals": [
+        {
+          "key": "r1a",
+          "kind": "judge",
+          "slot": "outcome",
+          "templateId": "job_done"
+        }
+      ],
+      "confirms": "s1"
+    }
+  ],
+  "claimKeys": [],
+  "writtenFrom": {
+    "kind": "attempt",
+    "result": "done",
+    "attemptId": "01a1ff53-9a11-77bb-8488-67d3af91d8e1"
+  },
+  "schemaVersion": 2
+}

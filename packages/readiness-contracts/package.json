@@ -1,0 +1,44 @@
+{
+  "name": "@agentrail/readiness-contracts",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./site": {
+      "types": "./dist/site.d.ts",
+      "import": "./dist/site.js"
+    },
+    "./registrable-domain": {
+      "types": "./dist/registrable-domain.d.ts",
+      "import": "./dist/registrable-domain.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "scope:readiness-contracts",
+      "license:apache-2.0",
+      "type:library"
+    ]
+  },
+  "dependencies": {
+    "ipaddr.js": "2.5.0",
+    "tldts": "7.4.18",
+    "tldts-core": "7.4.18",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*"
+  }
+}

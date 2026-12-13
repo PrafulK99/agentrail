@@ -1,0 +1,46 @@
+export const organizationCopy = {
+  details: 'Workspace details',
+  editDetails: 'Edit details',
+  name: 'Workspace name',
+  website: 'Website',
+  logo: 'Logo',
+  providerKeys: 'Model provider keys (BYOK)',
+  providerKeysHint:
+    'Use your own OpenAI, Anthropic, Google, or custom endpoint keys for simulation runs.',
+  saveChanges: 'Save changes',
+  saving: 'Saving…',
+  tryAgain: 'Try again',
+  saved: 'Workspace name saved.',
+  renameRefreshing: 'Your name change is saved. Updating workspace details…',
+  renameRefreshFailed:
+    'The name was saved, but workspace details could not be refreshed.',
+  finishRename: 'Refresh details',
+  invalidName: 'Enter a workspace name.',
+  nameTooLong: 'Enter a workspace name of at most 120 characters.',
+  roleTitle: 'Role',
+  leave: 'Leave workspace',
+  leaveHint: (name: string) => `You'll lose access to ${name}.`,
+  onlyAdmin:
+    "You're the only Admin. Make someone else an Admin before you leave.",
+  memberCanLeave: 'You can leave this workspace at any time.',
+  otherAdmin: (email: string) => `${email} is also an Admin, so you can leave.`,
+  leaveTitle: (name: string) => `Leave ${name}?`,
+  resumeLeave: 'Resume leave request',
+  leaveDescription:
+    "You'll lose access to its recommendations, feedback and settings. An Admin has to invite you again to come back.",
+  leaveWithoutSaving: 'Leave without saving?',
+  leaveWithoutSavingDescription:
+    "Your changes to workspace details haven't been saved and will be lost.",
+  stay: 'Stay',
+  leavePage: 'Leave',
+  lastAdminTooltip: 'Assign another Admin before leaving.',
+  leaveLocked: 'Wait for the current change to finish.',
+  lastAdminTitle: 'You cannot leave as the only Admin',
+  checkingLeave: 'Checking whether you can leave…',
+  leaveUnavailable:
+    'We could not check the organization’s Admins. Refresh to try again.',
+  leavePending: 'Leaving workspace…',
+  refreshOrganization: 'Refresh organization',
+  refreshingOrganization: 'Refreshing organization…',
+  cancel: 'Cancel',
+} as const;

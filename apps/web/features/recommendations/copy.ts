@@ -1,0 +1,205 @@
+import type {
+  RecommendationCause,
+  RecommendationShownWhatHappened,
+  RecommendationStage,
+  RecommendationStatus,
+  SimulationRecheckOutcome,
+  SimulationSurface,
+} from '@agentrail/contracts';
+import type { RecommendationStageFilter } from '../../api/recommendations/requests';
+
+const runCount = (runs: number) =>
+  `${String(runs)} ${runs === 1 ? 'run' : 'runs'}`;
+
+export const recommendationsCopy = {
+  title: 'Recommendations',
+  heading: {
+    open: 'Open problems',
+    fixed: 'Fixed problems',
+    muted: 'Muted problems',
+  } satisfies Record<RecommendationStatus, string>,
+  search: 'Find a problem',
+  filter: 'Filter',
+  filterActive: (count: number) =>
+    `${String(count)} ${count === 1 ? 'filter' : 'filters'} on`,
+  filtersTitle: 'Filters',
+  statusFilter: 'Status',
+  stageFilter: 'Stage',
+  reset: 'Reset',
+  showResults: 'Show results',
+  updated: (minutes: number) =>
+    minutes < 1
+      ? 'Updated just now'
+      : `Updated ${String(minutes)} ${minutes === 1 ? 'minute' : 'minutes'} ago`,
+  refresh: 'Refresh',
+  refreshing: 'Refreshing',
+  columns: {
+    problem: 'Problem',
+    status: 'Status',
+    impact: 'Impact',
+    lastSeen: 'Last seen',
+    actions: 'Actions',
+  },
+  // The Impact column's second line, under "{hit} of {reached}".
+  impactChoseCompetitor: (reached: number) =>
+    reached === 1 ? 'run chose a competitor' : 'runs chose a competitor',
+  impactHit: (reached: number) =>
+    reached === 1 ? 'run hit it' : 'runs hit it',
+  rowActions: (headline: string) => `Actions for ${headline}`,
+  moreActions: 'More actions',
+  openDetails: 'Open details',
+  copyPromptItem: 'Copy prompt',
+  copyLink: 'Copy link',
+  linkCopied: 'Link copied',
+  statuses: {
+    open: 'Open',
+    fixed: 'Fixed',
+    muted: 'Muted',
+  } satisfies Record<RecommendationStatus, string>,
+  stages: {
+    find: 'Find',
+    choose: 'Choose',
+    sign_up: 'Sign up',
+    use: 'Use',
+  } satisfies Record<RecommendationStage, string>,
+  allStages: 'All stages',
+  stageFilters: {
+    find: 'Find',
+    choose: 'Choose',
+    use: 'Use',
+  } satisfies Record<RecommendationStageFilter, string>,
+  whatHappened: {
+    blocked: 'Blocked',
+    picked_a_competitor: 'Picked a competitor',
+    finished_with_extra_steps: 'Finished with extra steps',
+    recovered: 'Recovered',
+    works_only_on_some_pairs: 'Works only on some agents',
+  } satisfies Record<RecommendationShownWhatHappened, string>,
+  causes: {
+    couldnt_find_it: "Couldn't find it",
+    wrong_or_stale_content: 'Wrong or stale content',
+    human_only_wall: 'Needs a person',
+    unhelpful_error: 'Unhelpful error',
+    missing_surface: 'Missing page or tool',
+    unexpected_naming: "Naming agents didn't expect",
+    our_environment: 'Agentrail’s side',
+  } satisfies Record<RecommendationCause, string>,
+  // Also read by Analytics' workflow table.
+  surfaces: {
+    website: 'Website',
+    docs: 'Docs',
+    api: 'API',
+    api_via_sdk: 'API through SDK',
+    sdk: 'SDK',
+    cli: 'CLI',
+    mcp_server: 'MCP server',
+    web_app: 'Web app',
+    sign_up: 'Sign up',
+    platform_app: 'Platform app',
+    agent_skill: 'Agent skill',
+    extension: 'Extension',
+    other: 'Other',
+  } satisfies Record<SimulationSurface, string>,
+  recheck: 'Recheck',
+  recheckStarted: (runs: number) =>
+    `Started ${runCount(runs)}. Results appear as they are judged.`,
+  recheckOutcomeTitle: 'Last recheck',
+  recheckOutcomeShort: {
+    fixed: 'Fixed',
+    still_hit: 'Still hits',
+    none_reached: 'Not reached',
+    too_few_reached: 'Needs more runs',
+    no_pair_completed: 'Could not finish',
+  } satisfies Record<SimulationRecheckOutcome, string>,
+  recheckOutcome: {
+    fixed: 'No rechecked run hit the problem: it is fixed.',
+    still_hit: 'Rechecked runs still hit the problem.',
+    none_reached: 'No rechecked run reached the place, so nothing changed.',
+    too_few_reached:
+      'No rechecked run hit it, but an agent that had hit it reached the place in fewer than two runs.',
+    no_pair_completed:
+      'No rechecked run finished: they failed on Agentrail’s side, so nothing changed.',
+  } satisfies Record<SimulationRecheckOutcome, string>,
+  previous: 'Previous recommendation',
+  next: 'Next recommendation',
+  position: (index: number, count: number) =>
+    `Recommendation ${String(index)} of ${String(count)}`,
+  // The word between the pager's two numbers: "1 of 12".
+  positionOf: 'of',
+  backToList: 'Recommendations',
+  chosenRuns: 'Runs chose a competitor',
+  hitRuns: 'Hit runs',
+  outOf: (part: number, whole: number) => `${String(part)} of ${String(whole)}`,
+  daysSeen: 'Days seen',
+  // Days seen counts the last 7 days.
+  daysSeenValue: (days: number) => `${String(days)} of 7`,
+  lastSeen: 'Last seen',
+  agents: 'Agents',
+  place: 'Where',
+  choices: 'Chose instead',
+  choiceRuns: runCount,
+  yourProduct: 'Your product',
+  yourProductRuns: (chose: number, runs: number) =>
+    `${String(chose)} of ${runCount(runs)}`,
+  byAgent: 'By agent',
+  productColumn: 'Product',
+  runsColumn: 'Runs',
+  agentColumn: 'Agent',
+  hitColumn: 'Hit it',
+  choseYouColumn: 'Chose you',
+  runColumn: 'Run',
+  runsOf: (part: number, whole: number) =>
+    `${String(part)} of ${runCount(whole)}`,
+  stepChip: (seq: number) => `step ${String(seq)}`,
+  runChip: 'run',
+  openStep: (name: string, seq: number) =>
+    `Open ${name} at step ${String(seq)} in Executions`,
+  openRun: (name: string) => `Open ${name}’s run in Executions`,
+  none: '—',
+  proof: 'Why this is true',
+  proofCapability: (key: string) =>
+    `Your Brand Vault records the capability “${key}” with a source on your own site.`,
+  fixPrompt: 'Fix prompt',
+  copyPrompt: 'Copy prompt',
+  details: 'Details',
+  detailGoal: 'Goal',
+  detailSource: 'Source',
+  detailImpact: 'Impact',
+  detailRechecked: 'Re-checked',
+  goals: {
+    find: 'Discoverability',
+    choose: 'Agent preference',
+    use: 'Task completion',
+    sign_up: 'Sign-up',
+  },
+  testRuns: 'Test runs',
+  noRunsReached: 'No runs reached it',
+  detailStatus: 'Status',
+  detailStage: 'Stage',
+  detailType: 'Type',
+  detailCause: 'Cause',
+  detailSurface: 'Surface',
+  copying: 'Copying',
+  copied: 'Prompt copied.',
+  copyFailed: 'Could not copy: the browser refused access to the clipboard.',
+  mute: 'Mute',
+  unmute: 'Unmute',
+  muted: 'Recommendation muted.',
+  unmuted: 'Recommendation is open again.',
+  loading: 'Loading recommendations',
+  loadingSlow: 'Loading recommendations…',
+  loadingDetail: 'Loading recommendation details',
+  empty: {
+    open: 'No open recommendations',
+    fixed: 'No fixed recommendations',
+    muted: 'No muted recommendations',
+  } satisfies Record<RecommendationStatus, string>,
+  filteredEmpty: 'No problems match these filters',
+  clearFilters: 'Clear filters',
+  error: {
+    title: 'Couldn’t load recommendations',
+    detailTitle: 'Couldn’t load this recommendation',
+    description: 'No usable answer was received. Try again.',
+    retry: 'Try again',
+  },
+} as const;

@@ -1,0 +1,42 @@
+{
+  "source": "Synthetic: four entries in the shape of npm's registry documents (https://registry.npmjs.org/<name>), trimmed to name, version, publish time, repository and homepage",
+  "packages": [
+    {
+      "name": "n8n-nodes-mailer",
+      "version": "1.0.0",
+      "published_at": "2025-05-26T20:02:34.745Z",
+      "repository": {
+        "url": "git+https://github.com/someone-example/n8n-nodes-mailer.git",
+        "type": "git"
+      },
+      "homepage": "https://github.com/someone-example/n8n-nodes-mailer/"
+    },
+    {
+      "name": "n8n-nodes-mailer",
+      "version": "3.2.0",
+      "published_at": "2026-11-02T07:10:19.208Z",
+      "repository": {
+        "url": "git+https://github.com/mailer/n8n-nodes-mailer.git",
+        "type": "git"
+      },
+      "homepage": "https://github.com/mailer/n8n-nodes-mailer"
+    },
+    {
+      "name": "ngx-payflow",
+      "version": "22.10.2",
+      "published_at": "2026-10-04T11:33:50.504Z",
+      "repository": {
+        "url": "git+https://github.com/angular-payments-example/ngx-payflow.git",
+        "type": "git"
+      },
+      "homepage": "https://ngx-payflow.test"
+    },
+    {
+      "name": "buildrunner-cli",
+      "version": "0.1.25",
+      "published_at": "2026-10-23T06:05:12.849Z",
+      "repository": null,
+      "homepage": null
+    }
+  ]
+}

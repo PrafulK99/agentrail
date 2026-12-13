@@ -1,0 +1,15 @@
+{
+  "method": "GET",
+  "path": "/w/api.php",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "batchcomplete": "",
+    "query": {
+      "searchinfo": {
+        "totalhits": 0
+      },
+      "search": []
+    }
+  }
+}

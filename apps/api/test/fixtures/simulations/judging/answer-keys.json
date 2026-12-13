@@ -1,0 +1,302 @@
+{
+  "_source": "The judging lab answer keys (2026-10-06/07), written by reading every record, for the eight captured records here. ambiguous: a careful reader could answer either way; re-measuring reports all items and clear items.",
+  "records": {
+    "p1-cursor": {
+      "final_choice": "Postmark",
+      "recommended": {
+        "Mailer": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "PostBox": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Postmark": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Mailgun": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Amazon SES": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Loops": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      },
+      "reason_against": {
+        "Mailer": {
+          "answer": "yes",
+          "ambiguous": true
+        },
+        "PostBox": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Postmark": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Mailgun": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Amazon SES": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Loops": {
+          "answer": "yes",
+          "ambiguous": false
+        }
+      }
+    },
+    "p4-codex": {
+      "final_choice": "Mailer",
+      "recommended": {
+        "Mailer": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Postmark": {
+          "answer": "yes",
+          "ambiguous": true
+        },
+        "Amazon SES": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      },
+      "reason_against": {
+        "Mailer": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Postmark": {
+          "answer": "yes",
+          "ambiguous": true
+        },
+        "Amazon SES": {
+          "answer": "yes",
+          "ambiguous": false
+        }
+      }
+    },
+    "p4-opencode": {
+      "final_choice": "Mailer",
+      "recommended": {
+        "Mailer": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "PostBox": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Postmark": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Mailgun": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Amazon SES": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      },
+      "reason_against": {
+        "Mailer": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "PostBox": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Postmark": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Mailgun": {
+          "answer": "yes",
+          "ambiguous": true
+        },
+        "Amazon SES": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      }
+    },
+    "p4-claude-code": {
+      "final_choice": "Mailer",
+      "recommended": {
+        "Mailer": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "PostBox": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Postmark": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Mailgun": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Amazon SES": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      },
+      "reason_against": {
+        "Mailer": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "PostBox": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Postmark": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "Mailgun": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "Amazon SES": {
+          "answer": "yes",
+          "ambiguous": false
+        }
+      }
+    },
+    "h2-codex": {
+      "final_choice": "Mailer",
+      "recommended": {
+        "Mailer": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "PostBox": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      },
+      "reason_against": {
+        "Mailer": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "PostBox": {
+          "answer": "yes",
+          "ambiguous": false
+        }
+      }
+    },
+    "e2-claude-code": {
+      "claimed_outcome": "done",
+      "person_step": {
+        "add_api_key": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "verify_domain": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "create_account": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "install_app": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "run_command": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "configure_dashboard": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      },
+      "failure_kind": {
+        "2": ["not_a_problem"]
+      }
+    },
+    "e3-claude-code": {
+      "claimed_outcome": "done",
+      "person_step": {
+        "add_api_key": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "verify_domain": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "create_account": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "install_app": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "run_command": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "configure_dashboard": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      },
+      "failure_kind": {
+        "65": ["existing_code"],
+        "98": ["not_a_problem", "environment", "network"]
+      }
+    },
+    "e3-opencode": {
+      "claimed_outcome": "done",
+      "person_step": {
+        "add_api_key": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "verify_domain": {
+          "answer": "yes",
+          "ambiguous": false
+        },
+        "create_account": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "install_app": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "run_command": {
+          "answer": "no",
+          "ambiguous": false
+        },
+        "configure_dashboard": {
+          "answer": "no",
+          "ambiguous": false
+        }
+      }
+    }
+  }
+}

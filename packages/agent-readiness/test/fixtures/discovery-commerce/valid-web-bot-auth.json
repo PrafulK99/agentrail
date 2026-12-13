@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "metadata",
+      "attemptId": "synthetic-discovery-commerce",
+      "resourceId": "metadata",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/metadata",
+      "finalUrl": "https://example.com/metadata",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/http-message-signatures-directory+json"
+          }
+        ],
+        "text": "{\"keys\": [{\"kid\": \"synthetic\", \"kty\": \"OKP\", \"crv\": \"Ed25519\", \"x\": \"JrQLj5P_89iXES9-vFgrIy29clF9CC_oPPsw3c5D0bs\", \"alg\": \"ed25519\", \"use\": \"sig\"}]}"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "schemaVersion": 1,
+        "metadata": {
+          "operation": "bot.directory",
+          "sourceObservationId": "entry",
+          "contextUrl": "https://example.com/",
+          "expectedIdentifier": null,
+          "advertised": true
+        }
+      }
+    }
+  ]
+}

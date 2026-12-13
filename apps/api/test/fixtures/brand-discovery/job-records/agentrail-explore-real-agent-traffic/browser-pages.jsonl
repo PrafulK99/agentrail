@@ -1,0 +1,14 @@
+{"seq":1,"t":"2026-11-21T08:58:42.631Z","targetId":"E122B10DA9E87D6792AD980CC7E46E2C","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":2,"t":"2026-11-21T08:58:42.907Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":3,"t":"2026-11-21T08:58:43.174Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/"}
+{"seq":4,"t":"2026-11-21T08:58:43.248Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.domContentEventFired"}
+{"seq":5,"t":"2026-11-21T08:58:43.248Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.loadEventFired","screenshot":1}
+{"seq":6,"t":"2026-11-21T08:58:43.814Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/home"}
+{"seq":7,"t":"2026-11-21T08:58:44.212Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.domContentEventFired"}
+{"seq":8,"t":"2026-11-21T08:58:45.322Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.loadEventFired","screenshot":2}
+{"seq":9,"t":"2026-11-21T08:58:46.304Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/home","screenshot":3}
+{"seq":10,"t":"2026-11-21T08:58:55.635Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.frameNavigated","url":"https://app-dev.useagentrail.test/command-centre"}
+{"seq":11,"t":"2026-11-21T08:58:56.184Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.domContentEventFired"}
+{"seq":12,"t":"2026-11-21T08:58:56.302Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.loadEventFired","screenshot":4}
+{"seq":13,"t":"2026-11-21T08:58:56.974Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/command-centre","screenshot":5}
+{"seq":14,"t":"2026-11-21T08:59:08.889Z","targetId":"8647A60904B7E44477894FE36ED64CB6","event":"Page.navigatedWithinDocument","url":"https://app-dev.useagentrail.test/analytics?view=agent-tools","screenshot":6}

@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 1000,
+    "client_id": "synthetic-client_id-1",
+    "account": {
+      "login": "synthetic-login-2",
+      "id": 1001,
+      "node_id": "synthetic-node_id-3",
+      "avatar_url": "https://vendor.example/synthetic",
+      "gravatar_id": "",
+      "url": "https://vendor.example/synthetic",
+      "html_url": "https://vendor.example/synthetic",
+      "followers_url": "https://vendor.example/synthetic",
+      "following_url": "https://vendor.example/synthetic",
+      "gists_url": "https://vendor.example/synthetic",
+      "starred_url": "https://vendor.example/synthetic",
+      "subscriptions_url": "https://vendor.example/synthetic",
+      "organizations_url": "https://vendor.example/synthetic",
+      "repos_url": "https://vendor.example/synthetic",
+      "events_url": "https://vendor.example/synthetic",
+      "received_events_url": "https://vendor.example/synthetic",
+      "type": "Organization",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "repository_selection": "selected",
+    "access_tokens_url": "https://vendor.example/synthetic",
+    "repositories_url": "https://vendor.example/synthetic",
+    "html_url": "https://vendor.example/synthetic",
+    "app_id": 1002,
+    "app_slug": "synthetic-app_slug-4",
+    "target_id": 1001,
+    "target_type": "Organization",
+    "permissions": {
+      "contents": "read",
+      "metadata": "read"
+    },
+    "events": [],
+    "created_at": "2026-10-26T06:42:27.000Z",
+    "updated_at": "2026-10-26T06:42:29.000Z",
+    "single_file_name": null,
+    "has_multiple_single_files": false,
+    "single_file_paths": [],
+    "suspended_by": null,
+    "suspended_at": null
+  }
+}

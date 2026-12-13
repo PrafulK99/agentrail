@@ -1,0 +1,167 @@
+{
+  "company": {
+    "name": "ParcelBox",
+    "aliases": [],
+    "source_url": "https://parcelbox.test/",
+    "excerpt": "ParcelBox gives each agent a Linux machine of its own in the cloud."
+  },
+  "products": [
+    {
+      "name": "ParcelBox",
+      "source_url": "https://parcelbox.test/",
+      "excerpt": "ParcelBox gives each agent a Linux machine of its own in the cloud.",
+      "surfaces": [
+        {
+          "kind": "docs",
+          "url": "https://parcelbox.test/docs/start.md",
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "[Quick start](https://parcelbox.test/docs/start.md): Install the CLI and start your first machine."
+        },
+        {
+          "kind": "api",
+          "url": "https://api.parcelbox.test",
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "API base URL: https://api.parcelbox.test."
+        },
+        {
+          "kind": "cli",
+          "url": "https://parcelbox.test/docs/cli.md",
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "[CLI reference](https://parcelbox.test/docs/cli.md): Every command."
+        },
+        {
+          "kind": "sdk",
+          "url": "https://parcelbox.test/docs/sdk.md",
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "[SDK reference](https://parcelbox.test/docs/sdk.md): Every class, method and option of @insforge/parcelbox-sdk."
+        },
+        {
+          "kind": "sdk",
+          "url": "https://parcelbox.test/docs/python-sdk.md",
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "[Python SDK](https://parcelbox.test/docs/python-sdk.md)"
+        },
+        {
+          "kind": "mcp_server",
+          "url": "https://parcelbox.test/mcp",
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "The same docs over MCP, no sign-in: https://parcelbox.test/mcp"
+        },
+        {
+          "kind": "agent_skill",
+          "url": null,
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "installs the `parcelbox` CLI and the parcelbox agent skills"
+        },
+        {
+          "kind": "web_app",
+          "url": null,
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "Create one in the dashboard (**API keys**)"
+        },
+        {
+          "kind": "platform_app",
+          "url": null,
+          "source_url": "https://parcelbox.test/",
+          "excerpt": "Send GitHub Actions jobs to parcelbox with runs-on: parcelbox-medium"
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "type": "plan",
+      "price": "$0",
+      "free": true,
+      "limits": [
+        {
+          "text": "1 machine",
+          "excerpt": "Free 1 machine, 5 snapshots, 200 GiB stored data"
+        },
+        {
+          "text": "5 snapshots",
+          "excerpt": "Free 1 machine, 5 snapshots, 200 GiB stored data"
+        },
+        {
+          "text": "200 GiB stored data",
+          "excerpt": "Free 1 machine, 5 snapshots, 200 GiB stored data"
+        },
+        {
+          "text": "idle pause fixed at 30 min",
+          "excerpt": "idle pause fixed at 30 min, max run 480 min"
+        },
+        {
+          "text": "max run 480 min",
+          "excerpt": "idle pause fixed at 30 min, max run 480 min"
+        }
+      ],
+      "source_url": "https://parcelbox.test/",
+      "excerpt": "Plans: Free $0, Pro $20/month + usage"
+    },
+    {
+      "name": "Pro",
+      "type": "plan",
+      "price": "$20/month + usage",
+      "free": false,
+      "limits": [
+        {
+          "text": "500 machines, 100 running",
+          "excerpt": "Pro 500 machines, 100 running."
+        }
+      ],
+      "source_url": "https://parcelbox.test/",
+      "excerpt": "Pro $20/month + usage"
+    },
+    {
+      "name": "Builder",
+      "type": "plan",
+      "price": "$100/month + usage",
+      "free": false,
+      "limits": [
+        {
+          "text": "1,000 machines, 200 running",
+          "excerpt": "Builder 1,000 machines, 200 running."
+        }
+      ],
+      "source_url": "https://parcelbox.test/",
+      "excerpt": "Builder $100/month + usage"
+    },
+    {
+      "name": "Team",
+      "type": "plan",
+      "price": "$500/month + usage",
+      "free": false,
+      "limits": [
+        {
+          "text": "Unlimited machines, 500 running",
+          "excerpt": "Team unlimited machines, 500 running."
+        }
+      ],
+      "source_url": "https://parcelbox.test/",
+      "excerpt": "Team $500/month + usage"
+    },
+    {
+      "name": "Enterprise",
+      "type": "plan",
+      "price": "Custom",
+      "free": false,
+      "limits": [],
+      "source_url": "https://parcelbox.test/",
+      "excerpt": "Enterprise Custom."
+    }
+  ],
+  "claims": [
+    {
+      "text": "Runtime is billed per second, only while running.",
+      "source_url": "https://parcelbox.test/",
+      "excerpt": "Runtime is billed per second, only while running."
+    },
+    {
+      "text": "Fork copies a machine's disks into new machines on its host, in seconds.",
+      "source_url": "https://parcelbox.test/",
+      "excerpt": "Copy a machine's disks into new machines on its host, in seconds."
+    }
+  ],
+  "competitors": []
+}

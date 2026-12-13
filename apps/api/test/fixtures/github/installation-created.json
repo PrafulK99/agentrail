@@ -1,0 +1,86 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-github-event": "installation",
+    "x-github-delivery": "00000000-0000-4000-8000-000000000003"
+  },
+  "body": {
+    "action": "created",
+    "installation": {
+      "id": 1000,
+      "client_id": "synthetic-client_id-1",
+      "account": {
+        "login": "synthetic-login-2",
+        "id": 1001,
+        "node_id": "synthetic-node_id-3",
+        "avatar_url": "https://github.example/synthetic",
+        "gravatar_id": "",
+        "url": "https://github.example/synthetic",
+        "html_url": "https://github.example/synthetic",
+        "followers_url": "https://github.example/synthetic",
+        "following_url": "https://github.example/synthetic",
+        "gists_url": "https://github.example/synthetic",
+        "starred_url": "https://github.example/synthetic",
+        "subscriptions_url": "https://github.example/synthetic",
+        "organizations_url": "https://github.example/synthetic",
+        "repos_url": "https://github.example/synthetic",
+        "events_url": "https://github.example/synthetic",
+        "received_events_url": "https://github.example/synthetic",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "repository_selection": "selected",
+      "access_tokens_url": "https://github.example/synthetic",
+      "repositories_url": "https://github.example/synthetic",
+      "html_url": "https://github.example/synthetic",
+      "app_id": 1002,
+      "app_slug": "synthetic-app_slug-4",
+      "target_id": 1001,
+      "target_type": "Organization",
+      "permissions": {
+        "contents": "read",
+        "metadata": "read"
+      },
+      "events": [],
+      "created_at": "2026-10-25T23:26:52.000-07:00",
+      "updated_at": "2026-10-25T23:26:52.000-07:00",
+      "single_file_name": null,
+      "has_multiple_single_files": false,
+      "single_file_paths": [],
+      "suspended_by": null,
+      "suspended_at": null
+    },
+    "repositories": [
+      {
+        "id": 1003,
+        "node_id": "synthetic-node_id-5",
+        "name": "synthetic-name-6",
+        "full_name": "synthetic-full_name-7",
+        "private": true
+      }
+    ],
+    "requester": null,
+    "sender": {
+      "login": "synthetic-login-8",
+      "id": 1004,
+      "node_id": "synthetic-node_id-9",
+      "avatar_url": "https://github.example/synthetic",
+      "gravatar_id": "",
+      "url": "https://github.example/synthetic",
+      "html_url": "https://github.example/synthetic",
+      "followers_url": "https://github.example/synthetic",
+      "following_url": "https://github.example/synthetic",
+      "gists_url": "https://github.example/synthetic",
+      "starred_url": "https://github.example/synthetic",
+      "subscriptions_url": "https://github.example/synthetic",
+      "organizations_url": "https://github.example/synthetic",
+      "repos_url": "https://github.example/synthetic",
+      "events_url": "https://github.example/synthetic",
+      "received_events_url": "https://github.example/synthetic",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  }
+}

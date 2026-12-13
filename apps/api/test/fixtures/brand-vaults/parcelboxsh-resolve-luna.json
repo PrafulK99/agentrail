@@ -1,0 +1,64 @@
+{
+  "answers": [
+    {
+      "new_id": "N1",
+      "answer": "same",
+      "stored": "S1",
+      "reason": "parcelbox.test is ParcelBox's domain."
+    },
+    {
+      "new_id": "N2",
+      "answer": "new",
+      "stored": null,
+      "reason": "A sandbox is an environment or feature, not the stored company or its machines product."
+    },
+    {
+      "new_id": "N3",
+      "answer": "new",
+      "stored": null,
+      "reason": "The npm package and CLI are surfaces of ParcelBox, not the stored item itself."
+    },
+    {
+      "new_id": "N4",
+      "answer": "new",
+      "stored": null,
+      "reason": "The TypeScript SDK is a surface of ParcelBox, not the stored item itself."
+    },
+    {
+      "new_id": "N5",
+      "answer": "new",
+      "stored": null,
+      "reason": "The Python SDK is a surface of ParcelBox, not the stored item itself."
+    },
+    {
+      "new_id": "N6",
+      "answer": "new",
+      "stored": null,
+      "reason": "The API is a surface of ParcelBox, not the stored item itself."
+    },
+    {
+      "new_id": "N7",
+      "answer": "new",
+      "stored": null,
+      "reason": "The MCP server is a surface of ParcelBox, not the stored item itself."
+    },
+    {
+      "new_id": "N8",
+      "answer": "new",
+      "stored": null,
+      "reason": "Parcelbox at parcelbox-com.test is a separate company, not an alternate name for ParcelBox."
+    },
+    {
+      "new_id": "N9",
+      "answer": "new",
+      "stored": null,
+      "reason": "The agent-browser template is distinct from the stored company and machines product."
+    },
+    {
+      "new_id": "N10",
+      "answer": "new",
+      "stored": null,
+      "reason": "InsForge is not another name for ParcelBox or its machines product."
+    }
+  ]
+}

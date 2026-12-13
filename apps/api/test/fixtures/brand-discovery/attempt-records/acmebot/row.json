@@ -1,0 +1,26 @@
+{
+  "kind": "job",
+  "surface": "api",
+  "started_at": "2026-11-20T21:34:25.797Z",
+  "record_parts": {
+    "setup": {
+      "state": "not_applicable"
+    },
+    "stderr": {
+      "state": "complete"
+    },
+    "stream": {
+      "state": "complete"
+    },
+    "browser": {
+      "state": "not_applicable"
+    },
+    "network": {
+      "state": "complete"
+    },
+    "session": {
+      "state": "complete"
+    }
+  },
+  "result": "done"
+}

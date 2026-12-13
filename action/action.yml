@@ -1,0 +1,172 @@
+name: Agentrail Readiness
+description: Test whether AI agents can discover, read, and use your site, docs, API, and MCP server.
+author: Agentrail
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  url:
+    description: URL to check. A preview server started earlier in the job works (http://127.0.0.1:4321).
+    required: true
+  fail-below:
+    description: Fail the step when the score is below this (0-100).
+    default: '0'
+  docs:
+    description: Optional docs URL, read as a second surface.
+    default: ''
+  api:
+    description: Optional app or API origin, read as the app surface.
+    default: ''
+  emulate-agents:
+    description: "'true' to also ask as named AI agents (tests robots.txt rules and WAFs). Default: requests say Agentrail-Readiness."
+    default: 'false'
+  comment:
+    description: "'true' to post the summary as a pull request comment, updated in place on later pushes. Needs `permissions: pull-requests: write`; without it (as on fork PRs) the comment is skipped with a warning."
+    default: 'false'
+  artifact-name:
+    description: Name of the uploaded report artifact, and of the pull request comment this run updates. Give each run its own in a matrix or when the Action runs more than once in a workflow.
+    default: agentrail-readiness-report
+  github-token:
+    description: Token for the optional pull request comment.
+    default: ${{ github.token }}
+
+outputs:
+  score:
+    description: The local readiness score (0-100), or empty when the site could not be scored.
+    value: ${{ steps.check.outputs.score }}
+  exit-code:
+    description: The CLI's exit code (0 pass, 1 below fail-below, 2 usage, 4 unreachable, 5 unexpected error).
+    value: ${{ steps.check.outputs.exit-code }}
+  json:
+    description: Path of the JSON report on the runner.
+    value: ${{ steps.check.outputs.json }}
+
+runs:
+  using: composite
+  steps:
+    - id: node
+      shell: bash
+      run: |
+        if node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || (major === 22 && minor >= 12) ? 0 : 1)' 2>/dev/null; then
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "ok=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - if: steps.node.outputs.ok != 'true'
+      uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      with:
+        node-version: '24'
+
+    # Inputs reach the shell only through env, never ${{ }} inside `run`, so
+    # a crafted URL cannot inject a command. The CLI escapes every string the
+    # scanned site wrote before it goes into the Markdown summary.
+    - id: check
+      shell: bash
+      env:
+        URL: ${{ inputs.url }}
+        FAIL_BELOW: ${{ inputs.fail-below }}
+        DOCS: ${{ inputs.docs }}
+        API: ${{ inputs.api }}
+        EMULATE_AGENTS: ${{ inputs.emulate-agents }}
+        CLI_VERSION: 0.3.0 # x-release-please-version
+      run: |
+        set -euo pipefail
+        out="$(mktemp -d "${RUNNER_TEMP}/agentrail-readiness-XXXXXX")"
+        args=(check "$URL" --fail-below "$FAIL_BELOW" --format markdown --json-file "$out/result.json")
+        if [ -n "$DOCS" ]; then args+=(--docs "$DOCS"); fi
+        if [ -n "$API" ]; then args+=(--api "$API"); fi
+        if [ "$EMULATE_AGENTS" = "true" ]; then args+=(--emulate-agents); fi
+        status=0
+        npx -y "agentrail-cli@${CLI_VERSION}" "${args[@]}" > "$out/summary.md" || status=$?
+        if [ ! -s "$out/summary.md" ] && [ ! -s "$out/result.json" ]; then
+          # Usage and unreachable are valid CLI exits before a report exists.
+          case "$status" in 2|4) ;; *) status=5 ;; esac
+        fi
+        if [ -s "$out/summary.md" ]; then cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        score=""
+        if [ -s "$out/result.json" ]; then
+          score="$(node -e 'const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); process.stdout.write(r.score === null ? "" : String(r.score))' "$out/result.json")"
+        fi
+        {
+          echo "exit-code=$status"
+          echo "score=$score"
+          echo "json=$out/result.json"
+          echo "dir=$out"
+        } >> "$GITHUB_OUTPUT"
+
+    - if: always() && steps.check.outputs.dir != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.check.outputs.dir }}
+        if-no-files-found: ignore
+        retention-days: 14
+
+    # Optional, and never required: a read-only token (the default on fork
+    # PRs) makes this a warning, not a failure. One comment per pull request
+    # and artifact name, found by its markers and edited in place, so a push
+    # never stacks another.
+    - if: always() && inputs.comment == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        DEFAULT_TOKEN: ${{ inputs.github-token == github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        REPOSITORY: ${{ github.repository }}
+        ARTIFACT_NAME: ${{ inputs.artifact-name }}
+        SUMMARY: ${{ steps.check.outputs.dir }}/summary.md
+        PAYLOAD: ${{ steps.check.outputs.dir }}/comment.json
+      run: |
+        set -uo pipefail
+        if [ ! -s "$SUMMARY" ]; then exit 0; fi
+        warn() { echo "::warning::${1:-Could not comment on the pull request (it needs pull-requests: write).} The results are in the Job Summary."; exit 0; }
+        author='github-actions[bot]'
+        if [ "$DEFAULT_TOKEN" != 'true' ]; then
+          # Personal/fine-grained tokens resolve via /user; GitHub App
+          # installation tokens do not support GET /user, so we leave author
+          # empty and match bot-authored comments below (falling back to POST
+          # if PATCH is rejected).
+          author="$(gh api user --jq '.login' 2>/dev/null || true)"
+        fi
+        # The body and the markers: the artifact name can hold any text, so
+        # it is made safe for an HTML comment and never passed through a shell.
+        node -e '
+          const fs = require("node:fs");
+          const [summary, out, name] = process.argv.slice(1);
+          const marker = "<!-- agentrail-readiness-report -->";
+          const encoded = Buffer.from(name, "utf8").toString("base64");
+          const named = `<!-- agentrail-readiness-report-artifact-base64: ${encoded} -->`;
+          fs.writeFileSync(`${out}.markers`, JSON.stringify([marker, named]));
+          fs.writeFileSync(out, JSON.stringify({ body: `${marker}\n${named}\n\n${fs.readFileSync(summary, "utf8")}` }));
+        ' "$SUMMARY" "$PAYLOAD" "$ARTIFACT_NAME" || warn "Could not prepare pull request comment payload."
+        comments="$(gh api --paginate --slurp "repos/${REPOSITORY}/issues/${PR_NUMBER}/comments")" || warn "Could not list pull request comments (check token permissions)."
+        existing="$(printf '%s' "$comments" | node -e '
+          const [file, author] = process.argv.slice(1);
+          const markers = JSON.parse(require("node:fs").readFileSync(file, "utf8"));
+          const pages = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+          const prefix = markers.join("\n") + "\n\n";
+          const mine = pages.flat().filter((c) => {
+            if (!(c.body ?? "").startsWith(prefix)) return false;
+            return author ? c.user?.login === author : c.user?.type === "Bot";
+          });
+          process.stdout.write(mine.length === 0 ? "" : String(mine.at(-1).id));
+        ' "${PAYLOAD}.markers" "$author")" || warn "Could not inspect pull request comments."
+        if [ -n "$existing" ]; then
+          if ! gh api --method PATCH "repos/${REPOSITORY}/issues/comments/${existing}" --input "$PAYLOAD" > /dev/null; then
+            if [ -z "$author" ]; then
+              gh api --method POST "repos/${REPOSITORY}/issues/${PR_NUMBER}/comments" --input "$PAYLOAD" > /dev/null || warn
+            else
+              warn
+            fi
+          fi
+        else
+          gh api --method POST "repos/${REPOSITORY}/issues/${PR_NUMBER}/comments" --input "$PAYLOAD" > /dev/null || warn
+        fi
+
+    - if: always()
+      shell: bash
+      env:
+        STATUS: ${{ steps.check.outputs.exit-code }}
+      run: exit "${STATUS:-5}"

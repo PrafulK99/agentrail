@@ -1,0 +1,32 @@
+{
+  "name": "@agentrail/journey-linker",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "scope:journey-linker",
+      "type:library"
+    ]
+  },
+  "dependencies": {
+    "@agentrail/capture-schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*"
+  }
+}

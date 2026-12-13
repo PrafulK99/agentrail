@@ -1,0 +1,56 @@
+{"seq":1,"t":"2026-10-06T18:50:28.189Z","event":{"type":"started"}}
+{"seq":2,"t":"2026-10-06T18:50:28.893Z","event":{"type":"lookup","name":"host.docker.internal","record":"IPv4","answers":["192.168.65.254"]}}
+{"seq":3,"t":"2026-10-06T18:50:28.893Z","event":{"type":"lookup","name":"host.docker.internal","record":"IPv6","answers":["fdc4:f303:9324::254"]}}
+{"seq":4,"t":"2026-10-06T18:50:30.227Z","event":{"type":"lookup","name":"host.docker.internal","record":"IPv4","answers":["192.168.65.254"]}}
+{"seq":5,"t":"2026-10-06T18:50:30.279Z","event":{"type":"lookup","name":"api.anthropic.com","record":"IPv4","answers":["192.0.2.226"]}}
+{"seq":6,"t":"2026-10-06T18:50:30.707Z","event":{"type":"lookup","name":"api.anthropic.com","record":"IPv4","answers":["192.0.2.226"]}}
+{"seq":7,"t":"2026-10-06T18:50:30.981Z","event":{"type":"lookup","name":"api.anthropic.com","record":"IPv4","answers":["192.0.2.226"]}}
+{"seq":8,"t":"2026-10-06T18:50:46.023Z","event":{"type":"lookup","name":"http-intake.logs.us5.datadoghq.test","record":"IPv4","answers":["192.0.2.238"]}}
+{"seq":9,"t":"2026-10-06T18:51:07.327Z","event":{"type":"lookup","name":"registry.npmjs.org","record":"IPv4","answers":["192.0.2.203","192.0.2.201","192.0.2.208","192.0.2.207","192.0.2.209","192.0.2.204","192.0.2.206","192.0.2.202","192.0.2.210","192.0.2.212","192.0.2.211","192.0.2.205"]}}
+{"seq":10,"t":"2026-10-06T18:51:14.158Z","event":{"type":"connection","opened":"2026-10-06T18:51:11.742Z","name":"registry.npmjs.org","address":"192.0.2.203:443","via":"tls","sent":2237,"received":76430,"seconds":2.41}}
+{"seq":11,"t":"2026-10-06T18:51:14.160Z","event":{"type":"connection","opened":"2026-10-06T18:51:11.731Z","name":"registry.npmjs.org","address":"192.0.2.203:443","via":"tls","sent":2245,"received":14541,"seconds":2.422}}
+{"seq":12,"t":"2026-10-06T18:51:14.174Z","event":{"type":"connection","opened":"2026-10-06T18:51:11.739Z","name":"registry.npmjs.org","address":"192.0.2.203:443","via":"tls","sent":2237,"received":13243,"seconds":2.432}}
+{"seq":13,"t":"2026-10-06T18:51:14.178Z","event":{"type":"connection","opened":"2026-10-06T18:51:11.733Z","name":"registry.npmjs.org","address":"192.0.2.203:443","via":"tls","sent":2214,"received":55991,"seconds":2.441}}
+{"seq":14,"t":"2026-10-06T18:51:14.178Z","event":{"type":"connection","opened":"2026-10-06T18:51:10.828Z","name":"registry.npmjs.org","address":"192.0.2.203:443","via":"tls","sent":6951,"received":15924,"seconds":3.346}}
+{"seq":15,"t":"2026-10-06T18:51:14.178Z","event":{"type":"connection","opened":"2026-10-06T18:51:07.341Z","name":"registry.npmjs.org","address":"192.0.2.203:443","via":"tls","sent":4452,"received":2961540,"seconds":6.833}}
+{"seq":16,"t":"2026-10-06T18:51:14.460Z","event":{"type":"lookup","name":"host.docker.internal","record":"IPv4","answers":["192.168.65.254"]}}
+{"seq":17,"t":"2026-10-06T18:52:20.196Z","event":{"type":"lookup","name":"host.docker.internal","record":"IPv4","answers":["192.168.65.254"]}}
+{"seq":18,"t":"2026-10-06T18:52:44.585Z","event":{"type":"lookup","name":"registry.npmjs.org","record":"IPv4","answers":["192.0.2.204","192.0.2.206","192.0.2.208","192.0.2.212","192.0.2.207","192.0.2.210","192.0.2.211","192.0.2.202","192.0.2.205","192.0.2.203","192.0.2.201","192.0.2.209"]}}
+{"seq":19,"t":"2026-10-06T18:52:45.201Z","event":{"type":"connection","opened":"2026-10-06T18:52:44.589Z","name":"registry.npmjs.org","address":"192.0.2.204:443","via":"tls","sent":2103,"received":3177037,"seconds":0.608}}
+{"seq":20,"t":"2026-10-06T18:53:02.887Z","event":{"type":"lookup","name":"fonts.googleapis.com","record":"IPv4","answers":["192.0.2.233"]}}
+{"seq":21,"t":"2026-10-06T18:53:02.889Z","event":{"type":"lookup","name":"fonts.googleapis.com","record":"IPv6","answers":["2404:6800:4013:813::5f"]}}
+{"seq":22,"t":"2026-10-06T18:53:03.105Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv6","answers":["2404:6800:4013:800::5e"]}}
+{"seq":23,"t":"2026-10-06T18:53:03.105Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv6","answers":["2404:6800:4013:800::5e"]}}
+{"seq":24,"t":"2026-10-06T18:53:03.105Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv6","answers":["2404:6800:4013:800::5e"]}}
+{"seq":25,"t":"2026-10-06T18:53:03.105Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv6","answers":["2404:6800:4013:800::5e"]}}
+{"seq":26,"t":"2026-10-06T18:53:03.105Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv6","answers":["2404:6800:4013:800::5e"]}}
+{"seq":27,"t":"2026-10-06T18:53:03.114Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv4","answers":["192.0.2.220"]}}
+{"seq":28,"t":"2026-10-06T18:53:03.114Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv4","answers":["192.0.2.220"]}}
+{"seq":29,"t":"2026-10-06T18:53:03.114Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv4","answers":["192.0.2.220"]}}
+{"seq":30,"t":"2026-10-06T18:53:03.114Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv4","answers":["192.0.2.220"]}}
+{"seq":31,"t":"2026-10-06T18:53:03.114Z","event":{"type":"lookup","name":"fonts.gstatic.com","record":"IPv4","answers":["192.0.2.220"]}}
+{"seq":32,"t":"2026-10-06T18:53:06.169Z","event":{"type":"lookup","name":"homepage","record":"IPv6","failed":"no such name"}}
+{"seq":33,"t":"2026-10-06T18:53:06.169Z","event":{"type":"lookup","name":"homepage","record":"IPv4","failed":"no such name"}}
+{"seq":34,"t":"2026-10-06T18:53:06.186Z","event":{"type":"lookup","name":"api.mailer.test","record":"IPv4","answers":["192.0.2.231","192.0.2.216","192.0.2.231","192.0.2.216"]}}
+{"seq":35,"t":"2026-10-06T18:53:06.186Z","event":{"type":"lookup","name":"copy","record":"IPv6","failed":"no such name"}}
+{"seq":36,"t":"2026-10-06T18:53:06.186Z","event":{"type":"lookup","name":"copy","record":"IPv4","failed":"no such name"}}
+{"seq":37,"t":"2026-10-06T18:53:10.680Z","event":{"type":"lookup","name":"host.docker.internal","record":"IPv4","answers":["192.168.65.254"]}}
+{"seq":38,"t":"2026-10-06T18:53:11.033Z","event":{"type":"connection","opened":"2026-10-06T18:53:06.185Z","name":"api.mailer.test","address":"192.0.2.231:443","via":"tls","sent":2238,"received":4719,"seconds":4.839}}
+{"seq":39,"t":"2026-10-06T18:53:16.638Z","event":{"type":"lookup","name":"homepage","record":"IPv4","failed":"no such name"}}
+{"seq":40,"t":"2026-10-06T18:53:16.639Z","event":{"type":"lookup","name":"homepage","record":"IPv6","failed":"no such name"}}
+{"seq":41,"t":"2026-10-06T18:53:16.643Z","event":{"type":"lookup","name":"copy","record":"IPv4","failed":"no such name"}}
+{"seq":42,"t":"2026-10-06T18:53:16.644Z","event":{"type":"lookup","name":"copy","record":"IPv6","failed":"no such name"}}
+{"seq":43,"t":"2026-10-06T18:53:16.665Z","event":{"type":"lookup","name":"v2","record":"IPv6","failed":"no such name"}}
+{"seq":44,"t":"2026-10-06T18:53:16.667Z","event":{"type":"lookup","name":"v2","record":"IPv4","failed":"no such name"}}
+{"seq":45,"t":"2026-10-06T18:53:20.906Z","event":{"type":"connection","opened":"2026-10-06T18:53:03.114Z","name":"fonts.gstatic.com","address":"192.0.2.220:443","via":"tls","sent":589,"received":34005,"seconds":17.787}}
+{"seq":46,"t":"2026-10-06T18:53:20.906Z","event":{"type":"connection","opened":"2026-10-06T18:53:02.889Z","name":"fonts.googleapis.com","address":"192.0.2.233:443","via":"tls","sent":598,"received":7788,"seconds":18.012}}
+{"seq":47,"t":"2026-10-06T18:53:20.906Z","event":{"type":"connection","opened":"2026-10-06T18:53:03.114Z","name":"fonts.gstatic.com","address":"192.0.2.220:443","via":"tls","sent":592,"received":19399,"seconds":17.787}}
+{"seq":48,"t":"2026-10-06T18:53:20.906Z","event":{"type":"connection","opened":"2026-10-06T18:53:03.113Z","name":"fonts.gstatic.com","address":"192.0.2.220:443","via":"tls","sent":592,"received":21060,"seconds":17.788}}
+{"seq":49,"t":"2026-10-06T18:53:20.906Z","event":{"type":"connection","opened":"2026-10-06T18:53:03.114Z","name":"fonts.gstatic.com","address":"192.0.2.220:443","via":"tls","sent":592,"received":11617,"seconds":17.787}}
+{"seq":50,"t":"2026-10-06T18:53:20.906Z","event":{"type":"connection","opened":"2026-10-06T18:53:03.114Z","name":"fonts.gstatic.com","address":"192.0.2.220:443","via":"tls","sent":592,"received":12354,"seconds":17.788}}
+{"seq":51,"t":"2026-10-06T18:53:39.794Z","event":{"type":"connection","opened":"2026-10-06T18:50:30.273Z","name":"api.anthropic.com","address":"192.0.2.226:443","via":"tls","sent":2402,"received":21853,"seconds":189.511}}
+{"seq":52,"t":"2026-10-06T18:53:39.795Z","event":{"type":"connection","opened":"2026-10-06T18:50:31.181Z","name":"api.anthropic.com","address":"192.0.2.226:443","via":"tls","sent":2024,"received":4772,"seconds":188.606}}
+{"seq":53,"t":"2026-10-06T18:53:39.801Z","event":{"type":"connection","opened":"2026-10-06T18:50:31.181Z","name":"api.anthropic.com","address":"192.0.2.226:443","via":"tls","sent":1955,"received":4770,"seconds":188.611}}
+{"seq":54,"t":"2026-10-06T18:53:39.801Z","event":{"type":"connection","opened":"2026-10-06T18:50:31.181Z","name":"api.anthropic.com","address":"192.0.2.226:443","via":"tls","sent":105021,"received":2682218,"seconds":188.612}}
+{"seq":55,"t":"2026-10-06T18:53:39.803Z","event":{"type":"connection","opened":"2026-10-06T18:50:30.820Z","name":"api.anthropic.com","address":"192.0.2.226:443","via":"tls","sent":4141,"received":4830,"seconds":188.975}}
+{"seq":56,"t":"2026-10-06T18:53:40.365Z","event":{"type":"connection","opened":"2026-10-06T18:50:46.028Z","name":"http-intake.logs.us5.datadoghq.test","address":"192.0.2.238:443","via":"tls","sent":364421,"received":7084,"stillOpen":true}}

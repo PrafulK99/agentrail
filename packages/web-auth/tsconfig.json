@@ -1,0 +1,12 @@
+{
+  "extends": "@agentrail/config/typescript/base.json",
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "lib": ["DOM", "DOM.Iterable", "ES2024"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

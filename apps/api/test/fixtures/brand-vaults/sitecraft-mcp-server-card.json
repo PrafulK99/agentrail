@@ -1,0 +1,61 @@
+{
+  "serverInfo": {
+    "name": "test.sitecraft/mcp",
+    "title": "Sitecraft MCP Server",
+    "version": "2.0.0"
+  },
+  "description": "Synthetic: manage Sitecraft sites, their CMS content and pages from an AI tool.",
+  "iconUrl": "https://sitecraft.test/favicon.ico",
+  "documentationUrl": "https://developers.sitecraft.test/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://mcp.sitecraft.test/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": true
+    },
+    "resources": {
+      "listChanged": true
+    },
+    "prompts": {}
+  },
+  "authentication": {
+    "required": true,
+    "schemes": [
+      "oauth2"
+    ]
+  },
+  "instructions": "Call sitecraft_guide once before any other tool.",
+  "tools": [
+    {
+      "name": "sitecraft_guide",
+      "title": "Sitecraft guide",
+      "description": "Describe what this server can do."
+    },
+    {
+      "name": "cms_items",
+      "title": "CMS items",
+      "description": "List, create and update CMS items in a collection."
+    },
+    {
+      "name": "publish_site",
+      "title": "Publish site",
+      "description": "Publish a site to its domains."
+    }
+  ],
+  "resources": [
+    {
+      "name": "sitecraft_asset_upload_guide",
+      "title": "Asset upload guide",
+      "uri": "sitecraft://guides/asset-upload",
+      "description": "How to upload an asset's bytes after creating it.",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "prompts": [],
+  "provider": {
+    "name": "Sitecraft",
+    "url": "https://sitecraft.test"
+  }
+}

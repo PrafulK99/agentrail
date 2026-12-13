@@ -1,0 +1,6 @@
+{
+  "buildCommand": "cd ../../.. && pnpm exec nx build @agentrail/web",
+  "git": {
+    "deploymentEnabled": false
+  }
+}

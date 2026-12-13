@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Caches & tooling
+.nx/
+.turbo/
+.eslintcache
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+
+# Test reporters (CI junit output)
+test-results/
+
+# Packed tarballs
+*.tgz
+
+# Copied into cli/ by its build so the npm package ships them
+cli/NOTICE
+cli/LICENSES/
+cli/LICENSE
+
+# Generated Next.js and migration build outputs
+apps/web/next-env.d.ts
+**/migration-dist/
+# Synthetic packaged fixtures used by the PR checks tests
+!apps/api/test/fixtures/pr-checks/*.tgz

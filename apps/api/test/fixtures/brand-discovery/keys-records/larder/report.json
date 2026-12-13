@@ -1,0 +1,60 @@
+{
+  "ended": {
+    "by": "agent",
+    "costUsd": 0.20378790000000002,
+    "exitCode": 0,
+    "agentEndedAt": "2026-11-21T02:04:59.308Z",
+    "agentVersion": "2.1.329 (Claude Code)",
+    "agentStartedAt": "2026-11-21T02:03:40.716Z"
+  },
+  "saved": [
+    {
+      "kind": "api_key",
+      "howSupplied": {
+        "as": "header",
+        "name": "Authorization",
+        "check": {
+          "url": "https://kitchen.larder.test/api/users/self",
+          "method": "GET"
+        },
+        "hosts": ["kitchen.larder.test"],
+        "scheme": "Bearer"
+      },
+      "surfaceEntityId": "01a1fbd7-c0b8-7614-86c4-e844e03f5894"
+    }
+  ],
+  "agent": {
+    "mode": "key_made",
+    "steps": [
+      {
+        "saw": "201 response with the new token, shown once",
+        "event": {
+          "seq": 350,
+          "file": "network"
+        },
+        "where": "https://kitchen.larder.test/api/users/api-tokens",
+        "action": "Created API token named agentrail-test via POST /api/users/api-tokens using the signed-in session"
+      },
+      {
+        "saw": "200 with the agentrail-test user profile",
+        "event": {
+          "seq": 352,
+          "file": "network"
+        },
+        "where": "https://kitchen.larder.test/api/users/self",
+        "action": "Called GET /api/users/self with Authorization: Bearer <token>"
+      }
+    ],
+    "madeAt": "https://kitchen.larder.test/api/users/api-tokens (documented in /help/auth)",
+    "result": "done",
+    "accepted": {
+      "seq": 352,
+      "file": "network"
+    },
+    "stoppedBy": null,
+    "waitUntil": null,
+    "leftBehind": [],
+    "notMadeReason": null,
+    "stoppedReason": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source": "Verbatim <p> and <li> elements naming npm install on Buildrunner blog pages, fetched 2026-11-09 with one GET each",
+  "excerpts": {
+    "dockerfile-blog": {
+      "url": "https://www.buildrunner.test/blog/how-to-optimize-dockerfile-faster-docker-builds",
+      "html": [
+        "<p>Let’s consider the following example<strong>‍</strong>This setup bundles the application code and dependencies, leading to inefficient caching. The <code>COPY . .</code> command copies the entire project, including <code>node_modules</code>, if it exists locally. As a result, even if <code>package.json</code> and <code>package-lock.json</code> remain unchanged, any modification to the application code forces Docker to re-run <code>npm install</code>, even though the dependencies haven&#x27;t changed. If your application code changes frequently but dependencies remain unchanged, this approach unnecessarily rebuilds dependencies with each change.<br/><br/>Here’s a more optimized version<br/></p>",
+        "<li>We copy the <code>package.json</code> and <code>package-lock.json</code> files first before copying the entire project directory. This allows Docker to cache the <code>RUN npm install</code> instruction separately from the application code.</li>",
+        "<li>If the <code>package.json</code> and <code>package-lock.json</code> files haven&#x27;t changed, Docker can reuse the cached layer for <code>RUN npm install</code>, even if the application code has changed.</li>",
+        "<li>The <code>COPY . .</code> instruction is placed after <code>RUN npm install</code>, so changes to the application code won&#x27;t invalidate the cache for the dependency installation step.</li>"
+      ]
+    },
+    "matrix-blog": {
+      "url": "https://www.buildrunner.test/blog/matrix-builds-with-github-actions",
+      "html": [
+        "<li><strong>Optimize dependency installation</strong>: Use tools like <strong><code>npm ci</code></strong> instead of <strong><code>npm install</code></strong> for faster installations when working with Node.js projects. The <strong><code>ci</code></strong> command installs dependencies based on the <strong><code>package-lock.json</code></strong>, which is generally faster and more reliable in CI environments.</li>"
+      ]
+    }
+  }
+}

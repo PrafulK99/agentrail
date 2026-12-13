@@ -1,0 +1,63 @@
+Usage: mailer [options] [command]
+
+Mailer CLI — email for developers
+
+Options:
+  -v, --version                 Output the current version
+  --api-key <key>               Mailer API key (overrides env/config)
+  -p, --profile <name>          Profile to use (overrides MAILER_PROFILE)
+  --json                        Force JSON output
+  -q, --quiet                   Suppress spinners and status output (implies
+                                --json)
+  --insecure-storage            Save API key as plaintext instead of secure
+                                storage
+  -h, --help                    display help for command
+
+Commands:
+  login [options]               Save a Mailer API key
+  emails                        Send and manage emails
+  broadcasts                    Manage broadcasts
+  automations                   Manage automations
+  events                        Manage events
+  templates                     Manage templates
+  contacts                      Manage contacts
+  contact-properties            Manage contact property definitions
+  segments                      Manage segments
+  topics                        Manage topics for contact subscription
+                                preferences
+  domains                       Manage verified sending and receiving domains
+  logs                          View API request logs
+  usage                         Show account-level usage and quota limits
+  careers                       Browse open positions at Mailer and apply from
+                                your terminal
+  suppressions                  Manage the suppression list — addresses that
+                                won't receive your emails
+  inboxes                       Manage inboxes — email addresses at your domains
+                                that send and receive mail
+  api-keys                      Manage API keys for authentication
+  webhooks                      Manage webhook endpoints for real-time event
+                                notifications
+  oauth-grants                  Manage OAuth grants (apps authorized to act on
+                                the team)
+  auth                          Manage authentication and profiles
+  logout                        Remove your saved Mailer API key
+  whoami                        Show current authentication status
+  doctor                        Check CLI version, API key, and domain status
+  open                          Open the Mailer dashboard in your browser
+  docs                          Open the Mailer documentation in your browser
+  update                        Check for available CLI updates
+  commands                      Print the full command tree as JSON (for agents
+                                and tooling)
+  completion [options] [shell]  Generate shell completion script
+  help [command]                display help for command
+
+Examples:
+
+- Login to Mailer
+
+  $ mailer login
+
+- Send an email
+
+  $ mailer emails send
+

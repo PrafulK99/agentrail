@@ -1,0 +1,8 @@
+data: {"candidates":[{"content":{"parts":[{"text":"Depending on whether you index the sequence starting at $F_0 = 0$ or count 0 as the first term"}],"role":"model"},"index":0}],"usageMetadata":{"promptTokenCount":6959,"candidatesTokenCount":25,"totalTokenCount":8042,"promptTokensDetails":[{"modality":"TEXT","tokenCount":6959}],"thoughtsTokenCount":1058,"serviceTier":"standard"},"modelVersion":"gemini-3.8-flash","responseId":"synthetic-response-id"}
+
+data: {"candidates":[{"content":{"parts":[{"text":", the 15th Fibonacci number is either 610 ($F_{15}$) or 37"}],"role":"model"},"index":0}],"usageMetadata":{"promptTokenCount":6959,"candidatesTokenCount":49,"totalTokenCount":8066,"promptTokensDetails":[{"modality":"TEXT","tokenCount":6959}],"thoughtsTokenCount":1058,"serviceTier":"standard"},"modelVersion":"gemini-3.8-flash","responseId":"synthetic-response-id"}
+
+data: {"candidates":[{"content":{"parts":[{"text":"7."}],"role":"model"},"index":0}],"usageMetadata":{"promptTokenCount":6959,"candidatesTokenCount":51,"totalTokenCount":8068,"promptTokensDetails":[{"modality":"TEXT","tokenCount":6959}],"thoughtsTokenCount":1058,"serviceTier":"standard"},"modelVersion":"gemini-3.8-flash","responseId":"synthetic-response-id"}
+
+data: {"candidates":[{"content":{"parts":[{"text":"","thoughtSignature":"synthetic-signature-not-from-the-provider"}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"promptTokenCount":6959,"candidatesTokenCount":51,"totalTokenCount":8068,"cachedContentTokenCount":4913,"promptTokensDetails":[{"modality":"TEXT","tokenCount":6959}],"cacheTokensDetails":[{"modality":"TEXT","tokenCount":4913}],"thoughtsTokenCount":1058,"serviceTier":"standard"},"modelVersion":"gemini-3.8-flash","responseId":"synthetic-response-id"}
+

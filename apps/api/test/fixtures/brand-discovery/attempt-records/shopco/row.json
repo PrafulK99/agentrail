@@ -1,0 +1,26 @@
+{
+  "kind": "job",
+  "surface": "cli",
+  "started_at": "2026-11-20T21:35:45.444Z",
+  "record_parts": {
+    "setup": {
+      "state": "not_applicable"
+    },
+    "stderr": {
+      "state": "complete"
+    },
+    "stream": {
+      "state": "complete"
+    },
+    "browser": {
+      "state": "not_applicable"
+    },
+    "network": {
+      "state": "complete"
+    },
+    "session": {
+      "state": "complete"
+    }
+  },
+  "result": "done"
+}

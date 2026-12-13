@@ -1,0 +1,136 @@
+{
+  "seed": [],
+  "steps": [
+    {
+      "key": "s1",
+      "cites": [
+        "01a1ee5a-d0a3-798b-bf5b-39df8008191d",
+        "01a1ee5a-d0a1-7cd1-ab1c-b5c3d45262d9",
+        "01a1ee5a-d0a1-7d16-acf1-e3396639a968",
+        "01a1ee5a-d0a2-71c3-bfe9-eddb34547dbd",
+        "01a1ee5a-d0a2-706d-801c-5107d469d4e2"
+      ],
+      "title": "Register a AcmeBot account",
+      "alternatives": [
+        {
+          "key": "s1a",
+          "match": {
+            "host": "acmebot.test",
+            "kind": "request",
+            "path": "/api/collections/users/records",
+            "method": "POST"
+          },
+          "surface": "api"
+        }
+      ]
+    },
+    {
+      "key": "s2",
+      "cites": ["01a1ee5a-d0a3-79b4-854d-c569254a1cc8"],
+      "title": "Request an account verification code",
+      "alternatives": [
+        {
+          "key": "s2a",
+          "match": {
+            "host": "acmebot.test",
+            "kind": "request",
+            "path": "/api/collections/users/request-otp",
+            "method": "POST"
+          },
+          "surface": "api"
+        }
+      ]
+    },
+    {
+      "key": "s3",
+      "cites": ["01a1ee5a-d0a3-7a05-bb61-bbc41e2dacfa"],
+      "title": "Set the account password",
+      "alternatives": [
+        {
+          "key": "s3a",
+          "match": {
+            "host": "acmebot.test",
+            "kind": "request",
+            "path": "/v1/account/password",
+            "method": "POST"
+          },
+          "surface": "api"
+        }
+      ]
+    },
+    {
+      "key": "s4",
+      "cites": ["01a1ee5a-d0a3-7a32-9697-24dbd652a233"],
+      "title": "Create a bot",
+      "alternatives": [
+        {
+          "key": "s4a",
+          "match": {
+            "host": "acmebot.test",
+            "kind": "request",
+            "path": "/api/collections/bots/records",
+            "method": "POST"
+          },
+          "surface": "api"
+        }
+      ]
+    },
+    {
+      "key": "s5",
+      "cites": ["01a1ee5a-d0a3-7a5c-92f1-a62c448de734"],
+      "title": "Add question-and-answer pairs to the bot",
+      "alternatives": [
+        {
+          "key": "s5a",
+          "match": {
+            "host": "acmebot.test",
+            "kind": "request",
+            "path": "/api/collections/answers/records",
+            "method": "POST"
+          },
+          "surface": "api"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "key": "r1",
+      "title": "The bot is created",
+      "signals": [
+        {
+          "key": "r1a",
+          "host": "acmebot.test",
+          "kind": "request",
+          "path": "/api/collections/bots/records",
+          "method": "POST",
+          "status": "2xx"
+        }
+      ],
+      "confirms": "s4"
+    },
+    {
+      "key": "r2",
+      "title": "Question-and-answer pairs are added to the bot",
+      "signals": [
+        {
+          "key": "r2a",
+          "host": "acmebot.test",
+          "kind": "request",
+          "path": "/api/collections/answers/records",
+          "method": "POST",
+          "status": "2xx"
+        }
+      ],
+      "confirms": "s5"
+    }
+  ],
+  "claimKeys": [],
+  "personFirst": [
+    {
+      "cites": ["01a1ee5a-d0a3-79dc-905a-3423fe40d7e2"],
+      "title": "POST https://acmebot.test/api/collections/users/auth-with-otp"
+    }
+  ],
+  "schemaVersion": 1
+}

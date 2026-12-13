@@ -1,0 +1,73 @@
+{
+  "headers": {
+    "linear-event": "Issue",
+    "linear-delivery": "00000000-0000-4000-8000-000000000010",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "action": "update",
+    "actor": {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "name": "Synthetic name",
+      "email": "person@example.test",
+      "url": "https://linear.app/example/synthetic",
+      "type": "user"
+    },
+    "createdAt": "2026-10-26T02:22:18.078Z",
+    "updatedFrom": {
+      "updatedAt": "2026-10-26T02:21:47.409Z",
+      "title": "Synthetic title"
+    },
+    "url": "https://linear.app/example/synthetic",
+    "type": "Issue",
+    "organizationId": "00000000-0000-4000-8000-000000000001",
+    "data": {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "createdAt": "2026-06-02T19:24:13.907Z",
+      "updatedAt": "2026-10-26T02:22:18.077Z",
+      "number": 461,
+      "title": "Synthetic title",
+      "priority": 4,
+      "sortOrder": -376256.52,
+      "prioritySortOrder": -356880,
+      "completedAt": "2026-10-26T02:21:47.382Z",
+      "slaType": "all",
+      "addedToTeamAt": "2026-06-02T19:24:13.971Z",
+      "labelIds": ["00000000-0000-4000-8000-000000000006"],
+      "teamId": "00000000-0000-4000-8000-000000000007",
+      "previousIdentifiers": [],
+      "creatorId": "00000000-0000-4000-8000-000000000004",
+      "stateId": "00000000-0000-4000-8000-000000000008",
+      "reactionData": [],
+      "priorityLabel": "Low",
+      "inheritsSharedAccess": false,
+      "botActor": null,
+      "identifier": "Synthetic identifier",
+      "url": "https://linear.app/example/synthetic",
+      "subscriberIds": ["00000000-0000-4000-8000-000000000004"],
+      "state": {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "color": "#5e6ad2",
+        "name": "Synthetic name",
+        "type": "completed"
+      },
+      "team": {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "key": "Synthetic key",
+        "name": "Synthetic name"
+      },
+      "labels": [
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "color": "#4EA7FC",
+          "name": "Synthetic name"
+        }
+      ],
+      "releases": [],
+      "description": "Synthetic description",
+      "descriptionData": "{\"type\": \"doc\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"Synthetic description.\"}]}]}"
+    },
+    "webhookTimestamp": 1792981338611,
+    "webhookId": "00000000-0000-4000-8000-000000000009"
+  }
+}

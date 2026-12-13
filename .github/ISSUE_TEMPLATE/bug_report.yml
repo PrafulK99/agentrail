@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a bug in self-hosted Core, the CLI, Agent Readiness, or the GitHub Action
+labels: ['bug']
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Where did you encounter the bug?
+      options:
+        - Self-hosted Core
+        - CLI
+        - Agent Readiness
+        - GitHub Action
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear, concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Command run, input/fixture (using example.com — never real secrets or private data), and observed output.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment
+      description: Include the CLI version or Core commit, and the Node or Docker Compose version as applicable.
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "metadata",
+      "attemptId": "synthetic-discovery-commerce",
+      "resourceId": "metadata",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/metadata",
+      "finalUrl": "https://example.com/metadata",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "http",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 402,
+        "headers": [
+          {
+            "name": "payment-required",
+            "value": "eyJ4NDAyVmVyc2lvbiI6IDIsICJyZXNvdXJjZSI6IHsidXJsIjogImh0dHBzOi8vZXhhbXBsZS5jb20vbWV0YWRhdGEifSwgImFjY2VwdHMiOiBbeyJzY2hlbWUiOiAiZXhhY3QiLCAibmV0d29yayI6ICJlaXAxNTU6ODQ1MyIsICJhbW91bnQiOiAiMSIsICJhc3NldCI6ICJVU0RDIiwgInBheVRvIjogIm1lcmNoYW50IiwgIm1heFRpbWVvdXRTZWNvbmRzIjogNjB9XX0="
+          }
+        ],
+        "text": ""
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "schemaVersion": 1
+      }
+    }
+  ]
+}

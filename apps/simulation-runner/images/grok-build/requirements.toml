@@ -1,0 +1,25 @@
+# The models the agent can be run on and switch to: the image's `models` file,
+# by model id, every provider's. It replaces any list of the user's own, so a
+# model missing here is refused even when the run's configuration defines it.
+# Measured on 1.0.77: it does not reach Grok's own background calls -- the
+# session title went to grok-4.6 with this in place, which is why the
+# entrypoint pins `session_summary` to the run's model.
+[models]
+allowed_models = [
+  "grok-4.7",
+  "claude-opus-5-5",
+  "claude-sonnet-5-5",
+  "claude-fable-5-2",
+  "claude-haiku-5-5",
+  "gpt-6.2-astra",
+  "gpt-6.2-sol",
+  "gpt-6.1-sol",
+  "gpt-6.1-terra",
+  "gpt-6-astra",
+  "gpt-6-luna",
+  "deepseek-v4-pro",
+  "deepseek-flash",
+  "muse-spark-1.3",
+  "muse-wonder-1.0",
+  "muse-ember-1.0",
+]

@@ -1,0 +1,52 @@
+{
+  "agent": {
+    "steps": [
+      {
+        "saw": "card \"Real MCP traffic\" (Requests 0, p95 latency \u2014, Active clients 0) with link \"Explore real traffic\" pointing to /analytics?view=agent-tools",
+        "event": {
+          "seq": 11,
+          "file": "stream"
+        },
+        "found": {
+          "host": "app-dev.useagentrail.test",
+          "kind": "browser",
+          "path": "/command-centre",
+          "control": "Explore real traffic"
+        },
+        "where": "app-dev.useagentrail.test/command-centre",
+        "action": "opened Command centre and read the Real MCP traffic card"
+      },
+      {
+        "saw": "nav link \"Real traffic\", heading \"Real agent traffic\", combobox \"Period\" (Last 7 days), checkbox \"Show scanners and internal checks\", tablist \"Surface\" with tabs MCP, WebMCP, CLI; MCP tab shows \"No MCP calls yet\" and link \"Set up a server SDK\"",
+        "event": {
+          "seq": 36,
+          "file": "stream"
+        },
+        "found": {
+          "host": "app-dev.useagentrail.test",
+          "kind": "browser",
+          "path": "/analytics?view=agent-tools",
+          "control": "Real traffic"
+        },
+        "where": "app-dev.useagentrail.test/analytics?view=agent-tools",
+        "action": "opened the link target, the Analytics Real traffic view, and read it"
+      }
+    ],
+    "result": "done",
+    "outcome": {
+      "text": "The product showed the Real agent traffic explorer (Period, scanner toggle, MCP/WebMCP/CLI tabs); this workspace has no traffic yet: \"No MCP calls yet\".",
+      "event": {
+        "seq": 36,
+        "file": "stream"
+      }
+    },
+    "stoppedBy": null,
+    "waitUntil": null,
+    "endedEvent": null,
+    "leftBehind": [],
+    "neededFirst": null,
+    "notMadeReason": null,
+    "stoppedReason": null,
+    "notMadeBecause": null
+  }
+}

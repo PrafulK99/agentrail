@@ -1,0 +1,1994 @@
+{
+  "schemaVersion": 1,
+  "workspaceId": "01a1bd89-6e7f-7f55-92c0-5e65a6a4b2c3",
+  "versionId": "01a1bd9a-3851-78ca-a96c-cad9c635e5a0",
+  "company": {
+    "key": "buildrunner.test",
+    "facts": {
+      "name": [
+        {
+          "id": "01a1bd9a-37c5-7884-a9c8-2c2b015c5e34",
+          "status": "accepted",
+          "value": {
+            "text": "Buildrunner"
+          }
+        }
+      ],
+      "alias": [
+        {
+          "id": "01a1bd9a-37c5-78d6-8e90-f73e190e87e4",
+          "status": "accepted",
+          "value": {
+            "text": "Buildrunner Software Inc",
+            "scope": "product"
+          }
+        }
+      ]
+    },
+    "surfaces": [
+      {
+        "kind": "docs",
+        "key": "docs.buildrunner.test",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c5-7849-803c-a6b75ca3516d",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-7b3b-8aa6-f5a710bce0a7",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "product",
+                "key": "buildrunner-runners"
+              }
+            }
+          ],
+          "host": [
+            {
+              "id": "01a1bd9a-37c5-7b74-aade-e808e9bb4ad1",
+              "status": "accepted",
+              "value": {
+                "host": "docs.buildrunner.test"
+              }
+            }
+          ],
+          "key_page": [
+            {
+              "id": "01a1bd9a-37b4-78fb-9959-58c23b395595",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/introduction/quickstart.md",
+                "purpose": "Quickstart: Try the fastest way to run your GitHub Actions in under 5 minutes"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-7672-ba39-c6c99177f32f",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/introduction/github-enterprise.md",
+                "purpose": "GitHub Enterprise: Run Buildrunner on GitHub Enterprise Server and Cloud"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-7700-9123-10f7dd50f9c8",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-runners/overview.md",
+                "purpose": "Instance Types: Buildrunner runners are 2x faster and costs 67% less than GitHub-hosted runners"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-7748-94d5-0d5052d74bf4",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-runners/rightsizing.md",
+                "purpose": "Right-sizing: Find jobs on the wrong runner size and move them in one PR"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-7772-8b6d-29e08a66256f",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-runners/concurrency.md",
+                "purpose": "Unlimited concurrency: Buildrunner never caps how many jobs or vCPUs you run at once"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-778a-a474-5621be98fe2e",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-runners/static-ip.md",
+                "purpose": "Static IP: Use Buildrunner runners with a dedicated static IP"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-77c6-923f-1feaedd8d3bd",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/dependencies-actions.md",
+                "purpose": "4x Faster Actions Cache: Buildrunner automatically caches your dependencies to speed up your workflows"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-77e6-8e92-fe274b9072bc",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/docker-builds.md",
+                "purpose": "40x Faster Docker Builds: Buildrunner can cache your Docker layers to speed up your workflows"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-7803-b34a-4e458758294d",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/docker-container-caching.md",
+                "purpose": "Faster Container Init: Buildrunner caches Docker images across runs to eliminate pull and extraction overhead"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-7815-a40b-cd7557c17822",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/git-checkout-caching.md",
+                "purpose": "Faster Git Checkouts: Buildrunner can cache your Git repositories to speed up checkouts across runs"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-7825-97c5-4b1b4534a3e2",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/dependencies-sticky-disks.md",
+                "purpose": "Sticky Disks: Buildrunner optionally offers Sticky Disks to speed up your workflows"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-7835-8bb1-767ea49f2b99",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/machine-definitions.md",
+                "purpose": "Machine definitions: Buildrunner bakes your setup steps into a machine image to speed up your workflows"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-785c-bd72-11a4935b2429",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/bazel-build-caching.md",
+                "purpose": "Bazel Build Caching: Buildrunner transparently caches your Bazel build artifacts with zero configuration"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-786d-bc06-e829202ca6eb",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/go-build-caching.md",
+                "purpose": "Go Build Caching: Buildrunner caches your Go builds and test results across runs"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-787d-96d8-9a88585c8d41",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-caching/turborepo-build-caching.md",
+                "purpose": "Turborepo Build Caching: Buildrunner keeps your Turborepo cache nearby, warm for the next run"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-78a9-b6fd-8429881a8c80",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-testpox/overview.md",
+                "purpose": "Testpods: Let coding agents run CI against local changes, instantly"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-78d8-b737-3874416d66e8",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-cli/overview.md",
+                "purpose": "Overview: Allow your agents to access Buildrunner usage data through the terminal"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c2-78ff-8a91-7dd6a1597ae1",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-cli/cache.md",
+                "purpose": "Cache: List and delete cache entries from the terminal"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-78c3-82df-83dbd45760bc",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-cli/stickydisk.md",
+                "purpose": "Sticky disks: List and delete sticky disks from the terminal"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-795a-aec5-374b7fd9d1a9",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-cli/jobs.md",
+                "purpose": "Jobs: Inspect job runs and aggregate CPU/memory metrics"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-79b3-b244-b647dfc50920",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-cli/logs.md",
+                "purpose": "Logs: Search and analyze CI logs across your organization from the terminal"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-7a18-9c36-cd5c5c19d729",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-cli/usage.md",
+                "purpose": "Usage and cost reporting: Pull your Buildrunner usage and cost data programmatically for billing and cost reporting workflows"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-7a58-9130-515ced6291e0",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-cli/testbox.md",
+                "purpose": "Testbox: Testbox CLI commands and flags"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-7a7f-90da-73bc508f069f",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-observability/history.md",
+                "purpose": "Run History: Fastest way to search, filter, and debug past CI runs on Buildrunner runners"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-7afc-a195-d41124bee926",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-observability/logs.md",
+                "purpose": "Logs: Fastest way to search and filter logs across all CI jobs running on Buildrunner runners"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-7b35-8317-49d5142a799c",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-observability/ssh-access.md",
+                "purpose": "SSH Access: Fastest way to debug running jobs and inspect VM state"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c4-7b76-8c20-f1b9fe3a1af3",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-observability/monitors.md",
+                "purpose": "Monitors: The fastest way to debug your CI jobs"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-70dc-90cb-a381ec2393c7",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-observability/metrics.md",
+                "purpose": "Metrics: Easiest way to monitor machine metrics on Buildrunner runners"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-714c-a5ac-67522fef58cc",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-observability/test-analytics.md",
+                "purpose": "Test Analytics: Easiest way to monitor your test suite health across your team"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-7197-a497-2624a010549c",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-observability/dashboard.md",
+                "purpose": "CI Analytics: Fastest way to monitor your GitHub Actions performance and costs across your team"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-71ef-9f58-e058058e17cd",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-administration/permissions.md",
+                "purpose": "Permissions: How GitHub permissions map to Buildrunner access"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-729d-8077-e0baff438298",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-administration/github-app.md",
+                "purpose": "GitHub App: Permissions the Buildrunner GitHub App requests, and which product features use them"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-72dd-b339-d6b36f9f5f56",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-administration/network-allowlisting.md",
+                "purpose": "Network & IP Allowlisting: Control plane IPs to allowlist in GitHub for Buildrunner to register runners"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-731b-ae5c-b6d7985ffa81",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/buildrunner-administration/scale-apps.md",
+                "purpose": "Scale Apps: Auxiliary GitHub Apps that raise per-org rate-limit headroom for runner provisioning"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-7340-9ecf-58f94530f1de",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/introduction/settings.md",
+                "purpose": "Settings: Learn more about the Buildrunner Settings page"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-737f-a7e0-129134ed4a97",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/about/terms-of-service.md",
+                "purpose": "Terms of Service"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-73b1-b647-ba0bd2f1f674",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/about/privacy-policy.md",
+                "purpose": "Privacy Policy"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-741a-8e03-45ec12ff21f4",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/about/support-terms.md",
+                "purpose": "Support Terms"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-74d2-9f07-b33b6bcd7acd",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/about/data-processing-addendum.md",
+                "purpose": "Data Processing Addendum"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-74fc-bbec-29b06003ca68",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/about/sub-processors.md",
+                "purpose": "Sub-processors"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-7524-9d50-98a4fc5420bf",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/codeforge/examples.md",
+                "purpose": "Wait, it can do that?: Each example replays a [code]forge session and ends with a prompt you can try on your own code."
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-754b-8f7e-2f1182c93eae",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/codeforge/get-started.md",
+                "purpose": "Get started: Connect GitHub, then send your first task."
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-7582-8c2d-1962e6a56ba4",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/codeforge/integrations.md",
+                "purpose": "Integrations: Extend [code]forge with external MCP servers to debug production systems and add context"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-75e3-9697-d1d5ebfd541c",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/codeforge/machine-definitions.md",
+                "purpose": "Machine definitions: Let [code]forge run your tests before it opens a PR"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-7634-90f1-29402b0ffd55",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/codeforge/pricing-and-faqs.md",
+                "purpose": "Pricing & FAQs: What [code]forge and Proof cost, and how to keep spend in check."
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-767b-8454-7dd3f9310026",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/proof/overview.md",
+                "purpose": "Proof: Runs your code change and posts visual evidence that you can check in seconds."
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-76b6-be1c-80c0d113dd40",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/proof/proof-md.md",
+                "purpose": "Proof rules: Tell Proof which pull requests are worth an automatic run."
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-76e3-8bab-6170c2f5aa3c",
+              "status": "accepted",
+              "value": {
+                "url": "https://docs.buildrunner.test/proof/pricing.md",
+                "purpose": "Pricing: What Proof costs and how to control how often it runs."
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-7723-b7c3-fd80b98ef13d",
+              "status": "accepted",
+              "value": {
+                "url": "https://status.buildrunner.test",
+                "purpose": "Status"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-775b-832c-bcd5daf2928b",
+              "status": "accepted",
+              "value": {
+                "url": "https://app.buildrunner.test/?support=open",
+                "purpose": "Support"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-77d0-b0cc-dfa0922426d6",
+              "status": "accepted",
+              "value": {
+                "url": "https://www.buildrunner.test/security",
+                "purpose": "Security"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-77ff-92c1-2aa09c6ca66d",
+              "status": "accepted",
+              "value": {
+                "url": "https://www.buildrunner.test/pricing",
+                "purpose": "Pricing"
+              }
+            },
+            {
+              "id": "01a1bd9a-37c5-7824-8887-ca604f379f75",
+              "status": "accepted",
+              "value": {
+                "url": "https://app.buildrunner.test",
+                "purpose": "Console"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "capabilities": [],
+    "plans": [
+      {
+        "key": "docker-layer-caching",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7990-a5b3-d6670f2a24b9",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "name": [
+            {
+              "id": "01a1bd9a-37c8-7980-b2e2-e7bc9d9e2d68",
+              "status": "accepted",
+              "value": {
+                "text": "Docker layer caching"
+              }
+            }
+          ],
+          "plan_terms": [
+            {
+              "id": "01a1bd9a-37c8-799f-b809-c51d690c1eb6",
+              "status": "accepted",
+              "value": {
+                "free": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "enterprise",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7947-93b7-65972ebbc74b",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "name": [
+            {
+              "id": "01a1bd9a-37c8-7931-9e98-2ca06cbae0db",
+              "status": "accepted",
+              "value": {
+                "text": "Enterprise"
+              }
+            }
+          ],
+          "plan_terms": [
+            {
+              "id": "01a1bd9a-37c8-7956-898c-ecce04b08039",
+              "status": "accepted",
+              "value": {
+                "free": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "macos-m4",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-78f4-9d87-b901a331d114",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "name": [
+            {
+              "id": "01a1bd9a-37c8-78e6-9be7-fc0ee2a02e9e",
+              "status": "accepted",
+              "value": {
+                "text": "macOS M4"
+              }
+            }
+          ],
+          "plan_limit": [
+            {
+              "id": "01a1bd9a-37c8-7913-97d5-0a54243b63dc",
+              "status": "accepted",
+              "value": {
+                "text": "3,000 free min/mo."
+              }
+            }
+          ],
+          "plan_terms": [
+            {
+              "id": "01a1bd9a-37c8-7903-a03b-e326f001f91f",
+              "status": "accepted",
+              "value": {
+                "free": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "static-ips",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-79e9-ba2a-d098ae246b53",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "name": [
+            {
+              "id": "01a1bd9a-37c8-79da-a3fc-75f92e7ed33e",
+              "status": "accepted",
+              "value": {
+                "text": "Static IPs"
+              }
+            }
+          ],
+          "plan_terms": [
+            {
+              "id": "01a1bd9a-37c8-79fc-a87f-e8ee22fa2bb9",
+              "status": "accepted",
+              "value": {
+                "free": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "sticky-disks",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-79bd-979c-d291a29cfb96",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "name": [
+            {
+              "id": "01a1bd9a-37c8-79ae-ba5b-d9a6fb59c832",
+              "status": "accepted",
+              "value": {
+                "text": "Sticky disks"
+              }
+            }
+          ],
+          "plan_terms": [
+            {
+              "id": "01a1bd9a-37c8-79cc-bc94-cc263523c95f",
+              "status": "accepted",
+              "value": {
+                "free": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "ubuntu-arm",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7855-a219-311d401f3912",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "name": [
+            {
+              "id": "01a1bd9a-37c8-7846-9369-882f0c982e59",
+              "status": "accepted",
+              "value": {
+                "text": "Ubuntu ARM"
+              }
+            }
+          ],
+          "plan_limit": [
+            {
+              "id": "01a1bd9a-37c8-7881-aa6d-353e848b9d80",
+              "status": "accepted",
+              "value": {
+                "text": "3,000 free min/mo."
+              }
+            }
+          ],
+          "plan_terms": [
+            {
+              "id": "01a1bd9a-37c8-7864-bc08-ec6122029a02",
+              "status": "accepted",
+              "value": {
+                "free": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "ubuntu-x64",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-77f6-99df-cefcc8aa9f49",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "name": [
+            {
+              "id": "01a1bd9a-37c8-77c5-a172-cabace6b4e69",
+              "status": "accepted",
+              "value": {
+                "text": "Ubuntu x64"
+              }
+            }
+          ],
+          "plan_limit": [
+            {
+              "id": "01a1bd9a-37c8-7833-a76a-af10b90076a6",
+              "status": "accepted",
+              "value": {
+                "text": "3,000 free min/mo."
+              }
+            }
+          ],
+          "plan_terms": [
+            {
+              "id": "01a1bd9a-37c8-7809-a1d2-9bc1ccb63820",
+              "status": "accepted",
+              "value": {
+                "free": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "windows-x64",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-78b1-92bd-fc5ded4ef098",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "name": [
+            {
+              "id": "01a1bd9a-37c8-78a3-9344-06e3a3331302",
+              "status": "accepted",
+              "value": {
+                "text": "Windows x64"
+              }
+            }
+          ],
+          "plan_limit": [
+            {
+              "id": "01a1bd9a-37c8-78d6-bedf-fc8843b50818",
+              "status": "accepted",
+              "value": {
+                "text": "3,000 free min/mo."
+              }
+            }
+          ],
+          "plan_terms": [
+            {
+              "id": "01a1bd9a-37c8-78c0-ad0d-3afeeef19592",
+              "status": "accepted",
+              "value": {
+                "free": false
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "access_paths": [
+      {
+        "key": "buildrunner.test",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37ca-7952-aa27-1e2d81c524a4",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "access_step": [
+            {
+              "id": "01a1bd9a-37ca-7941-8abd-b930766b7b23",
+              "status": "accepted",
+              "value": {
+                "order": 1,
+                "text": "Install the Buildrunner GitHub App on every repository that uses `runs-on: buildrunner-*` to prevent this.",
+                "needs_person": true
+              }
+            },
+            {
+              "id": "01a1bd9a-37ca-7a47-a048-a2d3563df3fb",
+              "status": "accepted",
+              "value": {
+                "order": 1,
+                "text": "Join the waitlist",
+                "needs_person": true
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "markers": [],
+    "claims": [
+      {
+        "key": "40x-faster-docker-builds",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7b2a-9008-17c8080ee968",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "claim_text": [
+            {
+              "id": "01a1bd9a-37c8-7b1a-9505-e10a4cdecff4",
+              "status": "accepted",
+              "value": {
+                "text": "40x faster Docker builds",
+                "url": "https://docs.buildrunner.test/llms.txt"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "4x-faster-cache-downloads",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7b0b-b666-8d867249d7d0",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "claim_text": [
+            {
+              "id": "01a1bd9a-37c8-7ae6-9015-0418feca1830",
+              "status": "accepted",
+              "value": {
+                "text": "4x faster cache downloads",
+                "url": "https://www.buildrunner.test/pricing"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "a-drop-in-replacement-that-costs-60-less-than-github-runners",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7a1b-9d23-861840a20e37",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "claim_text": [
+            {
+              "id": "01a1bd9a-37c8-7a0b-8609-98608b77abf8",
+              "status": "accepted",
+              "value": {
+                "text": "A drop-in replacement that costs 60% less than GitHub runners",
+                "url": "https://www.buildrunner.test/"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "cut-runtime-by-50",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7ad8-bf13-e40c39718aaf",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "claim_text": [
+            {
+              "id": "01a1bd9a-37c8-7ac8-91dd-dc5ff2f347c3",
+              "status": "accepted",
+              "value": {
+                "text": "Cut runtime by 50%",
+                "url": "https://www.buildrunner.test/pricing"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "enterprise-plan-includes-a-99-9-sla",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7b47-b1c7-886d99ec985c",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "claim_text": [
+            {
+              "id": "01a1bd9a-37c8-7b38-bc9d-dac529f482ef",
+              "status": "accepted",
+              "value": {
+                "text": "Enterprise plan includes a 99.9% SLA",
+                "url": "https://www.buildrunner.test/pricing"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "save-up-to-67-on-github-actions",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7ab4-a198-7d397a0b86fb",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "claim_text": [
+            {
+              "id": "01a1bd9a-37c8-7a32-a2dd-6416c8b3706f",
+              "status": "accepted",
+              "value": {
+                "text": "Save up to 67% on GitHub Actions",
+                "url": "https://www.buildrunner.test/pricing"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "trusted-by-10-000-world-class-teams",
+        "facts": {
+          "belongs_to": [
+            {
+              "id": "01a1bd9a-37c8-7b65-a016-8427c3a30eff",
+              "status": "accepted",
+              "value": {},
+              "entity": {
+                "kind": "company",
+                "key": "buildrunner.test"
+              }
+            }
+          ],
+          "claim_text": [
+            {
+              "id": "01a1bd9a-37c8-7b56-bf25-96295f4f7b9f",
+              "status": "accepted",
+              "value": {
+                "text": "Trusted by 10,000+ world-class teams",
+                "url": "https://www.buildrunner.test/"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "products": [
+    {
+      "key": "buildrunner-runners",
+      "facts": {
+        "name": [
+          {
+            "id": "01a1bd9a-37c5-790a-a7cc-a86016fbe34b",
+            "status": "accepted",
+            "value": {
+              "text": "Buildrunner runners"
+            }
+          }
+        ],
+        "importance": [
+          {
+            "id": "01a1bd9a-37ca-7642-baa7-66c7096d92bf",
+            "status": "accepted",
+            "value": {
+              "level": 4
+            }
+          }
+        ]
+      },
+      "surfaces": [
+        {
+          "kind": "sign_up",
+          "key": "app.buildrunner.test",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c5-7bfa-88a7-0df056f43a57",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "host": [
+              {
+                "id": "01a1bd9a-37c5-7c54-979b-ed000e842792",
+                "status": "accepted",
+                "value": {
+                  "host": "app.buildrunner.test"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "web_app",
+          "key": "app.buildrunner.test",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c5-7b9e-b4e6-73e07b8a95f1",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "host": [
+              {
+                "id": "01a1bd9a-37c5-7bcd-9e63-a7c1002b92c5",
+                "status": "accepted",
+                "value": {
+                  "host": "app.buildrunner.test"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "platform_app",
+          "key": "docs.buildrunner.test/buildrunner-administration/github-app.md",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c5-7d13-89cc-b32f2963a0d2",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "host": [
+              {
+                "id": "01a1bd9a-37c5-7d63-b270-8fcd981e36e0",
+                "status": "accepted",
+                "value": {
+                  "host": "docs.buildrunner.test",
+                  "path": "/buildrunner-administration/github-app.md"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "cli",
+          "key": "docs.buildrunner.test/buildrunner-cli/overview.md",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c5-7ca5-9067-d6c884cd6dbd",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "host": [
+              {
+                "id": "01a1bd9a-37c5-7cca-ae72-4a22504d1f43",
+                "status": "accepted",
+                "value": {
+                  "host": "docs.buildrunner.test",
+                  "path": "/buildrunner-cli/overview.md"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "website",
+          "key": "www.buildrunner.test",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c5-796b-a0dc-ef657176f257",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "host": [
+              {
+                "id": "01a1bd9a-37c5-7aec-8800-dc1e0a1ddf3b",
+                "status": "accepted",
+                "value": {
+                  "host": "www.buildrunner.test"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "key": "allowlist-buildrunner-control-plane-ips-in-github",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37ca-75f1-80d2-a126cab94270",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37ca-75df-abad-a939a58eee4b",
+                "status": "accepted",
+                "value": {
+                  "text": "allowlist Buildrunner control plane IPs in GitHub"
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37ca-761d-99bf-e007c002e330",
+                "status": "accepted",
+                "value": {
+                  "level": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "monitor-machine-metrics-on-runners",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37ca-75c0-b65d-e3945bcc5449",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37ca-75a8-81f0-c62a66338673",
+                "status": "accepted",
+                "value": {
+                  "text": "monitor machine metrics on runners"
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37ca-75d0-a2b0-cf94e05610ee",
+                "status": "accepted",
+                "value": {
+                  "level": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "right-size-runners-for-jobs",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37ca-7349-a95f-3b2e914f751a",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37ca-7334-8cb2-9f7ba2803993",
+                "status": "accepted",
+                "value": {
+                  "text": "right-size runners for jobs"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-7963-9b8d-b81881ab37e2",
+                "status": "accepted",
+                "value": {
+                  "order": 1,
+                  "kind": "ui_action",
+                  "action": "Open [**Rightsize**](https://app.buildrunner.test/rightsize) in the Buildrunner dashboard and click **Rightsize with \\[code]forge**.",
+                  "surface": "https://app.buildrunner.test/rightsize",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7976-9b67-fb425d5a4251",
+                "status": "accepted",
+                "value": {
+                  "order": 2,
+                  "kind": "ui_action",
+                  "action": "Select the rows you want and click **Migrate**.",
+                  "surface": "Buildrunner dashboard",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7989-8074-14a93007ad38",
+                "status": "accepted",
+                "value": {
+                  "order": 3,
+                  "kind": "ui_action",
+                  "action": "merge the PR",
+                  "surface": "Buildrunner dashboard",
+                  "needs_person": true
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37ca-7367-bccb-7cb7177735f9",
+                "status": "accepted",
+                "value": {
+                  "level": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "run-ci-jobs-on-faster-cheaper-runners",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37ca-72d1-bed1-50a5ad6321d9",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37c9-794a-8672-7a3d604ad874",
+                "status": "accepted",
+                "value": {
+                  "text": "run CI jobs on faster, cheaper runners"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-792e-93ee-324e3e17647d",
+                "status": "accepted",
+                "value": {
+                  "order": 1,
+                  "kind": "config_edit",
+                  "action": "runs-on: buildrunner-2vcpu-ubuntu-2404",
+                  "surface": ".github/workflows/ci.yml",
+                  "needs_person": false
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37ca-7304-8327-e8553906c646",
+                "status": "accepted",
+                "value": {
+                  "level": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "run-jobs-with-unlimited-concurrency",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37ca-7412-8318-f37f0d3b5b6d",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37ca-73f1-a2f6-9f5503951c0f",
+                "status": "accepted",
+                "value": {
+                  "text": "run jobs with unlimited concurrency"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-79bc-810c-3d10a0a6671e",
+                "status": "accepted",
+                "value": {
+                  "order": 1,
+                  "kind": "config_edit",
+                  "action": "jobs:\n  test:\n    runs-on: buildrunner-16vcpu-ubuntu-2404\n    strategy:\n      matrix:\n        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npx playwright test --shard=${{ matrix.shard }}/16",
+                  "surface": ".github/workflows/test.yml",
+                  "needs_person": false
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37ca-742e-a8be-23e24e22a620",
+                "status": "accepted",
+                "value": {
+                  "level": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "search-and-debug-past-ci-runs",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37ca-7485-ab85-ffb7f637bc9e",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37ca-7475-98d4-6d65d8723b99",
+                "status": "accepted",
+                "value": {
+                  "text": "search and debug past CI runs"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-789b-8fbe-e9b9fe395c6c",
+                "status": "accepted",
+                "value": {
+                  "order": 1,
+                  "kind": "ui_action",
+                  "action": "Go to the **Workflow/Jobs** page and click on a job run to see its details.",
+                  "surface": "Buildrunner web app, Workflow/Jobs page",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-78d5-9214-598d47e93736",
+                "status": "accepted",
+                "value": {
+                  "order": 2,
+                  "kind": "ui_action",
+                  "action": "view logs, compare runs, review metrics",
+                  "surface": "Buildrunner web app, job run details",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7900-a54b-59d3df0a7ac3",
+                "status": "accepted",
+                "value": {
+                  "order": 3,
+                  "kind": "ui_action",
+                  "action": "search and filter logs using the dedicated log search bar",
+                  "surface": "Buildrunner web app, log search bar",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7913-8fd5-0b011e8d13b8",
+                "status": "accepted",
+                "value": {
+                  "order": 4,
+                  "kind": "ui_action",
+                  "action": "select that log line and search for it globally across your entire CI pipeline",
+                  "surface": "Buildrunner web app, logs view",
+                  "needs_person": true
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37ca-7494-9dd4-e52656e628ff",
+                "status": "accepted",
+                "value": {
+                  "level": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "search-and-filter-ci-job-logs",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37ca-7557-bdce-ce49b059f8e5",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37ca-74a3-b4bd-8a6e0d8bfa67",
+                "status": "accepted",
+                "value": {
+                  "text": "search and filter CI job logs"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-7bb9-b2a1-9895755b8ab0",
+                "status": "accepted",
+                "value": {
+                  "order": 1,
+                  "kind": "ui_action",
+                  "action": "branch:main level:error,warn failed -\"econn refused\"",
+                  "surface": "log search bar",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7be7-8373-7e8a432ba041",
+                "status": "accepted",
+                "value": {
+                  "order": 2,
+                  "kind": "ui_action",
+                  "action": "branch:main level:error,warn",
+                  "surface": "log search bar",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7c17-bb7a-b211d6383952",
+                "status": "accepted",
+                "value": {
+                  "order": 3,
+                  "kind": "ui_action",
+                  "action": "failed",
+                  "surface": "log search bar",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7c2b-80c5-02aa46b30192",
+                "status": "accepted",
+                "value": {
+                  "order": 4,
+                  "kind": "ui_action",
+                  "action": "-\"econn refused\"",
+                  "surface": "log search bar",
+                  "needs_person": true
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37ca-757f-8852-c98bd52fea94",
+                "status": "accepted",
+                "value": {
+                  "level": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "use-a-dedicated-static-ip-for-runners",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37ca-7455-933a-9113e6cf6b64",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "buildrunner-runners"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37ca-7445-95ff-07f7fc4e1859",
+                "status": "accepted",
+                "value": {
+                  "text": "use a dedicated static IP for runners"
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37ca-7466-a4aa-920e4e96330d",
+                "status": "accepted",
+                "value": {
+                  "level": 2
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "plans": [],
+      "access_paths": [],
+      "markers": [],
+      "claims": []
+    },
+    {
+      "key": "codeforge",
+      "facts": {
+        "name": [
+          {
+            "id": "01a1bd9a-37c5-7db8-af90-e2f4f66b5c57",
+            "status": "accepted",
+            "value": {
+              "text": "[code]forge"
+            }
+          }
+        ],
+        "importance": [
+          {
+            "id": "01a1bd9a-37c9-7932-b98a-8f473f99dc02",
+            "status": "accepted",
+            "value": {
+              "level": 4
+            }
+          }
+        ]
+      },
+      "surfaces": [
+        {
+          "kind": "docs",
+          "key": "docs.buildrunner.test/codeforge/get-started.md",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c5-7e0e-84f3-0d455b431343",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "codeforge"
+                }
+              }
+            ],
+            "host": [
+              {
+                "id": "01a1bd9a-37c5-7e62-9022-643f431039ab",
+                "status": "accepted",
+                "value": {
+                  "host": "docs.buildrunner.test",
+                  "path": "/codeforge/get-started.md"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "key": "connect-external-mcp-servers-to-debug-production-systems-and-add-context",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c8-7c24-bf56-d38a9c18ba49",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "codeforge"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37c8-7c0d-914e-41ff5808ac91",
+                "status": "accepted",
+                "value": {
+                  "text": "connect external MCP servers to debug production systems and add context"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-7cb1-a6ba-37cc90970181",
+                "status": "accepted",
+                "value": {
+                  "order": 2,
+                  "kind": "ui_action",
+                  "action": "For a remote MCP, select an authentication method and provide the remote URL. For installed/local MCP servers, choose \"Command\" and pass in the command and any associated arguments.",
+                  "surface": "[code]forge settings in the Buildrunner dashboard",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7cc4-a6bb-c3376384012e",
+                "status": "accepted",
+                "value": {
+                  "order": 3,
+                  "kind": "ui_action",
+                  "action": "Choose whether the server should be available only to your sessions or to the whole team.",
+                  "surface": "[code]forge settings in the Buildrunner dashboard",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7cdd-90d8-f245693858f8",
+                "status": "accepted",
+                "value": {
+                  "order": 4,
+                  "kind": "ui_action",
+                  "action": "For remote servers, complete the OAuth flow or provide the required auth headers for your server.\nFor local servers, provide the command and any necessary environment variables.",
+                  "surface": "[code]forge settings in the Buildrunner dashboard",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7d0f-9f9e-d11b835b05c6",
+                "status": "accepted",
+                "value": {
+                  "order": 5,
+                  "kind": "ui_action",
+                  "action": "Run the built-in connection test, then save the server.",
+                  "surface": "[code]forge settings in the Buildrunner dashboard",
+                  "needs_person": true
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37c9-7822-bf45-24e9fa85ac72",
+                "status": "accepted",
+                "value": {
+                  "level": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "define-machines-so-tests-run-before-a-pr-is-opened",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c9-7888-bf93-156055b0786f",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "codeforge"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37c9-786f-96e0-81154b5582ca",
+                "status": "accepted",
+                "value": {
+                  "text": "define machines so tests run before a PR is opened"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-79eb-8a7e-1da6b2f2e315",
+                "status": "accepted",
+                "value": {
+                  "order": 1,
+                  "kind": "ui_action",
+                  "action": "you review it",
+                  "surface": "Buildrunner machine definition",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7a0d-ba05-83ab7c717733",
+                "status": "accepted",
+                "value": {
+                  "order": 2,
+                  "kind": "ui_action",
+                  "action": "you publish it",
+                  "surface": "Buildrunner machine definition",
+                  "needs_person": true
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37c9-789d-8291-bdf2a3d6538e",
+                "status": "accepted",
+                "value": {
+                  "level": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "delegate-coding-tasks-to-a-background-agent-that-keeps-running-after-you-close-your-laptop",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c8-7bb9-aa01-a91b8e5ad16b",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "codeforge"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37c8-7ba2-8953-fbefff479a92",
+                "status": "accepted",
+                "value": {
+                  "text": "delegate coding tasks to a background agent that keeps running after you close your laptop"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-7c8a-8e34-51552bfcafb2",
+                "status": "accepted",
+                "value": {
+                  "order": 1,
+                  "kind": "ui_action",
+                  "action": "Start a session",
+                  "surface": "https://app.buildrunner.test/sessions/new?entry=docs",
+                  "needs_person": true
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37c8-7bc8-83ec-c4ebfdde0614",
+                "status": "accepted",
+                "value": {
+                  "level": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "understand-pricing-and-control-spend",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c9-7900-910f-6aa6a6c7d065",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "codeforge"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37c9-78e3-b6bf-915f8004393c",
+                "status": "accepted",
+                "value": {
+                  "text": "understand pricing and control spend"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-7a6a-a01e-a9910c2d733b",
+                "status": "accepted",
+                "value": {
+                  "order": 1,
+                  "kind": "ui_action",
+                  "action": "Press Continue to keep going",
+                  "surface": "[code]forge session",
+                  "needs_person": true
+                }
+              },
+              {
+                "id": "01a1bd9a-37ca-7a7d-a7f6-f35ec1623668",
+                "status": "accepted",
+                "value": {
+                  "order": 4,
+                  "kind": "ui_action",
+                  "action": "Start a new session for new work.",
+                  "surface": "[code]forge",
+                  "needs_person": true
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37c9-7911-b31c-f0ab1edafca1",
+                "status": "accepted",
+                "value": {
+                  "level": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "verify-code-changes-with-visual-evidence-using-proof",
+          "facts": {
+            "belongs_to": [
+              {
+                "id": "01a1bd9a-37c9-78c1-9890-1c5794dc42c0",
+                "status": "accepted",
+                "value": {},
+                "entity": {
+                  "kind": "product",
+                  "key": "codeforge"
+                }
+              }
+            ],
+            "job": [
+              {
+                "id": "01a1bd9a-37c9-78b0-a2ea-d51b835cbd4c",
+                "status": "accepted",
+                "value": {
+                  "text": "verify code changes with visual evidence using Proof"
+                }
+              }
+            ],
+            "documented_step": [
+              {
+                "id": "01a1bd9a-37ca-7c60-882c-161e73a87418",
+                "status": "accepted",
+                "value": {
+                  "order": 2,
+                  "kind": "ui_action",
+                  "action": "When I ask",
+                  "surface": "https://app.buildrunner.test/settings/proof",
+                  "needs_person": true
+                }
+              }
+            ],
+            "importance": [
+              {
+                "id": "01a1bd9a-37c9-78d2-8f10-9a544539c370",
+                "status": "accepted",
+                "value": {
+                  "level": 3
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "plans": [],
+      "access_paths": [],
+      "markers": [],
+      "claims": []
+    }
+  ],
+  "competitors": [
+    {
+      "key": "actuated.test",
+      "competes_with": [
+        {
+          "id": "01a1bd9a-37cd-70dc-a742-2b85516118a6",
+          "status": "accepted",
+          "value": {
+            "why": "Runs GitHub Actions jobs in isolated microVMs on customer-owned infrastructure."
+          },
+          "entity": {
+            "kind": "product",
+            "key": "buildrunner-runners"
+          }
+        }
+      ],
+      "facts": {
+        "name": [
+          {
+            "id": "01a1bd9a-37cd-709e-95fe-cf271755824e",
+            "status": "accepted",
+            "value": {
+              "text": "Actuated"
+            }
+          }
+        ]
+      },
+      "surfaces": []
+    }
+  ]
+}

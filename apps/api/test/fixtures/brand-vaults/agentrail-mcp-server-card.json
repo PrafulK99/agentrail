@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "co.agentrail/waitlist",
+  "title": "Agentrail",
+  "description": "Record an email for Agentrail, check a spot, list the trails. No auth. The product is generally available.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.agentrail.co/agents",
+  "icons": [
+    {
+      "src": "https://www.agentrail.co/brand/logo.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://www.agentrail.co/mcp" }
+  ]
+}

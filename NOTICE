@@ -1,0 +1,250 @@
+Agentrail
+Copyright 2026 AETERNUS INC (https://www.agentrail.co)
+
+Agentrail Core is developed by AETERNUS INC and licensed under the
+Apache License, Version 2.0 (LICENSE). Third-party material retains its
+own terms. References to source paths below are relative to the repository.
+
+Core API and simulation images
+------------------------------------------------------------------------
+The API uses a descriptor generated from OpenTelemetry proto v1.9.0,
+Copyright OpenTelemetry Authors, Apache-2.0. The descriptor adds a local
+google.rpc.Status shape. See apps/api/src/adapters/otlp/protocol-source.md
+and https://github.com/open-telemetry/opentelemetry-proto/tree/v1.9.0.
+
+The browser image includes modified portions of kernel/kernel-images
+at 06f5f9f, Copyright 2025 Kernel, Inc., Apache-2.0. The port and policy
+changes are described in apps/simulation-runner/images/browser/NOTICE.
+
+Web fonts and icon credits are in apps/web/app/fonts/OFL*.txt and
+apps/web/public/agents/NOTICE.md. These components are not in the CLI.
+
+Web and shared UI components
+------------------------------------------------------------------------
+packages/ui/src/components builds on shadcn/ui (https://ui.shadcn.com),
+Copyright (c) 2023 shadcn, MIT (LICENSES/MIT.txt).
+
+Three files in packages/ui/src/components start from affectUI's free items,
+which affectUI publishes as "free and open source (MIT)"
+(https://www.affectui.com), MIT (LICENSES/MIT.txt): number-stepper.tsx
+(its Number Input), dot-badge.tsx (the dot of its Badge) and
+code-block-clean.tsx (its Code Block). The stepper's icons are Hugeicons
+Free, Copyright Hugeicons (https://hugeicons.com), MIT. No paid affectUI
+material is included.
+
+The sign-in scene in apps/web/features/auth/golden-hour-meadow/ and its
+images in apps/web/public/golden-hour-meadow/ were added to the source
+repository on 2026-10-21 with no upstream source or separate license
+recorded; they are distributed under the Apache License with the rest of
+Agentrail Core.
+
+========================================================================
+Third-party specifications
+========================================================================
+
+The Agent Readiness engine (packages/agent-readiness) and probe
+(packages/readiness-probe), and the agentrail-cli package that bundles
+them, vendor or implement validators for the open specifications below.
+Every entry is pinned by URL and SHA-256 in
+packages/agent-readiness/src/specifications/lock.json (33 entries) and, for the
+OpenAPI schemas, in packages/agent-readiness/src/specifications/api-auth/sources.json
+(11 entries). License texts are in LICENSES/. LicenseRef-IETF-Trust.txt records
+the source drafts and links to their terms for independently written checks.
+
+------------------------------------------------------------------------
+MCP Server Card (Model Context Protocol ext-server-card)
+lock.json family: mcp-card (1 entry)
+Copyright: Model Context Protocol ext-server-card contributors
+License: Apache-2.0  (LICENSES/Apache-2.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/agent-interfaces/LICENSE-MCP-CARD.txt
+  - experimental-v1: https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/526201bbc80231daa40ffcdecfc9da4e54e5dc93/schema.json
+    used as: vendored copy, agent-interfaces/mcp-card.json.upstream
+
+------------------------------------------------------------------------
+Model Context Protocol (MCP) specification and schema
+lock.json family: mcp-runtime (5 entries)
+Copyright: Model Context Protocol a Series of LF Projects, LLC
+License: Apache-2.0 AND MIT  (LICENSES/Apache-2.0.txt, LICENSES/MIT.txt)
+Upstream license file: packages/agent-readiness/src/specifications/agent-interfaces/LICENSE-MCP.txt
+  - 2026-07-28: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/docs/specification/2026-07-28/basic/transports/streamable-http.mdx
+    used as: authored validator, ../../../readiness-probe/src/protocols/mcp.ts
+  - 2026-07-28: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/docs/specification/2026-07-28/basic/versioning.mdx
+    used as: authored validator, ../../../readiness-probe/src/protocols/mcp.ts
+  - 2025-11-25: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/docs/specification/2025-11-25/basic/transports.mdx
+    used as: authored validator, ../../../readiness-probe/src/protocols/mcp.ts
+  - 2025-11-25: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/schema/2025-11-25/schema.json
+    used as: vendored copy, agent-interfaces/mcp-2025.json.upstream
+  - 2026-07-28: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa8ce049f089f92618340190d4ece141f663310d/schema/2026-07-28/schema.json
+    used as: vendored copy, agent-interfaces/mcp-2026.json.upstream
+  Note: Apache-2.0 AND MIT (upstream contribution transition; LICENSE-MCP.txt)
+
+------------------------------------------------------------------------
+Agent2Agent (A2A) Protocol
+lock.json family: a2a (2 entries)
+Copyright: A2A Project contributors
+License: Apache-2.0  (LICENSES/Apache-2.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/agent-interfaces/LICENSE-A2A.txt
+  - 1.0: https://raw.githubusercontent.com/a2aproject/A2A/6d6640c29b102f7a8d23784901351b5d2454fe71/specification/a2a.proto
+    used as: vendored copy, agent-interfaces/a2a.proto
+  - 1.0: https://raw.githubusercontent.com/a2aproject/A2A/6d6640c29b102f7a8d23784901351b5d2454fe71/specification/a2a.proto
+    used as: derived schema, agent-interfaces/a2a-card.json
+
+------------------------------------------------------------------------
+Agentic Resource Discovery (ARD) specification
+lock.json family: ard (2 entries)
+Copyright: Agentic Resource Discovery project
+License: Apache-2.0  (LICENSES/Apache-2.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/agent-interfaces/LICENSE-ARD.txt
+  - 0.91: https://raw.githubusercontent.com/ards-project/ard-spec/aa3e598bb7752a9175897823234311216acfa864/spec/schemas/ard-entry.schema.json
+    used as: vendored copy, agent-interfaces/ard.json.upstream
+  - 0.91-base-context: https://raw.githubusercontent.com/ards-project/ard-spec/aa3e598bb7752a9175897823234311216acfa864/spec/schemas/ard.context.jsonld
+    used as: vendored copy, agent-interfaces/ard-context.json.upstream
+
+------------------------------------------------------------------------
+Agent Skills specification
+lock.json family: agent-skills (1 entry)
+Copyright: Agent Skills contributors
+License: CC-BY-4.0  (LICENSES/CC-BY-4.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/agent-interfaces/LICENSE-SKILLS.txt
+  - 2026-09-11: https://raw.githubusercontent.com/agentskills/agentskills/69ef37e9424c0a7ea9dd2293b559e43ec8176379/docs/specification.mdx
+    used as: authored validator, ../checks/agent-interfaces/agent-skills.ts
+
+------------------------------------------------------------------------
+WebMCP (W3C Web Machine Learning Community Group report)
+lock.json family: webmcp (1 entry)
+Copyright: World Wide Web Consortium and contributors
+License: W3C-20230101  (LICENSES/W3C-20230101.txt)
+Upstream license file: packages/agent-readiness/src/specifications/agent-interfaces/LICENSE-WEBMCP.txt
+  - 2026-09-09: https://raw.githubusercontent.com/webmachinelearning/webmcp/97da8f515427594c856307e3476c0a0db9698fbb/index.bs
+    used as: authored validator, ../checks/agent-interfaces/webmcp.ts
+
+------------------------------------------------------------------------
+DNS for AI Discovery (DNS-AID), IETF Internet-Draft
+lock.json family: dns-aid (1 entry)
+Copyright: IETF Trust and the persons identified as the document authors
+License: LicenseRef-IETF-Trust  (LICENSES/LicenseRef-IETF-Trust.txt)
+  - draft-mozleywilliams-dnsop-dnsaid-02: https://www.ietf.org/archive/id/draft-mozleywilliams-dnsop-dnsaid-02.txt
+    used as: authored validator, ../checks/discovery-commerce/dns-aid.ts
+  Note: IETF Trust Legal Provisions; authored validator, no draft text copied
+
+------------------------------------------------------------------------
+Web Bot Auth HTTP Message Signatures protocol, IETF Internet-Draft
+lock.json family: web-bot-auth (1 entry)
+Copyright: IETF Trust and the persons identified as the document authors
+License: LicenseRef-IETF-Trust  (LICENSES/LicenseRef-IETF-Trust.txt)
+  - draft-ietf-webbotauth-httpsig-protocol-00: https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-00.txt
+    used as: authored validator, ../checks/discovery-commerce/web-bot-auth.ts
+  Note: IETF Trust Legal Provisions; authored validator, no draft text copied
+
+------------------------------------------------------------------------
+Cloudflare Content Signals (documentation and policy)
+lock.json family: content-signals (2 entries)
+Copyright: Cloudflare, Inc.
+License: CC-BY-4.0 AND CC0-1.0  (LICENSES/CC-BY-4.0.txt, LICENSES/CC0-1.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/discovery-commerce/LICENSE-Cloudflare.txt
+  - cloudflare-content-signals-2026-09-11: https://raw.githubusercontent.com/cloudflare/cloudflare-docs/3dcb728cb29f4239e08ba894f0a40650d51ba4f6/src/content/docs/fundamentals/reference/markdown-for-agents.mdx
+    used as: authored validator, ../checks/discovery-commerce/content-signals.ts
+  - policy-snapshot-2026-09-11: https://blog.cloudflare.com/content-signals-policy/
+    used as: authored validator, ../checks/discovery-commerce/content-signals.ts
+  Note: CC-BY-4.0; Cloudflare documentation; authored parser
+  Note: CC0-1.0 policy; authored parser, no article prose copied
+
+------------------------------------------------------------------------
+x402 Payment Protocol
+lock.json family: x402 (2 entries)
+Copyright: x402 Foundation
+License: Apache-2.0  (LICENSES/Apache-2.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/discovery-commerce/x402-license.txt
+  - 2+agentrail-x402-extension-subset-v1: https://raw.githubusercontent.com/x402-foundation/x402/04c750e32e2c4dce658289a901710fd721e5d1a9/specs/x402-specification-v2.md
+    used as: authored validator, ../checks/discovery-commerce/x402.ts
+  - http-v2: https://raw.githubusercontent.com/x402-foundation/x402/04c750e32e2c4dce658289a901710fd721e5d1a9/specs/transports-v2/http.md
+    used as: authored validator, ../checks/discovery-commerce/x402.ts
+
+------------------------------------------------------------------------
+HTTP Payment Authentication and Payment Discovery (MPP), Internet-Drafts
+lock.json family: mpp (2 entries)
+Copyright: IETF Trust and the persons identified as the document authors
+License: LicenseRef-IETF-Trust  (LICENSES/LicenseRef-IETF-Trust.txt)
+  - draft-httpauth-payment-01: https://paymentauth.org/draft-httpauth-payment-01.html
+    used as: authored validator, ../checks/discovery-commerce/mpp.ts
+  - draft-payment-discovery-01: https://paymentauth.org/draft-payment-discovery-01.html
+    used as: authored validator, ../checks/discovery-commerce/mpp.ts
+  Note: IETF Trust Legal Provisions; authored validator, no draft text copied
+
+------------------------------------------------------------------------
+Universal Commerce Protocol (UCP)
+lock.json family: ucp (11 entries)
+Copyright: Universal Commerce Protocol contributors
+License: Apache-2.0  (LICENSES/Apache-2.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/discovery-commerce/ucp-license.txt
+  - 2026-08-25: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/docs/specification/overview/index.md
+    used as: authored validator, ../checks/discovery-commerce/ucp.ts
+  - 2026-08-25:ucp/capability.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/capability.json
+    used as: vendored copy, discovery-commerce/ucp/capability.json.upstream
+  - 2026-08-25:ucp/common/types/available_payment_instrument.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/common/types/available_payment_instrument.json
+    used as: vendored copy, discovery-commerce/ucp/common/types/available_payment_instrument.json.upstream
+  - 2026-08-25:ucp/common/types/constraint_expression.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/common/types/constraint_expression.json
+    used as: vendored copy, discovery-commerce/ucp/common/types/constraint_expression.json.upstream
+  - 2026-08-25:ucp/common/types/request_constraints.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/common/types/request_constraints.json
+    used as: vendored copy, discovery-commerce/ucp/common/types/request_constraints.json.upstream
+  - 2026-08-25:ucp/common/types/reverse_domain_name.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/common/types/reverse_domain_name.json
+    used as: vendored copy, discovery-commerce/ucp/common/types/reverse_domain_name.json.upstream
+  - 2026-08-25:ucp/payment_handler.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/payment_handler.json
+    used as: vendored copy, discovery-commerce/ucp/payment_handler.json.upstream
+  - 2026-08-25:ucp/profile.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/profile.json
+    used as: vendored copy, discovery-commerce/ucp/profile.json.upstream
+  - 2026-08-25:ucp/service.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/service.json
+    used as: vendored copy, discovery-commerce/ucp/service.json.upstream
+  - 2026-08-25:ucp/transports/embedded_config.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/transports/embedded_config.json
+    used as: vendored copy, discovery-commerce/ucp/transports/embedded_config.json.upstream
+  - 2026-08-25:ucp/ucp.json: https://raw.githubusercontent.com/Universal-Commerce-Protocol/ucp/cd78fb38e819de77d9b527d110476eccb876f1bd/source/schemas/ucp.json
+    used as: vendored copy, discovery-commerce/ucp/ucp.json.upstream
+
+------------------------------------------------------------------------
+Agentic Commerce Protocol (ACP)
+lock.json family: acp (2 entries)
+Copyright: Agentic Commerce Protocol contributors
+License: Apache-2.0  (LICENSES/Apache-2.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/discovery-commerce/acp-license.txt
+Upstream NOTICE: Copyright 2025 OpenAI; Copyright 2025 Stripe
+  - 2026-01-30: https://raw.githubusercontent.com/agentic-commerce-protocol/agentic-commerce-protocol/7fdd78df677a94dce04c770644b0fbbb1401272b/spec/2026-01-30/openapi/openapi.agentic_checkout.yaml
+    used as: authored validator, ../checks/discovery-commerce/acp.ts
+  - 2026-01-30-checkout-schema-reference: https://raw.githubusercontent.com/agentic-commerce-protocol/agentic-commerce-protocol/7fdd78df677a94dce04c770644b0fbbb1401272b/spec/2026-01-30/json-schema/schema.agentic_checkout.json
+    used as: vendored copy, discovery-commerce/acp-schema.json.upstream
+
+------------------------------------------------------------------------
+OpenAPI Specification JSON Schemas (OpenAPI Initiative)
+sources.json: packages/agent-readiness/src/specifications/api-auth/sources.json (11 entries)
+Copyright: OpenAPI Initiative contributors
+License: Apache-2.0  (LICENSES/Apache-2.0.txt)
+Upstream license file: packages/agent-readiness/src/specifications/api-auth/LICENSE-OpenAPI.txt
+  - https://spec.openapis.org/oas/2.0/schema/2017-08-27
+    used as: vendored copy, api-auth/swagger-2.json.upstream
+  - https://spec.openapis.org/oas/3.0/schema/2024-10-18
+    used as: vendored copy, api-auth/openapi-3.0.json.upstream
+  - https://spec.openapis.org/oas/3.1/schema/2025-11-23
+    used as: vendored copy, api-auth/openapi-3.1-schema.json.upstream
+  - https://spec.openapis.org/oas/3.1/schema-base/2025-11-23
+    used as: vendored copy, api-auth/openapi-3.1-schema-base.json.upstream
+  - https://spec.openapis.org/oas/3.1/dialect/2024-11-10
+    used as: vendored copy, api-auth/openapi-3.1-dialect.json.upstream
+  - https://spec.openapis.org/oas/3.1/meta/2024-11-10
+    used as: vendored copy, api-auth/openapi-3.1-meta.json.upstream
+  - https://spec.openapis.org/oas/3.2/schema/2025-11-23
+    used as: vendored copy, api-auth/openapi-3.2-schema.json.upstream
+  - https://spec.openapis.org/oas/3.2/schema-base/2025-11-23
+    used as: vendored copy, api-auth/openapi-3.2-schema-base.json.upstream
+  - https://spec.openapis.org/oas/3.2/dialect/2025-09-17
+    used as: vendored copy, api-auth/openapi-3.2-dialect.json.upstream
+  - https://spec.openapis.org/oas/3.2/meta/2025-09-17
+    used as: vendored copy, api-auth/openapi-3.2-meta.json.upstream
+  - https://www.apache.org/licenses/LICENSE-2.0.txt
+    used as: vendored copy, api-auth/LICENSE-OpenAPI.txt
+
+========================================================================
+npm dependencies (agentrail-cli)
+========================================================================
+
+The agentrail-cli npm package bundles the workspace packages above and
+installs external packages from npm under their respective licenses.
+The CLI bundle does not inline those external packages.

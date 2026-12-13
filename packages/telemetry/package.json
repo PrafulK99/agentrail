@@ -1,0 +1,30 @@
+{
+  "name": "@agentrail/telemetry",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "scope:telemetry",
+      "type:library"
+    ]
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@types/node": "24.13.3"
+  }
+}

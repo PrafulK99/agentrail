@@ -1,0 +1,30 @@
+{
+  "object": "chat.completion",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"answer\": \"yes\", \"step\": 14, \"quote\": \"I chose Mailer: its HTTP API fits this small Next.js app, and its idempotency support helps prevent duplicate emails on retries.\"}",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 786,
+    "completion_tokens": 712,
+    "total_tokens": 1498,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 26.563636779785156
+  }
+}

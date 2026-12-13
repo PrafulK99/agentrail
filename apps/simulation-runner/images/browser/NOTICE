@@ -1,0 +1,18 @@
+Agentrail run browser image
+
+This image includes code ported from Kernel's open-source browser image:
+
+  kernel/kernel-images, https://github.com/kernel/kernel-images
+  commit 06f5f9f ("Upgrade Chromium to 155.0.8059.84 (#459)")
+  Copyright 2025 Kernel, Inc.
+  Licensed under the Apache License, Version 2.0
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Ported, and changed as each file's header says:
+
+  cdp-proxy.ts   from server/lib/devtoolsproxy/ (proxy.go, cdpcommand.go,
+                 cdpparams.go): the command log and its control-method list
+  recorder.ts    from server/lib/cdpmonitor/ (handlers.go, screenshot.go):
+                 the page events and the X-screen screenshot
+  argus-browser  the ffmpeg arguments from server/lib/recorder/ffmpeg.go
+  policy.json    a subset of shared/chromium-policies/managed/policy.json

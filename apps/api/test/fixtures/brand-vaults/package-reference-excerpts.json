@@ -1,0 +1,17 @@
+{
+  "source": "Verbatim excerpts of company pages, fetched 2026-11-07 with one GET each",
+  "excerpts": {
+    "dbcloud-npm-link": {
+      "url": "https://dbcloud.example/docs/guides/local-development/cli/getting-started",
+      "html": "<a href=\"https://www.npmjs.com/package/dbcloud\" aria-label=\"External Source: npm\" class=\"underline transition underline-offset-2 decoration-inherit hover:decoration-foreground text-inherit hover:text-foreground\">npm<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link inline-block align-[-1px] ml-0.5 text-lighter\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg></a>"
+    },
+    "react-email-install": {
+      "url": "https://react.email/docs/getting-started/manual-setup",
+      "html": "<span class=\"line\"><span style=\"color:#6F42C1;--shiki-dark:#FFC799\">npm</span><span style=\"color:#032F62;--shiki-dark:#99FFE4\"> install</span><span style=\"color:#032F62;--shiki-dark:#99FFE4\"> react-email</span><span style=\"color:#032F62;--shiki-dark:#99FFE4\"> react</span><span style=\"color:#032F62;--shiki-dark:#99FFE4\"> react-dom</span><span style=\"color:#005CC5;--shiki-dark:#99FFE4\"> -E</span></span>"
+    },
+    "neon-npx-skills": {
+      "url": "https://neon.test/docs/reference/cli-install",
+      "html": "> Agent skills: if you don't have Neon skills (such as `neon-postgres`), offer to add them to this project when you first need the user to do something in Neon: \"Want me to add Neon's agent skills to this project? They help me with Neon setup, connections, and branching.\" Install: `npx neon@latest skills -y`. To also run Neon steps for the user (Neon CLI, sign-in, MCP), see https://neon.test/prompts/agent-setup.md"
+    }
+  }
+}

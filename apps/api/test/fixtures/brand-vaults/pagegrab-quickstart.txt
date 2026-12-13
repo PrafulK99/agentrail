@@ -1,0 +1,105 @@
+<document>
+<source>https://docs.pagegrab.test/quickstart</source>
+<document_contents>
+<!-- Synthetic: a docs quickstart in the shape a page scrape returns, written for the brand vault tests. -->
+## 1. Get an API key
+
+[Create an account](https://pagegrab.test/signup), then copy a secret key from the [API keys](https://pagegrab.test/dashboard/api-keys) page. Set it in the shell where you'll run the example:
+
+```
+export PAGEGRAB_API_KEY="pg_secret_..."
+```
+
+Keep the key on your server. Don't commit it or put it in browser code.
+
+## 2. Choose your client
+
+cURL needs no installation. For an SDK, run the matching command.
+
+TypeScript
+
+Python
+
+cURL
+
+```
+npm install pagegrab
+npm install --save-dev tsx
+```
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pagegrab
+```
+
+```
+curl --version
+```
+
+Save the SDK example in a file and run it with the matching command:
+
+| Client | File | Run |
+| --- | --- | --- |
+| cURL | No file needed | Paste the command into your terminal. |
+| TypeScript | `example.mts` | `npx tsx example.mts` |
+| Python | `example.py` | `python example.py` |
+
+## 3. Make a request
+
+This request fetches `example.com` and returns its main content as Markdown.
+
+TypeScript
+
+Python
+
+cURL
+
+```
+import Pagegrab from "pagegrab";
+
+const client = new Pagegrab({ apiKey: process.env.PAGEGRAB_API_KEY });
+
+const page = await client.web.scrape({
+  url: "https://example.com",
+  formats: { markdown: true },
+});
+
+console.log(page.markdown.data);
+```
+
+```
+import os
+from pagegrab import Pagegrab
+
+client = Pagegrab(api_key=os.environ["PAGEGRAB_API_KEY"])
+
+page = client.web.scrape(url="https://example.com", formats={"markdown": True})
+
+print(page.markdown.data)
+```
+
+```
+curl https://api.pagegrab.test/v1/web/scrape \
+  --request POST \
+  --header "Authorization: Bearer $PAGEGRAB_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{"url": "https://example.com", "formats": {"markdown": true}}'
+```
+
+## 4. Check the result
+
+The SDK examples print the page's Markdown, which starts with `# Example Domain`. cURL prints the whole JSON response:
+
+```
+{
+  "markdown": {
+    "requested": true,
+    "success": true,
+    "data": "# Example Domain\n\nThis domain is for use in documentation examples."
+  },
+  "metadata": { "title": "Example Domain" }
+}
+```
+</document_contents>
+</document>

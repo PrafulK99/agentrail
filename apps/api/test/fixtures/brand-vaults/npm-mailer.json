@@ -1,0 +1,50 @@
+{
+  "_id": "mailer",
+  "name": "mailer",
+  "description": "Synthetic: the Node.js library for the Mailer API, in npm's registry document shape",
+  "dist-tags": {
+    "canary": "6.18.0-canary.0",
+    "preview": "6.28.0-preview.0",
+    "latest": "6.37.0"
+  },
+  "homepage": "https://github.com/mailer/mailer-node#readme",
+  "repository": {
+    "url": "git+https://github.com/mailer/mailer-node.git",
+    "type": "git"
+  },
+  "bugs": {
+    "url": "https://github.com/mailer/mailer-node/issues"
+  },
+  "license": "MIT",
+  "time": {
+    "created": "2017-02-25T13:01:05.309Z",
+    "modified": "2026-10-30T22:19:10.741Z",
+    "6.37.0": "2026-10-30T22:19:10.401Z"
+  },
+  "versions": {
+    "6.37.0": {
+      "_id": "mailer@6.37.0",
+      "name": "mailer",
+      "version": "6.37.0",
+      "main": "./dist/index.cjs",
+      "types": "./dist/index.d.cts",
+      "bugs": {
+        "url": "https://github.com/mailer/mailer-node/issues"
+      },
+      "repository": {
+        "url": "git+https://github.com/mailer/mailer-node.git",
+        "type": "git"
+      },
+      "engines": {
+        "node": ">=20"
+      },
+      "license": "MIT",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/mailer/-/mailer-6.37.0.tgz",
+        "fileCount": 7,
+        "unpackedSize": 300000
+      }
+    }
+  },
+  "readme": ""
+}

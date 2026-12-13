@@ -1,0 +1,51 @@
+event: response.created
+data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_synthetic_01","object":"response","status":"in_progress","model":"gpt-6.1-terra","output":[]}}
+
+event: response.in_progress
+data: {"type":"response.in_progress","sequence_number":1,"response":{"id":"resp_synthetic_01","object":"response","status":"in_progress","model":"gpt-6.1-terra","output":[]}}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","sequence_number":2,"output_index":0,"item":{"id":"rs_synthetic_01","type":"reasoning","summary":[]}}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","sequence_number":3,"output_index":0,"item":{"id":"rs_synthetic_01","type":"reasoning","summary":[],"encrypted_content":"gAAAAA-synthetic-encrypted-reasoning-01"}}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","sequence_number":4,"output_index":1,"item":{"id":"msg_synthetic_01","type":"message","status":"in_progress","role":"assistant","content":[]}}
+
+event: response.content_part.added
+data: {"type":"response.content_part.added","sequence_number":5,"item_id":"msg_synthetic_01","output_index":1,"content_index":0,"part":{"type":"output_text","annotations":[],"text":""}}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","sequence_number":6,"item_id":"msg_synthetic_01","output_index":1,"content_index":0,"delta":"Let me look "}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","sequence_number":7,"item_id":"msg_synthetic_01","output_index":1,"content_index":0,"delta":"up your "}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","sequence_number":8,"item_id":"msg_synthetic_01","output_index":1,"content_index":0,"delta":"tags."}
+
+event: response.output_text.done
+data: {"type":"response.output_text.done","sequence_number":9,"item_id":"msg_synthetic_01","output_index":1,"content_index":0,"text":"Let me look up your tags."}
+
+event: response.content_part.done
+data: {"type":"response.content_part.done","sequence_number":10,"item_id":"msg_synthetic_01","output_index":1,"content_index":0,"part":{"type":"output_text","annotations":[],"text":"Let me look up your tags."}}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","sequence_number":11,"output_index":1,"item":{"id":"msg_synthetic_01","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","annotations":[],"text":"Let me look up your tags."}]}}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","sequence_number":12,"output_index":2,"item":{"id":"fc_synthetic_01","type":"function_call","status":"in_progress","call_id":"call_synthetic_list_tags","name":"run_operation","arguments":""}}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","sequence_number":13,"item_id":"fc_synthetic_01","output_index":2,"delta":"{\"name\":\"tags_list\",\"input\":{}}"}
+
+event: response.function_call_arguments.done
+data: {"type":"response.function_call_arguments.done","sequence_number":14,"item_id":"fc_synthetic_01","output_index":2,"arguments":"{\"name\":\"tags_list\",\"input\":{}}"}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","sequence_number":15,"output_index":2,"item":{"id":"fc_synthetic_01","type":"function_call","status":"completed","call_id":"call_synthetic_list_tags","name":"run_operation","arguments":"{\"name\":\"tags_list\",\"input\":{}}"}}
+
+event: response.completed
+data: {"type":"response.completed","sequence_number":16,"response":{"id":"resp_synthetic_01","object":"response","status":"completed","model":"gpt-6.1-terra","incomplete_details":null,"output":[{"id":"rs_synthetic_01","type":"reasoning","summary":[],"encrypted_content":"gAAAAA-synthetic-encrypted-reasoning-01"},{"id":"msg_synthetic_01","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","annotations":[],"text":"Let me look up your tags."}]},{"id":"fc_synthetic_01","type":"function_call","status":"completed","call_id":"call_synthetic_list_tags","name":"run_operation","arguments":"{\"name\":\"tags_list\",\"input\":{}}"}],"usage":{"input_tokens":5200,"input_tokens_details":{"cached_tokens":4096},"output_tokens":310,"output_tokens_details":{"reasoning_tokens":180},"total_tokens":5510}}}
+

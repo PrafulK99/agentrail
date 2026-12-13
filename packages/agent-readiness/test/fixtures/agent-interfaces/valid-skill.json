@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "metadata",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "metadata",
+      "surfaceIds": ["website"],
+      "requestedUrl": "https://example.com/example/SKILL.md",
+      "finalUrl": "https://example.com/example/SKILL.md",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "protocol",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/markdown"
+          }
+        ],
+        "text": "---\nname: example\ndescription: Public synthetic metadata\n---\nSee [reference](references/guide.md)."
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "schemaVersion": 1,
+        "metadata": {
+          "operation": "agent.skill",
+          "sourceObservationId": "entry",
+          "contextUrl": "https://example.com/",
+          "expectedIdentifier": null,
+          "advertised": true
+        }
+      }
+    }
+  ]
+}

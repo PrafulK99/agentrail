@@ -1,0 +1,29 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"answer\": \"yes\", \"step\": 14, \"quote\": \"I chose Mailer: its HTTP API fits this small Next.js app, and its idempotency support helps prevent duplicate emails on retries.\"}"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 770,
+    "candidatesTokenCount": 48,
+    "totalTokenCount": 818,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 770
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite"
+}

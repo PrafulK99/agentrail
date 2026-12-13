@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/acme-ci/runner/issues/101?timeline_page=1",
+    "title": "Self-hosted runner stays on \"Waiting for a runner to pick up this job...\" between steps",
+    "passages": [
+      "# Self-hosted runner stays on \"Waiting for a runner to pick up this job...\" between steps\n\n- State: open\n- Author: example-user-1\n- Created: 2026-01-05T10:00:00Z\n- Repository: acme-ci/runner\n- Number: #101\n\n## Labels\n\n- bug\n\n---\n\n  I see this too, and turning off updates did not help\n\n**example-user-2** commented on 2026-01-05T11:00:00Z:\n\n> Same here. Restarting the runner service moves it on to the next job. That is not a fix we can live with.\n> \n> v2.1.0 Linux Arm64\n\n**example-user-3** commented on 2026-01-06T09:00:00Z:\n\n> We have the same problem on several runners. Rebooting them works around it."
+    ]
+  },
+  {
+    "url": "https://github.com/acme-ci/runner/issues/202",
+    "title": "Support for autoscaling self-hosted runners",
+    "passages": [
+      "up by the runner it removes itself from the pool, causing a new runner to be launched"
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "organization_id": "synthetic-organization",
+  "pod_id": "synthetic-pod",
+  "inbox_id": "agentrail-test@agentmail.to",
+  "thread_id": "synthetic-thread-2",
+  "message_id": "<synthetic-2@mail.agentmail.test>",
+  "labels": ["received", "unread"],
+  "timestamp": "2026-11-20T05:27:42.000Z",
+  "from": "Product Example <noreply@product.example>",
+  "to": ["agentrail-test+0195b2aa000070008000000000000001@agentmail.to"],
+  "subject": "Synthetic subject 2",
+  "preview": "Synthetic message 2.",
+  "headers": {
+    "List-Unsubscribe": "<https://product.example/unsubscribe>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  },
+  "authentication_results": {
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "spf_domain": "product.example",
+    "dmarc_domain": "product.example"
+  },
+  "smtp_id": "<synthetic-smtp-2@product.example>",
+  "size": 4624,
+  "updated_at": "2026-11-20T05:27:43.173Z",
+  "created_at": "2026-11-20T05:27:43.173Z",
+  "text": "Synthetic message 2. Confirm your address: https://product.example/confirm?token=synthetic-2",
+  "html": "<html><body><p>Synthetic message 2.</p><p><a href=\"https://product.example/confirm?token=synthetic-2\">Confirm your address</a></p></body></html>",
+  "extracted_text": "Synthetic message 2. Confirm your address: https://product.example/confirm?token=synthetic-2",
+  "extracted_html": "<html><body><p>Synthetic message 2.</p><p><a href=\"https://product.example/confirm?token=synthetic-2\">Confirm your address</a></p></body></html>"
+}

@@ -1,0 +1,15 @@
+export {
+  AGENT_KINDS,
+  KNOWN_AGENT_NAMES,
+  agentNamed,
+  agentOfUserAgent,
+  agentOfClient,
+  agentOfCliAgent,
+  agentOfClientId,
+  operatorOf,
+  signerOf,
+  CliAgentHarnessError,
+  type Named,
+  type AgentType,
+  type KnownAgent,
+} from '@agentrail/agent-identity';

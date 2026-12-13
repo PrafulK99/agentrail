@@ -1,0 +1,21 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-slack-request-timestamp": "1792994220"
+  },
+  "body": {
+    "team_id": "T00000000A0",
+    "api_app_id": "A00000000A0",
+    "event": {
+      "type": "tokens_revoked",
+      "tokens": {
+        "oauth": [],
+        "bot": ["U00000000A0"]
+      },
+      "event_ts": "1792994220.169128"
+    },
+    "type": "event_callback",
+    "event_id": "Ev00000000A2",
+    "event_time": 1792994220
+  }
+}

@@ -1,0 +1,11 @@
+{"seq":1,"t":"2026-11-08T22:40:05.280Z","targetId":"00000000000000000000000000000002","event":"Target.attachedToTarget","url":"about:blank"}
+{"seq":2,"t":"2026-11-08T22:40:20.463Z","targetId":"00000000000000000000000000000002","event":"Page.frameNavigated","url":"https://docs.buildrunner.test/introduction/quickstart"}
+{"seq":3,"t":"2026-11-08T22:40:26.243Z","targetId":"00000000000000000000000000000002","event":"Page.domContentEventFired"}
+{"seq":4,"t":"2026-11-08T22:40:45.037Z","targetId":"00000000000000000000000000000002","event":"Page.navigatedWithinDocument","url":"https://docs.buildrunner.test/introduction/quickstart","screenshot":1}
+{"seq":5,"t":"2026-11-08T22:40:46.131Z","targetId":"00000000000000000000000000000002","event":"Page.frameNavigated","url":"https://docs.buildrunner.test/buildrunner-runners/overview"}
+{"seq":6,"t":"2026-11-08T22:40:46.345Z","targetId":"00000000000000000000000000000002","event":"Page.domContentEventFired"}
+{"seq":7,"t":"2026-11-08T22:40:46.491Z","targetId":"00000000000000000000000000000002","event":"Page.navigatedWithinDocument","url":"https://docs.buildrunner.test/buildrunner-runners/overview","screenshot":2}
+{"seq":8,"t":"2026-11-08T22:40:54.589Z","targetId":"00000000000000000000000000000002","event":"Page.frameNavigated","url":"https://docs.buildrunner.test/buildrunner-runners/overview"}
+{"seq":9,"t":"2026-11-08T22:40:55.182Z","targetId":"00000000000000000000000000000002","event":"Page.domContentEventFired"}
+{"seq":10,"t":"2026-11-08T22:40:55.185Z","targetId":"00000000000000000000000000000002","event":"Page.loadEventFired","screenshot":3}
+{"seq":11,"t":"2026-11-08T22:40:55.934Z","targetId":"00000000000000000000000000000002","event":"Page.navigatedWithinDocument","url":"https://docs.buildrunner.test/buildrunner-runners/overview","screenshot":4}

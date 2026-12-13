@@ -1,0 +1,11 @@
+{
+  "name": "agentrail",
+  "version": "0.3.0",
+  "description": "Use Agentrail from Claude Code: see how AI coding agents treat a brand's product, run simulations and review them.",
+  "author": {
+    "name": "Agentrail"
+  },
+  "homepage": "https://github.com/agentrail-co/agentrail/tree/main/cli",
+  "repository": "https://github.com/agentrail-co/agentrail",
+  "license": "Apache-2.0"
+}

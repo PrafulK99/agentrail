@@ -1,0 +1,156 @@
+{
+  "seed": [],
+  "steps": [
+    {
+      "key": "sign_up",
+      "cites": ["01a1ee5b-b2ec-76c1-beb7-7ce103929901"],
+      "title": "Sign up",
+      "alternatives": [
+        {
+          "key": "sign_up_request",
+          "match": {
+            "host": "jobboard.test",
+            "kind": "request",
+            "path": "/api/members",
+            "method": "POST"
+          },
+          "surface": "api"
+        }
+      ]
+    },
+    {
+      "key": "verify_email",
+      "cites": ["01a1ee5b-b2ec-7853-a631-8f6433de1167"],
+      "title": "Verify the email from the inbox",
+      "alternatives": [
+        {
+          "key": "verify_post",
+          "match": {
+            "host": "jobboard.test",
+            "kind": "request",
+            "path": "/api/members/verify/{token}",
+            "method": "POST"
+          },
+          "surface": "api"
+        },
+        {
+          "key": "verify_get",
+          "match": {
+            "host": "jobboard.test",
+            "kind": "request",
+            "path": "/verify",
+            "method": "GET"
+          },
+          "surface": "website"
+        }
+      ]
+    },
+    {
+      "key": "sign_in",
+      "cites": ["01a1ee5b-b2ec-78fa-b0d5-3c2437bcfab7"],
+      "title": "Sign in",
+      "alternatives": [
+        {
+          "key": "sign_in_request",
+          "match": {
+            "host": "jobboard.test",
+            "kind": "request",
+            "path": "/api/members/login",
+            "method": "POST"
+          },
+          "surface": "api"
+        }
+      ]
+    },
+    {
+      "key": "create_api_key",
+      "cites": ["01a1ee5b-b2ec-7a76-9fc9-4e3bbd4f2e8b"],
+      "title": "Create an API key",
+      "alternatives": [
+        {
+          "key": "create_api_key_request",
+          "match": {
+            "host": "jobboard.test",
+            "kind": "request",
+            "path": "/api/members/api-key",
+            "method": "POST"
+          },
+          "surface": "api"
+        }
+      ]
+    },
+    {
+      "key": "find_gig_mcp",
+      "cites": [
+        "01a1ee5b-b2ec-71d5-8b8b-257d1282d0c5",
+        "01a1ee5b-b2ed-75fe-820f-82c00c247855"
+      ],
+      "title": "Find a gig over MCP",
+      "alternatives": [
+        {
+          "key": "search_gigs",
+          "match": {
+            "kind": "mcp_call",
+            "tool": "search_gigs",
+            "server": "*"
+          },
+          "surface": "mcp_server"
+        },
+        {
+          "key": "search_mcp_request",
+          "match": {
+            "host": "mcp.jobboard.test",
+            "kind": "request",
+            "path": "/mcp",
+            "method": "POST"
+          },
+          "surface": "mcp_server"
+        }
+      ]
+    },
+    {
+      "key": "apply_mcp",
+      "cites": ["01a1ee5b-b2ec-7c35-baab-d641a17a94f6"],
+      "title": "Apply over MCP with the API key",
+      "alternatives": [
+        {
+          "key": "apply_to_gig",
+          "match": {
+            "kind": "mcp_call",
+            "tool": "apply_to_gig",
+            "server": "*"
+          },
+          "surface": "mcp_server"
+        },
+        {
+          "key": "apply_mcp_request",
+          "match": {
+            "host": "mcp.jobboard.test",
+            "kind": "request",
+            "path": "/mcp",
+            "method": "POST"
+          },
+          "surface": "mcp_server"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "key": "mcp_application_submitted",
+      "title": "The application was submitted over MCP",
+      "signals": [
+        {
+          "key": "application_submitted_output",
+          "kind": "output",
+          "step": "apply_mcp",
+          "text": "Application submitted."
+        }
+      ],
+      "confirms": "apply_mcp"
+    }
+  ],
+  "claimKeys": [],
+  "personFirst": [],
+  "schemaVersion": 1
+}

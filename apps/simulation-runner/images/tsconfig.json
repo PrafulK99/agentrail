@@ -1,0 +1,15 @@
+{
+  "extends": "@agentrail/config/typescript/node.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // The drivers run as TypeScript under the image's Node alone, which
+    // strips types and nothing else: only syntax it can erase, and imports
+    // that name the `.ts` file Node will load. The base ships @agentrail/contracts/json-lines.
+    // The brand discovery recorder also imports
+    // `@agentrail/simulation-tokens`, `@agentrail/contracts` and zod from copies in
+    // its own node_modules.
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["**/*.ts"]
+}

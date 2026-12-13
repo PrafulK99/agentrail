@@ -1,0 +1,60 @@
+{
+  "name": "@agentrail/web-auth",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "nx": {
+    "tags": [
+      "scope:web-auth",
+      "type:library"
+    ],
+    "targets": {
+      "lint": {
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      "typecheck": {
+        "dependsOn": [
+          "^build"
+        ]
+      }
+    }
+  },
+  "dependencies": {
+    "@agentrail/contracts": "workspace:*",
+    "cookie": "1.1.1",
+    "iron-session": "8.0.4",
+    "jose": "6.2.8",
+    "lru-cache": "11.5.2",
+    "next": "16.4.6",
+    "react": "19.2.8",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@types/node": "24.13.3",
+    "typescript": "6.0.3",
+    "@types/react": "19.2.18"
+  },
+  "exports": {
+    "./local-session": "./src/local-session.ts",
+    "./seal": "./src/seal.ts",
+    ".": "./src/client.tsx",
+    "./next": "./src/next.ts",
+    "./types": "./src/types.ts",
+    "./local-api": "./src/local-api.ts",
+    "./invitation-intent": "./src/invitation-intent.ts",
+    "./reset-intent": "./src/reset-intent.ts",
+    "./connect-intent": "./src/connect-intent.ts",
+    "./cookie-policy": "./src/cookie-policy.ts",
+    "./credential-result": "./src/credential-result.ts"
+  }
+}

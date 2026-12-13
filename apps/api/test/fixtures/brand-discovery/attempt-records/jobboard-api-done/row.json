@@ -1,0 +1,8 @@
+{
+  "kind": "job",
+  "surface": "api",
+  "product_key": "jobboard",
+  "capability_key": "jobboard/apply-to-a-gig",
+  "started_at": "2026-11-21T07:05:19.710Z",
+  "result": "done"
+}

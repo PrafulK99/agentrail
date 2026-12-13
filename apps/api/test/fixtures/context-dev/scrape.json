@@ -1,0 +1,248 @@
+{
+  "method": "POST",
+  "path": "/v1/web/scrape",
+  "status": 200,
+  "headers": {
+    "x-request-id": "00000000-0000-4000-8000-000000000005"
+  },
+  "body": {
+    "url": "https://docs.buildrunner.test/introduction/quickstart",
+    "html": {
+      "requested": false,
+      "success": null,
+      "data": null
+    },
+    "markdown": {
+      "requested": true,
+      "success": true,
+      "data": "> ## Documentation Index\n> \n> Fetch the complete documentation index at: [/llms.txt](https://docs.buildrunner.test/llms.txt)\n> \n> Use this file to discover all available pages before exploring further.\n\n[Skip to main content](https://docs.buildrunner.test/introduction/quickstart#content-area)\n\n[Buildrunner home page](https://docs.buildrunner.test/)\n\nSearch...\n\nCtrl KAsk AssistantCtrl+I\n\n- Log Out\n\nSearch...\n\nNavigation\n\nGetting Started\n\nQuickstart\n\n[GitHub Actions](https://docs.buildrunner.test/introduction/quickstart) [\\[code\\]forge](https://docs.buildrunner.test/codeforge/why) [Proof](https://docs.buildrunner.test/proof/overview)\n\n- [Status](https://status.buildrunner.test)\n- [Support](https://app.buildrunner.test/?support=open)\n- [Security](https://www.buildrunner.test/security)\n- [Pricing](https://www.buildrunner.test/pricing)\n- [Console](https://app.buildrunner.test)\n\n### Getting Started\n\n- [Quickstart](https://docs.buildrunner.test/introduction/quickstart)\n- [GitHub Enterprise](https://docs.buildrunner.test/introduction/github-enterprise)\n\n### 2x Faster Runners\n\n- [Instance Types](https://docs.buildrunner.test/buildrunner-runners/overview)\n- [Right-sizing](https://docs.buildrunner.test/buildrunner-runners/rightsizing)\n- [Unlimited concurrency](https://docs.buildrunner.test/buildrunner-runners/concurrency)\n- [Static IP](https://docs.buildrunner.test/buildrunner-runners/static-ip)\n\n### Caching\n\n- [4x Faster Actions Cache](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions)\n- [40x Faster Docker Builds](https://docs.buildrunner.test/buildrunner-caching/docker-builds)\n- [Faster Container Init](https://docs.buildrunner.test/buildrunner-caching/docker-container-caching)\n- [Faster Git Checkouts](https://docs.buildrunner.test/buildrunner-caching/git-checkout-caching)\n- [Sticky Disks](https://docs.buildrunner.test/buildrunner-caching/dependencies-sticky-disks)\n- [Machine definitions](https://docs.buildrunner.test/buildrunner-caching/machine-definitions)\n- Remote Build Cache\n\n### Testpods\n\n- [Testpods\\\\ \\\\ Beta](https://docs.buildrunner.test/buildrunner-testpox/overview)\n\n### CLI\n\n- [Overview](https://docs.buildrunner.test/buildrunner-cli/overview)\n- [Cache](https://docs.buildrunner.test/buildrunner-cli/cache)\n- [Sticky disks](https://docs.buildrunner.test/buildrunner-cli/stickydisk)\n- [Jobs](https://docs.buildrunner.test/buildrunner-cli/jobs)\n- [Logs](https://docs.buildrunner.test/buildrunner-cli/logs)\n- [Usage and cost reporting](https://docs.buildrunner.test/buildrunner-cli/usage)\n- [Testbox](https://docs.buildrunner.test/buildrunner-cli/testbox)\n\n### Observability\n\n- [Run History](https://docs.buildrunner.test/buildrunner-observability/history)\n- [Logs](https://docs.buildrunner.test/buildrunner-observability/logs)\n- [SSH Access](https://docs.buildrunner.test/buildrunner-observability/ssh-access)\n- [Monitors](https://docs.buildrunner.test/buildrunner-observability/monitors)\n- [Metrics](https://docs.buildrunner.test/buildrunner-observability/metrics)\n- [Test Analytics](https://docs.buildrunner.test/buildrunner-observability/test-analytics)\n- [CI Analytics](https://docs.buildrunner.test/buildrunner-observability/dashboard)\n\n### Administration\n\n- [Permissions](https://docs.buildrunner.test/buildrunner-administration/permissions)\n- [GitHub App](https://docs.buildrunner.test/buildrunner-administration/github-app)\n- [Network & IP Allowlisting](https://docs.buildrunner.test/buildrunner-administration/network-allowlisting)\n- [Scale Apps](https://docs.buildrunner.test/buildrunner-administration/scale-apps)\n\n### Support and Terms\n\n- [Settings](https://docs.buildrunner.test/introduction/settings)\n- [Terms of Service](https://docs.buildrunner.test/about/terms-of-service)\n- [Privacy Policy](https://docs.buildrunner.test/about/privacy-policy)\n- [Support Terms](https://docs.buildrunner.test/about/support-terms)\n- [Data Processing Addendum](https://docs.buildrunner.test/about/data-processing-addendum)\n- [Sub-processors](https://docs.buildrunner.test/about/sub-processors)\n\nGetting Started\n\n# Quickstart\n\nCopy pageCopy page\n\nTry the fastest way to run your GitHub Actions in under 5 minutes\n\nCopy pageCopy page\n\n1\n\nSet up our GitHub integration\n\nStart by going to [app.buildrunner.test](https://app.buildrunner.test) and follow the steps to grant Buildrunner the necessary permissions to execute your GitHub Action jobs on Buildrunner’s infrastructure.\n\nBuildrunner is limited to GitHub organizations and not available for personal repositories.\n\nIf your GitHub organization uses **IP allowlists** or network restrictions, you may need to allowlist Buildrunner’s control plane IPs so we can communicate with GitHub. See [Network & IP Allowlisting](https://docs.buildrunner.test/buildrunner-administration/network-allowlisting) for details.\n\n2\n\nUse our Migration Wizard to update your GitHub Actions workflow files\n\nDon't see your organization in the Buildrunner dashboard?\n\nThis could be because of a few reasons:\n\n1. The GitHub organization has SSO enabled, but the current session is not authenticated. Make sure you authenticate with the SSO provider within GitHub and then refresh the Buildrunner dashboard.\n2. The GitHub organization does not have the Buildrunner app installed. Verify that the Buildrunner app is correctly installed in the organization.\n3. The GitHub user is not a member of the organization. Double-check that the user is a member of the organization.\n\nIf you are still having issues, reach out to us at [support@buildrunner.test](mailto:support@buildrunner.test).\n\nIf you’ve chosen to ignore the Migration Wizard (don’t, really), continue reading this step. To switch to a Buildrunner runner, just manually replace the current tag with the appropriate [Buildrunner runner tag](https://docs.buildrunner.test/buildrunner-runners/overview#runner-tags).Common mappings:\n\n| GitHub-hosted tag | Buildrunner tag |\n| --- | --- |\n| `ubuntu-latest` | `buildrunner-2vcpu-ubuntu-2404` |\n| `windows-latest` | `buildrunner-2vcpu-windows-2025` |\n| `macos-latest` | `buildrunner-6vcpu-macos-latest` |\n\n.github/workflows/ci.yml\n\n```\njobs:\n  build:\n    runs-on: ubuntu-latest\n    runs-on: buildrunner-2vcpu-ubuntu-2404\n```\n\nIf you want a pinned macOS image instead of `macos-latest`, use `buildrunner-6vcpu-macos-15`, `buildrunner-6vcpu-macos-26`, or `buildrunner-6vcpu-macos-27`.\n\nWorkflow files may contain multiple jobs. Ensure you update all `runs-on` fields to utilize Buildrunner runners.\n\n3\n\nCache dependencies and build outputs to run even faster (recommended)\n\nWhen you run jobs on Buildrunner, all official GitHub and popular third-party cache actions transparently interact with our 4x faster, colocated cache, instead of GitHub’s backend. Plus, enjoy **25GB** of free storage per repository each week, 2.5x what GitHub offers.\n\n.github/workflows/ci.yml\n\n```\n# If it's running on Buildrunner, it will use our cache\nname: Cache Cargo dependencies\nuses: actions/cache@v5\n```\n\nTo learn more about how we achieve this, checkout our [dependencies cache page](https://docs.buildrunner.test/buildrunner-caching/dependencies-actions).\n\n4\n\nCache Docker layers to make your Docker builds even faster (recommended)\n\nBuildrunner lets your Docker builds in GitHub Actions reuse cached layers, rebuilding only what’s changed and speeding up your builds by up to 40x.\n\n.github/workflows/ci.yml\n\n```\nname: Set up Docker Buildx\nuses: docker/setup-buildx-action@v4\nuses: usebuildrunner/setup-docker-builder@v1\n\nname: Build and Push Docker Image\nuses: docker/build-push-action@v7\nuses: usebuildrunner/build-push-action@v2\nwith:\n  push: true\n  tags: user/app:latest\n  cache-from: type=registry,ref=user/app:latest\n  cache-to: type=inline\n```\n\nTo learn more about how we achieve this, checkout our [Docker builds cache page](https://docs.buildrunner.test/buildrunner-caching/docker-builds).\n\n5\n\nDebug your CI pipeline using our observability features\n\nWe fill the gap GitHub left: quickly seeing what’s happening in your CI pipeline when something goes wrong.\n\n[**Run History**\\\\ \\\\ Search, filter, and debug past CI runs](https://docs.buildrunner.test/buildrunner-observability/history)\n\n[**Logs**\\\\ \\\\ Search and filter logs across your entire CI/CD pipeline](https://docs.buildrunner.test/buildrunner-observability/logs)\n\n[**SSH Access**\\\\ \\\\ Debug running jobs and inspect VM state](https://docs.buildrunner.test/buildrunner-observability/ssh-access)\n\n[**Test Analytics**\\\\ \\\\ Quickly identify test failures and fix them](https://docs.buildrunner.test/buildrunner-observability/test-analytics)\n\n[**CI Analytics**\\\\ \\\\ Monitor your GitHub Actions across your team](https://docs.buildrunner.test/buildrunner-observability/dashboard)\n\n[GitHub Enterprise](https://docs.buildrunner.test/introduction/github-enterprise)\n\n[twitter](https://twitter.com/usebuildrunner) [linkedin](https://linkedin.com/company/buildrunnerrun) [youtube](https://www.youtube.test/@usebuildrunner)\n\nAssistant\n\nResponses are generated using AI and may contain mistakes."
+    },
+    "screenshot": {
+      "requested": false,
+      "success": null,
+      "data": null
+    },
+    "images": {
+      "requested": false,
+      "success": null,
+      "data": null
+    },
+    "bytes": {
+      "requested": false,
+      "success": null,
+      "data": null
+    },
+    "parsed": {
+      "requested": false,
+      "success": null,
+      "data": null,
+      "type": "custom"
+    },
+    "highlights": {
+      "requested": false,
+      "success": null,
+      "data": null
+    },
+    "json": {
+      "requested": false,
+      "success": null,
+      "data": null
+    },
+    "product": {
+      "requested": false,
+      "success": null,
+      "data": null
+    },
+    "profile": null,
+    "metadata": {
+      "title": "Quickstart - Buildrunner",
+      "description": "Try the fastest way to run your GitHub Actions in under 5 minutes",
+      "language": "en",
+      "canonicalUrl": "https://docs.buildrunner.test/introduction/quickstart",
+      "siteName": "Buildrunner",
+      "image": "https://buildrunner.mintlify-site.test/_mintlify/api/og/v2?division=Getting+Started&title=Quickstart&description=Try+the+fastest+way+to+run+your+GitHub+Actions+in+under+5+minutes&theme=969ee4074b6735e2ef921864&signature=353085e1a633a3625f9eab85d6fe3f1295ec81a7fd44912eca1df4405ca7b00f",
+      "favicon": "https://docs.buildrunner.test/mintlify-assets/_mintlify/favicons/buildrunner/2q4HNC6AytjX39ui/_generated/favicon/android-chrome-192x192.png",
+      "openGraph": {
+        "title": "Quickstart - Buildrunner",
+        "description": "Try the fastest way to run your GitHub Actions in under 5 minutes",
+        "url": "https://docs.buildrunner.test/introduction/quickstart",
+        "siteName": "Buildrunner",
+        "image": "https://buildrunner.mintlify-site.test/_mintlify/api/og/v2?division=Getting+Started&title=Quickstart&description=Try+the+fastest+way+to+run+your+GitHub+Actions+in+under+5+minutes&theme=969ee4074b6735e2ef921864&signature=353085e1a633a3625f9eab85d6fe3f1295ec81a7fd44912eca1df4405ca7b00f",
+        "imageWidth": "1200",
+        "imageHeight": "630",
+        "type": "website"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Quickstart - Buildrunner",
+        "description": "Try the fastest way to run your GitHub Actions in under 5 minutes",
+        "image": "https://buildrunner.mintlify-site.test/_mintlify/api/og/v2?division=Getting+Started&title=Quickstart&description=Try+the+fastest+way+to+run+your+GitHub+Actions+in+under+5+minutes&theme=969ee4074b6735e2ef921864&signature=353085e1a633a3625f9eab85d6fe3f1295ec81a7fd44912eca1df4405ca7b00f",
+        "imageWidth": "1200",
+        "imageHeight": "630"
+      },
+      "alternates": [
+        {
+          "href": "https://docs.buildrunner.test/sitemap.xml",
+          "type": "application/xml"
+        },
+        {
+          "href": "https://docs.buildrunner.test/introduction/quickstart.md",
+          "type": "text/markdown"
+        }
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Documentation Index"
+        },
+        {
+          "level": 3,
+          "text": "Getting Started"
+        },
+        {
+          "level": 3,
+          "text": "2x Faster Runners"
+        },
+        {
+          "level": 3,
+          "text": "Caching"
+        },
+        {
+          "level": 3,
+          "text": "Testpods"
+        },
+        {
+          "level": 3,
+          "text": "CLI"
+        },
+        {
+          "level": 3,
+          "text": "Observability"
+        },
+        {
+          "level": 3,
+          "text": "Administration"
+        },
+        {
+          "level": 3,
+          "text": "Support and Terms"
+        },
+        {
+          "level": 1,
+          "text": "Quickstart"
+        },
+        {
+          "level": 2,
+          "text": "Run History"
+        },
+        {
+          "level": 2,
+          "text": "Logs"
+        },
+        {
+          "level": 2,
+          "text": "SSH Access"
+        },
+        {
+          "level": 2,
+          "text": "Test Analytics"
+        },
+        {
+          "level": 2,
+          "text": "CI Analytics"
+        }
+      ],
+      "additionalMeta": {
+        "charset": "utf-8",
+        "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+        "generator": "Mintlify",
+        "msapplication-config": "/mintlify-assets/_mintlify/favicons/buildrunner/2q4HNC6AytjX39ui/_generated/favicon/browserconfig.xml",
+        "msapplication-tilecolor": "#393C00"
+      },
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://docs.buildrunner.test/#organization",
+              "name": "Buildrunner",
+              "url": "https://docs.buildrunner.test",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://mintcdn.test/buildrunner/TP7SlQhj6komojne/logo/buildrunner.svg?fit=max&auto=format&n=TP7SlQhj6komojne&q=85&s=3309b1dface9b871016167449c254539"
+              }
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://docs.buildrunner.test#website",
+              "name": "Buildrunner",
+              "url": "https://docs.buildrunner.test",
+              "publisher": {
+                "@id": "https://docs.buildrunner.test/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://docs.buildrunner.test/introduction/quickstart#webpage",
+              "url": "https://docs.buildrunner.test/introduction/quickstart",
+              "name": "Quickstart",
+              "description": "Try the fastest way to run your GitHub Actions in under 5 minutes",
+              "dateModified": "2026-09-30T20:55:23.523Z",
+              "isPartOf": {
+                "@id": "https://docs.buildrunner.test#website"
+              },
+              "breadcrumb": {
+                "@id": "https://docs.buildrunner.test/introduction/quickstart#breadcrumb"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://docs.buildrunner.test/introduction/quickstart#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Buildrunner",
+                  "item": "https://docs.buildrunner.test"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Quickstart",
+                  "item": "https://docs.buildrunner.test/introduction/quickstart"
+                }
+              ]
+            },
+            {
+              "@type": ["Article", "TechArticle"],
+              "@id": "https://docs.buildrunner.test/introduction/quickstart#article",
+              "headline": "Quickstart",
+              "name": "Quickstart",
+              "description": "Try the fastest way to run your GitHub Actions in under 5 minutes",
+              "url": "https://docs.buildrunner.test/introduction/quickstart",
+              "mainEntityOfPage": {
+                "@id": "https://docs.buildrunner.test/introduction/quickstart#webpage"
+              },
+              "dateModified": "2026-09-30T20:55:23.523Z",
+              "publisher": {
+                "@id": "https://docs.buildrunner.test/#organization"
+              },
+              "isPartOf": {
+                "@id": "https://docs.buildrunner.test#website"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "request_id": "00000000-0000-4000-8000-000000000005",
+    "cache_metadata": {
+      "status": "hit",
+      "age_ms": 39893149
+    },
+    "key_metadata": {
+      "credits_consumed": 1
+    }
+  }
+}

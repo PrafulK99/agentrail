@@ -1,0 +1,64 @@
+DESCRIPTION
+  Dbcloud CLI.
+
+USAGE
+  dbcloud <subcommand> [flags]
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --wizard                                                            Start wizard mode for a command
+  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+  --output-format choice                                              Output format: text (default), json, or stream-json (NDJSON) (choices: text, json, stream-json)
+  --output, -o choice                                                 output format of status variables (choices: env, pretty, json, toml, yaml, table, csv)
+  --profile string                                                    use a specific profile for connecting to Dbcloud API
+  --debug                                                             output debug logs to stderr
+  --workdir string                                                    path to the directory containing your dbcloud/ folder; used exactly as given, with no ancestor directory search (defaults to searching upward from the current directory)
+  --experimental                                                      enable experimental features
+  --network-id string                                                 use the specified docker network instead of a generated one
+  --yes                                                               answer yes to all prompts; hosted changes only accept this flag or DBCLOUD_YES exported in your shell, never dbcloud/.env or another .env file
+  --dns-resolver choice                                               lookup domain names using the specified resolver (choices: native, https)
+  --agent choice                                                      Override agent detection: yes, no, or auto (default auto) (choices: auto, yes, no)
+
+SUBCOMMANDS
+  backups             Manage Dbcloud physical backups
+  bootstrap           Bootstrap a Dbcloud project from a starter template
+  branches            Manage preview branches
+  completion          Generate the autocompletion script for the specified shell
+  config              Manage project configurations
+  db                  Manage databases
+  domains             Manage custom domain names for Dbcloud projects
+  encryption          Manage encryption keys
+  feedback            Send feedback to the Dbcloud team
+  functions           Manage Dbcloud Edge functions
+  gen                 Run code generation tools
+  init                Initialize a local project  [local only]
+  inspect             Inspect project tools
+  issue               Open GitHub issue forms
+  link                Link to a Dbcloud project  [remote only]
+  login               Authenticate using an access token
+  logout              Log out and delete access tokens locally
+  migration, migrations Manage database migration scripts
+  network-bans        Manage network bans
+  network-restrictions Manage network restrictions
+  notebooks           Manage Dbcloud notebooks
+  orgs                Manage Dbcloud organizations
+  postgres-config     Manage Postgres database config
+  projects            Manage projects
+  pull                Pull remote project state into the local checkout  [remote only]
+  secrets             Manage Dbcloud secrets
+  seed                Seed a Dbcloud project
+  services            Show versions of all Dbcloud services  [local only]
+  snippets            Manage Dbcloud SQL snippets
+  ssl-enforcement     Manage SSL enforcement
+  sso                 Manage Single Sign-On (SSO) authentication
+  start               Start local Dbcloud stack  [local only]
+  status              Show status of local Dbcloud containers  [local only]
+  stop                Stop all local Dbcloud containers  [local only]
+  storage             Manage Dbcloud Storage objects
+  telemetry           Manage telemetry
+  test                Run tests on local Dbcloud containers
+  unlink              Unlink a Dbcloud project  [local only]
+  vanity-subdomains   Manage vanity subdomains
+  whoami              Show the current user

@@ -1,0 +1,55 @@
+{
+  "surface": "web_app",
+  "agentStartedAt": "2026-11-21T08:53:54.192Z",
+  "agentEndedAt": "2026-11-21T08:54:38.489Z",
+  "agent": {
+    "steps": [
+      {
+        "saw": "navigation \"Analytics view\" with link \"Simulations\" (/analytics) and link \"Real traffic\" (/analytics?view=agent-tools)",
+        "event": {
+          "seq": 7,
+          "file": "stream"
+        },
+        "found": {
+          "host": "app-dev.useagentrail.test",
+          "kind": "browser",
+          "path": "/analytics",
+          "control": "link \"Real traffic\""
+        },
+        "where": "app-dev.useagentrail.test/analytics",
+        "action": "opened Analytics, where the Analytics view navigation offers the Real traffic link"
+      },
+      {
+        "saw": "heading \"Real agent traffic\" \u2014 \"How agents use your MCP servers, your pages' WebMCP tools and your API through CLIs.\"; combobox \"Period\" (Last 7 days), checkbox \"Show scanners and internal checks\", tablist \"Surface\" with tabs MCP / WebMCP / CLI; MCP panel: \"No MCP calls yet \u2014 Install a server SDK in your MCP server and its calls show up here.\" with link \"Set up a server SDK\"",
+        "event": {
+          "seq": 20,
+          "file": "stream"
+        },
+        "found": {
+          "host": "app-dev.useagentrail.test",
+          "kind": "browser",
+          "path": "/analytics",
+          "control": "link \"Real traffic\""
+        },
+        "where": "app-dev.useagentrail.test/analytics?view=agent-tools",
+        "action": "opened the Real traffic view (clicking the link timed out on an overlay, so went to its href directly) and read it"
+      }
+    ],
+    "result": "done",
+    "outcome": {
+      "text": "The Real agent traffic analysis rendered for this account (Period: Last 7 days, Surface tabs MCP/WebMCP/CLI); for this account it reports \"No MCP calls yet\" since no server SDK is installed, so there is no traffic to break down.",
+      "event": {
+        "seq": 20,
+        "file": "stream"
+      }
+    },
+    "stoppedBy": null,
+    "waitUntil": null,
+    "endedEvent": null,
+    "leftBehind": [],
+    "neededFirst": "Real traffic only fills in once a server SDK is installed in the company's MCP server (link \"Set up a server SDK\" \u2192 /journeys/setup)",
+    "notMadeReason": null,
+    "stoppedReason": null,
+    "notMadeBecause": null
+  }
+}

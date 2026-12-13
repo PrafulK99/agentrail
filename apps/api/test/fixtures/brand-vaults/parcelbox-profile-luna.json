@@ -1,0 +1,31 @@
+{
+  "company": {
+    "name": "Parcelbox",
+    "aliases": [],
+    "source_url": "https://parcelbox-com.test/",
+    "excerpt": "# Parcelbox ♥ Okrånglig frakt"
+  },
+  "products": [
+    {
+      "name": "Parcelbox",
+      "source_url": "https://parcelbox-com.test/sitemap.xml/se",
+      "excerpt": "[What is parcelbox](https://parcelbox-com.test/sv-SE/help/what-is-parcelbox)",
+      "surfaces": [
+        {
+          "kind": "website",
+          "url": "https://parcelbox-com.test/",
+          "source_url": "https://parcelbox-com.test/",
+          "excerpt": "# Parcelbox ♥ Okrånglig frakt"
+        },
+        {
+          "kind": "docs",
+          "url": "https://parcelbox-com.test/sv-SE/help/what-is-parcelbox",
+          "source_url": "https://parcelbox-com.test/sitemap.xml/se",
+          "excerpt": "[What is parcelbox](https://parcelbox-com.test/sv-SE/help/what-is-parcelbox)"
+        }
+      ]
+    }
+  ],
+  "plans": [],
+  "competitors": []
+}

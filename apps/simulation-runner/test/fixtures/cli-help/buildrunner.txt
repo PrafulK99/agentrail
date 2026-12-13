@@ -1,0 +1,28 @@
+Buildrunner CLI: run CI against local changes, instantly
+
+Usage:
+  buildrunner [command]
+
+Available Commands:
+  auth        Manage authentication
+  cache       Inspect and delete cache entries (actions and bazel)
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+  jobs        Inspect Buildrunner job runs and aggregate CPU/memory metrics
+  logs        Search and analyze CI logs across your organization
+  org-token   Manage org-level CLI tokens for machine agents (org admins only)
+  rsync       rsync debugging and profiling tools
+  runners     Inspect Buildrunner runner SKUs and catalog metadata
+  stickydisk  Inspect and delete sticky disks
+  testbox     Run CI against local changes, instantly
+  update      Update the Buildrunner CLI to the latest version
+  usage       Report Buildrunner Actions usage for a time range
+
+Flags:
+      --api-url string         Backend API URL (overrides BUILDRUNNER_API_URL env var)
+      --dashboard-url string   Dashboard URL for browser auth (overrides BUILDRUNNER_DASHBOARD_URL env var)
+  -h, --help                   help for buildrunner
+      --org string             Organization to use (overrides BUILDRUNNER_ORG env var)
+  -v, --version                version for buildrunner
+
+Use "buildrunner [command] --help" for more information about a command.

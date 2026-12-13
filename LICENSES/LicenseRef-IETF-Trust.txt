@@ -1,0 +1,21 @@
+LicenseRef-IETF-Trust: IETF Trust Legal Provisions (TLP)
+https://trustee.ietf.org/documents/trust-legal-provisions/
+
+The DNS-AID, Web Bot Auth, and HTTP Payment Authentication (MPP) checks in
+packages/agent-readiness/src/checks/discovery-commerce/ (dns-aid.ts,
+web-bot-auth.ts, mpp.ts) are validators authored by Agentrail from the
+behavior these Internet-Drafts describe:
+
+- draft-mozleywilliams-dnsop-dnsaid-02
+  https://www.ietf.org/archive/id/draft-mozleywilliams-dnsop-dnsaid-02.txt
+- draft-ietf-webbotauth-httpsig-protocol-00
+  https://www.ietf.org/archive/id/draft-ietf-webbotauth-httpsig-protocol-00.txt
+- draft-httpauth-payment-01 and draft-payment-discovery-01
+  https://paymentauth.org/
+
+No text of these drafts is copied into this repository or the packages built
+from it. Each draft is a contribution under, and its text is governed by, the
+IETF Trust Legal Provisions linked above; this file records that the drafts
+are the source of the behavior the validators check, and where their terms
+are published. Copyright in each draft belongs to the IETF Trust and the
+persons identified as its authors.

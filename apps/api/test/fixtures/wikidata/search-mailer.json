@@ -1,0 +1,34 @@
+{
+  "method": "GET",
+  "path": "/w/api.php",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "batchcomplete": "",
+    "query": {
+      "searchinfo": {
+        "totalhits": 2
+      },
+      "search": [
+        {
+          "ns": 0,
+          "title": "Q123921042",
+          "pageid": 118109106,
+          "size": 3256,
+          "wordcount": 5,
+          "snippet": "Mailer\nAmerican software company\nشركة",
+          "timestamp": "2023-12-19T21:42:12Z"
+        },
+        {
+          "ns": 0,
+          "title": "Q120734122",
+          "pageid": 115185924,
+          "size": 210210,
+          "wordcount": 8,
+          "snippet": "mailer\nPython library\nمكتبة برمجية بايثون\nбібліотека Python",
+          "timestamp": "2026-11-04T10:24:59Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "agentrail-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Test whether AI agents can discover, read, and use your site, docs, API, and MCP server.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "lint": "nx show projects > /dev/null && pnpm build && pnpm -r --workspace-concurrency=1 lint && eslint scripts '*.mjs' && prettier --check .",
+    "typecheck": "pnpm build && pnpm -r --workspace-concurrency=1 typecheck && tsc -p tsconfig.json",
+    "test": "pnpm build && pnpm --filter agentrail-cli test && pnpm -r --workspace-concurrency=1 test:unit && pnpm --filter @agentrail/readiness-probe exec vitest run test/local-scan.integration.test.ts && pnpm --filter @agentrail/web --filter @agentrail/web-auth test && vitest run --config scripts/vitest.config.mts",
+    "format": "prettier --write .",
+    "check:catalog-docs": "node scripts/check-catalog-docs.mts",
+    "verify:notice": "node scripts/verify-notice.mts",
+    "scaffold:check": "node scripts/scaffold-check.mts",
+    "e2e:packed": "node scripts/e2e-packed-cli.mts"
+  },
+  "devDependencies": {
+    "@agentrail/agent-readiness": "workspace:*",
+    "@agentrail/config": "workspace:*",
+    "@agentrail/readiness-contracts": "workspace:*",
+    "@agentrail/readiness-probe": "workspace:*",
+    "@nx/eslint-plugin": "23.1.1",
+    "@types/node": "24.19.2",
+    "@types/ws": "8.18.2",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.8",
+    "nx": "23.1.1",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vitest": "4.1.10"
+  }
+}

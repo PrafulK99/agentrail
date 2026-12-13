@@ -1,0 +1,13 @@
+{
+  "extends": "@agentrail/config/typescript/node.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "migrations/**/*.ts",
+    "vitest.config.ts"
+  ],
+  "exclude": ["dist"]
+}

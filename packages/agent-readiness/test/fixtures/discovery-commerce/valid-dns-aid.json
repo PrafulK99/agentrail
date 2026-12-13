@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "collectionVersion": "collection-v1",
+  "referenceTime": "2026-09-10T00:00:00Z",
+  "surfaces": [
+    {
+      "id": "website",
+      "kind": "website",
+      "url": "https://example.com/"
+    }
+  ],
+  "observations": [
+    {
+      "id": "metadata",
+      "attemptId": "synthetic-foundations",
+      "resourceId": "agentrail-dns:v1:_index._agents.example.com.?types=64",
+      "surfaceIds": ["website"],
+      "requestedUrl": "agentrail-dns:v1:_index._agents.example.com.?types=64",
+      "finalUrl": "agentrail-dns:v1:_index._agents.example.com.?types=64",
+      "capturedAt": "2026-09-10T00:00:00Z",
+      "kind": "dns",
+      "request": {
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "text/html"
+          }
+        ],
+        "bodySha256": null
+      },
+      "response": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "text": "{\"$schema\": \"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json\", \"name\": \"com.example/synthetic\", \"description\": \"Public metadata\", \"version\": \"1\", \"remotes\": [{\"type\": \"streamable-http\", \"url\": \"https://example.com/mcp\"}]}"
+      },
+      "state": "complete",
+      "reasonCode": null,
+      "payload": {
+        "schemaVersion": 1,
+        "queryName": "_index._agents.example.com.",
+        "queryTypes": [64],
+        "responses": [
+          {
+            "queryName": "_index._agents.example.com.",
+            "queryType": 64,
+            "responderAddress": "192.0.2.245",
+            "transport": "udp",
+            "rcode": 0,
+            "truncated": false,
+            "packetBase64": "AAGBgAABAAEAAAAABl9pbmRleAdfYWdlbnRzB2V4YW1wbGUDY29tAABAAAHADABAAAEAAAA8AAoAAQAAAQADAmgy",
+            "records": [
+              {
+                "name": "_index._agents.example.com.",
+                "type": 64,
+                "class": 1,
+                "ttl": 60,
+                "section": "answer",
+                "rdataOffset": 56,
+                "rdataBase64": "AAEAAAEAAwJoMg=="
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

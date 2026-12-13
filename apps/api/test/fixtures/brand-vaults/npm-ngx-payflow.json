@@ -1,0 +1,50 @@
+{
+  "_id": "ngx-payflow",
+  "name": "ngx-payflow",
+  "description": "Synthetic: an Angular wrapper for Payflow published by someone outside Payflow, in npm's registry document shape.",
+  "dist-tags": {
+    "v21-lts": "21.10.0",
+    "latest": "22.10.2"
+  },
+  "homepage": "https://ngx-payflow.test",
+  "repository": {
+    "url": "git+https://github.com/angular-payments-example/ngx-payflow.git",
+    "type": "git"
+  },
+  "bugs": {
+    "url": "https://github.com/angular-payments-example/ngx-payflow/issues"
+  },
+  "license": "MIT",
+  "time": {
+    "created": "2020-01-01T00:00:00.000Z",
+    "modified": "2026-10-04T11:33:50.802Z",
+    "22.10.2": "2026-10-04T11:33:50.504Z"
+  },
+  "versions": {
+    "22.10.2": {
+      "_id": "ngx-payflow@22.10.2",
+      "name": "ngx-payflow",
+      "version": "22.10.2",
+      "description": "Synthetic: an Angular wrapper for Payflow.",
+      "homepage": "https://ngx-payflow.test",
+      "repository": {
+        "url": "git+https://github.com/angular-payments-example/ngx-payflow.git",
+        "type": "git"
+      },
+      "bugs": {
+        "url": "https://github.com/angular-payments-example/ngx-payflow/issues"
+      },
+      "license": "MIT",
+      "peerDependencies": {
+        "@angular/core": ">=20.0.0",
+        "@payflow/payflow-js": ">=5.0.0"
+      },
+      "dist": {
+        "tarball": "https://registry.npmjs.org/ngx-payflow/-/ngx-payflow-22.10.2.tgz",
+        "fileCount": 12,
+        "unpackedSize": 120000
+      }
+    }
+  },
+  "readme": ""
+}

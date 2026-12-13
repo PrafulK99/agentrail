@@ -1,0 +1,39 @@
+{
+  "id": "resp_synthetic_02",
+  "object": "response",
+  "status": "completed",
+  "model": "gpt-6.1-terra",
+  "incomplete_details": null,
+  "output": [
+    {
+      "id": "rs_synthetic_02",
+      "type": "reasoning",
+      "summary": [],
+      "encrypted_content": "gAAAAA-synthetic-encrypted-reasoning-02"
+    },
+    {
+      "id": "msg_synthetic_02",
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "text": "Priya asked which tags the workspace has; there are 5, the largest being stage_installation with 12 prompts. Nothing is open."
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 81200,
+    "input_tokens_details": {
+      "cached_tokens": 64000
+    },
+    "output_tokens": 420,
+    "output_tokens_details": {
+      "reasoning_tokens": 300
+    },
+    "total_tokens": 81620
+  }
+}

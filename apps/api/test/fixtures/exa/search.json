@@ -1,0 +1,45 @@
+{
+  "method": "POST",
+  "path": "/search",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "requestId": "00000000000000000000000000000001",
+    "resolvedSearchType": "",
+    "results": [
+      {
+        "id": "https://github.com/actions/actions-runner-controller/discussions/2651",
+        "title": "Seeking advice for shortening job queue times \u00b7 actions/actions-runner-controller \u00b7 Discussion #2651 \u00b7 GitHub",
+        "url": "https://github.com/actions/actions-runner-controller/discussions/2651",
+        "publishedDate": "2023-06-06T00:00:00.000Z",
+        "highlights": [
+          "Hello,\n\nI am looking at using this solution as I need some higher spec runners than GitHub Actions default, but the GitHub 'larger runners' are super expensive, and I also found that there was some longer cold-start time on those runners which made the workflow runs longer than expected.\n\nFor a private runner solution, something I am keen to avoid is a long job queue time as this can wipe out the "
+        ]
+      },
+      {
+        "id": "https://github.com/ubiq/ubiq/discussions/1218",
+        "title": "GitHub Runner start delays \u00b7 ubiq/ubiq \u00b7 Discussion #1218 \u00b7 GitHub",
+        "url": "https://github.com/ubiq/ubiq/discussions/1218",
+        "publishedDate": "2024-02-09T00:00:00.000Z",
+        "highlights": [
+          "sean-stage \n\nFeb 9, 2024\n\n sean-stage \n\nFeb 9, 2024\n\nOne of my builds is using a standard-8 GitHub runner (8 core, 32GB memory as far as I understand), but today I am seeing long delays before one is started in te ubiq GitHub Runners dashboard.\n\nMy jobs in GitHub actions say: \"Waiting for a runner to pick up this job...\" and it has been 4-5 minutes before one is started on a few occassions tod"
+        ]
+      },
+      {
+        "id": "https://github.com/kunchenguid/runner-up",
+        "title": "kunchenguid/runner-up",
+        "url": "https://github.com/kunchenguid/runner-up",
+        "highlights": [
+          "You have spare machines: a Linux box, a Mac, a Windows PC. Yet your GitHub Actions\njobs wait in line for hosted runners, or burn a hole in your wallet.\n\nrunner-up self-hosts GitHub Actions runners across your machines. Each job gets a \nDocker container or KVM virtual machine on Linux, a fresh tart clone of a\nmacOS image or a fresh Linux guest from Apple's container tool on a Mac, or a\nfresh Window"
+        ]
+      }
+    ],
+    "searchTime": 223.7,
+    "costDollars": {
+      "total": 0.007,
+      "search": {
+        "neural": 0.007
+      }
+    }
+  }
+}

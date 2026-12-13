@@ -1,0 +1,93 @@
+{
+  "name": "@agentrail/simulation-runner",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./internal/*.js": "./dist/*.js"
+  },
+  "scripts": {
+    "build": "pnpm run build:dependencies && pnpm run build:raw",
+    "build:dependencies": "pnpm --filter @agentrail/readiness-contracts build && pnpm --filter @agentrail/contracts build && pnpm --filter @agentrail/blob-storage build && pnpm --filter @agentrail/simulation-tokens build && pnpm --filter @agentrail/telemetry build",
+    "build:raw": "tsc -p tsconfig.build.json",
+    "images:build": "images/build.sh agentrail local",
+    "lint": "pnpm run build && pnpm run lint:raw",
+    "lint:raw": "eslint .",
+    "run-once": "node --env-file=../api/.env --import tsx/esm src/cli/run-once.ts",
+    "start": "AGENTRAIL_WORKER_MODE=${AGENTRAIL_WORKER_MODE-${ARGUS_WORKER_MODE:-service}} node --import tsx/esm src/index.ts",
+    "test": "pnpm run build && pnpm run test:raw",
+    "test:raw": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.integration.test.ts'",
+    "typecheck": "pnpm run build && pnpm run typecheck:raw",
+    "typecheck:raw": "tsc --noEmit && tsc -p images/tsconfig.json"
+  },
+  "nx": {
+    "tags": [
+      "scope:simulation-runner",
+      "type:application"
+    ],
+    "targets": {
+      "build": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build"
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ],
+        "options": {
+          "command": "pnpm run build:raw",
+          "cwd": "agentrail/apps/simulation-runner"
+        }
+      },
+      "lint": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run lint:raw",
+          "cwd": "agentrail/apps/simulation-runner"
+        }
+      },
+      "test": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run test:raw",
+          "cwd": "agentrail/apps/simulation-runner"
+        },
+        "cache": false
+      },
+      "typecheck": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "pnpm run typecheck:raw",
+          "cwd": "agentrail/apps/simulation-runner"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@agentrail/blob-storage": "workspace:*",
+    "@agentrail/contracts": "workspace:*",
+    "@agentrail/simulation-tokens": "workspace:*",
+    "@agentrail/telemetry": "workspace:*",
+    "@modelcontextprotocol/client": "2.3.1",
+    "pino": "10.3.1",
+    "undici": "7.30.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@agentrail/config": "workspace:*",
+    "@types/node": "24.13.3",
+    "tsx": "4.23.11"
+  }
+}

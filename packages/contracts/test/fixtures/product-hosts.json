@@ -1,0 +1,110 @@
+[
+  {
+    "host": "mcp.mailer.test",
+    "entry": "mcp.mailer.test",
+    "expected": true
+  },
+  {
+    "host": "MCP.Mailer.test",
+    "entry": "mcp.mailer.test",
+    "expected": true
+  },
+  {
+    "host": "MCP.mailer.test",
+    "entry": "MCP.Mailer.test",
+    "expected": true
+  },
+  {
+    "host": "https://api.mailer.test:8443/emails",
+    "entry": "api.mailer.test",
+    "expected": true
+  },
+  {
+    "host": "https://user:secret@app.mailer.test/login",
+    "entry": "app.mailer.test",
+    "expected": true
+  },
+  {
+    "host": "api.mailer.test.",
+    "entry": "api.mailer.test",
+    "expected": true
+  },
+  {
+    "host": "münchen.test",
+    "entry": "xn--mnchen-3ya.test",
+    "expected": true,
+    "proxyExpected": false
+  },
+  {
+    "host": "app.mailer.test",
+    "entry": "mailer.test",
+    "expected": false
+  },
+  {
+    "host": "www.mailer.test",
+    "entry": "mailer.test",
+    "expected": false
+  },
+  {
+    "host": "api-dev.useagentrail.test",
+    "entry": "*.useagentrail.test",
+    "expected": true
+  },
+  {
+    "host": "useagentrail.test",
+    "entry": "*.useagentrail.test",
+    "expected": true
+  },
+  {
+    "host": "API-DEV.UseAgentrail.test",
+    "entry": "*.UseAgentrail.test",
+    "expected": true
+  },
+  {
+    "host": "notuseagentrail.test",
+    "entry": "*.useagentrail.test",
+    "expected": false
+  },
+  {
+    "host": "ingest.agentrail.test",
+    "entry": "*",
+    "expected": true
+  },
+  {
+    "host": "api.acme.test\\@attacker.test",
+    "entry": "attacker.test",
+    "expected": false
+  },
+  {
+    "host": "https://api.acme.test\\@attacker.test",
+    "entry": "attacker.test",
+    "expected": false
+  },
+  {
+    "host": "https://api.acme.test\\@attacker.test",
+    "entry": "api.acme.test",
+    "expected": false
+  },
+  {
+    "host": "straße.test",
+    "entry": "xn--strae-oqa.test",
+    "expected": true,
+    "proxyExpected": false
+  },
+  {
+    "host": "straße.test",
+    "entry": "strasse.test",
+    "expected": false
+  },
+  {
+    "host": "ς.gr",
+    "entry": "xn--3xa.gr",
+    "expected": true,
+    "proxyExpected": false
+  },
+  {
+    "host": "ς.gr",
+    "entry": "xn--4xa.gr",
+    "expected": false
+  }
+]

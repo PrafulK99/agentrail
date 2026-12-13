@@ -1,0 +1,9 @@
+{
+  "extends": "@agentrail/config/typescript/nextjs.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "allowJs": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "eslint.config.mjs"],
+  "exclude": ["node_modules", "dist"]
+}

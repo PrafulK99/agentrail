@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://www.agentrail.co/docs
+    about: Guides, SDK setup, and reference documentation.
+  - name: GitHub Discussions & RFCs
+    url: https://github.com/agentrail-co/agentrail/discussions
+    about: Ask questions, share ideas, or discuss Scoring Method RFCs.
+  - name: Security Vulnerability
+    url: https://github.com/agentrail-co/agentrail/security/advisories/new
+    about: Report a security issue privately (do not open a public issue).

@@ -1,0 +1,75 @@
+{
+  "source": "The header names, their order, Accept and Accept-Encoding of the two MCP clients the lab measured on 2026-11-04: Claude Code 2.1.318 on 620 of 620 MCP POSTs and Codex 0.166.0 on 557 of 557. Values other than those three, the bodies and the host are stand-ins. The Codex request also carries x-forwarded-for, as a load balancer appends it, which no reader takes as the caller's.",
+  "requests": [
+    {
+      "name": "claude-code-2.1.318-tools-call",
+      "harness": "Claude Code",
+      "method": "POST",
+      "url": "https://mcp.example.test/mcp",
+      "headers": [
+        ["accept", "application/json, text/event-stream"],
+        ["accept-encoding", "identity"],
+        ["authorization", "Bearer stand-in"],
+        ["content-type", "application/json"],
+        ["user-agent", "claude-code/2.1.318 (sdk-cli)"],
+        ["mcp-protocol-version", "2025-06-18"],
+        ["connection", "keep-alive"],
+        ["host", "mcp.example.test"],
+        ["content-length", "95"]
+      ],
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "tools/call",
+        "params": {
+          "name": "list_projects",
+          "arguments": {}
+        }
+      },
+      "attributes": {
+        "http.request.method": "POST",
+        "url.full": "https://mcp.example.test/mcp",
+        "user_agent.original": "claude-code/2.1.318 (sdk-cli)",
+        "agentrail.http.request.header_names": "accept,accept-encoding,authorization,content-type,user-agent,mcp-protocol-version,connection,host,content-length",
+        "agentrail.http.request.accept": "application/json, text/event-stream",
+        "agentrail.http.request.accept_encoding": "identity",
+        "agentrail.mcp.jsonrpc.id": "7",
+        "gen_ai.tool.name": "list_projects"
+      }
+    },
+    {
+      "name": "codex-0.166.0-tools-call",
+      "harness": "Codex",
+      "method": "POST",
+      "url": "https://mcp.example.test/mcp",
+      "headers": [
+        ["user-agent", "codex-mcp-client/0.166.0"],
+        ["mcp-protocol-version", "2025-06-18"],
+        ["accept", "text/event-stream, application/json"],
+        ["content-type", "application/json"],
+        ["authorization", "Bearer stand-in"],
+        ["host", "mcp.example.test"],
+        ["content-length", "95"],
+        ["x-forwarded-for", "203.0.113.7"]
+      ],
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "list_projects",
+          "arguments": {}
+        }
+      },
+      "attributes": {
+        "http.request.method": "POST",
+        "url.full": "https://mcp.example.test/mcp",
+        "user_agent.original": "codex-mcp-client/0.166.0",
+        "agentrail.http.request.header_names": "user-agent,mcp-protocol-version,accept,content-type,authorization,host,content-length,x-forwarded-for",
+        "agentrail.http.request.accept": "text/event-stream, application/json",
+        "agentrail.mcp.jsonrpc.id": "3",
+        "gen_ai.tool.name": "list_projects"
+      }
+    }
+  ]
+}
