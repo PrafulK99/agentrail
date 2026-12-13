@@ -250,7 +250,7 @@ describe('API roles', () => {
       const adapter = vi
         .spyOn(generationAdapter, 'createOpenAiSetupGenerationModel')
         .mockReturnValue({
-          provider: 'azure',
+          provider: 'openai',
           ask: () =>
             Promise.resolve({
               finished: true,
@@ -279,8 +279,7 @@ describe('API roles', () => {
                 ...readiness.models,
                 providers: {
                   ...readiness.models.providers,
-                  azureOpenAiBaseUrl: 'https://example.com/openai/v1/',
-                  azureOpenAiApiKey: 'unused',
+                  openaiApiKey: 'unused',
                 },
               },
             },
