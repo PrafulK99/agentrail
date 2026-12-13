@@ -8,7 +8,9 @@ import {
 } from '@agentrail/simulation-tokens';
 import { describe, expect, it } from 'vitest';
 
-import { createModelRouter } from '../../src/adapters/models/router.js';
+import { createOpenAiChatClient } from '../../src/adapters/models/openai-chat.js';
+import { recordingAsk } from '../../src/adapters/models/recording-model.js';
+import type { ModelRouter } from '../../src/adapters/models/router.js';
 import { createModelCallRecorder } from '../../src/modules/model-spend/index.js';
 import { createSimulationJudgingService } from '../../src/modules/simulation-judging/judging-service.js';
 import { buildApp } from '../../src/app.js';
@@ -344,6 +346,30 @@ describe('what a run spent', () => {
         const address = provider.address();
         if (address === null || typeof address === 'string')
           throw new Error('Expected a TCP listener');
+        const client = createOpenAiChatClient({
+          provider: 'openai',
+          baseUrl: `http://127.0.0.1:${address.port}/`,
+          apiKey: 'test-key',
+          requestTimeoutMs: 1_000,
+        });
+        const record = createModelCallRecorder({
+          database: runtime.db,
+          now: () => NOW,
+        });
+        const models: ModelRouter = {
+          clientFor: (_route, attribution) =>
+            attribution === null
+              ? client
+              : {
+                  provider: client.provider,
+                  ask: recordingAsk(
+                    (asked) => client.ask(asked),
+                    client.provider,
+                    { record, attribution },
+                  ),
+                },
+          agentAccessFor: () => ({ notSet: 'unused' }),
+        };
         const judging = createSimulationJudgingService({
           database: runtime.db,
           storageProfile: 'local',
@@ -354,14 +380,7 @@ describe('what a run spent', () => {
             currentVersionId: () =>
               Promise.reject(new Error('Unexpected vault lookup')),
           },
-          models: createModelRouter(
-            {
-              requestTimeoutMs: 1_000,
-              azureOpenAiBaseUrl: `http://127.0.0.1:${address.port}/`,
-              azureOpenAiApiKey: 'test-key',
-            },
-            createModelCallRecorder({ database: runtime.db, now: () => NOW }),
-          ),
+          models,
           now: () => NOW,
         });
         const scope = {
@@ -404,8 +423,8 @@ describe('what a run spent', () => {
         ).toStrictEqual([
           {
             source: 'judge',
-            call_id: 'azure:judging-refusal',
-            provider: 'azure',
+            call_id: 'openai:judging-refusal',
+            provider: 'openai',
             model: 'gpt-6-luna',
             estimated_usd: 0.0000128,
           },

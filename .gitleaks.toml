@@ -195,7 +195,7 @@ description = "Synthetic or published example value"
 targetRules = ["generic-api-key"]
 condition = "AND"
 regexTarget = "secret"
-regexes = ['''^01a20270-96e4-76e8-a28d-23decfd06997$''']
+regexes = ['''^01920270-96e4-76e8-a28d-23decfd06997$''']
 paths = ['''^apps/api/test/modules/ask-agentrail-view\.test\.ts$''']
 
 [[allowlists]]

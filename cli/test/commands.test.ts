@@ -199,10 +199,11 @@ describe('product commands', () => {
     expect(outdated.stderr()).not.toContain('Run agentrail tools');
   });
 
-  it('refuses prod until it exists, pointing at dev', async () => {
+  it('refuses prod until it exists, pointing at --server', async () => {
     const cli = await signedIn();
     expect(await run(cli.runtime, ['competitors', 'list'])).toBe(2);
-    expect(cli.stderr()).toContain('--env dev');
+    expect(cli.stderr()).toContain('--server <url>');
+    expect(cli.stderr()).toContain('AGENTRAIL_SERVER');
   });
 
   // Each exit code means one thing to a script, and each message names what
