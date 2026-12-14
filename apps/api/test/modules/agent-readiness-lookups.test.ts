@@ -59,8 +59,8 @@ it.each([
  * with no request sent and no failure to report.
  *
  * Fails if someone drops the length rule, so the registry is asked, answers
- * 400, and every such scan reports a `LookupProviderError` to Sentry
- * (ARGUS-9, ARGUS-A); or records it answered with no results, which would
+ * 400, and every such scan reports a `LookupProviderError` to Sentry;
+ * or if someone records it answered with no results, which would
  * fail the checks that read it instead of leaving them couldn't-check.
  */
 it.each([

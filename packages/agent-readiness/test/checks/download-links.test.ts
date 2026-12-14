@@ -123,7 +123,7 @@ it('parses MIME types and Content-Disposition headers and classifies responses c
  *
  * Fails if someone reads the body of a served Markdown download again in
  * markdown-frontmatter or markdown-negotiation-vary: the engine throws "the
- * evidence holds none" and the whole scan fails to score (ARGUS-2).
+ * evidence holds none" and the whole scan fails to score.
  */
 it('scores Markdown served as a download without reading its body', () => {
   const bundle = readFixture('foundations/complete');

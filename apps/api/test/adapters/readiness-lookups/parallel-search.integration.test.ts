@@ -91,7 +91,7 @@ async function parallelAnswering(
  *
  * Fails if someone reads only the captured `{ code, message }` shape again,
  * so an account out of credit is reported as "answered HTTP 402" with
- * Parallel's sentence and reference lost (ARGUS-B).
+ * Parallel's sentence and reference lost.
  */
 it("keeps Parallel's sentence and reference from its documented error shape", async () => {
   await parallelAnswering(
@@ -129,7 +129,7 @@ it("keeps Parallel's sentence and reference from its documented error shape", as
  * "if available"; synthetic).
  *
  * Fails if someone requires a title again, so one untitled result fails the
- * whole search with "did not have the expected shape" (ARGUS-C).
+ * whole search with "did not have the expected shape".
  */
 it('reads a result without a title', async () => {
   await parallelAnswering(

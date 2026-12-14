@@ -99,7 +99,7 @@ export function createGetStartedService(input: {
       };
       // Every record is read in one read-only transaction, on one
       // connection, so the checklist is read from one moment: a connection
-      // per read took thirteen from the pool for each page (ARGUS-K).
+      // per read took thirteen from the pool for each page.
       const reads = await database
         .transaction()
         .setIsolationLevel('repeatable read')

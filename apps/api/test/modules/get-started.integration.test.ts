@@ -509,7 +509,7 @@ describe('the Get started checklist', () => {
 
   // Fails if someone reads one of the checklist's records outside its
   // read-only transaction again: each such read takes its own connection
-  // from the pool, which Sentry flagged as an N+1 on this route (ARGUS-K).
+  // from the pool, which Sentry flagged as an N+1 on this route.
   it('reads the checklist on one connection after the workspace check', async () => {
     await withApiDatabaseTestFixture(async ({ runtime }) => {
       const graph = await graphOf(runtime, 'one-connection');

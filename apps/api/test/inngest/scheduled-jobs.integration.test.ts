@@ -42,7 +42,7 @@ describe('scheduled jobs', () => {
   // gives a job a schedule its monitor does not share, or checks in only at
   // the end again: Sentry would wait on the wrong clock, never notice the
   // job stopped, or call a run that started on time but waited for its turn
-  // or retried a step a missed check-in (2026-12-08 and 2026-12-13).
+  // or retried a step a missed check-in.
   it('check in with their own monitor and crontab when a run starts and when it ends', async () => {
     await withApiDatabaseTestFixture(async ({ runtime }) => {
       // Reconciliation reads its checkpoint, which an environment's first

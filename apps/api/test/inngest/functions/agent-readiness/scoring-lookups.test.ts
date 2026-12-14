@@ -40,7 +40,7 @@ const SERVERS = Array.from({ length: 30_000 }, (_, i) => ({
  *
  * Fails if someone returns a source's answer from its step again, or returns
  * the assembled lookups from `lookups:write`: a company whose name the
- * registry matches by the thousand (github.com, hub.xyz) fails to score.
+ * registry matches by the thousand fails to score.
  */
 it("stores each lookup's answer beside the evidence and returns none from its step", async () => {
   const root = await mkdtemp(join(tmpdir(), 'readiness-lookups-'));
