@@ -66,7 +66,7 @@ const PACIFIC_DATE = new Intl.DateTimeFormat('en-CA', {
 export function createJourneyAlertsSummarySweepFunction(
   inngest: Inngest,
   summaries: JourneyAlertsSummaryService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
   now: () => Date = () => new Date(),
 ) {
   return inngest.createFunction(
@@ -77,6 +77,9 @@ export function createJourneyAlertsSummarySweepFunction(
       triggers: [{ cron: JOURNEY_ALERTS_SUMMARY.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(JOURNEY_ALERTS_SUMMARY),
+      );
       // One instant for every workspace, kept across retries.
       const at = await step.run('now', () => now().toISOString());
       const date = PACIFIC_DATE.format(new Date(at));
@@ -116,7 +119,7 @@ export function createJourneyAlertsSummarySweepFunction(
         after = last.workspaceId;
       }
       await step.run('check-in', () => {
-        telemetry.checkIn(JOURNEY_ALERTS_SUMMARY);
+        telemetry.checkIn(JOURNEY_ALERTS_SUMMARY, checkInId);
       });
       return { workspaces };
     },

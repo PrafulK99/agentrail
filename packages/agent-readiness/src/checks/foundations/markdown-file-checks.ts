@@ -482,13 +482,25 @@ function frontmatter(
 }
 
 export const markdownFrontmatter: Check = ({ bundle }) => {
-  const docs = servedMarkdown(bundle);
-  if (!docs.length)
+  const served = servedMarkdown(bundle);
+  if (!served.length)
     return judged(
       'markdown-frontmatter',
       NOT_APPLICABLE,
       'frontmatter.no_markdown',
       [],
+    );
+  // Markdown served as a download is answered, not read: its frontmatter is
+  // not in the evidence.
+  const docs = served.filter((o) => o.response.text !== null);
+  const [unread] = served;
+  if (!docs.length && unread)
+    return judged(
+      'markdown-frontmatter',
+      COULDNT_CHECK,
+      'collection.unreadable',
+      [unread],
+      { details: { cause: unread.reasonCode ?? '' } },
     );
   const complete = docs.find((o) => {
     const fields = frontmatter(o);

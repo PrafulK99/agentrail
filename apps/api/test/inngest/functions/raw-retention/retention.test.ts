@@ -79,7 +79,10 @@ describe('the retention sweep, through Inngest', () => {
       function: createRawRetentionSweepFunction(
         client(sent),
         retention,
-        { checkIn: (job) => checkIns.push(job.monitor) },
+        {
+          startCheckIn: () => 'check-in',
+          checkIn: (job) => checkIns.push(job.monitor),
+        },
         2,
       ),
     }).execute({ events: [{ name: 'inngest/scheduled.timer', data: {} }] });

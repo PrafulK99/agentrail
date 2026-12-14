@@ -32,6 +32,7 @@ import {
 
 const telemetry: Telemetry = {
   captureException: () => undefined,
+  startCheckIn: () => 'check-in',
   checkIn: () => undefined,
   flush: () => Promise.resolve(true),
 };

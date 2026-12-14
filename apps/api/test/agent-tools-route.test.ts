@@ -43,6 +43,7 @@ it('raises a failure the MCP SDK answered itself, so it is reported once', async
     captureException: (error) => {
       reported.push(error);
     },
+    startCheckIn: () => 'check-in',
     checkIn: () => undefined,
     flush: () => Promise.resolve(true),
   };
@@ -127,6 +128,7 @@ it('answers a request to listen for notifications at once', async () => {
       captureException: (error) => {
         reported.push(error);
       },
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     },
@@ -178,6 +180,7 @@ it('names a session on a successful initialize, and serves the calls that send i
     ),
     telemetry: {
       captureException: () => undefined,
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     },
@@ -301,6 +304,7 @@ it("lists the sdk tools only to an organization on SDK setup's allowlist", async
       ),
       telemetry: {
         captureException: () => undefined,
+        startCheckIn: () => 'check-in',
         checkIn: () => undefined,
         flush: () => Promise.resolve(true),
       },

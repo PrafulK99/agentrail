@@ -63,6 +63,7 @@ import {
   restoreDeletedFact,
   type PageFactRow,
   type Scope,
+  type ResearchRunRow,
 } from './repository.js';
 import { entityIdentity } from './research/candidate.js';
 import { unreadableSources } from './source-report.js';
@@ -229,6 +230,14 @@ async function moveFactOnto(
       metadata: { workspaceId: scope.workspaceId },
       correlationId: null,
     });
+}
+
+/** Where a research run is: still running, finished, or failed with its cause. */
+export function researchRunStatus(
+  run: Pick<ResearchRunRow, 'ended_at' | 'failure_cause'>,
+): 'running' | 'finished' | 'failed' {
+  if (run.ended_at === null) return 'running';
+  return run.failure_cause === null ? 'finished' : 'failed';
 }
 
 /**
@@ -585,12 +594,7 @@ export function createBrandVaultService(input: {
         newestRun: run
           ? {
               id: run.id,
-              status:
-                run.ended_at === null
-                  ? 'running'
-                  : run.failure_cause === null
-                    ? 'finished'
-                    : 'failed',
+              status: researchRunStatus(run),
               failureCause: run.failure_cause,
             }
           : null,

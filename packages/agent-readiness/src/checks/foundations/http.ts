@@ -167,11 +167,13 @@ export const notReached = (observation: Observation) =>
   notReachedReasons.includes(observation.reasonCode ?? '');
 /**
  * The body of a response the collector received. It keeps the body of every
- * final response it reads, so asking for the body of an observation without
- * one is a bug in the caller or broken evidence: it throws. A read the
- * collector made for its answer only (`answeredDownload`) has none, and is
- * recorded `unsupported`, so a check that reads bodies only from successful
- * reads never meets one.
+ * page and file it reads, so asking for the body of an observation without
+ * one is a bug in the caller or broken evidence: it throws. A read it answered
+ * with a download (`answeredDownload`: an attachment, or a type the checks do
+ * not parse) keeps no body and is recorded `unsupported`, and neither does a
+ * browser view: a check that reads bodies only from successful reads never
+ * meets one, and a check that counts a download as an answer
+ * (`servesMarkdown`) reads its body only where `response.text` holds one.
  */
 export function body(observation: Observation): string {
   if (observation.response.text === null)

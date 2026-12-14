@@ -52,7 +52,7 @@ it('dispatches conclusion, billing cleanup, and bounded version re-judging event
         logger: pino({ enabled: false }),
       }),
       history,
-      { checkIn },
+      { startCheckIn: () => 'check-in', checkIn },
       { workspacesPerSweep: 10, outdatedRunsPerSweep: 25 },
     ),
   });
@@ -70,7 +70,7 @@ it('dispatches conclusion, billing cleanup, and bounded version re-judging event
     billingWorkspaces: 1,
     outdatedVersionRuns: 1,
   });
-  expect(checkIn).toHaveBeenCalledWith(JUDGING_AUTO_BACKFILL);
+  expect(checkIn).toHaveBeenCalledWith(JUDGING_AUTO_BACKFILL, 'check-in');
   expect(ctx.step.sendEvent).toHaveBeenCalledWith(
     'send-conclusion-backfills',
     expect.arrayContaining([

@@ -73,3 +73,11 @@ export class MetadataOperationError extends Error {
 export class CaptureNotRecordedError extends Error {
   override readonly name = 'CaptureNotRecordedError';
 }
+
+/**
+ * The scan stopped (its deadline, or a stop) while a page was being read in
+ * Chrome; `browserReason` records it as the stop's reason.
+ */
+export class CollectionStoppedError extends Error {
+  override readonly name = 'CollectionStoppedError';
+}

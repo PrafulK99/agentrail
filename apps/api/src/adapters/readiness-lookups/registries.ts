@@ -5,7 +5,10 @@ import type {
   LookupAnswer,
   LookupSubject,
 } from '../../ports/readiness-lookups.js';
-import { LookupProviderError } from '../../ports/readiness-lookups.js';
+import {
+  LookupNotSearchableError,
+  LookupProviderError,
+} from '../../ports/readiness-lookups.js';
 import { jsonOf, lookupJson, lookupText, readAnswer } from './request.js';
 
 /**
@@ -149,6 +152,19 @@ const skillsShSchema = z.object({
   ),
 });
 
+/**
+ * npm's search answers only for a text of 2 to 64 characters (HTTP 400,
+ * `ERR_TEXT_LENGTH`, otherwise: measured 13 Dec 2026), so the company at
+ * `x.com` cannot be searched on npm.
+ */
+const NPM_SEARCH_LENGTH = { min: 2, max: 64 } as const;
+
+/**
+ * skills.sh's search answers only for a query of 2 characters or more (HTTP
+ * 400, "Query must be at least 2 characters": measured 13 Dec 2026).
+ */
+const SKILLS_SH_SEARCH_MIN_LENGTH = 2;
+
 /** Whether an email address is at the company's domain or under it. */
 function emailOnDomain(email: string | undefined, domain: string): boolean {
   if (email === undefined) return false;
@@ -168,6 +184,14 @@ export function createRegistryLookups(config: RegistriesConfig) {
 
   return {
     npm: async (subject: LookupSubject): Promise<LookupAnswer<'npm'>> => {
+      if (
+        subject.brand.length < NPM_SEARCH_LENGTH.min ||
+        subject.brand.length > NPM_SEARCH_LENGTH.max
+      )
+        throw new LookupNotSearchableError(
+          'npm',
+          `npm searches only names of ${String(NPM_SEARCH_LENGTH.min)} to ${String(NPM_SEARCH_LENGTH.max)} characters, so "${subject.brand}" cannot be searched there`,
+        );
       const url = new URL(
         '-/v1/search',
         base.npm ?? 'https://registry.npmjs.org/',
@@ -345,6 +369,11 @@ export function createRegistryLookups(config: RegistriesConfig) {
     'skills-sh': async (
       subject: LookupSubject,
     ): Promise<LookupAnswer<'skills-sh'>> => {
+      if (subject.brand.length < SKILLS_SH_SEARCH_MIN_LENGTH)
+        throw new LookupNotSearchableError(
+          'skills.sh',
+          `skills.sh searches only names of ${String(SKILLS_SH_SEARCH_MIN_LENGTH)} characters or more, so "${subject.brand}" cannot be searched there`,
+        );
       const url = new URL('api/search', base.skillsSh ?? 'https://skills.sh/');
       url.searchParams.set('q', subject.brand);
       const { skills } = readAnswer(

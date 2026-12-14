@@ -24,6 +24,7 @@ it('docs the answer could not read are logged at error and reported', () => {
     captureException: (error) => {
       reported.push(error);
     },
+    startCheckIn: () => 'check-in',
     checkIn: () => undefined,
     flush: () => Promise.resolve(true),
   };

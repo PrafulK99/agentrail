@@ -887,6 +887,7 @@ describe('organization reads and rename', () => {
           captureException: (error) => {
             reported.push(error);
           },
+          startCheckIn: () => 'check-in',
           checkIn: () => undefined,
           flush: () => Promise.resolve(true),
         },

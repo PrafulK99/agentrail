@@ -21,6 +21,7 @@ describe('the hourly readiness job', () => {
       captureException: (error, context) => {
         reported.push({ error, context });
       },
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     };
@@ -63,6 +64,7 @@ describe('the hourly readiness job', () => {
       captureException: (error) => {
         reported.push({ error: error as Error });
       },
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     };

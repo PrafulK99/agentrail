@@ -816,7 +816,10 @@ function sweepRun(
     function: createJourneyLinkingSweepFunction(
       client,
       linking,
-      { checkIn: (job) => checkIns.push(job.monitor) },
+      {
+        startCheckIn: () => 'check-in',
+        checkIn: (job) => checkIns.push(job.monitor),
+      },
       2,
     ),
   }).execute({

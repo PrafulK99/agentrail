@@ -6,6 +6,7 @@ import type {
 import type { CatalogId } from '../../catalog.js';
 import type { Check } from '../../domain/outcome.js';
 import {
+  answeredDownload,
   body,
   mediaType,
   pageFor,
@@ -265,8 +266,10 @@ export const markdownNegotiationVary: Check = ({ bundle }) => {
       [ask, entry].filter((o): o is Observation => o !== undefined),
     );
   // Real Markdown, as the method counts it: readiness.example.com's text/plain Markdown
-  // passes.
-  const markdown = servesMarkdown(ask) && body(ask).trim();
+  // passes. Markdown served as a download is answered, not read: its type
+  // is the fact, as `servesMarkdown` counts it.
+  const markdown =
+    servesMarkdown(ask) && (answeredDownload(ask) || body(ask).trim() !== '');
   if (!markdown || mediaType(entry) !== 'text/html')
     return judged(
       'markdown-negotiation-vary',

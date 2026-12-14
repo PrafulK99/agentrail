@@ -54,7 +54,7 @@ function targetVersionTag(
 export function createSimulationJudgingAutoBackfillFunction(
   inngest: Inngest,
   history: JudgingHistoryService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
   options?: {
     readonly workspacesPerSweep?: number;
     readonly outdatedRunsPerSweep?: number;
@@ -74,6 +74,9 @@ export function createSimulationJudgingAutoBackfillFunction(
       ],
     },
     async ({ event, step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(JUDGING_AUTO_BACKFILL),
+      );
       const conclusionWorkspaces = await step.run(
         'find-conclusion-backfill-workspaces',
         () =>
@@ -153,7 +156,7 @@ export function createSimulationJudgingAutoBackfillFunction(
       }
 
       await step.run('check-in', () => {
-        telemetry.checkIn(JUDGING_AUTO_BACKFILL);
+        telemetry.checkIn(JUDGING_AUTO_BACKFILL, checkInId);
       });
 
       return {

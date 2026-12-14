@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+
 import type { WorkIds } from '@agentrail/telemetry';
 
 import { currentCorrelation } from './correlation.js';
@@ -19,6 +21,11 @@ export interface TelemetryContext extends WorkIds {
 export interface ScheduledJob {
   readonly monitor: string;
   readonly crontab: string;
+  /**
+   * Minutes a run may stay in progress before Sentry counts it timed out;
+   * Sentry's own default when absent.
+   */
+  readonly maxRuntimeMinutes?: number;
 }
 
 export interface Telemetry {
@@ -26,14 +33,23 @@ export interface Telemetry {
     error: unknown,
     context: TelemetryContext,
   ): void | Promise<void>;
-  /** Tells Sentry the job ran; a check-in that stops arriving raises an alert. */
-  checkIn(job: ScheduledJob): void;
+  /**
+   * Tells Sentry a run of the job started, and returns the check-in its end
+   * closes. Sent from the run's first step, so Inngest keeps the id across
+   * the run's replays: a run that never starts raises a missed check-in, and
+   * one that starts but never ends -- it failed, or ran past its maximum --
+   * a timeout, however long it waited for its turn or retried a step.
+   */
+  startCheckIn(job: ScheduledJob): string;
+  /** Tells Sentry the run `startCheckIn` began finished. */
+  checkIn(job: ScheduledJob, checkInId: string): void;
   flush(timeoutMs: number): Promise<boolean>;
 }
 
 export function createNoopTelemetry(): Telemetry {
   return {
     captureException: () => undefined,
+    startCheckIn: () => randomUUID(),
     checkIn: () => undefined,
     flush: () => Promise.resolve(true),
   };

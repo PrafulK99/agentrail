@@ -33,7 +33,7 @@ export const PROMPT_SCHEDULE: ScheduledJob = {
 export function createSimulationPromptScheduleFunction(
   inngest: Inngest,
   service: SimulationPromptScheduleService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
 ) {
   return inngest.createFunction(
     {
@@ -45,7 +45,7 @@ export function createSimulationPromptScheduleFunction(
         { event: WORKFLOW_VERSION_READY },
       ],
     },
-    ({ event, step }) => {
+    async ({ event, step }) => {
       const onTick = event.name !== WORKFLOW_VERSION_READY;
       if (!onTick) {
         const parsed = workflowVersionReadySchema.safeParse(event.data);
@@ -57,11 +57,16 @@ export function createSimulationPromptScheduleFunction(
             },
           );
       }
+      const checkInId = onTick
+        ? await step.run('check-in-start', () =>
+            telemetry.startCheckIn(PROMPT_SCHEDULE),
+          )
+        : null;
       return step.run('launch-due-scenarios', async () => {
         const launched = await withDatabaseErrorTranslation(() =>
           service.launchDue(),
         );
-        if (onTick) telemetry.checkIn(PROMPT_SCHEDULE);
+        if (checkInId !== null) telemetry.checkIn(PROMPT_SCHEDULE, checkInId);
         return { launched };
       });
     },

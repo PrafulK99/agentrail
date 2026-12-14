@@ -66,6 +66,15 @@ export const SITE_FACTS_FILE = 'site-facts.json';
 export const CHECK_ANSWERS_FILE = 'check-answers.json';
 /** What outside sources said about the company, stored next to its evidence. */
 export const LOOKUPS_FILE = 'lookups.json';
+/**
+ * Each source's outcome, stored as its step ends (`lookups/npm.json`) and
+ * read back into the lookups file: a source's answer can be larger than an
+ * Inngest step may return (the MCP Registry's servers named "github": over
+ * 30,000 of them, 5 MB, on 13 Dec 2026).
+ */
+export function lookupSourceFile(source: string): string {
+  return `lookups/${source}.json`;
+}
 
 /** The three files a worker stores for a scan that ended by itself. */
 export const EVIDENCE_FILES = {

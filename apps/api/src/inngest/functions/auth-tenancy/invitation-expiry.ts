@@ -29,7 +29,7 @@ export interface InvitationExpiryDependencies {
 export function createInvitationExpiryFunction(
   inngest: Inngest,
   dependencies: InvitationExpiryDependencies,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
 ) {
   const now = dependencies.now ?? (() => new Date());
   const batchSize = dependencies.batchSize ?? DEFAULT_BATCH_SIZE;
@@ -41,6 +41,9 @@ export function createInvitationExpiryFunction(
       triggers: [{ cron: INVITATION_EXPIRY.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(INVITATION_EXPIRY),
+      );
       await step.run('expire-pending-invitations', () =>
         withDatabaseErrorTranslation(() =>
           dependencies.invitationExpiryService.expireBatch({
@@ -50,7 +53,7 @@ export function createInvitationExpiryFunction(
         ),
       );
       await step.run('check-in', () => {
-        telemetry.checkIn(INVITATION_EXPIRY);
+        telemetry.checkIn(INVITATION_EXPIRY, checkInId);
       });
       return { status: 'completed' as const };
     },

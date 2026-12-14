@@ -13,7 +13,6 @@ import {
   scanReportedSchema,
   type AskOutcome,
   type CheckAnswerInputs,
-  type LookupAnswers,
   type ReadinessCheckAnswersService,
   type ReadinessCompanyCategoryService,
   type ReadinessLookupsService,
@@ -163,7 +162,7 @@ export function createReadinessScoringFunctions(
  * leaderboard's -- go to Azure OpenAI (`READINESS_MODEL_ROUTES`). So the
  * lookups and the summary come per owner, differing only in their routes.
  *
- * The engine runs as a job of its own, ten steps at a time across the
+ * The engine runs as a job of its own, five steps at a time across the
  * environment. The scoring job waits durably for capacity on a busy result;
  * the other steps run `SCORING_STEPS_AT_ONCE` at once. Storage or database
  * trouble is retried (`retries: 4`). A failure that cannot change on a
@@ -355,9 +354,13 @@ function createReadinessScoringFunction(
       );
 
       // Then the company, looked up outside its site, one source a step,
-      // after the main product term the brand search adds to its name.
+      // after the main product term the brand search adds to its name. Each
+      // source's outcome is stored beside the evidence by its step, which
+      // returns nothing: one answer can be larger than a step may return
+      // (the MCP Registry's servers named "github" are over 5 MB). A source
+      // a failed try already stored is not asked again, so the lookups file
+      // holds the outcome that try stored.
       const found = lookups.subject(evidence.site);
-      const lookedUp: LookupAnswers = {};
       let productTerm: ReadinessProductTerm | null = null;
       if ('subject' in found) {
         const term = await step.run('lookup:product-term', async () => {
@@ -383,7 +386,8 @@ function createReadinessScoringFunction(
           productTerm: term.status === 'written' ? term.term : null,
         };
         for (const source of ASKED_LOOKUP_SOURCES)
-          lookedUp[source] = await step.run(`lookup:${source}`, async () => {
+          await step.run(`lookup:${source}`, async () => {
+            if (await lookups.isKept(prefix, source)) return;
             const outcome = await lookups.look(
               source,
               query,
@@ -391,12 +395,13 @@ function createReadinessScoringFunction(
             );
             if (outcome.error)
               keptFailure(outcome.error, { source }, 'Readiness lookup failed');
-            return outcome.answer;
+            await lookups.keep(prefix, source, outcome.answer);
           });
-        lookedUp['npm-bin'] = await step.run('lookup:npm-bin', async () => {
+        await step.run('lookup:npm-bin', async () => {
+          if (await lookups.isKept(prefix, 'npm-bin')) return;
           const outcome = await lookups.npmBins(
             query,
-            lookedUp,
+            await lookups.kept(prefix, 'npm'),
             attempt >= RETRIES,
           );
           if (outcome.error)
@@ -405,11 +410,11 @@ function createReadinessScoringFunction(
               { source: 'npm-bin' },
               'Readiness lookup failed',
             );
-          return outcome.answer;
+          await lookups.keep(prefix, 'npm-bin', outcome.answer);
         });
       }
       await step.run('lookups:write', () =>
-        lookups.write(prefix, evidence.site, productTerm, lookedUp),
+        lookups.write(prefix, evidence.site, productTerm),
       );
 
       // The engine reads what the steps above wrote: their answers are

@@ -31,6 +31,7 @@ describe('a simulation record store that cannot be opened', () => {
       captureException: (error) => {
         reported.push(error);
       },
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     };

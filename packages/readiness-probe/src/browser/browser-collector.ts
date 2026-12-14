@@ -19,6 +19,7 @@ import type { RenderPage } from '../crawl.js';
 import type { Admission } from '../http-client.js';
 import {
   ChromeVersionError,
+  CollectionStoppedError,
   SiteFailureError,
   UnguardedConnectionError,
 } from '../errors.js';
@@ -173,10 +174,28 @@ function closedFirst(error: unknown): boolean {
   );
 }
 
+type RenderedVariant = {
+  variant: Variant;
+  /** The document as Chrome rendered it. */
+  html: string;
+  webmcp?: Awaited<ReturnType<typeof readWebMcp>>;
+};
+
+/** What a variant's read holds open, and what it learned before it failed. */
+type VariantHold = {
+  session?: BrowserContext;
+  /** The status Chrome's answer had, kept when the page is not read. */
+  status: number | null;
+};
+
 /**
- * One page in one fresh browser context. Chrome fetches the page itself; every
- * request passes the policy first, and the main document passes the scan's
- * scope and robots admission.
+ * One page in one fresh browser context, ended by the scan's signal. Only
+ * `page.goto` has a timeout of its own; the reads after it are Chrome calls
+ * that wait on the page (its script, its WebMCP tools, its accessibility
+ * tree), and a page that never yields would hold them, and the scan, past
+ * its deadline until the collector is killed. When the scan stops, the read
+ * rejects at once with the stop's reason, and its context is closed, which
+ * ends whatever Chrome call the page left waiting.
  */
 async function renderVariant(
   browser: Browser,
@@ -188,168 +207,222 @@ async function renderVariant(
   note: (url: string | null, code: string) => void,
   /** A scan's render: an answer that is a file is not read (`showsFile`). */
   refuseFiles: boolean,
-): Promise<{
-  variant: Variant;
-  /** The document as Chrome rendered it. */
-  html: string;
-  webmcp?: Awaited<ReturnType<typeof readWebMcp>>;
-}> {
-  let session: BrowserContext | undefined;
-  const navigationFailure: { reason: string | null } = { reason: null };
+  hold: VariantHold,
+): Promise<RenderedVariant> {
+  const signal = context.signal;
+  signal.throwIfAborted();
+  let onStop: () => void = () => undefined;
+  const stopped = new Promise<never>((_resolve, reject) => {
+    onStop = () =>
+      reject(
+        new CollectionStoppedError(
+          'Reading the page in Chrome stopped: the scan stopped',
+          {
+            cause: signal.reason,
+          },
+        ),
+      );
+    signal.addEventListener('abort', onStop, { once: true });
+  });
+  const reading = readVariant(
+    browser,
+    mode,
+    entry,
+    initialUrl,
+    admitDocument,
+    context,
+    note,
+    refuseFiles,
+    hold,
+  );
   try {
-    session = await browser.newContext({
-      javaScriptEnabled: mode === 'rendered',
-      serviceWorkers: 'block',
-      acceptDownloads: false,
-      ignoreHTTPSErrors: false,
-      // Chrome reads a page as the plain read does.
-      userAgent: context.userAgents.page,
-    });
-    const page = await session.newPage();
-    const cdp = await session.newCDPSession(page);
-    const issues = new Set<string>();
-    // Answers to the page's own events run after the handler returns. One
-    // that lands after the context closed is moot; any other failure is a
-    // gap in this variant's coverage and is recorded with it.
-    const settle = (action: Promise<unknown>, code: string) => {
-      action.catch((error: unknown) => {
-        if (!closedFirst(error)) issues.add(code);
+    return await Promise.race([reading, stopped]);
+  } finally {
+    signal.removeEventListener('abort', onStop);
+    if (signal.aborted) {
+      // The scan stopped mid-page: what the read returns is no longer kept,
+      // and closing its context ends the Chrome call it waits on.
+      reading.catch((error: unknown) => {
+        if (!closedFirst(error) && !stopReason(context)) throw error;
       });
-    };
-    await installWebMcpObserver(cdp);
-    await session.routeWebSocket('**/*', (socket) => {
-      note(socket.url(), 'browser.websocket_blocked');
-      settle(socket.close(), 'browser.websocket_not_closed');
+      hold.session?.close().catch((error: unknown) => {
+        if (!closedFirst(error)) throw error;
+      });
+    } else await hold.session?.close();
+  }
+}
+
+/**
+ * One page in one fresh browser context. Chrome fetches the page itself; every
+ * request passes the policy first, and the main document passes the scan's
+ * scope and robots admission. The caller closes the context (`hold`).
+ */
+async function readVariant(
+  browser: Browser,
+  mode: Variant['mode'],
+  entry: boolean,
+  initialUrl: string,
+  admitDocument: Admission,
+  context: CollectionContext,
+  note: (url: string | null, code: string) => void,
+  refuseFiles: boolean,
+  hold: VariantHold,
+): Promise<RenderedVariant> {
+  const navigationFailure: { reason: string | null } = { reason: null };
+  const session = await browser.newContext({
+    javaScriptEnabled: mode === 'rendered',
+    serviceWorkers: 'block',
+    acceptDownloads: false,
+    ignoreHTTPSErrors: false,
+    // Chrome reads a page as the plain read does.
+    userAgent: context.userAgents.page,
+  });
+  hold.session = session;
+  const page = await session.newPage();
+  const cdp = await session.newCDPSession(page);
+  const issues = new Set<string>();
+  // Answers to the page's own events run after the handler returns. One
+  // that lands after the context closed is moot; any other failure is a
+  // gap in this variant's coverage and is recorded with it.
+  const settle = (action: Promise<unknown>, code: string) => {
+    action.catch((error: unknown) => {
+      if (!closedFirst(error)) issues.add(code);
     });
-    const tree = await cdp.send('Page.getFrameTree');
-    const policy = browserRequestPolicy(
-      initialUrl,
-      tree.frameTree.frame.id,
-      admitDocument,
-      context.urlPolicy,
-    );
-    // The policy can wait, to read the robots.txt of a host the page's
-    // redirect reached. It throws only on a bug, which rejects unhandled and
-    // ends the collector with that error.
-    const answer = async (event: BrowserRequest) => {
-      const denied = await policy(event);
-      if (!denied) {
-        settle(
-          cdp.send('Fetch.continueRequest', { requestId: event.requestId }),
-          'browser.request_interception_failed',
-        );
-        return;
-      }
-      note(event.request.url, denied);
-      // Only the page's own document decides why the page did not load; a
-      // blocked frame inside it is recorded and the page goes on.
-      if (
-        event.resourceType === 'Document' &&
-        event.frameId === tree.frameTree.frame.id
-      )
-        navigationFailure.reason = denied;
-      // A frame is blocked on purpose and recorded as blocked; agents read and
-      // call tools in the top document, so its readings stay complete.
-      if (
-        denied.includes('unsupported') &&
-        denied !== 'browser.frame_unsupported'
-      )
-        issues.add(denied);
+  };
+  await installWebMcpObserver(cdp);
+  await session.routeWebSocket('**/*', (socket) => {
+    note(socket.url(), 'browser.websocket_blocked');
+    settle(socket.close(), 'browser.websocket_not_closed');
+  });
+  const tree = await cdp.send('Page.getFrameTree');
+  const policy = browserRequestPolicy(
+    initialUrl,
+    tree.frameTree.frame.id,
+    admitDocument,
+    context.urlPolicy,
+  );
+  // The policy can wait, to read the robots.txt of a host the page's
+  // redirect reached. It throws only on a bug, which rejects unhandled and
+  // ends the collector with that error.
+  const answer = async (event: BrowserRequest) => {
+    const denied = await policy(event);
+    if (!denied) {
       settle(
-        cdp.send('Fetch.failRequest', {
-          requestId: event.requestId,
-          errorReason: 'BlockedByClient',
-        }),
+        cdp.send('Fetch.continueRequest', { requestId: event.requestId }),
         'browser.request_interception_failed',
       );
-    };
-    cdp.on(
-      'Fetch.requestPaused',
-      (event: BrowserRequest) => void answer(event),
-    );
-    await cdp.send('Fetch.enable', {
-      patterns: [{ urlPattern: '*', requestStage: 'Request' }],
-    });
-    session.on('page', (popup) => {
-      if (popup !== page) {
-        note(null, 'browser.popup_blocked');
-        settle(popup.close(), 'browser.popup_not_closed');
-      }
-    });
-    page.on('worker', () => issues.add('browser.worker_unsupported'));
-    page.on('download', (download) => {
-      note(null, 'browser.download_blocked');
-      settle(download.cancel(), 'browser.download_not_cancelled');
-    });
-    page.on('dialog', (dialog) =>
-      settle(dialog.dismiss(), 'browser.dialog_not_dismissed'),
-    );
-    let response: Response | null;
-    try {
-      response = await page.goto(initialUrl, {
-        waitUntil: 'domcontentloaded',
-        timeout: Math.max(
-          1,
-          Math.min(PAGE_LOAD_TIMEOUT_MS, context.deadlineAt - Date.now()),
-        ),
-      });
-    } catch (error) {
-      // A navigation the policy refused fails in Chrome's words; the
-      // collector's reason is the one that says why.
-      throw navigationFailure.reason
-        ? new SiteFailureError(
-            navigationFailure.reason,
-            'Loading the page in Chrome failed: the collector refused its navigation',
-            { cause: error },
-          )
-        : error;
+      return;
     }
-    if (!response)
-      throw new SiteFailureError(
-        'browser.document_not_loaded',
-        'Loading the page in Chrome failed: Chrome gave no response for the document',
-      );
-    if (refuseFiles && showsFile(response))
-      throw new SiteFailureError(
-        COLLECTION_REASON.NOT_A_PAGE,
-        'Loading the page in Chrome failed: it answered with a download, not a page',
-      );
-    const document = await documentFacts(response, context.urlPolicy);
-    await page.waitForTimeout(browserProfile.readinessMs);
-    const captured = await captureStructure(cdp, context.urlPolicy);
-    if (document.url !== captured.documentUrl)
-      throw new SiteFailureError(
-        'browser.document_identity_unsupported',
-        'Reading the page in Chrome failed: the document read is not the one loaded',
-      );
-    const webmcp =
-      mode === 'rendered'
-        ? await readWebMcp(cdp, captured.contextId)
-        : undefined;
-    // The tree a browser agent reads, for the entry page as it renders.
-    const accessibility =
-      mode === 'rendered' && entry
-        ? await captureAccessibility(cdp)
-        : undefined;
-    return {
-      variant: {
-        mode,
-        documentUrl: safeEvidenceUrl(captured.documentUrl),
-        baseUrl: safeEvidenceUrl(captured.baseUrl),
-        status: document.status,
-        bodySha256: document.bodySha256,
-        policySha256: document.policySha256,
-        structure: captured.structure,
-        declarations: captured.declarations,
-        reasonCodes: [...issues],
-        ...(accessibility ? { accessibility } : {}),
-      },
-      html: captured.html,
-      ...(webmcp ? { webmcp } : {}),
-    };
-  } finally {
-    await session?.close();
+    note(event.request.url, denied);
+    // Only the page's own document decides why the page did not load; a
+    // blocked frame inside it is recorded and the page goes on.
+    if (
+      event.resourceType === 'Document' &&
+      event.frameId === tree.frameTree.frame.id
+    )
+      navigationFailure.reason = denied;
+    // A frame is blocked on purpose and recorded as blocked; agents read and
+    // call tools in the top document, so its readings stay complete.
+    if (
+      denied.includes('unsupported') &&
+      denied !== 'browser.frame_unsupported'
+    )
+      issues.add(denied);
+    settle(
+      cdp.send('Fetch.failRequest', {
+        requestId: event.requestId,
+        errorReason: 'BlockedByClient',
+      }),
+      'browser.request_interception_failed',
+    );
+  };
+  cdp.on('Fetch.requestPaused', (event: BrowserRequest) => void answer(event));
+  await cdp.send('Fetch.enable', {
+    patterns: [{ urlPattern: '*', requestStage: 'Request' }],
+  });
+  session.on('page', (popup) => {
+    if (popup !== page) {
+      note(null, 'browser.popup_blocked');
+      settle(popup.close(), 'browser.popup_not_closed');
+    }
+  });
+  page.on('worker', () => issues.add('browser.worker_unsupported'));
+  page.on('download', (download) => {
+    note(null, 'browser.download_blocked');
+    settle(download.cancel(), 'browser.download_not_cancelled');
+  });
+  page.on('dialog', (dialog) =>
+    settle(dialog.dismiss(), 'browser.dialog_not_dismissed'),
+  );
+  let response: Response | null;
+  try {
+    response = await page.goto(initialUrl, {
+      waitUntil: 'domcontentloaded',
+      timeout: Math.max(
+        1,
+        Math.min(PAGE_LOAD_TIMEOUT_MS, context.deadlineAt - Date.now()),
+      ),
+    });
+  } catch (error) {
+    // A navigation the policy refused fails in Chrome's words; the
+    // collector's reason is the one that says why.
+    throw navigationFailure.reason
+      ? new SiteFailureError(
+          navigationFailure.reason,
+          'Loading the page in Chrome failed: the collector refused its navigation',
+          { cause: error },
+        )
+      : error;
   }
+  if (!response)
+    throw new SiteFailureError(
+      'browser.document_not_loaded',
+      'Loading the page in Chrome failed: Chrome gave no response for the document',
+    );
+  hold.status = response.status();
+  // Chrome stops on a redirect it does not follow (one with no Location,
+  // or a 300 or 304) and shows that answer as the page. Playwright keeps no
+  // body for a 3xx, so there is no document to read: the page is recorded
+  // with its status, as the HTTP client records a 3xx it cannot follow.
+  if (hold.status >= 300 && hold.status <= 399)
+    throw new SiteFailureError(
+      'browser.redirect_not_followed',
+      'Loading the page in Chrome failed: it answered with a redirect Chrome did not follow',
+    );
+  if (refuseFiles && showsFile(response))
+    throw new SiteFailureError(
+      COLLECTION_REASON.NOT_A_PAGE,
+      'Loading the page in Chrome failed: it answered with a download, not a page',
+    );
+  const document = await documentFacts(response, context.urlPolicy);
+  await page.waitForTimeout(browserProfile.readinessMs);
+  const captured = await captureStructure(cdp, context.urlPolicy);
+  if (document.url !== captured.documentUrl)
+    throw new SiteFailureError(
+      'browser.document_identity_unsupported',
+      'Reading the page in Chrome failed: the document read is not the one loaded',
+    );
+  const webmcp =
+    mode === 'rendered' ? await readWebMcp(cdp, captured.contextId) : undefined;
+  // The tree a browser agent reads, for the entry page as it renders.
+  const accessibility =
+    mode === 'rendered' && entry ? await captureAccessibility(cdp) : undefined;
+  return {
+    variant: {
+      mode,
+      documentUrl: safeEvidenceUrl(captured.documentUrl),
+      baseUrl: safeEvidenceUrl(captured.baseUrl),
+      status: document.status,
+      bodySha256: document.bodySha256,
+      policySha256: document.policySha256,
+      structure: captured.structure,
+      declarations: captured.declarations,
+      reasonCodes: [...issues],
+      ...(accessibility ? { accessibility } : {}),
+    },
+    html: captured.html,
+    ...(webmcp ? { webmcp } : {}),
+  };
 }
 
 /**
@@ -416,6 +489,7 @@ export function createRenderer(
         // which the policy refused, are a scan's evidence, not a capture's.
         () => undefined,
         false,
+        { status: null },
       );
       return {
         status: result.variant.status,
@@ -472,12 +546,15 @@ export function createRenderer(
         reasonCode: code,
       });
     const ordinal = context.nextOrdinal();
+    /** The status of Chrome's answer to a variant that was not read. */
+    let unreadStatus: number | null = null;
     /** Both variants into the payload; why the page was not wholly read. */
     const read = async (): Promise<string | null> => {
       const browser = await pinned();
       payload.browserVersion = browser.version();
       try {
         for (const mode of ['no-javascript', 'rendered'] as const) {
+          const hold: VariantHold = { status: null };
           const result = await renderVariant(
             browser,
             mode,
@@ -487,7 +564,11 @@ export function createRenderer(
             context,
             note,
             true,
-          );
+            hold,
+          ).catch((error: unknown) => {
+            unreadStatus = hold.status;
+            throw error;
+          });
           payload.variants.push(result.variant);
           if (result.webmcp) {
             const native = result.webmcp;
@@ -533,7 +614,11 @@ export function createRenderer(
       capturedAt: new Date().toISOString(),
       kind: 'browser',
       request: { method: 'GET', headers: [], bodySha256: null },
-      response: { status: last?.status ?? null, headers: [], text: null },
+      response: {
+        status: last?.status ?? unreadStatus,
+        headers: [],
+        text: null,
+      },
       state: reason
         ? reason.includes('unsupported') ||
           reason === COLLECTION_REASON.NOT_A_PAGE

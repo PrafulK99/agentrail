@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 
 import type { GetStartedChecklist } from '@agentrail/contracts';
-import type { DatabaseRuntime } from '@agentrail/db';
+import type { Database, DatabaseRuntime } from '@agentrail/db';
+import { CompiledQuery, Kysely, PostgresDialect } from 'kysely';
 import { describe, expect, it } from 'vitest';
 
 import { accessContextService } from '../../src/access/access-context-service.js';
@@ -136,9 +137,47 @@ function serviceOf(runtime: DatabaseRuntime) {
       readVaultSnapshot: () =>
         Promise.reject(new Error('No version has been published.')),
     },
-    brandVaults: {
-      research: () => Promise.resolve({ newestRun: null, couldNotRead: [] }),
-    },
+  });
+}
+
+/**
+ * The test database through one real connection, counting each time a query
+ * or transaction takes a connection from the pool: every statement runs on
+ * the one connection held, so a transaction stays one.
+ */
+async function countingCheckouts<T>(
+  runtime: DatabaseRuntime,
+  use: (database: Kysely<Database>, checkouts: () => number) => Promise<T>,
+): Promise<T> {
+  return runtime.db.connection().execute(async (held) => {
+    let checkouts = 0;
+    const client = {
+      query: async (text: string, parameters: readonly unknown[]) => {
+        const result = await held.executeQuery(
+          CompiledQuery.raw(text, [...parameters]),
+        );
+        return {
+          command: 'SELECT',
+          rowCount: result.rows.length,
+          rows: result.rows,
+        };
+      },
+      release: () => undefined,
+    };
+    const database = new Kysely<Database>({
+      dialect: new PostgresDialect({
+        pool: {
+          connect: () => {
+            checkouts += 1;
+            return Promise.resolve(client);
+          },
+          end: () => Promise.resolve(),
+        } as unknown as ConstructorParameters<
+          typeof PostgresDialect
+        >[0]['pool'],
+      }),
+    });
+    return use(database, () => checkouts);
   });
 }
 
@@ -465,6 +504,36 @@ describe('the Get started checklist', () => {
       );
       expect(states.readiness_scan).toBe('done');
       expect(states.github).toBe('to_do');
+    });
+  });
+
+  // Fails if someone reads one of the checklist's records outside its
+  // read-only transaction again: each such read takes its own connection
+  // from the pool, which Sentry flagged as an N+1 on this route (ARGUS-K).
+  it('reads the checklist on one connection after the workspace check', async () => {
+    await withApiDatabaseTestFixture(async ({ runtime }) => {
+      const graph = await graphOf(runtime, 'one-connection');
+      await setupDone(runtime, graph.workspace.id);
+      const context = await accessContextService.requireOrganization(
+        runtime.db,
+        personOf(graph, graph.user.external_auth_id),
+      );
+      await countingCheckouts(runtime, async (database, checkouts) => {
+        const service = createGetStartedService({
+          database,
+          snapshots: {
+            currentVersionId: () => Promise.resolve(undefined),
+            readVaultSnapshot: () =>
+              Promise.reject(new Error('No version has been published.')),
+          },
+        });
+
+        const read = await service.read(context, graph.workspace.id);
+
+        expect(read.kind).toBe('checklist');
+        // One for the workspace check, one for the checklist's transaction.
+        expect(checkouts()).toBe(2);
+      });
     });
   });
 

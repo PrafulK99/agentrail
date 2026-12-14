@@ -81,6 +81,7 @@ describe('brand attempts: the overdue sweep', () => {
           captureException: (error, context) => {
             reported.push({ error, context });
           },
+          startCheckIn: () => 'check-in',
           checkIn: (job) => {
             checkIns.push(job);
           },

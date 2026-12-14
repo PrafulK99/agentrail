@@ -42,6 +42,7 @@ describe('independent linking observation', () => {
         captureException: (error) => {
           errors.push(error);
         },
+        startCheckIn: () => 'check-in',
         checkIn: (job) => {
           checkIns.push(job.monitor);
         },
@@ -87,6 +88,7 @@ describe('independent linking observation', () => {
       },
       telemetry: {
         captureException: () => undefined,
+        startCheckIn: () => 'check-in',
         checkIn: () => undefined,
         flush: () => Promise.resolve(true),
       },

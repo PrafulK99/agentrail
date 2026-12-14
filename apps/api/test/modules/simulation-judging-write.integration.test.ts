@@ -1558,7 +1558,7 @@ describe('the backstop', () => {
       const backstop = createSimulationJudgingBackstopFunction(
         new Inngest({ id: 'argus-judging-backstop-test' }),
         createJudgingHistoryService({ database: runtime.db }),
-        { checkIn: () => undefined },
+        { startCheckIn: () => 'check-in', checkIn: () => undefined },
       );
       const { ctx, error } = await new InngestTestEngine({
         function: backstop,

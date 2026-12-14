@@ -87,6 +87,9 @@ export function createReadinessDueScansFunction(
       triggers: [{ cron: READINESS_DUE_SCANS.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(READINESS_DUE_SCANS),
+      );
       const done = await step.run('end-silent-and-start-due', async () => {
         const hourly = await withDatabaseErrorTranslation(() =>
           service.runHourly(),
@@ -162,7 +165,7 @@ export function createReadinessDueScansFunction(
       }
       await step.run('start-journeys', async () => {
         if (journeys) await journeys.send(done.journeyIds);
-        telemetry.checkIn(READINESS_DUE_SCANS);
+        telemetry.checkIn(READINESS_DUE_SCANS, checkInId);
       });
       return done;
     },

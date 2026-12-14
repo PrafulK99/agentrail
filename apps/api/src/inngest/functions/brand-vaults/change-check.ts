@@ -20,7 +20,7 @@ export const BRAND_VAULT_CHANGE_CHECK: ScheduledJob = {
 export function createBrandVaultChangeCheckFunction(
   inngest: Inngest,
   research: ResearchService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
   pageSize = WORKSPACES_PER_PAGE,
 ) {
   return createVaultedWorkspacesCron(inngest, {

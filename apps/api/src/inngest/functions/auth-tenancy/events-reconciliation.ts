@@ -119,7 +119,7 @@ export function createAuthEventsReconciliation(
 export function createAuthEventsReconciliationFunction(
   inngest: Inngest,
   dependencies: AuthEventsReconciliationDependencies,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
 ) {
   const now = dependencies.now ?? (() => new Date());
   const maxPages = dependencies.maxPages ?? DEFAULT_MAX_PAGES;
@@ -135,6 +135,9 @@ export function createAuthEventsReconciliationFunction(
       triggers: [{ cron: AUTH_EVENTS_RECONCILIATION.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(AUTH_EVENTS_RECONCILIATION),
+      );
       const claim = await step.run('claim-reconciliation', async () => {
         const runToken = dependencies.reconciliationService.createRunToken();
         const result = await withDatabaseErrorTranslation(() =>
@@ -145,7 +148,7 @@ export function createAuthEventsReconciliationFunction(
       // A run that finds another holding the lease still ran on time.
       if (claim.outcome === 'not_claimed') {
         await step.run('check-in', () => {
-          telemetry.checkIn(AUTH_EVENTS_RECONCILIATION);
+          telemetry.checkIn(AUTH_EVENTS_RECONCILIATION, checkInId);
         });
         return { status: 'not_claimed' as const };
       }
@@ -190,7 +193,7 @@ export function createAuthEventsReconciliationFunction(
         ),
       );
       await step.run('check-in', () => {
-        telemetry.checkIn(AUTH_EVENTS_RECONCILIATION);
+        telemetry.checkIn(AUTH_EVENTS_RECONCILIATION, checkInId);
       });
       return { status };
     },

@@ -3,11 +3,12 @@ import {
   failedLookups,
   type SiteEvidence,
 } from '@agentrail/agent-readiness';
-import type { BlobStore } from '@agentrail/blob-storage';
-import type {
-  ReadinessLookupSources,
-  ReadinessLookups,
-  ReadinessProductTerm,
+import { blobKey, type BlobStore } from '@agentrail/blob-storage';
+import {
+  readinessLookupsSchema,
+  type ReadinessLookupSources,
+  type ReadinessLookups,
+  type ReadinessProductTerm,
 } from '@agentrail/contracts';
 import {
   domainWithoutSuffix,
@@ -15,6 +16,7 @@ import {
 } from '@agentrail/contracts/registrable-domain';
 
 import {
+  LookupNotSearchableError,
   LookupProviderError,
   ProductTermError,
   type AskedLookupSource,
@@ -24,15 +26,16 @@ import {
   type ProductTermWriter,
 } from '../../ports/readiness-lookups.js';
 import { PRODUCT_TERM_PROMPT } from '../../prompts/readiness-product-term/prompt.js';
-import { storeOnce } from './evidence-store.js';
+import { readEvidence, storeOnce } from './evidence-store.js';
 import { modelOf, type Routed } from './model-route.js';
-import { LOOKUPS_FILE } from './scan-policy.js';
+import { LOOKUPS_FILE, lookupSourceFile } from './scan-policy.js';
 import { ReadinessSettingNotSetError } from './setting-not-set-error.js';
 
 /**
  * Looking the company up outside its own site, before it is scored: one
- * source at a time, each answer or failure kept, then all of them written
- * beside the evidence, so scoring the scan again reads the same ones.
+ * source at a time, each answer or failure stored beside the evidence as it
+ * is had, then all of them written into one lookups file, so scoring the
+ * scan again reads the same ones.
  */
 
 /** The sources a scan asks, in the order the job asks them. */
@@ -99,12 +102,12 @@ export interface ProductTermOutcome {
   readonly error: ProductTermError | ReadinessSettingNotSetError | null;
 }
 
-/** The answers a job has gathered so far, by source. */
-export type LookupAnswers = Partial<
-  Record<
-    AskedLookupSource | 'npm-bin',
-    NonNullable<ReadinessLookupSources[AskedLookupSource | 'npm-bin']>
-  >
+/** A source a scan asks, `npm-bin` included: each one's outcome is stored. */
+export type StoredLookupSource = AskedLookupSource | 'npm-bin';
+
+/** One stored source's outcome. */
+export type StoredLookupAnswer<S extends StoredLookupSource> = NonNullable<
+  ReadinessLookupSources[S]
 >;
 
 /** Each source's adapter, or the setting it needs, which is not set. */
@@ -157,30 +160,47 @@ export interface ReadinessLookupsService {
    */
   npmBins(
     query: LookupQuery,
-    answers: LookupAnswers,
+    npm: StoredLookupAnswer<'npm'>,
     lastAttempt: boolean,
   ): Promise<{
     readonly answer: ReadinessLookupSources['npm-bin'];
     readonly error: LookupProviderError | ReadinessSettingNotSetError | null;
   }>;
+  /**
+   * Stores one source's outcome beside the scan's evidence. Storing it again
+   * with the same content is no change; with other content it throws.
+   */
+  keep<S extends StoredLookupSource>(
+    prefix: string,
+    source: S,
+    answer: StoredLookupAnswer<S>,
+  ): Promise<void>;
+  /** Whether a source's outcome is already stored for the scan. */
+  isKept(prefix: string, source: StoredLookupSource): Promise<boolean>;
+  /** A source's stored outcome; one not stored is our bug, and throws. */
+  kept<S extends StoredLookupSource>(
+    prefix: string,
+    source: S,
+  ): Promise<StoredLookupAnswer<S>>;
   /** Every source's outcome, with the ones no scan can ask. */
   assemble(
     subject: LookupSubject,
     productTerm: ReadinessProductTerm | null,
-    answers: LookupAnswers,
+    answers: Partial<{
+      [S in StoredLookupSource]: StoredLookupAnswer<S>;
+    }>,
   ): ReadinessLookups;
   /** Every source failed with one cause, when the website names no company. */
   unanswered(site: string, cause: string): ReadinessLookups;
   /**
-   * The lookups for the scan's website, stored: every source's answer, or
-   * the one cause when its host names no company.
+   * The lookups for the scan's website, stored: every source's stored
+   * outcome, or the one cause when its host names no company.
    */
   write(
     prefix: string,
     site: string,
     productTerm: ReadinessProductTerm | null,
-    answers: LookupAnswers,
-  ): Promise<ReadinessLookups>;
+  ): Promise<void>;
 }
 
 /** A job's answers lacked a source it asks: our bug. */
@@ -265,6 +285,13 @@ export function createReadinessLookupsService(deps: {
           error: null,
         } as LookupOutcome<typeof source>;
       } catch (error: unknown) {
+        // The source cannot be searched for this company: its cause, and no
+        // failure, as nothing failed.
+        if (error instanceof LookupNotSearchableError)
+          return {
+            answer: { status: 'failed', cause: error.sentence },
+            error: null,
+          };
         if (!(error instanceof LookupProviderError)) throw error;
         if (error.retriable && !lastAttempt) throw error;
         return {
@@ -274,11 +301,7 @@ export function createReadinessLookupsService(deps: {
       }
     },
 
-    async npmBins(query, answers, lastAttempt) {
-      // The job stores each source's answer under its own name.
-      const npm = answers.npm as ReadinessLookupSources['npm'] | undefined;
-      if (!npm)
-        throw new LookupsIncompleteError('the npm lookup was not asked');
+    async npmBins(query, npm, lastAttempt) {
       if (npm.status !== 'answered')
         return {
           answer:
@@ -320,6 +343,33 @@ export function createReadinessLookupsService(deps: {
       }
     },
 
+    async keep(prefix, source, answer) {
+      await storeOnce(
+        await deps.store,
+        prefix + lookupSourceFile(source),
+        Buffer.from(JSON.stringify(answer), 'utf8'),
+      );
+    },
+
+    async isKept(prefix, source) {
+      const store = await deps.store;
+      const found = await store.inspect({
+        storageProfileId: store.profileId,
+        blobKey: blobKey(prefix + lookupSourceFile(source)),
+      });
+      return found.state === 'available';
+    },
+
+    async kept(prefix, source) {
+      const text = await readEvidence(
+        await deps.store,
+        prefix + lookupSourceFile(source),
+      );
+      return readinessLookupsSchema.shape.sources.shape[source].parse(
+        JSON.parse(text),
+      ) as StoredLookupAnswer<typeof source>;
+    },
+
     assemble(subject, productTerm, answers) {
       if (!productTerm)
         throw new LookupsIncompleteError('the product term was not asked');
@@ -344,18 +394,24 @@ export function createReadinessLookupsService(deps: {
       return failedLookups({ domain: site, brand: site }, cause);
     },
 
-    async write(prefix, site, productTerm, answers) {
+    async write(prefix, site, productTerm) {
       const found = service.subject(site);
-      const lookups =
-        'subject' in found
-          ? service.assemble(found.subject, productTerm, answers)
-          : service.unanswered(site, found.cause);
+      let lookups: ReadinessLookups;
+      if ('subject' in found) {
+        const sources = [...ASKED_LOOKUP_SOURCES, 'npm-bin'] as const;
+        const stored = await Promise.all(
+          sources.map((source) => service.kept(prefix, source)),
+        );
+        const answers = Object.fromEntries(
+          sources.map((source, i) => [source, stored[i]]),
+        );
+        lookups = service.assemble(found.subject, productTerm, answers);
+      } else lookups = service.unanswered(site, found.cause);
       await storeOnce(
         await deps.store,
         prefix + LOOKUPS_FILE,
         Buffer.from(JSON.stringify(lookups), 'utf8'),
       );
-      return lookups;
     },
   };
   return service;

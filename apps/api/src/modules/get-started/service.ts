@@ -12,9 +12,11 @@ import type {
 import { accessContextService } from '../../access/access-context-service.js';
 import { auditWriter, type AuditWriter } from '../../audit/audit-writer.js';
 import { InvariantViolationError, recordNotFound } from '../../errors/index.js';
-import type {
-  BrandVaultService,
-  SnapshotReader,
+import {
+  findCurrentVersionId,
+  findNewestRun,
+  researchRunStatus,
+  type SnapshotReader,
 } from '../brand-vaults/index.js';
 import {
   closeGetStarted,
@@ -72,7 +74,6 @@ export function createGetStartedService(input: {
   database: DatabaseRuntime['db'];
   /** Undefined where readiness is not configured (app.ts). */
   snapshots: SnapshotReader | undefined;
-  brandVaults: Pick<BrandVaultService, 'research'>;
   accessContext?: AccessContextService;
   audits?: AuditWriter;
   now?: () => Date;
@@ -80,7 +81,6 @@ export function createGetStartedService(input: {
   const {
     database,
     snapshots,
-    brandVaults,
     accessContext = accessContextService,
     audits = auditWriter,
     now = () => new Date(),
@@ -97,33 +97,42 @@ export function createGetStartedService(input: {
         orgId: workspace.orgId,
         workspaceId: workspace.workspaceId,
       };
-      const onboarding = await readOnboarding(database, scope);
-      if (onboarding === undefined) return { kind: 'absent' };
+      // Every record is read in one read-only transaction, on one
+      // connection, so the checklist is read from one moment: a connection
+      // per read took thirteen from the pool for each page (ARGUS-K).
+      const reads = await database
+        .transaction()
+        .setIsolationLevel('repeatable read')
+        .setAccessMode('read only')
+        .execute(async (tx) => {
+          const onboarding = await readOnboarding(tx, scope);
+          if (onboarding === undefined) return undefined;
+          return {
+            onboarding,
+            versionId: await findCurrentVersionId(tx, scope),
+            newestRun: await findNewestRun(tx, scope),
+            sources: await readLiveSources(tx, scope),
+            github: await readGithubConnection(tx, scope),
+            scans: await readScanEvidence(tx, scope),
+            feedback: await readFeedbackEvidence(tx, scope),
+            agent: await readAgentEvidence(tx, {
+              orgId: scope.orgId,
+              userId: context.userId,
+            }),
+          };
+        });
+      if (reads === undefined) return { kind: 'absent' };
       if (snapshots === undefined)
         throw new InvariantViolationError(
           'The Get started checklist requires the Brand Vault snapshot reader.',
         );
-      // The snapshot is the costly read, so it starts as soon as
-      // the version is known, beside the others.
-      const [snapshot, research, sources, github, scans, feedback, agent] =
-        await Promise.all([
-          snapshots
-            .currentVersionId(scope)
-            .then((versionId) =>
-              versionId === undefined
-                ? undefined
-                : snapshots.readVaultSnapshot(scope, versionId),
-            ),
-          brandVaults.research(context, workspaceId),
-          readLiveSources(database, scope),
-          readGithubConnection(database, scope),
-          readScanEvidence(database, scope),
-          readFeedbackEvidence(database, scope),
-          readAgentEvidence(database, {
-            orgId: scope.orgId,
-            userId: context.userId,
-          }),
-        ]);
+      const { onboarding, newestRun, sources, github, scans, feedback, agent } =
+        reads;
+      // The snapshot is in storage, read after the transaction ends.
+      const snapshot =
+        reads.versionId === undefined
+          ? undefined
+          : await snapshots.readVaultSnapshot(scope, reads.versionId);
       return {
         kind: 'checklist',
         checklist: {
@@ -131,7 +140,7 @@ export function createGetStartedService(input: {
           ...checklistOf({
             surfaceKinds:
               snapshot === undefined ? undefined : surfaceKindsOf(snapshot),
-            research: research.newestRun?.status ?? null,
+            research: newestRun ? researchRunStatus(newestRun) : null,
             sources: sources.map((source) => ({
               kind: source.kind,
               lastSeenAt: source.last_seen_at?.toISOString() ?? null,

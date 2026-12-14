@@ -24,23 +24,42 @@ export interface ParallelSearchConfig {
   readonly baseUrl?: string;
 }
 
-/** Read non-strictly: the provider adds fields this adapter has no use for. */
+/**
+ * Read non-strictly: the provider adds fields this adapter has no use for. A
+ * result's title is `string | null` and may be left out ("Title of the
+ * webpage, if available": Parallel's Search API reference, 13 Dec 2026).
+ */
 const searchSchema = z.object({
-  results: z.array(z.object({ url: z.string().min(1), title: z.string() })),
+  results: z.array(
+    z.object({
+      url: z.string().min(1),
+      title: z.string().nullable().optional(),
+    }),
+  ),
 });
 
 /**
- * The body Parallel answers a failure with: its code and its sentence
- * ("Invalid API key (C.1)"), which describes the key or the request's form,
- * never the query, so it is kept.
+ * The bodies Parallel answers a failure with, both kept as its sentence,
+ * which describes the key, the account or the request's form, never the
+ * query: the code and sentence it answered a refused key with when captured
+ * ("16: Invalid API key (C.1)"), and the shape its errors reference
+ * documents, `{ type: 'error', error: { ref_id, message, detail } }` --
+ * `detail` is not kept, as nothing says it holds nothing from the request.
  */
-const errorBodySchema = z.object({ code: z.number(), message: z.string() });
+const errorBodySchema = z.union([
+  z.object({ code: z.number(), message: z.string() }),
+  z.object({
+    type: z.literal('error'),
+    error: z.object({ ref_id: z.string(), message: z.string() }),
+  }),
+]);
 
 function refusal(body: unknown): string | null {
   const parsed = errorBodySchema.safeParse(body);
-  return parsed.success
+  if (!parsed.success) return null;
+  return 'code' in parsed.data
     ? `${String(parsed.data.code)}: ${parsed.data.message}`
-    : null;
+    : `${parsed.data.error.message} (ref ${parsed.data.error.ref_id})`;
 }
 
 async function search(
@@ -64,7 +83,9 @@ async function search(
   const { results } = readAnswer('Parallel', searchSchema, response);
   return {
     asked,
-    results: results.map((r) => ({ url: r.url, title: r.title })),
+    // A result without a title is kept with an empty one, as the registries
+    // keep a package without a description.
+    results: results.map((r) => ({ url: r.url, title: r.title ?? '' })),
   };
 }
 
