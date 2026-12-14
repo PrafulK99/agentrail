@@ -2,7 +2,11 @@ import type { BrowserType } from 'playwright-core';
 import { expect, it } from 'vitest';
 import { createRenderer } from '../src/browser/browser-collector.js';
 import { browserProfile } from '../src/browser/profile.js';
-import { BROWSER_CLOSE_TIMEOUT_MS, createContext } from '../src/types.js';
+import {
+  BROWSER_CLOSE_TIMEOUT_MS,
+  createContext,
+  stopReason,
+} from '../src/types.js';
 import { hostedUrlPolicy } from '../src/url-policy.js';
 
 /**
@@ -216,4 +220,17 @@ it('lets go of a page Chrome fails to close after the scan stopped, instead of e
     process.off('unhandledRejection', onUnhandled);
     await renderer.close();
   }
+});
+
+it('calls a read the deadline stopped a deadline, even when its timer fires before the clock reaches it', () => {
+  // Fails if someone tells the stop's reason by the clock alone: the
+  // deadline's timer can fire a moment early, and the scan was then recorded
+  // as cancelled (coverage "stopped") instead of out of budget.
+  const early = {
+    ...context(60_000),
+    signal: AbortSignal.abort(new DOMException('deadline', 'TimeoutError')),
+  };
+  expect(stopReason(early)).toBe('collection.deadline_exhausted');
+  const stopped = { ...context(60_000), signal: AbortSignal.abort() };
+  expect(stopReason(stopped)).toBe('collection.cancelled');
 });

@@ -178,8 +178,17 @@ export function operation(context: CollectionContext, timeoutMs: number) {
   return AbortSignal.any([context.signal, AbortSignal.timeout(timeoutMs)]);
 }
 
+/**
+ * Why the read stopped. The deadline's timer can fire a moment before the
+ * clock reaches `deadlineAt`, so a read stopped by it is told by the
+ * signal's reason (the timer's TimeoutError) as well as by the clock;
+ * otherwise a deadline read at that moment is taken for a cancellation.
+ */
 export function stopReason(context: CollectionContext): string | null {
-  return Date.now() >= context.deadlineAt
+  return Date.now() >= context.deadlineAt ||
+    (context.signal.aborted &&
+      context.signal.reason instanceof DOMException &&
+      context.signal.reason.name === 'TimeoutError')
     ? 'collection.deadline_exhausted'
     : context.signal.aborted
       ? 'collection.cancelled'
