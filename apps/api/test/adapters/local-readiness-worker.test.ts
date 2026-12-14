@@ -10,7 +10,7 @@ import type {
   AgentReadinessCaptureReport,
   AgentReadinessReport,
 } from '@agentrail/contracts';
-import type { Network } from '@agentrail/readiness-probe';
+import { hostedUrlPolicy, type Network } from '@agentrail/readiness-probe';
 
 import { createLocalReadinessWorker } from '../../src/adapters/local-readiness/worker.js';
 import type { ReadinessExecutionService } from '../../src/modules/agent-readiness/execution-service.js';
@@ -39,7 +39,7 @@ function syntheticNetwork(
         }),
       );
     },
-    lookup: () => Promise.resolve(['93.184.216.34']),
+    lookup: () => Promise.resolve(['192.0.2.1']),
     dnsServer: { address: '192.0.2.53', port: 53 },
   };
 }
@@ -104,6 +104,7 @@ describe('createLocalReadinessWorker', () => {
       execution,
       store: () => Promise.resolve(store),
       reportFailure,
+      urlPolicy: { ...hostedUrlPolicy, admitsAddress: () => true },
       network: syntheticNetwork({
         'https://example.com/': { status: 200, body: html },
         'https://example.com/missing': { status: 404, body: 'missing' },
@@ -194,6 +195,7 @@ describe('createLocalReadinessWorker', () => {
       execution,
       store: () => Promise.resolve(store),
       reportFailure,
+      urlPolicy: { ...hostedUrlPolicy, admitsAddress: () => true },
       network: syntheticNetwork({
         'https://example.com/robots.txt': {
           status: 200,
