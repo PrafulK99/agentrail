@@ -12,8 +12,8 @@ import type {
   AgentReadinessReport,
   AgentReadinessScanAssignment,
   CaptureResult,
+  Observation,
 } from '@agentrail/contracts';
-import type { Observation } from '@agentrail/readiness-contracts';
 import {
   collectAudit,
   collectHttp,
