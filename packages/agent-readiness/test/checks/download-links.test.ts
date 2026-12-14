@@ -148,7 +148,9 @@ it('scores Markdown served as a download without reading its body', () => {
     },
   });
   bundle.observations = [
-    ...bundle.observations.filter((o) => o.requestedUrl !== `${origin}/llms.txt`),
+    ...bundle.observations.filter(
+      (o) => o.requestedUrl !== `${origin}/llms.txt`,
+    ),
     markdownDownload(`${origin}/`, 'text/markdown'),
     markdownDownload(`${origin}/agents.md`, 'text/markdown'),
   ];
