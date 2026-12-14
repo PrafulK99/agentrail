@@ -6,9 +6,10 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('inngest/realtime', async () => {
-  const actual = await vi.importActual<typeof import('inngest/realtime')>(
-    'inngest/realtime',
-  );
+  const actual =
+    await vi.importActual<typeof import('inngest/realtime')>(
+      'inngest/realtime',
+    );
   return {
     ...actual,
     getSubscriptionToken: mocks.getSubscriptionToken,

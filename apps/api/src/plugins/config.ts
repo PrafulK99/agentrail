@@ -790,7 +790,7 @@ const environmentSchema = z.object({
   ).optional(),
   INNGEST_REALTIME_BASE_URL: webOriginSchema(
     'INNGEST_REALTIME_BASE_URL',
-    "the browser-reachable Inngest realtime origin",
+    'the browser-reachable Inngest realtime origin',
   ).optional(),
   INNGEST_EVENT_KEY: z.string().trim().min(1).optional(),
   INNGEST_SIGNING_KEY: z.string().trim().min(1).optional(),
