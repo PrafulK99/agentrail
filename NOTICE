@@ -12,6 +12,11 @@ Copyright OpenTelemetry Authors, Apache-2.0. The descriptor adds a local
 google.rpc.Status shape. See apps/api/src/adapters/otlp/protocol-source.md
 and https://github.com/open-telemetry/opentelemetry-proto/tree/v1.9.0.
 
+The API image also bundles apps/api/LICENSE-semaphore.txt for semaphore@1.1.0
+(MIT, LICENSES/MIT.txt) and downloads DB-IP City Lite and DB-IP ASN Lite
+(CC-BY-4.0, LICENSES/CC-BY-4.0.txt) with per-database license files at build
+time. See docs/third-party-notices.md.
+
 The browser image includes modified portions of kernel/kernel-images
 at 06f5f9f, Copyright 2025 Kernel, Inc., Apache-2.0. The port and policy
 changes are described in apps/simulation-runner/images/browser/NOTICE.
@@ -25,18 +30,25 @@ packages/ui/src/components builds on shadcn/ui (https://ui.shadcn.com),
 Copyright (c) 2023 shadcn, MIT (LICENSES/MIT.txt).
 
 Three files in packages/ui/src/components start from affectUI's free items,
-which affectUI publishes as "free and open source (MIT)"
-(https://www.affectui.com), MIT (LICENSES/MIT.txt): number-stepper.tsx
-(its Number Input), dot-badge.tsx (the dot of its Badge) and
-code-block-clean.tsx (its Code Block). The stepper's icons are Hugeicons
-Free, Copyright Hugeicons (https://hugeicons.com), MIT. No paid affectUI
-material is included.
+Copyright (c) 2026 Florian Höller (adfects), which affectUI publishes as
+"free and open source (MIT)" (https://www.affectui.com), MIT
+(LICENSES/MIT.txt): number-stepper.tsx (its Number Input), dot-badge.tsx
+(the dot of its Badge) and code-block-clean.tsx (its Code Block). The
+stepper's icons are Hugeicons Free, Copyright (c) 2024-2026 Hugeicons
+(https://hugeicons.com), MIT (LICENSES/MIT.txt). No paid affectUI material
+is included.
 
-The sign-in scene in apps/web/features/auth/golden-hour-meadow/ and its
-images in apps/web/public/golden-hour-meadow/ were added to the source
-repository on 2026-10-21 with no upstream source or separate license
-recorded; they are distributed under the Apache License with the rest of
-Agentrail Core.
+The WebGL shader in apps/web/features/auth/golden-hour-meadow/golden-hour-meadow.js
+includes 2D Simplex Noise (snoise) from webgl-noise, Copyright (C) 2011
+Ashima Arts, MIT (LICENSES/MIT.txt). The golden-hour-meadow scene artwork
+and animation code are first-party AETERNUS INC work distributed under the
+Apache License, Version 2.0.
+
+apps/web/components/protocol-icons.tsx adapts the MCP glyph from
+modelcontextprotocol/modelcontextprotocol (docs/favicon.svg, with the
+favicon tile removed and composited for WebMcpIcon), Copyright Model Context
+Protocol a Series of LF Projects, LLC, CC-BY-4.0 (LICENSES/CC-BY-4.0.txt).
+The MCP mark belongs to Model Context Protocol a Series of LF Projects, LLC.
 
 ========================================================================
 Third-party specifications

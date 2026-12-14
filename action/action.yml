@@ -39,7 +39,7 @@ outputs:
     description: The CLI's exit code (0 pass, 1 below fail-below, 2 usage, 4 unreachable, 5 unexpected error).
     value: ${{ steps.check.outputs.exit-code }}
   json:
-    description: Path of the JSON report on the runner.
+    description: Path of the JSON report on the runner, or empty when no report was produced.
     value: ${{ steps.check.outputs.json }}
 
 runs:
@@ -74,25 +74,28 @@ runs:
       run: |
         set -euo pipefail
         out="$(mktemp -d "${RUNNER_TEMP}/agentrail-readiness-XXXXXX")"
-        args=(check "$URL" --fail-below "$FAIL_BELOW" --format markdown --json-file "$out/result.json")
+        args=(check --fail-below "$FAIL_BELOW" --format markdown --json-file "$out/result.json")
         if [ -n "$DOCS" ]; then args+=(--docs "$DOCS"); fi
         if [ -n "$API" ]; then args+=(--api "$API"); fi
         if [ "$EMULATE_AGENTS" = "true" ]; then args+=(--emulate-agents); fi
+        args+=(-- "$URL")
         status=0
         npx -y "agentrail-cli@${CLI_VERSION}" "${args[@]}" > "$out/summary.md" || status=$?
-        if [ ! -s "$out/summary.md" ] && [ ! -s "$out/result.json" ]; then
-          # Usage and unreachable are valid CLI exits before a report exists.
+        if [ ! -s "$out/result.json" ]; then
+          # Usage (2) and unreachable (4) are the only valid exits without a JSON report.
           case "$status" in 2|4) ;; *) status=5 ;; esac
         fi
         if [ -s "$out/summary.md" ]; then cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
         score=""
+        json_path=""
         if [ -s "$out/result.json" ]; then
+          json_path="$out/result.json"
           score="$(node -e 'const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); process.stdout.write(r.score === null ? "" : String(r.score))' "$out/result.json")"
         fi
         {
           echo "exit-code=$status"
           echo "score=$score"
-          echo "json=$out/result.json"
+          echo "json=$json_path"
           echo "dir=$out"
         } >> "$GITHUB_OUTPUT"
 

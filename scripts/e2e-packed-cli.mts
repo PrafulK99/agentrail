@@ -31,7 +31,7 @@ const version = (
     version: string;
   }
 ).version;
-const HONEST = `Agentrail-Readiness/${version} (+https://www.agentrail.co/docs/readiness)`;
+const HONEST = `Agentrail-Readiness/${version} (+https://www.agentrail.co/docs/guides/agent-readiness)`;
 
 const failures: string[] = [];
 function expect(condition: boolean, message: string): void {

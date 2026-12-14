@@ -30,8 +30,11 @@ Thumbs.db
 # Test reporters (CI junit output)
 test-results/
 
-# Packed tarballs
+# Packed tarballs & self-hosted backup files
 *.tgz
+agentrail.dump
+agentrail-secrets.tar.gz
+agentrail-blobs.tar.gz
 
 # Copied into cli/ by its build so the npm package ships them
 cli/NOTICE

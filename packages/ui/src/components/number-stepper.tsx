@@ -1,5 +1,10 @@
 'use client';
 
+/*
+ * Adapted from affectUI's free Number Input component (https://www.affectui.com).
+ * Copyright (c) 2026 Florian Höller (adfects), MIT License (see NOTICE and LICENSES/MIT.txt).
+ */
+
 import {
   useEffect,
   useLayoutEffect,

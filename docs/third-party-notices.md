@@ -15,7 +15,12 @@ specifications, UI components, revisions, licenses and local changes.
   ID `third-party-licenses`. The runtime packager copies external packages
   whole. Keep the MPL-2.0 source and license for `pip-requirements-js` with
   its compiled code. Both are in that package's directory under
-  `/opt/agentrail/api/.packages/` in the self-hosted image.
+  `/opt/agentrail/api/.packages/` in the self-hosted image. The image build also
+  downloads DB-IP City Lite and DB-IP ASN Lite (CC-BY-4.0,
+  [LICENSES/CC-BY-4.0.txt](../LICENSES/CC-BY-4.0.txt)) alongside their
+  generated `dbip-*-license.txt` files in `apps/api/dist/data/`, and copies
+  [apps/api/LICENSE-semaphore.txt](../apps/api/LICENSE-semaphore.txt) for
+  `semaphore@1.1.0` (MIT).
 - **Web** — The production build serves [icon credits](../apps/web/public/agents/NOTICE.md),
   the Outfit and Chakra Petch font licenses, and installed production
   dependency notices at `/third-party-notices.txt`. Include the generated
@@ -35,7 +40,8 @@ Inspect the final image for each target platform. The web report lists
 upstream references for packages without a standalone license file. Obtain
 any missing required copyright and permission notices for shipped code.
 For example, the API's `http-mitm-proxy` dependency uses `semaphore@1.1.0`,
-whose README identifies MIT while its manifest omits the license.
+whose README identifies MIT while its manifest omits the license (license text
+copied at [apps/api/LICENSE-semaphore.txt](../apps/api/LICENSE-semaphore.txt)).
 
 Check the native libraries included with Sharp against the platform-specific
 `@img/sharp-libvips-*` README. Include applicable license texts, source

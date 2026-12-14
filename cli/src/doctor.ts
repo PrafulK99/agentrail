@@ -14,6 +14,7 @@ export interface Check {
 }
 
 const MINIMUM_NODE_MAJOR = 22;
+const MINIMUM_NODE_MINOR = 12;
 
 function failed(error: unknown): { detail: string; exitCode: ExitCode } {
   if (error instanceof CliError) {
@@ -39,8 +40,13 @@ export async function diagnose(
     if (exitCode === EXIT.ok) exitCode = code;
   };
 
-  const nodeMajor = Number(process.versions.node.split('.')[0]);
-  if (nodeMajor >= MINIMUM_NODE_MAJOR) {
+  const [nodeMajor = 0, nodeMinor = 0] = process.versions.node
+    .split('.')
+    .map(Number);
+  if (
+    nodeMajor > MINIMUM_NODE_MAJOR ||
+    (nodeMajor === MINIMUM_NODE_MAJOR && nodeMinor >= MINIMUM_NODE_MINOR)
+  ) {
     checks.push({
       check: 'Node.js',
       status: 'ok',
@@ -51,7 +57,7 @@ export async function diagnose(
       'Node.js',
       new CliError(
         EXIT.usage,
-        `Node ${process.versions.node} is too old; agentrail-cli needs ${String(MINIMUM_NODE_MAJOR)} or later.`,
+        `Node ${process.versions.node} is too old; agentrail-cli needs ${String(MINIMUM_NODE_MAJOR)}.${String(MINIMUM_NODE_MINOR)}.0 or later.`,
       ),
     );
   }

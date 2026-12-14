@@ -6,7 +6,10 @@ import {
 import type { Inngest } from 'inngest';
 import { channel, getSubscriptionToken } from 'inngest/realtime';
 
-import { InvariantViolationError } from '../../errors/index.js';
+import {
+  ApplicationError,
+  InvariantViolationError,
+} from '../../errors/index.js';
 import type {
   ConversationLive,
   RealtimeTokens,
@@ -48,16 +51,49 @@ export function createConversationLive(
 }
 
 /**
- * A token for one conversation's three topics. The realtime address goes
- * with it only for a local Inngest dev server, which the browser must be
- * told of; deployed, the browser's SDK reaches Inngest Cloud on its own.
+ * Self-hosted deployments run their own Inngest server and must not let the
+ * browser SDK fall back to Inngest Cloud (api.inngest.com) with a local token.
+ */
+export class RealtimeUnavailableError extends ApplicationError {
+  readonly code = 'ASK_AGENTRAIL_REALTIME_UNAVAILABLE';
+  readonly statusCode = 503;
+  constructor() {
+    super(
+      'Ask Agentrail live streaming requires INNGEST_REALTIME_PUBLIC_URL on self-hosted deployments.',
+    );
+  }
+}
+
+/**
+ * A token for one conversation's three topics. On local dev servers the SDK's
+ * local address goes with the token; on self-hosted deployments a configured
+ * browser-reachable URL is required so tokens are never sent to Inngest Cloud.
  */
 export function createRealtimeTokens(
   inngest: Inngest,
-  options: { readonly devServer: boolean },
+  options: {
+    readonly devServer: boolean;
+    readonly selfHosted?: boolean;
+    readonly realtimePublicUrl?: string;
+  },
 ): RealtimeTokens {
   return {
     async token(conversationId) {
+      if (options.selfHosted === true) {
+        const apiBaseUrl = options.realtimePublicUrl;
+        if (apiBaseUrl === undefined) {
+          throw new RealtimeUnavailableError();
+        }
+        const token = await getSubscriptionToken(inngest, {
+          channel: conversationChannel(conversationId),
+          topics: ['text', 'status', 'saved'],
+        });
+        if (token.key === undefined)
+          throw new InvariantViolationError(
+            'Inngest answered a realtime token request without a key',
+          );
+        return { token: token.key, apiBaseUrl };
+      }
       const token = await getSubscriptionToken(inngest, {
         channel: conversationChannel(conversationId),
         topics: ['text', 'status', 'saved'],

@@ -1,8 +1,4 @@
-MIT License (as it applies to Model Context Protocol contributions that are
-not yet relicensed to Apache-2.0; see the licensing transition statement in
-packages/agent-readiness/src/specifications/agent-interfaces/LICENSE-MCP.txt)
-
-Copyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC.
+MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -788,6 +788,10 @@ const environmentSchema = z.object({
     'INNGEST_BASE_URL',
     "the Inngest server's origin",
   ).optional(),
+  INNGEST_REALTIME_PUBLIC_URL: webOriginSchema(
+    'INNGEST_REALTIME_PUBLIC_URL',
+    'the browser-reachable Inngest Realtime origin',
+  ).optional(),
   INNGEST_EVENT_KEY: z.string().trim().min(1).optional(),
   INNGEST_SIGNING_KEY: z.string().trim().min(1).optional(),
   // Passed to the SDK explicitly so it never derives its environment from
@@ -1010,6 +1014,7 @@ export type AppEnvironment = z.infer<typeof environmentSchema>['APP_ENV'];
 export interface InngestConfig {
   isDev: boolean;
   baseUrl?: string;
+  realtimePublicUrl?: string;
   eventKey?: string;
   signingKey?: string;
   env?: string;
@@ -2187,6 +2192,9 @@ function inngestConfigOf(value: ParsedEnvironment): InngestConfig {
     isDev: false,
     ...(value.APP_ENV === 'self-hosted' && value.INNGEST_BASE_URL
       ? { baseUrl: value.INNGEST_BASE_URL }
+      : {}),
+    ...(value.APP_ENV === 'self-hosted' && value.INNGEST_REALTIME_PUBLIC_URL
+      ? { realtimePublicUrl: value.INNGEST_REALTIME_PUBLIC_URL }
       : {}),
     ...(value.INNGEST_EVENT_KEY ? { eventKey: value.INNGEST_EVENT_KEY } : {}),
     ...(value.INNGEST_SIGNING_KEY

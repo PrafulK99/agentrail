@@ -75,7 +75,7 @@ it('scans a server on 127.0.0.1 over HTTP alone, naming itself, and scores it', 
   expect(coverage).toBe('done');
 
   // Every request the server saw named the probe; none asked as an agent.
-  const honest = `${HONEST_AGENT_NAME}/${PROBE_VERSION} (+https://www.agentrail.co/docs/readiness)`;
+  const honest = `${HONEST_AGENT_NAME}/${PROBE_VERSION} (+https://www.agentrail.co/docs/guides/agent-readiness)`;
   expect(userAgents.length).toBeGreaterThan(3);
   expect(new Set(userAgents)).toEqual(new Set([honest]));
   const home = bundle.observations.find(

@@ -78,7 +78,8 @@ just `agentrail`: it belongs to someone else.
   project of yours (`--project` for this repository only, `--only` to pick
   agents, `--read-only` for the server that only reads). Each agent signs in
   to the server itself. In Claude Code you can also run
-  `/plugin marketplace add agentrail-co/agentrail`, and any agent that
+  `/plugin marketplace add agentrail-co/agentrail` followed by
+  `/plugin install agentrail@agentrail`, and any agent that
   reads Agent Skills can use `npx skills add agentrail-co/agentrail`.
 - **Updates.** `agentrail update` shows the newest version and how to install
   it. Commands check npm at most once a day and say so on stderr;
@@ -117,11 +118,16 @@ the stack); it never signs in, so never 3. The signed-in commands:
 ## Releasing
 
 Releases are cut by release-please from the repository root
-(`release-please-config.json`, component `cli`): merging its Release PR tags
-`cli-v<version>`, bumps `package.json`, `.claude-plugin/plugin.json` and the
-version the GitHub Action pins, and the Release workflow publishes to npm
-with provenance (once the `npm` environment's reviewer approves), then moves
-the Action's `v1` tag. A pre-release goes to `next`, a release to `latest`.
+(`release-please-config.json`, component `cli`): triggering the Release
+workflow opens a Release PR that bumps `package.json`,
+`.claude-plugin/plugin.json` and the version the GitHub Action pins. Merging
+that Release PR (and dispatching the Release workflow while `release.yml` is
+in initial manual-dispatch mode) tags `cli-v<version>`, publishes to npm
+with provenance once the `npm` environment's reviewer approves, and then
+moves the Action's `v1` tag. After the initial `0.3.0` release, remove
+`release-as` from `release-please-config.json` and restore `push: main` in
+`.github/workflows/release.yml` for automatic releases. A pre-release goes
+to `next`, a release to `latest`.
 
 The npm trusted publisher must name GitHub owner `agentrail-co`, repository
 `agentrail`, workflow `release.yml`, and environment `npm`; the package's

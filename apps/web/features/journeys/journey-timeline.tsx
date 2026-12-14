@@ -14,10 +14,10 @@ import {
 import { actorName } from './present';
 import { SurfaceGlyph } from './parts';
 import {
-  TraceWaterfall,
-  type TraceSpan,
-  type TraceSpanStatus,
-} from './trace-waterfall';
+  SpanTimeline,
+  type TimelineNode,
+  type TimelineNodeStatus,
+} from './span-timeline';
 
 export function JourneyTimeline({
   view,
@@ -40,25 +40,19 @@ export function JourneyTimeline({
     () => journeyTrace(view, matchingIds),
     [view, matchingIds],
   );
-  const openId = selectedId === null ? null : spanOf(trace, selectedId);
+  const selectedSpanId = selectedId === null ? null : spanOf(trace, selectedId);
   return (
-    <TraceWaterfall
-      appearance="journey"
+    <SpanTimeline
       title={copy.traceTitle}
-      axisLabel="Step"
-      markSlowest={false}
-      details={false}
-      minRange={1}
+      columnHeading="Step"
       root={trace.root}
-      {...(playhead !== null ? { now: playhead } : {})}
-      openId={openId}
-      onOpenChange={(id) => {
-        if (id === null) return;
+      playheadMs={playhead}
+      selectedId={selectedSpanId}
+      onSelect={(id) => {
         const events = trace.events.get(id);
         if (events && events.length > 0) onExplore(events);
       }}
-      mark={<ChartColumn aria-hidden="true" className="size-3.5" />}
-      stats={[]}
+      leadingIcon={<ChartColumn aria-hidden="true" className="size-3.5" />}
       footer={footer}
     />
   );
@@ -88,17 +82,16 @@ export function journeyTrace(
   );
   const rootEvents = view.steps.map((event) => event.step.eventId);
   events.set('journey', rootEvents);
-  const root: TraceSpan = {
+  const root: TimelineNode = {
     id: 'journey',
     name,
-    kind: 'agent',
+    role: 'journey',
     status: statusOf(view.steps),
-    start: 0,
-    end: Math.max(0, view.end - origin),
+    startMs: 0,
+    endMs: Math.max(0, view.end - origin),
     detail: [actor.basis ? journeysCopy.basis(actor.basis) : '', host]
       .filter((part) => part !== '')
       .join(' · '),
-    input: host === '' ? name : `${name} on ${host}`,
     icon: <Bot aria-hidden="true" className="size-3.5" />,
     dimmed: rootEvents.every((id) => !matchingIds.has(id)),
     children,
@@ -112,7 +105,7 @@ function surfaceSpan(
   origin: number,
   matchingIds: ReadonlySet<string>,
   events: Map<string, string[]>,
-): TraceSpan {
+): TimelineNode {
   const steps = view.steps.filter((event) => event.step.surface === surface);
   const groups = new Map<string, ObservedStep[]>();
   for (const event of steps) {
@@ -131,10 +124,10 @@ function surfaceSpan(
   return {
     id,
     name: journeysCopy.surfaceLabel(surface),
-    kind: 'subagent',
+    role: 'surface',
     status: statusOf(steps),
-    start,
-    end,
+    startMs: start,
+    endMs: end,
     detail: `${host === '' ? journeysCopy.surfaceLabel(surface) : host} · ${countLabel(steps.length, 'event')}`,
     icon: <SurfaceGlyph surface={surface} />,
     dimmed: ids.every((eventId) => !matchingIds.has(eventId)),
@@ -150,7 +143,7 @@ function requestSpan(
   origin: number,
   matchingIds: ReadonlySet<string>,
   events: Map<string, string[]>,
-): TraceSpan {
+): TimelineNode {
   const ids = grouped.map((event) => event.step.eventId);
   const id = `request:${surface}:${label}`;
   events.set(id, ids);
@@ -165,10 +158,10 @@ function requestSpan(
   return {
     id,
     name: ambiguity === null ? label : `${label} · ${ambiguity}`,
-    kind: 'tool',
+    role: 'request',
     status: statusOf(grouped),
-    start,
-    end,
+    startMs: start,
+    endMs: end,
     detail:
       first === undefined
         ? ''
@@ -200,8 +193,8 @@ function bounds(steps: readonly ObservedStep[], origin: number) {
   return { start: Math.max(0, start - origin), end: Math.max(0, end - origin) };
 }
 
-function statusOf(steps: readonly ObservedStep[]): TraceSpanStatus {
-  return steps.some((event) => stepFailed(event.step)) ? 'failed' : 'done';
+function statusOf(steps: readonly ObservedStep[]): TimelineNodeStatus {
+  return steps.some((event) => stepFailed(event.step)) ? 'failed' : 'ok';
 }
 
 // The host most of these steps were sent to, or '' where none was recorded.

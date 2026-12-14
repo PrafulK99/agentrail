@@ -3,7 +3,7 @@
 # registration replaces that agent's complete model list in one transaction.
 set -eu
 registered=false
-while read -r agent image digest; do
+while read -r agent image digest || [ -n "$agent" ]; do
   case "$agent" in
     browser|'') continue ;;
   esac

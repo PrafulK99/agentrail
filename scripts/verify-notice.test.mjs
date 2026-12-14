@@ -49,17 +49,24 @@ test('every affectUI Pro marker is a problem, wherever it appears', () => {
   const token = ['AFFECTUI', 'TOKEN'].join('_');
   const scope = ['@', 'affectui', '/pro'].join('');
   const variable = ['var(--', 'aui-red)'].join('');
+  const trwc = ['ui', '-trwc__row'].join('');
+  const props = ['TraceWaterfall', 'Props'].join('');
+  const slowest = ['mark', 'Slowest'].join('');
   assert.deepEqual(
     affectUiProblems([
       { path: '.env.example', text: `# ${token}=` },
       { path: 'packages/ui/a.tsx', text: `import x from '${scope}';\nok` },
       { path: 'packages/ui/b.css', text: `ok\ncolor: ${variable};` },
+      { path: 'apps/web/c.tsx', text: `${trwc}\n${props}\n${slowest}` },
       { path: 'docs/c.md', text: "affectUI's free (MIT) items" },
     ]),
     [
       `.env.example:1: affectUI Pro marker ${token}`,
       `packages/ui/a.tsx:1: affectUI Pro marker ${['@', 'affectui'].join('')}`,
       `packages/ui/b.css:2: affectUI Pro marker ${['--', 'aui-'].join('')}`,
+      `apps/web/c.tsx:1: affectUI Pro marker ${['ui', '-trwc'].join('')}`,
+      `apps/web/c.tsx:2: affectUI Pro marker ${props}`,
+      `apps/web/c.tsx:3: affectUI Pro marker ${slowest}`,
     ],
   );
 });
@@ -79,6 +86,20 @@ test('an empty or unreferenced LICENSES/ file is a problem', (t) => {
   assert.deepEqual(licenseFileProblems(at).sort(), [
     'LICENSES/BSD-3-Clause.txt is named in none of NOTICE, CODE_OF_CONDUCT.md and docs/third-party-notices.md',
     'LICENSES/MIT.txt is empty',
+  ]);
+});
+
+// Fails if someone pastes a project-specific MCP copyright into generic LICENSES/MIT.txt.
+test('LICENSES/MIT.txt with project-specific MCP preamble is a problem', (t) => {
+  const at = tree(t, {
+    NOTICE: 'MIT',
+    'CODE_OF_CONDUCT.md': '',
+    'docs/third-party-notices.md': '',
+    'LICENSES/MIT.txt':
+      'MIT License\nCopyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC.\n',
+  });
+  assert.deepEqual(licenseFileProblems(at), [
+    'LICENSES/MIT.txt contains project-specific MCP copyright/preamble; keep LICENSES/MIT.txt generic',
   ]);
 });
 

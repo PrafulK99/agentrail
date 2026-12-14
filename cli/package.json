@@ -37,7 +37,7 @@
     "typecheck": "pnpm run build:deps && tsc --noEmit",
     "lint": "pnpm run build:deps && eslint .",
     "test": "pnpm run build && vitest run",
-    "prepack": "node scripts/build.mjs"
+    "prepack": "pnpm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "2.4.0",

@@ -1832,10 +1832,13 @@ export async function buildApp({
 }: BuildAppOptions) {
   validateOrdinaryRouteDeadline(config, ordinaryRouteDeadlineMs);
   checkExtensions(extensions);
-  const database = withDatabaseHooks(
-    suppliedDatabase,
-    singleSlot(extensions, 'databaseHooks'),
-  );
+  const databaseHooksSlot = singleSlot(extensions, 'databaseHooks');
+  const database = withDatabaseHooks(suppliedDatabase, databaseHooksSlot);
+  if (config.inviteCodeRequired === true && databaseHooksSlot === undefined) {
+    throw new ConfigurationError(
+      'INVITE_CODE_REQUIRED=true requires the Cloud API entry point',
+    );
+  }
   const quota = singleSlot(extensions, 'quota') ?? unlimitedExecutionQuota;
   if (config.rawQueue && !composeRawQueue) {
     throw new ConfigurationError(
@@ -2663,6 +2666,10 @@ export async function buildApp({
               requests: createAskAgentrailPublisher(inngestClient),
               tokens: createRealtimeTokens(inngestClient, {
                 devServer: config.inngest?.isDev === true,
+                selfHosted: config.appEnv === 'self-hosted',
+                ...(config.inngest?.realtimePublicUrl !== undefined
+                  ? { realtimePublicUrl: config.inngest.realtimePublicUrl }
+                  : {}),
               }),
               pricedAs: {
                 provider: askAgentrail.model.provider,

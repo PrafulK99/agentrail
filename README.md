@@ -16,7 +16,6 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0" /></a>
   <a href="https://www.npmjs.com/package/agentrail-cli"><img src="https://img.shields.io/npm/v/agentrail-cli" alt="npm" /></a>
   <a href="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml"><img src="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://www.agentrail.co/leaderboard"><img src="https://img.shields.io/badge/leaderboard-live-0E1A3A" alt="Leaderboard" /></a>
 </p>
 
 ---
@@ -37,7 +36,7 @@ Real output of `agentrail check` 0.3.0 against the synthetic demo site in [`exam
 $ agentrail check http://127.0.0.1:4321
 
   Agentrail Readiness 0.3.0   http://127.0.0.1:4321/
-  Profile   local · HTTP only · User-Agent Agentrail-Readiness/0.3.0 (+https://www.agentrail.co/docs/readiness)
+  Profile   local · HTTP only · User-Agent Agentrail-Readiness/0.3.0 (+https://www.agentrail.co/docs/guides/agent-readiness)
   Catalog   139 checks: 93 scored · 46 emerging (run and shown, never scored)
   Counted   35 of 93 scored checks; the rest are listed below and left out of the score
 
@@ -80,7 +79,7 @@ An abridged excerpt of the full `--format json` report from the same run: some t
   "profile": {
     "kind": "local",
     "browser": false,
-    "userAgent": "Agentrail-Readiness/0.3.0 (+https://www.agentrail.co/docs/readiness)",
+    "userAgent": "Agentrail-Readiness/0.3.0 (+https://www.agentrail.co/docs/guides/agent-readiness)",
     "emulateAgents": false,
     "siteFacts": "decided by code; model facts undecided",
     "lookups": "not asked (Agentrail Cloud only)",
@@ -164,8 +163,6 @@ An abridged excerpt of the full `--format json` report from the same run: some t
 **Ports.** A local or private target (`http://localhost:3000`, `http://127.0.0.1:4321`, a private address) may be read on any explicit port. A public target is read only on the standard ports, `80` for HTTP and `443` for HTTPS; a public URL that names any other port (`https://example.com:8443`) is refused with exit code `2`. For a public target, every URL the scan discovers — links, redirects, OpenAPI `servers`, MCP endpoints — is also held to public addresses only, so a site can never steer the scan into your network. Cloud metadata and link-local addresses are always refused.
 
 </details>
-
-See real reports for public sites on the [live leaderboard](https://www.agentrail.co/leaderboard).
 
 ## Add it to every pull request
 

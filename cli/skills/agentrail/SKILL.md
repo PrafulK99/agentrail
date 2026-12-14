@@ -42,7 +42,8 @@ an agent reaches for, recommends, or succeeds with. You reach it through the
 ### Run a simulation and review it
 
 1. Pick an agent and model from `agentrail simulations list-agent-models`.
-2. Start a run with the user's prompt, or run a saved prompt or evaluation,
+2. Start a run with the user's prompt, or run a saved scenario with
+   `agentrail simulations run-scenario` (or `run-scenarios-bulk`),
    which runs once per agent model it is linked to. Each run spends compute
    and AI provider credit: start one only when the user asked for it.
 3. The command returns run IDs at once. Follow a run until it has ended, then
@@ -50,10 +51,10 @@ an agent reaches for, recommends, or succeeds with. You reach it through the
    files).
 4. Summarize for the user: did the agent reach for the brand's product, and
    did it succeed? Quote the evidence.
-5. Across many runs, `agentrail simulations get-preference-analytics` and
-   `get-experience-analytics` give one analytic a call, such as how often
-   agents chose the product or how often their check passed. A rate of null
-   means nothing was left to count, never 0%.
+5. Across many runs, `agentrail simulations get-analytics` and
+   `agentrail simulations list-analytics-runs` summarize how often agents
+   chose the product or passed their checks. A rate of null means nothing
+   was left to count, never 0%.
 
 ### Check readiness, fix the findings, and rescan
 

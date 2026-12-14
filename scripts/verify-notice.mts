@@ -99,10 +99,15 @@ export function packageLicenseProblems(at: string = root): string[] {
 }
 
 // Spelled in pieces so this file does not carry the markers it looks for.
+// Note: this marker guard catches known affectUI Pro registry, CSS, and
+// Trace Waterfall identifiers; it complements (rather than replaces) legal review.
 const AFFECTUI_PRO_MARKERS = [
   ['AFFECTUI', 'TOKEN'].join('_'),
   ['@', 'affectui'].join(''),
   ['--', 'aui-'].join(''),
+  ['ui', '-trwc'].join(''),
+  ['TraceWaterfall', 'Props'].join(''),
+  ['mark', 'Slowest'].join(''),
 ];
 
 export function affectUiProblems(
@@ -156,6 +161,16 @@ export function licenseFileProblems(at: string = root): string[] {
     const problems: string[] = [];
     if (readFileSync(join(at, 'LICENSES', name), 'utf8').trim() === '')
       problems.push(`LICENSES/${name} is empty`);
+    if (name === 'MIT.txt') {
+      const text = readFileSync(join(at, 'LICENSES', name), 'utf8');
+      if (
+        text.includes('Model Context Protocol') ||
+        text.includes('LF Projects')
+      )
+        problems.push(
+          'LICENSES/MIT.txt contains project-specific MCP copyright/preamble; keep LICENSES/MIT.txt generic',
+        );
+    }
     if (
       !references.includes(`LICENSES/${name}`) &&
       !references.includes(name.replace(/\.txt$/u, ''))

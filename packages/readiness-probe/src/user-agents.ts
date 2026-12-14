@@ -101,7 +101,7 @@ export const PROBE_VERSION = z
 export function honestUserAgents(
   version: string = PROBE_VERSION,
 ): UserAgentPolicy {
-  const userAgent = `${HONEST_AGENT_NAME}/${version} (+https://www.agentrail.co/docs/readiness)`;
+  const userAgent = `${HONEST_AGENT_NAME}/${version} (+https://www.agentrail.co/docs/guides/agent-readiness)`;
   return Object.freeze({
     emulateAgents: false,
     page: userAgent,

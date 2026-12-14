@@ -101,6 +101,12 @@ async function forward(request: Request, prefix: string, publicOrigin?: URL) {
 
   const headers = endToEndHeaders(request.headers);
   headers.delete('host');
+  if (process.env.TRUST_PROXY_HEADERS !== 'true') {
+    // Prevent clients reaching the web server directly from spoofing
+    // X-Forwarded-For and bypassing IP-keyed rate limits on the API.
+    headers.delete('x-forwarded-for');
+    headers.delete('forwarded');
+  }
   if (publicOrigin) {
     // Fastify mounts OAuth on the public host. The configured origin also
     // tells the OAuth server whether the client-facing connection uses TLS.

@@ -1,4 +1,14 @@
 #!/bin/bash
+# Copyright 2025 Kernel, Inc. (kernel/kernel-images at 06f5f9f, Chromium launch flags)
+# Copyright 2026 AETERNUS INC
+#
+# Licensed under the Apache License, Version 2.0 (the "License"); you may not
+# use this file except in compliance with the License. You may obtain a copy
+# of the License at http://www.apache.org/licenses/LICENSE-2.0
+#
+# Changed from Kernel's: starts Xvfb, Chromium behind our TypeScript pipe-based
+# CDP proxy, ffmpeg recording, and the page recorder with per-run CA trust.
+#
 # The browser container's start (runtime LLD 6): trust the run's CA, start
 # the screen, Chromium behind the CDP proxy, the screen recording and the
 # page recorder, then say on stdout that CDP is up. The runner waits for that
