@@ -35,7 +35,7 @@ import {
   stopReason,
   type CollectionContext,
 } from '../types.js';
-import { launchBrowser, type LaunchedBrowser } from './launch.js';
+import { launchBrowser } from './launch.js';
 import { browserProfile } from './profile.js';
 import { browserRequestPolicy, type BrowserRequest } from './request-policy.js';
 import { captureAccessibility, captureStructure } from './observations.js';
@@ -517,22 +517,22 @@ export function createRenderer(
     throw new UnguardedConnectionError(
       'Starting Chrome failed: a local scan cannot read pages in Chrome yet, because Chrome connects without the URL policy checking each address at the socket. Scan over HTTP alone.',
     );
-  let starting: Promise<LaunchedBrowser> | undefined;
+  let starting: ReturnType<typeof launchBrowser> | undefined;
   let version: string | null = null;
   const start = () =>
     (starting ??= launchBrowser({
       executablePath: chrome.executablePath,
       timeout: PAGE_LOAD_TIMEOUT_MS,
       ...(chrome.chromium ? { chromium: chrome.chromium } : {}),
-    }).then((launched) => {
-      version = launched.browser.version();
-      return launched;
+    }).then((browser) => {
+      version = browser.version();
+      return browser;
     }));
   // Chrome that will not start, or is not the one pinned, is this
   // collector's failure: it fails the read rather than being recorded
   // against each page. Waiting for it ends when the scan stops.
   const pinned = async () => {
-    const { browser } = await untilStopped(start(), context, 'Starting Chrome');
+    const browser = await untilStopped(start(), context, 'Starting Chrome');
     if (browser.version() !== browserProfile.version)
       throw new ChromeVersionError(
         `Starting Chrome failed: the collector's Chrome is ${browser.version()}, not the pinned ${browserProfile.version}`,
@@ -702,21 +702,20 @@ export function createRenderer(
       if (!starting) return;
       const launch = await settledWithin(starting, BROWSER_CLOSE_TIMEOUT_MS);
       if (launch === null) {
-        // Chrome is still starting after the scan: end it once it has.
-        abandon(starting.then((late) => late.kill()));
+        // Chrome is still starting after the scan: close it once it has,
+        // without holding the collector, which ends Chrome with its own exit.
+        abandon(starting.then((late) => late.close()));
         return;
       }
       // A Chrome that failed to start failed the read that started it, and
       // that read reported it: there is nothing to close.
       if (launch.status === 'rejected') return;
-      const { browser, kill } = launch.value;
-      const closing = browser.close();
-      if ((await settledWithin(closing, BROWSER_CLOSE_TIMEOUT_MS)) === null) {
-        // A renderer that never yields holds Chrome's close; the collector
-        // must still write its coverage before the worker stops it.
+      const closing = launch.value.close();
+      // A renderer that never yields can hold Chrome's close; the collector
+      // must still write its coverage before the worker stops it, so it stops
+      // waiting. Chrome is its child and ends when the collector exits.
+      if ((await settledWithin(closing, BROWSER_CLOSE_TIMEOUT_MS)) === null)
         abandon(closing);
-        await kill();
-      }
     },
     chromeVersion: () => version,
   };

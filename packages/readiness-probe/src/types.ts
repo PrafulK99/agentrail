@@ -16,7 +16,8 @@ export const HTTP_TIMEOUT_MS = 15_000;
 export const PAGE_LOAD_TIMEOUT_MS = 30_000;
 export const DNS_TIMEOUT_MS = 5_000;
 /**
- * How long closing Chrome may take before its process is killed. The hosted
+ * How long closing Chrome is waited for before the collector stops waiting
+ * (Chrome is its child and ends when it exits). The hosted
  * worker stops a collector 30 seconds after its deadline; closing must leave
  * room in that for writing the observations and coverage.
  */

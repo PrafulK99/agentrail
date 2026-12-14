@@ -17,8 +17,6 @@ function stubChrome(page: {
   hangs?: string;
   /** Chrome's own close never returns, as with a renderer that never yields. */
   closeHangs?: boolean;
-  /** Counts the kills of Chrome's process. */
-  killed?: { count: number };
   /** Closing a context fails, as one whose renderer crashed can. */
   contextCloseFails?: boolean;
 }) {
@@ -90,15 +88,7 @@ function stubChrome(page: {
     },
   };
   return {
-    launchServer: () =>
-      Promise.resolve({
-        wsEndpoint: () => 'ws://127.0.0.1:1/chrome',
-        kill: () => {
-          if (page.killed) page.killed.count += 1;
-          return Promise.resolve();
-        },
-      }),
-    connect: () => Promise.resolve(browser),
+    launch: () => Promise.resolve(browser),
   } as unknown as BrowserType;
 }
 
@@ -170,19 +160,17 @@ it.each(['Runtime.evaluate', 'Accessibility.getFullAXTree'])(
   10_000,
 );
 
-it('kills a Chrome whose close never returns, so the collector can still write its coverage', async () => {
+it('stops waiting for a Chrome whose close never returns, so the collector can still write its coverage', async () => {
   // Fails if someone awaits Chrome's close unbounded again: the collector
   // writes coverage.json only after closing Chrome, and a Chrome held by a
   // page that never yields held it until the worker killed the container
   // (exit 137, no coverage.json).
-  const killed = { count: 0 };
   const renderer = createRenderer(context(300), {
     executablePath: '/opt/chrome',
     chromium: stubChrome({
       status: 200,
       hangs: 'Runtime.evaluate',
       closeHangs: true,
-      killed,
     }),
   });
   const observation = await renderer.render(
@@ -196,7 +184,6 @@ it('kills a Chrome whose close never returns, so the collector can still write i
   const closing = Date.now();
   await renderer.close();
 
-  expect(killed.count).toBe(1);
   expect(Date.now() - closing).toBeLessThan(BROWSER_CLOSE_TIMEOUT_MS + 2_000);
 }, 20_000);
 
