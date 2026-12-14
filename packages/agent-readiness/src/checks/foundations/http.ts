@@ -368,7 +368,12 @@ export function pageFor(
     matching[0]
   );
 }
-/** The read of a file at a URL as an agent reads it (`fileReads`). */
+/**
+ * The read of a file at a URL as an agent reads it: the first read made as
+ * an agent, or the crawl's page read only when there is none. The collector
+ * reads each file once as an agent per scan, so there is one to pick; a
+ * bundle that merges repeated captures is judged on its first.
+ */
 export function fileFor(
   bundle: CaptureBundle,
   url: string,

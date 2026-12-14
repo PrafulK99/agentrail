@@ -64,8 +64,8 @@ function protocol(
 ): Finding[] {
   // A document is what the plain read (no JavaScript) got: a browser view of the same URL
   // (Chrome rendering a .md page) never stands in for it. robots.txt and a
-  // sitemap are files agents read: one read per address, the one made as an
-  // agent (`fileReads`), never the crawl's page read of the same address.
+  // sitemap are files agents read: every read made as an agent (`fileReads`),
+  // never the crawl's page read of the same address when one exists.
   const reads =
     family === 'robots' || family === 'sitemap'
       ? fileReads(bundle)
