@@ -293,7 +293,7 @@ function MapAside({
   return (
     <aside
       aria-label={label}
-      className="min-w-0 self-start overflow-y-auto rounded-lg border bg-background xl:sticky xl:top-0 xl:max-h-[calc(100dvh-5.5rem-var(--app-banner-height,0px))]"
+      className="min-w-0 self-start overflow-y-auto rounded-lg border bg-background xl:sticky xl:top-0 xl:max-h-[calc(100dvh-5.5rem-var(--ask-coon-clearance,5.5rem)-var(--app-banner-height,0px))]"
     >
       {burst !== null ? (
         <BurstList
