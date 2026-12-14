@@ -49,12 +49,13 @@ export function createConversationLive(
 
 /**
  * A token for one conversation's three topics. The realtime address goes
- * with it only for a local Inngest dev server, which the browser must be
- * told of; deployed, the browser's SDK reaches Inngest Cloud on its own.
+ * with it for a self-hosted Inngest server (`realtimeBaseUrl`) or a local
+ * Inngest dev server (`devServer`), which the browser must be told of;
+ * deployed on Cloud, the browser's SDK reaches Inngest Cloud on its own.
  */
 export function createRealtimeTokens(
   inngest: Inngest,
-  options: { readonly devServer: boolean },
+  options: { readonly devServer: boolean; readonly realtimeBaseUrl?: string },
 ): RealtimeTokens {
   return {
     async token(conversationId) {
@@ -67,11 +68,12 @@ export function createRealtimeTokens(
         throw new InvariantViolationError(
           'Inngest answered a realtime token request without a key',
         );
+      const apiBaseUrl =
+        options.realtimeBaseUrl ??
+        (options.devServer ? token.apiBaseUrl : undefined);
       return {
         token: token.key,
-        ...(options.devServer && token.apiBaseUrl !== undefined
-          ? { apiBaseUrl: token.apiBaseUrl }
-          : {}),
+        ...(apiBaseUrl !== undefined ? { apiBaseUrl } : {}),
       };
     },
   };

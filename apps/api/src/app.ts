@@ -2663,6 +2663,9 @@ export async function buildApp({
               requests: createAskAgentrailPublisher(inngestClient),
               tokens: createRealtimeTokens(inngestClient, {
                 devServer: config.inngest?.isDev === true,
+                ...(config.inngest?.realtimeBaseUrl
+                  ? { realtimeBaseUrl: config.inngest.realtimeBaseUrl }
+                  : {}),
               }),
               pricedAs: {
                 provider: askAgentrail.model.provider,
