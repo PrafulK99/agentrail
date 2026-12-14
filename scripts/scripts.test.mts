@@ -77,9 +77,10 @@ describe('action/action.yml', () => {
       new URL('../action/action.yml', import.meta.url),
       'utf8',
     );
-    const match = actionYaml.match(
-      /id: check[\s\S]*?run: \|\n([\s\S]*?)\n\s*- if: always\(\) && steps\.check\.outputs\.dir/u,
-    );
+    const match =
+      /id: check[\s\S]*?run: \|\n([\s\S]*?)\n\s*- if: always\(\) && steps\.check\.outputs\.dir/u.exec(
+        actionYaml,
+      );
     if (!match?.[1]) throw new Error('Could not find check step in action.yml');
     return match[1].replace(/^ {8}/gmu, '');
   }
