@@ -3,6 +3,8 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from '@agentrail/ui/components/button';
 import { cn } from '@agentrail/ui/lib/utils';
 import { usePeoplePage } from '../../api/members/queries';
 import {
@@ -63,25 +65,67 @@ export function SettingsLayout({ children }: { children: ReactNode }) {
     };
   }, [role]);
 
+  const scrollTabs = (direction: -1 | 1) => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const distance = Math.max(160, Math.round(nav.clientWidth * 0.6));
+    const delta = direction * distance;
+    const reduced =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof nav.scrollBy === 'function') {
+      nav.scrollBy({ left: delta, behavior: reduced ? 'auto' : 'smooth' });
+    } else {
+      nav.scrollLeft += delta;
+    }
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-[1280px] min-w-0 flex-1 flex-col">
       <div className="relative min-w-0">
         {overflow.left ? (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-background to-transparent"
-          />
+          <>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-px left-0 z-10 w-12 bg-gradient-to-r from-background via-background/85 to-transparent"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              tabIndex={-1}
+              aria-label={settingsCopy.scrollLeft}
+              onClick={() => scrollTabs(-1)}
+              className="absolute top-1/2 left-0.5 z-20 -translate-y-1/2 bg-background/95 hover:bg-[var(--color-bg-highlight)]"
+            >
+              <ChevronLeft aria-hidden="true" />
+            </Button>
+          </>
         ) : null}
         {overflow.right ? (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-background to-transparent"
-          />
+          <>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 right-0 bottom-px z-10 w-12 bg-gradient-to-l from-background via-background/85 to-transparent"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              tabIndex={-1}
+              aria-label={settingsCopy.scrollRight}
+              onClick={() => scrollTabs(1)}
+              className="absolute top-1/2 right-0.5 z-20 -translate-y-1/2 bg-background/95 hover:bg-[var(--color-bg-highlight)]"
+            >
+              <ChevronRight aria-hidden="true" />
+            </Button>
+          </>
         ) : null}
         <nav
           ref={navRef}
           aria-label={settingsCopy.navigation}
-          className="flex h-10 min-w-0 items-stretch overflow-x-auto border-b border-[var(--color-border-subtle)]"
+          className="flex h-10 min-w-0 scroll-px-10 items-stretch overflow-x-auto border-b border-[var(--color-border-subtle)]"
         >
           {visibleSettingsTabGroups(role === 'admin').map((group, index) => (
             <Fragment key={group[0]?.href ?? index}>

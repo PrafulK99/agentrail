@@ -33,11 +33,11 @@ export function JourneyInspector({
 }) {
   const event = eventId === null ? undefined : view.byId.get(eventId);
   return (
-    // Keeps a long panel inside the screen, so the page scroll can pin it
-    // instead of carrying it away.
+    // Keeps a long panel inside the screen and clear of Ask Coon's floating
+    // bottom-right launcher, so the page scroll can pin it without overlap.
     <aside
       aria-label={copy.inspector}
-      className="min-w-0 self-start overflow-y-auto rounded-lg border bg-background xl:sticky xl:top-0 xl:max-h-[calc(100dvh-5.5rem-var(--app-banner-height,0px))]"
+      className="min-w-0 self-start overflow-y-auto rounded-lg border bg-background xl:sticky xl:top-0 xl:max-h-[calc(100dvh-5.5rem-var(--ask-coon-clearance,5.5rem)-var(--app-banner-height,0px))]"
     >
       <div className="flex items-center gap-2 border-b px-4 py-3 text-sm font-semibold">
         <CircleHelp

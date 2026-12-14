@@ -276,6 +276,7 @@ type Look = {
   stacked: boolean;
   icon: string;
   tag: string;
+  insideTag: string;
   bar: (span: TraceSpan) => string;
 };
 
@@ -314,6 +315,7 @@ const LOOKS: Record<'default' | 'journey', Look> = {
     stacked: false,
     icon: 'size-5 rounded-md bg-[var(--color-bg-surface)] shadow-sm ring-1 ring-[var(--color-border-subtle)]',
     tag: 'text-xs',
+    insideTag: '',
     bar: (span) =>
       cn(
         'top-1/2 h-3.5 -translate-y-1/2 rounded',
@@ -343,6 +345,8 @@ const LOOKS: Record<'default' | 'journey', Look> = {
     stacked: true,
     icon: 'size-3.5',
     tag: 'font-mono text-[11px]',
+    insideTag:
+      'rounded-sm bg-[var(--color-bg-surface)] group-hover:bg-[var(--color-bg-highlight)] group-data-[open]:bg-[var(--color-bg-selected)]',
     bar: (span) =>
       cn(
         'top-1/2 -translate-y-1/2',
@@ -953,7 +957,7 @@ function TraceRow({
       data-status={s.status}
       data-open={open ? '' : undefined}
       className={cn(
-        'grid cursor-pointer outline-none hover:bg-[var(--color-bg-highlight)] focus-visible:ring-2 focus-visible:ring-[var(--color-bg-accent)] focus-visible:ring-inset',
+        'group grid cursor-pointer outline-none hover:bg-[var(--color-bg-highlight)] focus-visible:ring-2 focus-visible:ring-[var(--color-bg-accent)] focus-visible:ring-inset',
         look.row,
         open && 'bg-[var(--color-bg-selected)]',
         s.dimmed && 'opacity-35',
@@ -1147,12 +1151,18 @@ function RowTrack({
           />
         ))}
       <span
+        data-placement={place}
         className={cn(
           'pointer-events-none absolute top-1/2 flex -translate-y-1/2 items-center gap-1.5 px-1 whitespace-nowrap tabular-nums',
           look.tag,
+          place === 'inside' && look.insideTag,
           s.status === 'failed'
-            ? 'text-[var(--color-text-danger)]'
-            : 'text-[var(--color-text-tertiary)]',
+            ? place === 'inside' && look.insideTag
+              ? 'text-[var(--color-text-danger-strong)]'
+              : 'text-[var(--color-text-danger)]'
+            : place === 'inside' && look.insideTag
+              ? 'text-[var(--color-text-primary)]'
+              : 'text-[var(--color-text-tertiary)]',
           place !== 'after' && 'flex-row-reverse',
         )}
         style={amountStyle}
