@@ -21,11 +21,6 @@ export interface TelemetryContext extends WorkIds {
 export interface ScheduledJob {
   readonly monitor: string;
   readonly crontab: string;
-  /**
-   * Minutes a run may stay in progress before Sentry counts it timed out;
-   * Sentry's own default when absent.
-   */
-  readonly maxRuntimeMinutes?: number;
 }
 
 export interface Telemetry {
@@ -36,9 +31,10 @@ export interface Telemetry {
   /**
    * Tells Sentry a run of the job started, and returns the check-in its end
    * closes. Sent from the run's first step, so Inngest keeps the id across
-   * the run's replays: a run that never starts raises a missed check-in, and
-   * one that starts but never ends -- it failed, or ran past its maximum --
-   * a timeout, however long it waited for its turn or retried a step.
+   * the run's replays: a run whose first step does not run within the
+   * monitor's margin raises a missed check-in, and one that starts but never
+   * ends -- it failed, or ran past Sentry's maximum runtime -- a timeout,
+   * however long it retried a step.
    */
   startCheckIn(job: ScheduledJob): string;
   /** Tells Sentry the run `startCheckIn` began finished. */
