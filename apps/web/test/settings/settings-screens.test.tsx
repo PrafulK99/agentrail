@@ -219,6 +219,83 @@ it('shows icons on every Settings tab and the active count on Members', async ()
   ).toContain('44');
 });
 
+// Fails if SettingsLayout stops exposing clickable scroll buttons when the
+// horizontal tab strip overflows, or if scrolling to an edge fails to show the
+// opposite control and dismiss the finished one.
+it('scrolls an overflowing Settings tab row with its left and right buttons', async () => {
+  window.history.replaceState(null, '', '/organization/overview');
+  const container = await show(
+    <SettingsLayout>
+      <div>Overview content</div>
+    </SettingsLayout>,
+  );
+
+  const nav = container.querySelector<HTMLElement>(
+    `nav[aria-label="${settingsCopy.navigation}"]`,
+  );
+  if (!nav) throw new Error('missing Settings nav');
+
+  let scrollLeft = 0;
+  Object.defineProperties(nav, {
+    clientWidth: { configurable: true, get: () => 400 },
+    scrollWidth: { configurable: true, get: () => 600 },
+    scrollLeft: {
+      configurable: true,
+      get: () => scrollLeft,
+      set: (value: number) => {
+        scrollLeft = Math.max(0, Math.min(200, value));
+      },
+    },
+  });
+  Object.defineProperty(nav, 'scrollBy', {
+    configurable: true,
+    value: (options: ScrollToOptions) => {
+      nav.scrollLeft += options.left ?? 0;
+      nav.dispatchEvent(new Event('scroll'));
+    },
+  });
+
+  await act(async () => {
+    nav.dispatchEvent(new Event('scroll'));
+    await Promise.resolve();
+  });
+
+  const rightButton = container.querySelector<HTMLButtonElement>(
+    `button[aria-label="${settingsCopy.scrollRight}"]`,
+  );
+  expect(rightButton).not.toBeNull();
+  expect(
+    container.querySelector(`button[aria-label="${settingsCopy.scrollLeft}"]`),
+  ).toBeNull();
+
+  await act(async () => {
+    rightButton?.click();
+    await Promise.resolve();
+  });
+
+  expect(scrollLeft).toBe(200);
+  expect(
+    container.querySelector(`button[aria-label="${settingsCopy.scrollRight}"]`),
+  ).toBeNull();
+  const leftButton = container.querySelector<HTMLButtonElement>(
+    `button[aria-label="${settingsCopy.scrollLeft}"]`,
+  );
+  expect(leftButton).not.toBeNull();
+
+  await act(async () => {
+    leftButton?.click();
+    await Promise.resolve();
+  });
+
+  expect(scrollLeft).toBe(0);
+  expect(
+    container.querySelector(`button[aria-label="${settingsCopy.scrollLeft}"]`),
+  ).toBeNull();
+  expect(
+    container.querySelector(`button[aria-label="${settingsCopy.scrollRight}"]`),
+  ).not.toBeNull();
+});
+
 // Fails if someone builds the invite link on the client, caches it, or
 // copies anything but the address the API returned on that click.
 it('reads an invite’s link on Copy invite link and copies what the API sent', async () => {

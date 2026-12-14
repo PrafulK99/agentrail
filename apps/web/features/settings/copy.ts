@@ -1,6 +1,8 @@
 export const settingsCopy = {
   title: 'Settings',
   navigation: 'Settings navigation',
+  scrollLeft: 'Scroll settings tabs left',
+  scrollRight: 'Scroll settings tabs right',
   personal: 'Personal',
   overview: 'Overview',
   general: 'General',
