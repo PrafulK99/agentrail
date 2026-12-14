@@ -109,7 +109,7 @@ function Shell({ children }: { children: ReactNode }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-auto px-10 pt-8 pb-22 outline-none"
+        className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-auto px-10 pt-8 pb-[var(--ask-coon-clearance)] outline-none"
       >
         <SidePanelContext value={sidePanel}>
           <TopBarActionsContext value={topBarActions}>

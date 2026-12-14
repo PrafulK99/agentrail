@@ -159,6 +159,8 @@
 :root {
   --impersonation-banner-height: 0px;
   --app-banner-height: var(--impersonation-banner-height);
+  /* Ask Coon's floating footprint (`bottom-6` + `h-16`), shared by the page scroller and sticky right-hand inspectors. */
+  --ask-coon-clearance: 5.5rem;
 }
 
 /*
