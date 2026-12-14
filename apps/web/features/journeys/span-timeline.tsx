@@ -292,6 +292,9 @@ export function SpanTimeline({
               aria-level={depth + 1}
               aria-selected={isSelected}
               aria-expanded={hasChildren ? !isCollapsed : undefined}
+              aria-label={[node.name, node.detail, formatTickMs(durationMs)]
+                .filter((part): part is string => Boolean(part))
+                .join(', ')}
               data-span={node.id}
               onClick={() => onSelect?.(node.id)}
               onKeyDown={(event) => handleRowKeyDown(event, row, index)}
