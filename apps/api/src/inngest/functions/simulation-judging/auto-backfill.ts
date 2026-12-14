@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { internalEvents, type Inngest } from 'inngest';
+import type { Inngest } from 'inngest';
 
 import { withDatabaseErrorTranslation } from '../../../errors/database-error.js';
 import { KIND_VERSIONS } from '../../../modules/simulation-judging/catalogue.js';
@@ -15,12 +15,8 @@ import type {
   ScheduledJob,
   Telemetry,
 } from '../../../observability/reporter.js';
+import { SCHEDULE_RUNS } from '../../schedule-runs.js';
 
-/** Inngest's own events that run a scheduled job: its cron tick, or a run started by hand. */
-const SCHEDULE_RUNS: ReadonlySet<string> = new Set([
-  internalEvents.ScheduledTimer,
-  internalEvents.FunctionInvoked,
-]);
 /** Runs every 30 minutes to drain historical judging backfills in the background. */
 export const JUDGING_AUTO_BACKFILL_CRON = '*/30 * * * *';
 

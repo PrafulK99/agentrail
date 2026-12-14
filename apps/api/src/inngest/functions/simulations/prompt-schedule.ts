@@ -1,4 +1,4 @@
-import { internalEvents, type Inngest } from 'inngest';
+import type { Inngest } from 'inngest';
 
 import { withDatabaseErrorTranslation } from '../../../errors/database-error.js';
 import { PROMPT_SCHEDULE_TICK } from '../../../modules/simulations/prompt-schedule-policy.js';
@@ -8,16 +8,12 @@ import {
   workflowVersionReadySchema,
 } from '../../../modules/workflows/generation-events.js';
 import { EventContractError } from '../../event-contract-error.js';
+import { SCHEDULE_RUNS } from '../../schedule-runs.js';
 import type {
   ScheduledJob,
   Telemetry,
 } from '../../../observability/reporter.js';
 
-/** Inngest's own events that run a scheduled job: its cron tick, or a run started by hand. */
-const SCHEDULE_RUNS: ReadonlySet<string> = new Set([
-  internalEvents.ScheduledTimer,
-  internalEvents.FunctionInvoked,
-]);
 /** The schedule's clock, which its Sentry monitor shares. */
 export const PROMPT_SCHEDULE: ScheduledJob = {
   monitor: 'simulation-prompt-schedule',

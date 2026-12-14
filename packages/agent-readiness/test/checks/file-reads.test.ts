@@ -1,9 +1,10 @@
 import { expect, it } from 'vitest';
 import type { Observation } from '@agentrail/readiness-contracts';
 import { pageFor } from '../../src/checks/foundations/http.js';
+import { rootFile } from '../../src/checks/foundations/site-file-checks.js';
 import { evaluateLlms } from '../../src/checks/foundations/llms.js';
 import { sitemapObservationUrls } from '../../src/checks/foundations/sitemap.js';
-import { scoreScan } from '../../src/index.js';
+import { PAGE_ACCEPT, scoreScan } from '../../src/index.js';
 import { noLookups } from '../support/lookups.js';
 import { readFixture } from '../support/read-fixture.js';
 import { siteFacts } from '../support/site-facts.js';
@@ -96,8 +97,7 @@ it.each(['page read first', 'file read first'])(
         headers: [
           {
             name: 'accept',
-            value:
-              'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            value: PAGE_ACCEPT,
           },
         ],
       },
@@ -118,6 +118,86 @@ it.each(['page read first', 'file read first'])(
       reasonCode: 'collection.access_blocked',
       evidenceIds: ['llms-as-agent'],
     });
+  },
+);
+
+/**
+ * The same CDN, with robots.txt, the sitemap and llms.txt all linked from
+ * the site's pages: each is read as an agent reads it (403) and as a page
+ * the crawl followed (200), in either order. Scored whole, so every check
+ * that reads one of these files is covered, the root-file checks included.
+ *
+ * Fails if someone judges any of these files on a read the crawl made as a
+ * page when the read made as an agent exists (in `fileReads`, `fileFor` or
+ * the root-file lookup): that check cites the page read, and the site gets
+ * credit for files agents are refused, differently from scan to scan.
+ */
+it.each(['page reads first', 'agent reads first'])(
+  'scores robots.txt, the sitemap and llms.txt on the reads made as an agent, with the %s',
+  (order) => {
+    const fixture = readFixture('foundations/complete');
+    const files = ['/robots.txt', '/sitemap.xml', '/llms.txt'];
+    const reads = files.map((path) => {
+      const read = fixture.observations.find(
+        (o) => o.kind === 'http' && new URL(o.requestedUrl).pathname === path,
+      );
+      if (!read) throw new Error(`the fixture has no ${path} read`);
+      return read;
+    });
+    const asAgent = reads.map((read, i): Observation => ({
+      ...read,
+      id: `as-agent-${i}`,
+      request: {
+        ...read.request,
+        headers: [{ name: 'accept', value: 'text/plain, application/xml' }],
+      },
+      response: { status: 403, headers: [], text: 'Forbidden' },
+      state: 'blocked',
+      reasonCode: 'destination.access_blocked',
+    }));
+    const asPage = reads.map((read, i): Observation => ({
+      ...read,
+      id: `as-page-${i}`,
+      request: {
+        ...read.request,
+        headers: [{ name: 'accept', value: PAGE_ACCEPT }],
+      },
+    }));
+    const others = fixture.observations.filter((o) => !reads.includes(o));
+    const bundle = {
+      ...fixture,
+      observations:
+        order === 'page reads first'
+          ? [...asPage, ...asAgent, ...others]
+          : [...asAgent, ...asPage, ...others],
+    };
+
+    const result = scoreScan({
+      bundle,
+      siteFacts: siteFacts(),
+      checkAnswers: null,
+      lookups: noLookups(),
+    });
+    const fileChecks = [
+      'foundation.robots',
+      'foundation.sitemap',
+      'foundation.llms',
+      'protocol.ai-bot-rules',
+    ];
+    const cited = result.findings
+      .filter((f) => fileChecks.includes(f.checkId))
+      .flatMap((f) => [
+        ...f.evidenceIds,
+        ...f.assertions.flatMap((a) => a.evidenceIds),
+      ]);
+    expect(cited.filter((id) => id.startsWith('as-page-'))).toEqual([]);
+    expect(cited).toEqual(
+      expect.arrayContaining(['as-agent-0', 'as-agent-1', 'as-agent-2']),
+    );
+    // The root-file check reads llms.txt where it lives: agents get a 403.
+    expect(
+      result.checks.find((c) => c.id === 'llms-txt-formatting'),
+    ).toMatchObject({ reasonCode: 'collection.unreadable' });
   },
 );
 
@@ -152,4 +232,49 @@ it('takes the plain read of a page over Chrome render of the same address', () =
   };
 
   expect(pageFor(bundle, url)?.id).toBe('guide-markdown');
+});
+
+/**
+ * robots.txt asked for as an agent at one host and redirected to the host
+ * the entry page landed on, and also read as a page there by the crawl.
+ *
+ * Fails if someone finds the file by its requested address among every read
+ * before looking at where agent reads landed: the crawl's page read of the
+ * landed address wins over the agent's redirected read.
+ */
+it("finds a root file at the agent read's redirect before the crawl's page read of that address", () => {
+  const fixture = readFixture('foundations/complete');
+  const robots = fixture.observations.find(
+    (o) =>
+      o.kind === 'http' && o.requestedUrl === 'https://example.com/robots.txt',
+  );
+  if (!robots) throw new Error('the fixture has no robots.txt read');
+  const asAgent: Observation = {
+    ...robots,
+    id: 'robots-as-agent',
+    requestedUrl: 'https://example.org/robots.txt',
+    finalUrl: 'https://example.com/robots.txt',
+    request: {
+      ...robots.request,
+      headers: [{ name: 'accept', value: 'text/plain' }],
+    },
+  };
+  const asPage: Observation = {
+    ...robots,
+    id: 'robots-as-page',
+    request: {
+      ...robots.request,
+      headers: [{ name: 'accept', value: PAGE_ACCEPT }],
+    },
+  };
+  const bundle = {
+    ...fixture,
+    observations: [
+      asPage,
+      asAgent,
+      ...fixture.observations.filter((o) => o !== robots),
+    ],
+  };
+
+  expect(rootFile(bundle, '/robots.txt')?.id).toBe('robots-as-agent');
 });

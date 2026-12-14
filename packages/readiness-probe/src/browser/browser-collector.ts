@@ -286,7 +286,7 @@ async function untilStopped<T>(
  * Nothing awaits it, so a rejection left unhandled would end the process.
  */
 function abandon(call: Promise<unknown>): void {
-  // eslint-disable-next-line argus/no-swallowed-errors, argus/no-unexamined-catch -- best-effort: the call belongs to a read the scan stopped, or to closing Chrome; its result is discarded either way, and an unhandled rejection would end the caller instead
+  // eslint-disable-next-line argus/no-swallowed-errors, argus/no-unexamined-catch -- best-effort: after a stop the read's result is discarded and the stop is what is recorded; Chrome's own close cannot matter because Chrome is the caller's child process and ends when the caller exits
   call.catch(() => undefined);
 }
 

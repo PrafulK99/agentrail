@@ -34,14 +34,7 @@ import {
   type MetadataInput,
 } from './types.js';
 
-/**
- * What a page request asks for: what a browser, and a ChatGPT-User fetch,
- * sends. Sites that answer markdown preferences with 404 (react.dev does)
- * still serve the page; markdown alternatives are found through links,
- * llms.txt and `.md` URLs.
- */
-export const PAGE_ACCEPT =
-  'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
+export { PAGE_ACCEPT } from '@agentrail/agent-readiness';
 /** A GET that loses its connection is tried again, at most this many times. */
 const HTTP_RETRIES = 2;
 const REDIRECTS = [301, 302, 303, 307, 308];
