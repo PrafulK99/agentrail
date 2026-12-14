@@ -23,6 +23,7 @@ import {
   failureReason,
   mediaType,
   answeredDownload,
+  fileFor,
   pageFor,
   soft404Similarity,
   successful,
@@ -324,7 +325,7 @@ export const nlwebSchemaFeeds: Check = ({ bundle }) => {
       robots.file ? {} : unanswered(bundle, '/robots.txt'),
     );
   const maps = targets
-    .map((url) => pageFor(bundle, url))
+    .map((url) => fileFor(bundle, url))
     .filter((o): o is Observation => o !== undefined);
   const valid = maps.find(
     (o) =>

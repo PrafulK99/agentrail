@@ -291,6 +291,14 @@ export function observations(bundle: CaptureBundle): Observation[] {
     (o) => (o.kind === 'http' || o.kind === 'browser') && !probeRead(o, bundle),
   );
 }
+/**
+ * The files the scan read by address (robots.txt, sitemaps, llms.txt): the
+ * plain reads only. When the crawl also follows a link to one, Chrome's render
+ * of that address holds no body, so it never stands in for the file.
+ */
+export function fileReads(bundle: CaptureBundle): Observation[] {
+  return observations(bundle).filter((o) => o.kind === 'http');
+}
 // Built once per bundle, so looking up thousands of sitemap locations costs one
 // pass over the observations instead of one pass per location.
 const pagesByUrl = new WeakMap<CaptureBundle, Map<string, Observation[]>>();
@@ -321,6 +329,16 @@ export function pageFor(
   url: string,
 ): Observation | undefined {
   const matching = pagesFor(bundle, url).filter((o) => !isDigestOnly(o));
+  return matching.find((o) => mediaType(o) !== 'text/markdown') ?? matching[0];
+}
+/** The plain read of a file at a URL, found as `pageFor` finds a page. */
+export function fileFor(
+  bundle: CaptureBundle,
+  url: string,
+): Observation | undefined {
+  const matching = pagesFor(bundle, url).filter(
+    (o) => o.kind === 'http' && !isDigestOnly(o),
+  );
   return matching.find((o) => mediaType(o) !== 'text/markdown') ?? matching[0];
 }
 export function content(o: Observation) {
@@ -368,7 +386,7 @@ export function evaluateHttp(
       [entry],
     ),
   );
-  const baseline = observations(bundle).find(
+  const baseline = fileReads(bundle).find(
     (o) =>
       o.state === 'missing' &&
       new URL(o.finalUrl).origin === new URL(entry.finalUrl).origin &&

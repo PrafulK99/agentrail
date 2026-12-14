@@ -7,7 +7,7 @@ import { parseRobots } from './robots.js';
 import {
   readabilityHeuristic,
   body,
-  observations,
+  fileReads,
   successful,
   unavailable,
 } from './http.js';
@@ -153,7 +153,7 @@ export function inspectSitemap(
       lastmods: [],
     };
   const parsed = parseSitemap(text);
-  const authorized = observations(bundle)
+  const authorized = fileReads(bundle)
     .filter(
       (o) =>
         new URL(o.requestedUrl).pathname === '/robots.txt' &&
@@ -210,7 +210,7 @@ export function inspectXmlIdentity(
 export function sitemapObservationUrls(
   bundle: CaptureBundle,
 ): ReadonlySet<string> {
-  const captured = observations(bundle);
+  const captured = fileReads(bundle);
   const urls = new Set(
     captured
       .filter((o) => new URL(o.requestedUrl).pathname.endsWith('/sitemap.xml'))
