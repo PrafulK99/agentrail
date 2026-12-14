@@ -55,11 +55,16 @@ export function createConversationLive(
  */
 export function createRealtimeTokens(
   inngest: Inngest,
-  options: { readonly devServer: boolean; readonly realtimeBaseUrl?: string },
+  options: {
+    readonly devServer: boolean;
+    readonly realtimeBaseUrl?: string;
+    readonly fetchToken?: typeof getSubscriptionToken;
+  },
 ): RealtimeTokens {
+  const fetchToken = options.fetchToken ?? getSubscriptionToken;
   return {
     async token(conversationId) {
-      const token = await getSubscriptionToken(inngest, {
+      const token = await fetchToken(inngest, {
         channel: conversationChannel(conversationId),
         topics: ['text', 'status', 'saved'],
       });
