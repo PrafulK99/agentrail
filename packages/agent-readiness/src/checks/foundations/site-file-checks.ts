@@ -368,7 +368,8 @@ function rootObservation(
     reads.find((o) => o.requestedUrl === url) ??
     reads.find((o) => o.finalUrl === url);
   return (
-    at(plain.filter((o) => !crawledAsPage(o))) ?? at(plain.filter(crawledAsPage))
+    at(plain.filter((o) => !crawledAsPage(o))) ??
+    at(plain.filter(crawledAsPage))
   );
 }
 

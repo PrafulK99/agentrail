@@ -124,8 +124,9 @@ it.each(['page read first', 'file read first'])(
 /**
  * The same CDN, with robots.txt, the sitemap and llms.txt all linked from
  * the site's pages: each is read as an agent reads it (403) and as a page
- * the crawl followed (200), in either order. Scored whole, so every check
- * that reads one of these files is covered, the root-file checks included.
+ * the crawl followed (200), in either order. Scored whole, so the findings
+ * that read these files and the root-file llms check are covered (the
+ * sitemap check stops at the refused robots.txt; the next test covers it).
  *
  * Fails if someone judges any of these files on a read the crawl made as a
  * page when the read made as an agent exists (in `fileReads`, `fileFor` or
@@ -198,6 +199,64 @@ it.each(['page reads first', 'agent reads first'])(
     expect(
       result.checks.find((c) => c.id === 'llms-txt-formatting'),
     ).toMatchObject({ reasonCode: 'collection.unreadable' });
+  },
+);
+
+/**
+ * robots.txt read as an agent reads it, and the sitemap it names refused to
+ * that read (403) but served to the page read the crawl made after a link
+ * (200), in either order.
+ *
+ * Fails if someone finds the sitemap among every read of its address again
+ * (`sitemapsOf`): the sitemap check passes on the page read, and the site
+ * gets credit for a sitemap agents are refused.
+ */
+it.each(['page read first', 'agent read first'])(
+  'judges the sitemap on the read made as an agent, with the %s',
+  (order) => {
+    const fixture = readFixture('foundations/complete');
+    const sitemap = fixture.observations.find(
+      (o) =>
+        o.kind === 'http' &&
+        new URL(o.requestedUrl).pathname === '/sitemap.xml',
+    );
+    if (!sitemap) throw new Error('the fixture has no /sitemap.xml read');
+    const asAgent: Observation = {
+      ...sitemap,
+      id: 'sitemap-as-agent',
+      response: { status: 403, headers: [], text: 'Forbidden' },
+      state: 'blocked',
+      reasonCode: 'destination.access_blocked',
+    };
+    const asPage: Observation = {
+      ...sitemap,
+      id: 'sitemap-as-page',
+      request: {
+        ...sitemap.request,
+        headers: [{ name: 'accept', value: PAGE_ACCEPT }],
+      },
+    };
+    const others = fixture.observations.filter((o) => o !== sitemap);
+    const bundle = {
+      ...fixture,
+      observations:
+        order === 'page read first'
+          ? [asPage, asAgent, ...others]
+          : [asAgent, asPage, ...others],
+    };
+
+    const result = scoreScan({
+      bundle,
+      siteFacts: siteFacts(),
+      checkAnswers: null,
+      lookups: noLookups(),
+    });
+    const check = result.checks.find((c) => c.id === 'sitemap');
+    // Agents are refused the sitemap, so the check cannot credit it.
+    expect(check).toMatchObject({
+      status: 'couldnt_check',
+      reasonCode: 'collection.unreadable',
+    });
   },
 );
 

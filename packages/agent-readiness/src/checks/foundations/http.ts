@@ -300,14 +300,22 @@ export function observations(bundle: CaptureBundle): Observation[] {
  */
 export const crawledAsPage = (o: Observation): boolean =>
   requestHeader(o, 'accept') === PAGE_ACCEPT;
+/**
+ * The reads of a file to judge among an address's plain reads: every read
+ * asked for as a file, or the crawl's page reads only when there is none.
+ */
+function agentReadsOf(reads: readonly Observation[]): readonly Observation[] {
+  const asFile = reads.filter((o) => !crawledAsPage(o));
+  return asFile.length ? asFile : reads;
+}
 /** The read of a file to judge among an address's plain reads. */
 function asAgentReads(reads: readonly Observation[]): Observation | undefined {
-  return reads.find((o) => !crawledAsPage(o)) ?? reads[0];
+  return agentReadsOf(reads)[0];
 }
 /**
- * The files the scan read by address (robots.txt, sitemaps, llms.txt), one
- * read per address, as an agent reads them: the read asked for as a file,
- * or, only when there is none, the page read the crawl made of the address
+ * The files the scan read by address (robots.txt, sitemaps, llms.txt), as an
+ * agent reads them: every read asked for as a file, or, only when an address
+ * has none, the page reads the crawl made of the address
  * after following a link (which a site can answer differently: a CDN that
  * refuses ChatGPT-User serves a browser). Never a download, whose body was
  * not read, and never Chrome's render, which holds no body.
@@ -319,10 +327,7 @@ export function fileReads(bundle: CaptureBundle): Observation[] {
       const identity = canonicalHttpUrl(o.requestedUrl);
       byUrl.set(identity, [...(byUrl.get(identity) ?? []), o]);
     }
-  return [...byUrl.values()].flatMap((reads) => {
-    const read = asAgentReads(reads);
-    return read ? [read] : [];
-  });
+  return [...byUrl.values()].flatMap((reads) => agentReadsOf(reads));
 }
 // Built once per bundle, so looking up thousands of sitemap locations costs one
 // pass over the observations instead of one pass per location.
