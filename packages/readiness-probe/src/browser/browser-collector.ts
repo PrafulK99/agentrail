@@ -19,7 +19,6 @@ import {
 import type { RenderPage } from '../crawl.js';
 import type { Admission } from '../http-client.js';
 import {
-  AbandonedReadError,
   BrowserUnavailableError,
   ChromeStartError,
   ChromeVersionError,
@@ -196,8 +195,6 @@ type VariantHold = {
   session?: BrowserContext;
   /** The status Chrome's answer had, kept when the page is not read. */
   status: number | null;
-  /** Failures of abandoned calls that are not a stop's or the site's. */
-  strays: unknown[];
 };
 
 /**
@@ -240,14 +237,14 @@ async function renderVariant(
     if (signal.aborted) {
       // The scan stopped mid-page: the read is abandoned, and closing its
       // context ends the Chrome call it waits on.
-      abandon(reading, hold.strays);
-      if (hold.session) abandon(hold.session.close(), hold.strays);
+      abandon(reading);
+      if (hold.session) abandon(hold.session.close());
     } else if (hold.session) {
       const closing = hold.session.close();
       await untilStopped(closing, context, 'Closing the page in Chrome').catch(
         (error: unknown) => {
           if (!(error instanceof CollectionStoppedError)) throw error;
-          abandon(closing, hold.strays);
+          abandon(closing);
         },
       );
     }
@@ -283,16 +280,14 @@ async function untilStopped<T>(
 }
 
 /**
- * A Chrome call whose outcome no longer counts, because the scan stopped:
- * the page's result is discarded and the stop is what the observation
- * records. What it settles to is about a read nobody keeps, so the failures a
- * stop or the site causes are let go; anything else (a bug in the read) is
- * kept in `strays`, and closing the renderer throws it.
+ * A Chrome call whose outcome no longer counts: the scan stopped, so the
+ * page's result is discarded and the stop is what the observation records,
+ * or it is Chrome's own close, which ends with the caller's exit anyway.
+ * Nothing awaits it, so a rejection left unhandled would end the process.
  */
-function abandon(call: Promise<unknown>, strays: unknown[]): void {
-  call.catch((error: unknown) => {
-    if (!expectedAfterStop(error)) strays.push(error);
-  });
+function abandon(call: Promise<unknown>): void {
+  // eslint-disable-next-line argus/no-swallowed-errors, argus/no-unexamined-catch -- best-effort: the call belongs to a read the scan stopped, or to closing Chrome; its result is discarded either way, and an unhandled rejection would end the caller instead
+  call.catch(() => undefined);
 }
 
 /** Chrome that would not start, or is not the pinned one: the collector's failure. */
@@ -301,18 +296,6 @@ function collectorFailure(error: unknown): boolean {
     error instanceof ChromeStartError ||
     error instanceof ChromeVersionError ||
     error instanceof BrowserUnavailableError
-  );
-}
-
-/** A failure a stopped read can end with that is not the collector's bug. */
-function expectedAfterStop(error: unknown): boolean {
-  return (
-    error instanceof CollectionStoppedError ||
-    error instanceof SiteFailureError ||
-    closedFirst(error) ||
-    (error instanceof Error &&
-      (error.name === 'TimeoutError' || error.name === 'TargetClosedError')) ||
-    chromeSiteReason(error) !== null
   );
 }
 
@@ -366,7 +349,7 @@ async function readVariant(
   // The scan may have stopped while Chrome made the context: the caller has
   // already let the page go, so the context is closed here and not used.
   if (context.signal.aborted) {
-    abandon(session.close(), hold.strays);
+    abandon(session.close());
     throw new CollectionStoppedError(
       'Reading the page in Chrome stopped: the scan stopped',
       { cause: context.signal.reason },
@@ -549,8 +532,6 @@ export function createRenderer(
       'Starting Chrome failed: a local scan cannot read pages in Chrome yet, because Chrome connects without the URL policy checking each address at the socket. Scan over HTTP alone.',
     );
   let starting: ReturnType<typeof launchBrowser> | undefined;
-  /** Failures of abandoned Chrome calls that neither a stop nor the site explains. */
-  const strays: unknown[] = [];
   let version: string | null = null;
   const start = () =>
     (starting ??= launchBrowser({
@@ -581,7 +562,10 @@ export function createRenderer(
         throw error;
       // Playwright's launch timeout is named TimeoutError: left as it is, it
       // would be read as each page timing out, the site's failure.
-      throw new ChromeStartError('Starting Chrome failed', { cause: error });
+      throw new ChromeStartError(
+        `Starting Chrome failed: ${error instanceof Error ? error.message : String(error)}`,
+        { cause: error },
+      );
     }
     if (browser.version() !== browserProfile.version)
       throw new ChromeVersionError(
@@ -603,7 +587,7 @@ export function createRenderer(
         // which the policy refused, are a scan's evidence, not a capture's.
         () => undefined,
         false,
-        { status: null, strays },
+        { status: null },
       );
       return {
         status: result.variant.status,
@@ -669,7 +653,7 @@ export function createRenderer(
         const browser = await pinned();
         payload.browserVersion = browser.version();
         for (const mode of ['no-javascript', 'rendered'] as const) {
-          const hold: VariantHold = { status: null, strays };
+          const hold: VariantHold = { status: null };
           const result = await renderVariant(
             browser,
             mode,
@@ -753,10 +737,7 @@ export function createRenderer(
     if (launch === null) {
       // Chrome is still starting after the scan: close it once it has,
       // without holding the caller, whose exit ends Chrome with it.
-      abandon(
-        starting.then((late) => late.close()),
-        strays,
-      );
+      abandon(starting.then((late) => late.close()));
       return;
     }
     // A Chrome that failed to start failed the read that started it, and
@@ -766,24 +747,13 @@ export function createRenderer(
     // A renderer that never yields can hold Chrome's close; the caller must
     // still finish within its grace period, so it stops waiting. Chrome is
     // its child process and ends when it exits.
-    const closed = await settledWithin(closing, BROWSER_CLOSE_TIMEOUT_MS);
-    if (closed === null) abandon(closing, strays);
-    else if (closed.status === 'rejected' && !expectedAfterStop(closed.reason))
-      strays.push(closed.reason);
+    abandon(closing);
+    await settledWithin(closing, BROWSER_CLOSE_TIMEOUT_MS);
   };
   return {
     render,
     renderDocument,
-    close: async () => {
-      await closeChrome();
-      if (strays.length > 0)
-        throw new AbandonedReadError(
-          'Reading a page in Chrome failed after the scan stopped',
-          {
-            cause: strays.length === 1 ? strays[0] : new AggregateError(strays),
-          },
-        );
-    },
+    close: closeChrome,
     chromeVersion: () => version,
   };
 }

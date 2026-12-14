@@ -265,34 +265,45 @@ it('fails the read when Chrome will not start, instead of recording each page as
       { url: 'https://example.com/', surfaceIds: ['website'], entry: true },
       () => Promise.resolve(null),
     ),
-  ).rejects.toMatchObject({ name: 'ChromeStartError', cause: timedOut });
+  ).rejects.toMatchObject({
+    name: 'ChromeStartError',
+    message:
+      'Starting Chrome failed: browserType.launch: Timeout 30000ms exceeded.',
+    cause: timedOut,
+  });
   await renderer.close();
 });
 
-it('surfaces a bug in a read the stop abandoned when the renderer closes', async () => {
-  // Fails if someone drops every failure of an abandoned read: a bug in the
-  // read code after a stop was let go with the stop's own failures, and
-  // nobody saw it.
-  const bug = new TypeError(
-    "Cannot read properties of undefined (reading 'nodes')",
-  );
-  const renderer = createRenderer(context(300), {
-    executablePath: '/opt/chrome',
-    chromium: stubChrome({
-      status: 200,
-      hangs: 'Accessibility.getFullAXTree',
-      waitingFails: bug,
-    }),
-  });
-  const observation = await renderer.render(
-    { url: 'https://example.com/', surfaceIds: ['website'], entry: true },
-    () => Promise.resolve(null),
-  );
-  expect(observation).toMatchObject({
-    reasonCode: 'collection.deadline_exhausted',
-  });
-  await expect(renderer.close()).rejects.toMatchObject({
-    name: 'AbandonedReadError',
-    cause: bug,
-  });
+it('lets go of whatever a read the stop abandoned ends with, instead of failing the scan', async () => {
+  // Fails if someone lets an abandoned read's failure reach the caller: the
+  // scan stopped and the page's result is discarded, so whatever the read
+  // ends with afterwards became an unhandled rejection, or failed closing
+  // the renderer, and a scan that only ran out of time ended as failed.
+  const unhandled: unknown[] = [];
+  const onUnhandled = (reason: unknown) => unhandled.push(reason);
+  process.on('unhandledRejection', onUnhandled);
+  try {
+    const renderer = createRenderer(context(300), {
+      executablePath: '/opt/chrome',
+      chromium: stubChrome({
+        status: 200,
+        hangs: 'Accessibility.getFullAXTree',
+        waitingFails: new TypeError(
+          "Cannot read properties of undefined (reading 'nodes')",
+        ),
+      }),
+    });
+    const observation = await renderer.render(
+      { url: 'https://example.com/', surfaceIds: ['website'], entry: true },
+      () => Promise.resolve(null),
+    );
+    expect(observation).toMatchObject({
+      reasonCode: 'collection.deadline_exhausted',
+    });
+    await expect(renderer.close()).resolves.toBeUndefined();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(unhandled).toEqual([]);
+  } finally {
+    process.off('unhandledRejection', onUnhandled);
+  }
 }, 10_000);

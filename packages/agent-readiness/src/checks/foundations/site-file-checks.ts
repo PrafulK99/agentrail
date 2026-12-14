@@ -20,6 +20,7 @@ import { SANDBOX_PATHS, madeUpRead, websiteOf } from '../site-reads.js';
 import { parseDocument } from './document-structure.js';
 import {
   answeredDownload,
+  crawledAsPage,
   body,
   mediaType,
   soft404Similarity,
@@ -357,11 +358,16 @@ function rootObservation(
   bundle: CaptureBundle,
   url: string,
 ): Observation | undefined {
-  // The read the file was asked for by name, not a page read of the same
-  // address that a link led to and the crawl skipped as a download.
-  const http = bundle.observations.filter(
+  // The read the file was asked for by name, before a page read of the same
+  // address a link led to (which a site can answer differently), and never
+  // one the crawl skipped as a download.
+  const plain = bundle.observations.filter(
     (o) => o.kind === 'http' && !answeredDownload(o),
   );
+  const http = [
+    ...plain.filter((o) => !crawledAsPage(o)),
+    ...plain.filter(crawledAsPage),
+  ];
   return (
     http.find((o) => o.requestedUrl === url) ??
     http.find((o) => o.finalUrl === url)

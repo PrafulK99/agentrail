@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { Inngest } from 'inngest';
+import { internalEvents, type Inngest } from 'inngest';
 
 import { withDatabaseErrorTranslation } from '../../../errors/database-error.js';
 import { KIND_VERSIONS } from '../../../modules/simulation-judging/catalogue.js';
@@ -16,6 +16,11 @@ import type {
   Telemetry,
 } from '../../../observability/reporter.js';
 
+/** Inngest's own events that run a scheduled job: its cron tick, or a run started by hand. */
+const SCHEDULE_RUNS: ReadonlySet<string> = new Set([
+  internalEvents.ScheduledTimer,
+  internalEvents.FunctionInvoked,
+]);
 /** Runs every 30 minutes to drain historical judging backfills in the background. */
 export const JUDGING_AUTO_BACKFILL_CRON = '*/30 * * * *';
 
@@ -74,9 +79,10 @@ export function createSimulationJudgingAutoBackfillFunction(
       ],
     },
     async ({ event, step }) => {
-      // Only the cron tick is the monitored schedule: a requested run opens
-      // no check-in, so one that fails leaves none open to time out.
-      const onTick = event.name === 'inngest/scheduled.timer';
+      // The cron tick, or someone running it by hand from Inngest, is the
+      // monitored schedule: a requested run opens no check-in, so one that
+      // fails leaves none open to time out.
+      const onTick = SCHEDULE_RUNS.has(event.name);
       const checkInId = onTick
         ? await step.run('check-in-start', () =>
             telemetry.startCheckIn(JUDGING_AUTO_BACKFILL),

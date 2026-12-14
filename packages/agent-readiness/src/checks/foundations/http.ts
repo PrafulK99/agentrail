@@ -5,7 +5,7 @@ import { canonicalHttpUrl } from '../../domain/identity.js';
 import { parseDocument } from './document-structure.js';
 import { parseMarkdown } from './markdown.js';
 import { inspectXmlIdentity } from './sitemap.js';
-import { probeRead } from '../site-reads.js';
+import { probeRead, requestHeader } from '../site-reads.js';
 import type {
   CaptureBundle,
   Assertion,
@@ -292,12 +292,30 @@ export function observations(bundle: CaptureBundle): Observation[] {
   );
 }
 /**
- * The files the scan read by address (robots.txt, sitemaps, llms.txt): the
- * plain reads only. When the crawl also follows a link to one, Chrome's render
- * of that address holds no body, so it never stands in for the file.
+ * What the collector asks when the crawl reads a page a link led to (the
+ * probe's `PAGE_ACCEPT`). A file agents read (robots.txt, a sitemap,
+ * llms.txt) is asked for with the file's own types, as ChatGPT-User.
+ */
+const PAGE_READ_ACCEPT =
+  'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
+export const crawledAsPage = (o: Observation): boolean =>
+  requestHeader(o, 'accept') === PAGE_READ_ACCEPT;
+/**
+ * The files the scan read by address (robots.txt, sitemaps, llms.txt), as an
+ * agent reads them: the plain reads only, the one asked for as a file before
+ * a page read the crawl made of the same address after following a link
+ * (which a site can answer differently: a CDN that refuses ChatGPT-User
+ * serves a browser), and never a download, whose body was not read. Chrome's
+ * render of an address holds no body, so it never stands in for the file.
  */
 export function fileReads(bundle: CaptureBundle): Observation[] {
-  return observations(bundle).filter((o) => o.kind === 'http');
+  const plain = observations(bundle).filter(
+    (o) => o.kind === 'http' && !answeredDownload(o),
+  );
+  return [
+    ...plain.filter((o) => !crawledAsPage(o)),
+    ...plain.filter(crawledAsPage),
+  ];
 }
 // Built once per bundle, so looking up thousands of sitemap locations costs one
 // pass over the observations instead of one pass per location.
@@ -329,17 +347,24 @@ export function pageFor(
   url: string,
 ): Observation | undefined {
   const matching = pagesFor(bundle, url).filter((o) => !isDigestOnly(o));
-  return matching.find((o) => mediaType(o) !== 'text/markdown') ?? matching[0];
+  // A plain read before Chrome's render of the same address, which holds no
+  // body and no media type (a Markdown file is still Markdown to an agent).
+  const plain = matching.filter((o) => o.kind === 'http');
+  return (
+    plain.find((o) => mediaType(o) !== 'text/markdown') ??
+    plain[0] ??
+    matching[0]
+  );
 }
-/** The plain read of a file at a URL, found as `pageFor` finds a page. */
+/** The read of a file at a URL as an agent reads it (`fileReads`). */
 export function fileFor(
   bundle: CaptureBundle,
   url: string,
 ): Observation | undefined {
-  const matching = pagesFor(bundle, url).filter(
-    (o) => o.kind === 'http' && !isDigestOnly(o),
+  const plain = pagesFor(bundle, url).filter(
+    (o) => o.kind === 'http' && !answeredDownload(o),
   );
-  return matching.find((o) => mediaType(o) !== 'text/markdown') ?? matching[0];
+  return plain.find((o) => !crawledAsPage(o)) ?? plain[0];
 }
 export function content(o: Observation) {
   return mediaType(o) === 'text/markdown'
@@ -386,12 +411,15 @@ export function evaluateHttp(
       [entry],
     ),
   );
-  const baseline = fileReads(bundle).find(
-    (o) =>
-      o.state === 'missing' &&
-      new URL(o.finalUrl).origin === new URL(entry.finalUrl).origin &&
-      soft404Similarity(parsed.text, content(o).text),
-  );
+  // Any plain read the site answered as missing; Chrome's render holds no body.
+  const baseline = observations(bundle)
+    .filter((o) => o.kind === 'http')
+    .find(
+      (o) =>
+        o.state === 'missing' &&
+        new URL(o.finalUrl).origin === new URL(entry.finalUrl).origin &&
+        soft404Similarity(parsed.text, content(o).text),
+    );
   const declared = observations(bundle).filter(
     (o) =>
       o.surfaceIds.includes(surfaceId) &&

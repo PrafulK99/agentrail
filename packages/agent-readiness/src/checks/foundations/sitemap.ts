@@ -7,6 +7,7 @@ import { parseRobots } from './robots.js';
 import {
   readabilityHeuristic,
   body,
+  fileFor,
   fileReads,
   successful,
   unavailable,
@@ -225,9 +226,8 @@ export function sitemapObservationUrls(
       for (const url of parseRobots(body(o)).sitemaps) urls.add(url);
   const pending = [...urls];
   // Each sitemap is queued once, so the walk ends with the index tree.
-  while (pending.length) {
-    const url = pending.shift();
-    const o = captured.find((item) => item.requestedUrl === url);
+  for (let url = pending.shift(); url !== undefined; url = pending.shift()) {
+    const o = fileFor(bundle, url);
     if (!o || unavailable(o)) continue;
     const parsed = parseSitemap(body(o));
     if (parsed.kind === 'index' && parsed.state === 'complete')
