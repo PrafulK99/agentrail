@@ -51,6 +51,20 @@ export class NetworkRequiredError extends Error {
   override readonly name = 'NetworkRequiredError';
 }
 
+/** Chrome would not start (its launch failed or timed out): the collector's failure, not the site's. */
+export class ChromeStartError extends Error {
+  override readonly name = 'ChromeStartError';
+}
+
+/**
+ * A page read in Chrome that the scan's stop abandoned later failed in a way
+ * neither the stop nor the site explains: a bug in the read, surfaced when
+ * the renderer closes.
+ */
+export class AbandonedReadError extends Error {
+  override readonly name = 'AbandonedReadError';
+}
+
 /** The Chrome the collector started is not the version it pins. */
 export class ChromeVersionError extends Error {
   override readonly name = 'ChromeVersionError';

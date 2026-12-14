@@ -90,7 +90,7 @@ export class LookupProviderError extends Error {
 /**
  * A source cannot be searched for this company at all: its search refuses
  * the name before looking (npm searches only 2 to 64 characters, skills.sh
- * 2 or more, so the company at `x.com` cannot be searched there). Nothing
+ * 2 or more, so the company at `x.example` cannot be searched there). Nothing
  * failed, so nothing is reported: the source is recorded failed with
  * `sentence` as its cause, and the checks that need it say they could not
  * check.

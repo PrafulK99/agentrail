@@ -76,7 +76,7 @@ export function createSimulationJudgingAutoBackfillFunction(
     async ({ event, step }) => {
       // Only the cron tick is the monitored schedule: a requested run opens
       // no check-in, so one that fails leaves none open to time out.
-      const onTick = event.name !== JUDGING_AUTO_BACKFILL_REQUESTED;
+      const onTick = event.name === 'inngest/scheduled.timer';
       const checkInId = onTick
         ? await step.run('check-in-start', () =>
             telemetry.startCheckIn(JUDGING_AUTO_BACKFILL),

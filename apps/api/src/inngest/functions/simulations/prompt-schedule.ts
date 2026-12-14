@@ -46,7 +46,7 @@ export function createSimulationPromptScheduleFunction(
       ],
     },
     async ({ event, step }) => {
-      const onTick = event.name !== WORKFLOW_VERSION_READY;
+      const onTick = event.name === 'inngest/scheduled.timer';
       if (!onTick) {
         const parsed = workflowVersionReadySchema.safeParse(event.data);
         if (!parsed.success)

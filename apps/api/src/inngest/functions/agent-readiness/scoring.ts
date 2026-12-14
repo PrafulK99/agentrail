@@ -363,7 +363,9 @@ function createReadinessScoringFunction(
       // ones that returned their answers (`lookup:<source>`, `lookup:npm-bin`,
       // `lookups:write`): a run started before the change replays those as
       // already done, so under the same ids nothing would be stored and the
-      // run would fail reading it. Under new ids it runs them and stores.
+      // run would fail reading it. Under new ids it runs them and stores. A
+      // run that had already written the lookups file replays them too, and
+      // finds it there: nothing is asked again or stored differently.
       const found = lookups.subject(evidence.site);
       let productTerm: ReadinessProductTerm | null = null;
       if ('subject' in found) {
@@ -391,6 +393,7 @@ function createReadinessScoringFunction(
         };
         for (const source of ASKED_LOOKUP_SOURCES)
           await step.run(`lookup-store:${source}`, async () => {
+            if (await lookups.isWritten(prefix)) return;
             if (await lookups.isKept(prefix, source)) return;
             const outcome = await lookups.look(
               source,
@@ -402,6 +405,7 @@ function createReadinessScoringFunction(
             await lookups.keep(prefix, source, outcome.answer);
           });
         await step.run('lookup-store:npm-bin', async () => {
+          if (await lookups.isWritten(prefix)) return;
           if (await lookups.isKept(prefix, 'npm-bin')) return;
           const outcome = await lookups.npmBins(
             query,
@@ -417,9 +421,10 @@ function createReadinessScoringFunction(
           await lookups.keep(prefix, 'npm-bin', outcome.answer);
         });
       }
-      await step.run('lookups:store', () =>
-        lookups.write(prefix, evidence.site, productTerm),
-      );
+      await step.run('lookups:store', async () => {
+        if (await lookups.isWritten(prefix)) return;
+        await lookups.write(prefix, evidence.site, productTerm);
+      });
 
       // The engine reads what the steps above wrote: their answers are
       // stored before it is invoked.

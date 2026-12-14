@@ -14,7 +14,10 @@ import { expect, it } from 'vitest';
 import type { LookupSourceSettings } from '../../../../src/modules/agent-readiness/lookups-service.js';
 
 import { createReadinessScoringFunctions } from '../../../../src/inngest/functions/agent-readiness/scoring.js';
-import { readEvidence } from '../../../../src/modules/agent-readiness/evidence-store.js';
+import {
+  readEvidence,
+  storeOnce,
+} from '../../../../src/modules/agent-readiness/evidence-store.js';
 import {
   ASKED_LOOKUP_SOURCES,
   createReadinessLookupsService,
@@ -212,5 +215,44 @@ it('does not ask a source again once its answer is stored', async () => {
       status: 'answered',
       answer: { search: 'stored', servers: [] },
     });
+  });
+}, 60_000);
+
+/**
+ * A run that wrote its lookups file before the storing steps were renamed,
+ * and was past them (waiting on the engine, or scoring) at the deploy: it
+ * replays the new steps from the top.
+ *
+ * Fails if someone drops the written-file check: every source is asked
+ * again, and storing a lookups file that differs by one byte from the one
+ * already scored throws, failing the scan on every retry.
+ */
+it('neither asks again nor rewrites the lookups of a run that already wrote them', async () => {
+  await inTemporaryRoot(async (root) => {
+    let asked = 0;
+    const { store, scoringFunction } = scoringOver(root, {
+      'mcp-registry': (query) => {
+        asked += 1;
+        return Promise.resolve({ search: query.brand, servers: [] });
+      },
+    });
+    const before = JSON.stringify({ written: 'before the deploy' });
+    const blobs = await store;
+    await storeOnce(
+      blobs,
+      `${PREFIX}lookups.json`,
+      Buffer.from(before, 'utf8'),
+    );
+    const engine = new InngestTestEngine({
+      function: scoringFunction,
+      events: [...REPORTED],
+      steps: [{ id: 'score', handler: () => ({ kind: 'skipped' }) }],
+    });
+
+    const { result } = await engine.execute();
+
+    expect(result).toEqual({ kind: 'skipped' });
+    expect(asked).toBe(0);
+    expect(await readEvidence(blobs, `${PREFIX}lookups.json`)).toBe(before);
   });
 }, 60_000);

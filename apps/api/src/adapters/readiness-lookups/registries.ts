@@ -155,7 +155,7 @@ const skillsShSchema = z.object({
 /**
  * npm's search answers only for a text of 2 to 64 characters (HTTP 400,
  * `ERR_TEXT_LENGTH`, otherwise: measured 13 Dec 2026), so the company at
- * `x.com` cannot be searched on npm.
+ * `x.example` cannot be searched on npm.
  */
 const NPM_SEARCH_LENGTH = { min: 2, max: 64 } as const;
 

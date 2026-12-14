@@ -177,6 +177,12 @@ export interface ReadinessLookupsService {
   ): Promise<void>;
   /** Whether a source's outcome is already stored for the scan. */
   isKept(prefix: string, source: StoredLookupSource): Promise<boolean>;
+  /**
+   * Whether the scan's lookups file is already stored: a run that wrote it
+   * before its steps were renamed replays the new ones, and must neither ask
+   * the sources again nor store a different file.
+   */
+  isWritten(prefix: string): Promise<boolean>;
   /** A source's stored outcome; one not stored is our bug, and throws. */
   kept<S extends StoredLookupSource>(
     prefix: string,
@@ -218,6 +224,14 @@ export function createReadinessLookupsService(deps: {
     readonly writer: Routed<ProductTermWriter>;
   };
 }): ReadinessLookupsService {
+  const isStored = async (key: string) => {
+    const store = await deps.store;
+    const found = await store.inspect({
+      storageProfileId: store.profileId,
+      blobKey: blobKey(key),
+    });
+    return found.state === 'available';
+  };
   const service: ReadinessLookupsService = {
     subject(site) {
       // Private suffixes count: a site on a platform's host (`acme.example.com`)
@@ -352,12 +366,11 @@ export function createReadinessLookupsService(deps: {
     },
 
     async isKept(prefix, source) {
-      const store = await deps.store;
-      const found = await store.inspect({
-        storageProfileId: store.profileId,
-        blobKey: blobKey(prefix + lookupSourceFile(source)),
-      });
-      return found.state === 'available';
+      return isStored(prefix + lookupSourceFile(source));
+    },
+
+    async isWritten(prefix) {
+      return isStored(prefix + LOOKUPS_FILE);
     },
 
     async kept(prefix, source) {

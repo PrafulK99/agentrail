@@ -16,6 +16,10 @@ import { hostedUrlPolicy } from '../src/url-policy.js';
  * words, as closing a real one does.
  */
 function stubChrome(page: {
+  /** A waiting call ends with this when its context closes: a bug, not a close. */
+  waitingFails?: Error;
+  /** Chrome's launch rejects with this, as a launch that timed out does. */
+  launchFails?: Error;
   status: number;
   /** A Chrome call that waits on the page and never returns. */
   hangs?: string;
@@ -83,7 +87,7 @@ function stubChrome(page: {
         routeWebSocket: () => Promise.resolve(),
         on: () => undefined,
         close: () => {
-          for (const reject of waiting) reject(closed);
+          for (const reject of waiting) reject(page.waitingFails ?? closed);
           return page.contextCloseFails
             ? Promise.reject(new Error('browserContext.close: Target crashed'))
             : Promise.resolve();
@@ -92,7 +96,10 @@ function stubChrome(page: {
     },
   };
   return {
-    launch: () => Promise.resolve(browser),
+    launch: () =>
+      page.launchFails
+        ? Promise.reject(page.launchFails)
+        : Promise.resolve(browser),
   } as unknown as BrowserType;
 }
 
@@ -140,8 +147,8 @@ it.each(['Runtime.evaluate', 'Accessibility.getFullAXTree'])(
   'ends a page whose %s never returns when the scan reaches its deadline',
   async (hangs) => {
     // Fails if a Chrome call after the page loads is left unbounded by the
-    // scan's signal: a page that never yields held the collector past its
-    // deadline until it was killed (exit 137, no coverage.json).
+    // scan's signal: a page that never yields held the read past its
+    // deadline, past the caller's grace period.
     const renderer = createRenderer(context(300), {
       executablePath: '/opt/chrome',
       chromium: stubChrome({ status: 200, hangs }),
@@ -167,8 +174,8 @@ it.each(['Runtime.evaluate', 'Accessibility.getFullAXTree'])(
 it('stops waiting for a Chrome whose close never returns, so the collector can still write its coverage', async () => {
   // Fails if someone awaits Chrome's close unbounded again: the collector
   // writes coverage.json only after closing Chrome, and a Chrome held by a
-  // page that never yields held it until the worker killed the container
-  // (exit 137, no coverage.json).
+  // page that never yields held it past the caller's grace period, so it
+  // could not write what the scan saw.
   const renderer = createRenderer(context(300), {
     executablePath: '/opt/chrome',
     chromium: stubChrome({
@@ -194,7 +201,7 @@ it('stops waiting for a Chrome whose close never returns, so the collector can s
 it('lets go of a page Chrome fails to close after the scan stopped, instead of ending the collector', async () => {
   // Fails if someone rethrows from the cleanup of a page the scan stopped
   // reading: nothing awaits that cleanup, so the failure became an
-  // unhandled rejection that ended the collector (exit 1, no coverage.json).
+  // unhandled rejection that ended the caller's process.
   const unhandled: unknown[] = [];
   const onUnhandled = (reason: unknown) => unhandled.push(reason);
   process.on('unhandledRejection', onUnhandled);
@@ -233,4 +240,59 @@ it('calls a read the deadline stopped a deadline, even when its timer fires befo
   expect(stopReason(early)).toBe('collection.deadline_exhausted');
   const stopped = { ...context(60_000), signal: AbortSignal.abort() };
   expect(stopReason(stopped)).toBe('collection.cancelled');
+  // A stop stays a stop once the clock passes the deadline, as when closing
+  // after it takes the read past its deadline.
+  const stoppedThenLate = {
+    ...context(-1_000),
+    signal: AbortSignal.abort(),
+  };
+  expect(stopReason(stoppedThenLate)).toBe('collection.cancelled');
 });
+
+it('fails the read when Chrome will not start, instead of recording each page as timing out', async () => {
+  // Fails if a launch failure reaches the page's reasons: Playwright names a
+  // launch that timed out TimeoutError, which reads as the site's
+  // `http.timeout` on every page, and the scan is scored on pages Chrome
+  // never opened.
+  const timedOut = new Error('browserType.launch: Timeout 30000ms exceeded.');
+  timedOut.name = 'TimeoutError';
+  const renderer = createRenderer(context(60_000), {
+    executablePath: '/opt/chrome',
+    chromium: stubChrome({ status: 200, launchFails: timedOut }),
+  });
+  await expect(
+    renderer.render(
+      { url: 'https://example.com/', surfaceIds: ['website'], entry: true },
+      () => Promise.resolve(null),
+    ),
+  ).rejects.toMatchObject({ name: 'ChromeStartError', cause: timedOut });
+  await renderer.close();
+});
+
+it('surfaces a bug in a read the stop abandoned when the renderer closes', async () => {
+  // Fails if someone drops every failure of an abandoned read: a bug in the
+  // read code after a stop was let go with the stop's own failures, and
+  // nobody saw it.
+  const bug = new TypeError(
+    "Cannot read properties of undefined (reading 'nodes')",
+  );
+  const renderer = createRenderer(context(300), {
+    executablePath: '/opt/chrome',
+    chromium: stubChrome({
+      status: 200,
+      hangs: 'Accessibility.getFullAXTree',
+      waitingFails: bug,
+    }),
+  });
+  const observation = await renderer.render(
+    { url: 'https://example.com/', surfaceIds: ['website'], entry: true },
+    () => Promise.resolve(null),
+  );
+  expect(observation).toMatchObject({
+    reasonCode: 'collection.deadline_exhausted',
+  });
+  await expect(renderer.close()).rejects.toMatchObject({
+    name: 'AbandonedReadError',
+    cause: bug,
+  });
+}, 10_000);
