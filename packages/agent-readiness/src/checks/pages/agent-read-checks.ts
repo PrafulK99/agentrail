@@ -8,6 +8,7 @@ import type { Check } from '../../domain/outcome.js';
 import {
   answeredDownload,
   body,
+  failureReason,
   mediaType,
   pageFor,
   successful,
@@ -265,11 +266,19 @@ export const markdownNegotiationVary: Check = ({ bundle }) => {
       'collection.not_observed',
       [ask, entry].filter((o): o is Observation => o !== undefined),
     );
+  // Markdown served as a download is answered, not read: whether it is
+  // real Markdown is not in the evidence.
+  if (servesMarkdown(ask) && answeredDownload(ask))
+    return judged(
+      'markdown-negotiation-vary',
+      COULDNT_CHECK,
+      'collection.unreadable',
+      [ask],
+      { details: { cause: failureReason(ask) } },
+    );
   // Real Markdown, as the method counts it: readiness.example.com's text/plain Markdown
-  // passes. Markdown served as a download is answered, not read: its type
-  // is the fact, as `servesMarkdown` counts it.
-  const markdown =
-    servesMarkdown(ask) && (answeredDownload(ask) || body(ask).trim() !== '');
+  // passes.
+  const markdown = servesMarkdown(ask) && body(ask).trim();
   if (!markdown || mediaType(entry) !== 'text/html')
     return judged(
       'markdown-negotiation-vary',

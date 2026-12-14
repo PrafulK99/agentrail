@@ -2,7 +2,7 @@ import type { BrowserType } from 'playwright-core';
 import { expect, it } from 'vitest';
 import { createRenderer } from '../src/browser/browser-collector.js';
 import { browserProfile } from '../src/browser/profile.js';
-import { createContext } from '../src/types.js';
+import { BROWSER_CLOSE_TIMEOUT_MS, createContext } from '../src/types.js';
 import { hostedUrlPolicy } from '../src/url-policy.js';
 
 /**
@@ -15,13 +15,20 @@ function stubChrome(page: {
   status: number;
   /** A Chrome call that waits on the page and never returns. */
   hangs?: string;
+  /** Chrome's own close never returns, as with a renderer that never yields. */
+  closeHangs?: boolean;
+  /** Counts the kills of Chrome's process. */
+  killed?: { count: number };
+  /** Closing a context fails, as one whose renderer crashed can. */
+  contextCloseFails?: boolean;
 }) {
   const closed = new Error(
     'cdpSession.send: Target page, context or browser has been closed',
   );
   const browser = {
     version: () => browserProfile.version,
-    close: () => Promise.resolve(),
+    close: () =>
+      page.closeHangs ? new Promise<void>(() => undefined) : Promise.resolve(),
     newContext: () => {
       const waiting = new Set<(error: Error) => void>();
       const send = (method: string, params?: { expression?: string }) => {
@@ -75,13 +82,23 @@ function stubChrome(page: {
         on: () => undefined,
         close: () => {
           for (const reject of waiting) reject(closed);
-          return Promise.resolve();
+          return page.contextCloseFails
+            ? Promise.reject(new Error('browserContext.close: Target crashed'))
+            : Promise.resolve();
         },
       });
     },
   };
   return {
-    launch: () => Promise.resolve(browser),
+    launchServer: () =>
+      Promise.resolve({
+        wsEndpoint: () => 'ws://127.0.0.1:1/chrome',
+        kill: () => {
+          if (page.killed) page.killed.count += 1;
+          return Promise.resolve();
+        },
+      }),
+    connect: () => Promise.resolve(browser),
   } as unknown as BrowserType;
 }
 
@@ -152,3 +169,64 @@ it.each(['Runtime.evaluate', 'Accessibility.getFullAXTree'])(
   },
   10_000,
 );
+
+it('kills a Chrome whose close never returns, so the collector can still write its coverage', async () => {
+  // Fails if someone awaits Chrome's close unbounded again: the collector
+  // writes coverage.json only after closing Chrome, and a Chrome held by a
+  // page that never yields held it until the worker killed the container
+  // (exit 137, no coverage.json).
+  const killed = { count: 0 };
+  const renderer = createRenderer(context(300), {
+    executablePath: '/opt/chrome',
+    chromium: stubChrome({
+      status: 200,
+      hangs: 'Runtime.evaluate',
+      closeHangs: true,
+      killed,
+    }),
+  });
+  const observation = await renderer.render(
+    { url: 'https://example.com/', surfaceIds: ['website'], entry: true },
+    () => Promise.resolve(null),
+  );
+  expect(observation).toMatchObject({
+    reasonCode: 'collection.deadline_exhausted',
+  });
+
+  const closing = Date.now();
+  await renderer.close();
+
+  expect(killed.count).toBe(1);
+  expect(Date.now() - closing).toBeLessThan(BROWSER_CLOSE_TIMEOUT_MS + 2_000);
+}, 20_000);
+
+it('lets go of a page Chrome fails to close after the scan stopped, instead of ending the collector', async () => {
+  // Fails if someone rethrows from the cleanup of a page the scan stopped
+  // reading: nothing awaits that cleanup, so the failure became an
+  // unhandled rejection that ended the collector (exit 1, no coverage.json).
+  const unhandled: unknown[] = [];
+  const onUnhandled = (reason: unknown) => unhandled.push(reason);
+  process.on('unhandledRejection', onUnhandled);
+  const renderer = createRenderer(context(300), {
+    executablePath: '/opt/chrome',
+    chromium: stubChrome({
+      status: 200,
+      hangs: 'Runtime.evaluate',
+      contextCloseFails: true,
+    }),
+  });
+  try {
+    const observation = await renderer.render(
+      { url: 'https://example.com/', surfaceIds: ['website'], entry: true },
+      () => Promise.resolve(null),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(observation).toMatchObject({
+      reasonCode: 'collection.deadline_exhausted',
+    });
+    expect(unhandled).toEqual([]);
+  } finally {
+    process.off('unhandledRejection', onUnhandled);
+    await renderer.close();
+  }
+});

@@ -359,7 +359,11 @@ function createReadinessScoringFunction(
       // returns nothing: one answer can be larger than a step may return
       // (the MCP Registry's servers named "github" are over 5 MB). A source
       // a failed try already stored is not asked again, so the lookups file
-      // holds the outcome that try stored.
+      // holds the outcome that try stored. These steps' ids differ from the
+      // ones that returned their answers (`lookup:<source>`, `lookup:npm-bin`,
+      // `lookups:write`): a run started before the change replays those as
+      // already done, so under the same ids nothing would be stored and the
+      // run would fail reading it. Under new ids it runs them and stores.
       const found = lookups.subject(evidence.site);
       let productTerm: ReadinessProductTerm | null = null;
       if ('subject' in found) {
@@ -386,7 +390,7 @@ function createReadinessScoringFunction(
           productTerm: term.status === 'written' ? term.term : null,
         };
         for (const source of ASKED_LOOKUP_SOURCES)
-          await step.run(`lookup:${source}`, async () => {
+          await step.run(`lookup-store:${source}`, async () => {
             if (await lookups.isKept(prefix, source)) return;
             const outcome = await lookups.look(
               source,
@@ -397,7 +401,7 @@ function createReadinessScoringFunction(
               keptFailure(outcome.error, { source }, 'Readiness lookup failed');
             await lookups.keep(prefix, source, outcome.answer);
           });
-        await step.run('lookup:npm-bin', async () => {
+        await step.run('lookup-store:npm-bin', async () => {
           if (await lookups.isKept(prefix, 'npm-bin')) return;
           const outcome = await lookups.npmBins(
             query,
@@ -413,7 +417,7 @@ function createReadinessScoringFunction(
           await lookups.keep(prefix, 'npm-bin', outcome.answer);
         });
       }
-      await step.run('lookups:write', () =>
+      await step.run('lookups:store', () =>
         lookups.write(prefix, evidence.site, productTerm),
       );
 

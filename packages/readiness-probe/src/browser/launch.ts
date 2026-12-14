@@ -1,4 +1,4 @@
-import type { BrowserType } from 'playwright-core';
+import type { Browser, BrowserType } from 'playwright-core';
 import { BrowserUnavailableError } from '../errors.js';
 
 /**
@@ -23,19 +23,28 @@ async function playwright() {
   }
 }
 
+/** A launched Chrome, and the way to end its process when closing hangs. */
+export type LaunchedBrowser = {
+  browser: Browser;
+  /** Ends Chrome's process at once, whatever it is doing. */
+  kill: () => Promise<void>;
+};
+
 /**
  * One Chrome per scan, with its own sandbox and the WebMCP flag. A caller
  * that holds playwright-core itself passes its `chromium`: a package linked
  * into a workspace resolves its optional peer from its own folder, not the
- * caller's.
+ * caller's. Chrome is started as a server and connected to, because only a
+ * server can be killed: a Chrome whose renderer never yields can hold
+ * `browser.close()` past the scan's end.
  */
 export async function launchBrowser(input: {
   executablePath: string;
   timeout: number;
   chromium?: BrowserType;
-}) {
+}): Promise<LaunchedBrowser> {
   const chromium = input.chromium ?? (await playwright()).chromium;
-  return chromium.launch({
+  const server = await chromium.launchServer({
     executablePath: input.executablePath,
     chromiumSandbox: true,
     headless: true,
@@ -60,4 +69,13 @@ export async function launchBrowser(input: {
       '--disable-dev-shm-usage',
     ],
   });
+  try {
+    const browser = await chromium.connect(server.wsEndpoint(), {
+      timeout: input.timeout,
+    });
+    return { browser, kill: () => server.kill() };
+  } catch (error) {
+    await server.kill();
+    throw error;
+  }
 }

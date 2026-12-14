@@ -15,6 +15,12 @@ import { honestUserAgents, type UserAgentPolicy } from './user-agents.js';
 export const HTTP_TIMEOUT_MS = 15_000;
 export const PAGE_LOAD_TIMEOUT_MS = 30_000;
 export const DNS_TIMEOUT_MS = 5_000;
+/**
+ * How long closing Chrome may take before its process is killed. The hosted
+ * worker stops a collector 30 seconds after its deadline; closing must leave
+ * room in that for writing the observations and coverage.
+ */
+export const BROWSER_CLOSE_TIMEOUT_MS = 10_000;
 
 /**
  * The network the scan reaches sites through over HTTP. The hosted collector

@@ -54,8 +54,9 @@ it.each([
 });
 
 /**
- * A company whose name npm or skills.sh cannot search (`x.com`: both refuse
- * a one-character search with HTTP 400) is recorded failed in our words,
+ * A company whose name npm or skills.sh cannot search (`x.example`: both
+ * refuse a one-character search with HTTP 400, and npm one over 64
+ * characters) is recorded failed in our words,
  * with no request sent and no failure to report.
  *
  * Fails if someone drops the length rule, so the registry is asked, answers
@@ -64,11 +65,12 @@ it.each([
  * fail the checks that read it instead of leaving them couldn't-check.
  */
 it.each([
-  ['npm', 'npm searches only names of 2 to 64 characters'],
-  ['skills-sh', 'skills.sh searches only names of 2 characters or more'],
+  ['npm', 'x', 'npm searches only names of 2 to 64 characters'],
+  ['npm', 'a'.repeat(65), 'npm searches only names of 2 to 64 characters'],
+  ['skills-sh', 'x', 'skills.sh searches only names of 2 characters or more'],
 ] as const)(
-  'records %s failed, unasked, for a one-character name',
-  async (source, cause) => {
+  'records %s failed, unasked, for the name %s',
+  async (source, brand, cause) => {
     let requests = 0;
     const server = createServer((_request, response) => {
       requests += 1;
@@ -100,7 +102,7 @@ it.each([
     try {
       const outcome = await lookups.look(
         source,
-        { domain: 'x.com', brand: 'x', productTerm: null },
+        { domain: `${brand}.example`, brand, productTerm: null },
         true,
       );
       expect(outcome).toEqual({

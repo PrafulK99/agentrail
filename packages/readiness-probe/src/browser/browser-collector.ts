@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { setTimeout as sleep } from 'node:timers/promises';
 import type {
   Browser,
   BrowserContext,
@@ -26,6 +27,7 @@ import {
 import { safeEvidenceUrl } from '../redaction.js';
 import { canonicalUrl, type UrlPolicy } from '../url-policy.js';
 import {
+  BROWSER_CLOSE_TIMEOUT_MS,
   PAGE_LOAD_TIMEOUT_MS,
   captureId,
   errorReason,
@@ -33,7 +35,7 @@ import {
   stopReason,
   type CollectionContext,
 } from '../types.js';
-import { launchBrowser } from './launch.js';
+import { launchBrowser, type LaunchedBrowser } from './launch.js';
 import { browserProfile } from './profile.js';
 import { browserRequestPolicy, type BrowserRequest } from './request-policy.js';
 import { captureAccessibility, captureStructure } from './observations.js';
@@ -211,19 +213,6 @@ async function renderVariant(
 ): Promise<RenderedVariant> {
   const signal = context.signal;
   signal.throwIfAborted();
-  let onStop: () => void = () => undefined;
-  const stopped = new Promise<never>((_resolve, reject) => {
-    onStop = () =>
-      reject(
-        new CollectionStoppedError(
-          'Reading the page in Chrome stopped: the scan stopped',
-          {
-            cause: signal.reason,
-          },
-        ),
-      );
-    signal.addEventListener('abort', onStop, { once: true });
-  });
   const reading = readVariant(
     browser,
     mode,
@@ -236,19 +225,85 @@ async function renderVariant(
     hold,
   );
   try {
-    return await Promise.race([reading, stopped]);
+    return await untilStopped(reading, context, 'Reading the page in Chrome');
+  } finally {
+    if (signal.aborted) {
+      // The scan stopped mid-page: the read is abandoned, and closing its
+      // context ends the Chrome call it waits on.
+      abandon(reading);
+      if (hold.session) abandon(hold.session.close());
+    } else if (hold.session) {
+      const closing = hold.session.close();
+      await untilStopped(closing, context, 'Closing the page in Chrome').catch(
+        (error: unknown) => {
+          if (!(error instanceof CollectionStoppedError)) throw error;
+          abandon(closing);
+        },
+      );
+    }
+  }
+}
+
+/**
+ * Waits for a Chrome call until the scan stops: then it rejects at once with
+ * the stop, and the call is left to the caller to abandon.
+ */
+async function untilStopped<T>(
+  call: Promise<T>,
+  context: CollectionContext,
+  what: string,
+): Promise<T> {
+  const signal = context.signal;
+  let onStop: () => void = () => undefined;
+  const stopped = new Promise<never>((_resolve, reject) => {
+    onStop = () =>
+      reject(
+        new CollectionStoppedError(`${what} stopped: the scan stopped`, {
+          cause: signal.reason,
+        }),
+      );
+    if (signal.aborted) onStop();
+    else signal.addEventListener('abort', onStop, { once: true });
+  });
+  try {
+    return await Promise.race([call, stopped]);
   } finally {
     signal.removeEventListener('abort', onStop);
-    if (signal.aborted) {
-      // The scan stopped mid-page: what the read returns is no longer kept,
-      // and closing its context ends the Chrome call it waits on.
-      reading.catch((error: unknown) => {
-        if (!closedFirst(error) && !stopReason(context)) throw error;
-      });
-      hold.session?.close().catch((error: unknown) => {
-        if (!closedFirst(error)) throw error;
-      });
-    } else await hold.session?.close();
+  }
+}
+
+/**
+ * A Chrome call whose outcome no longer counts, because the scan stopped:
+ * the page's result is discarded and the stop is what the observation
+ * records. Whatever the call settles to is about a read nobody keeps, so it
+ * is let go rather than left to end the collector as an unhandled rejection.
+ */
+function abandon(call: Promise<unknown>): void {
+  call.then(
+    () => undefined,
+    () => undefined,
+  );
+}
+
+/** How a call settled, or null when it has not within `ms`. */
+async function settledWithin<T>(
+  call: Promise<T>,
+  ms: number,
+): Promise<PromiseSettledResult<T> | null> {
+  const timer = new AbortController();
+  try {
+    return await Promise.race([
+      call.then(
+        (value): PromiseSettledResult<T> => ({ status: 'fulfilled', value }),
+        (reason: unknown): PromiseSettledResult<T> => ({
+          status: 'rejected',
+          reason,
+        }),
+      ),
+      sleep(ms, null, { signal: timer.signal }),
+    ]);
+  } finally {
+    timer.abort();
   }
 }
 
@@ -277,6 +332,15 @@ async function readVariant(
     // Chrome reads a page as the plain read does.
     userAgent: context.userAgents.page,
   });
+  // The scan may have stopped while Chrome made the context: the caller has
+  // already let the page go, so the context is closed here and not used.
+  if (context.signal.aborted) {
+    abandon(session.close());
+    throw new CollectionStoppedError(
+      'Reading the page in Chrome stopped: the scan stopped',
+      { cause: context.signal.reason },
+    );
+  }
   hold.session = session;
   const page = await session.newPage();
   const cdp = await session.newCDPSession(page);
@@ -453,22 +517,22 @@ export function createRenderer(
     throw new UnguardedConnectionError(
       'Starting Chrome failed: a local scan cannot read pages in Chrome yet, because Chrome connects without the URL policy checking each address at the socket. Scan over HTTP alone.',
     );
-  let starting: Promise<Browser> | undefined;
+  let starting: Promise<LaunchedBrowser> | undefined;
   let version: string | null = null;
   const start = () =>
     (starting ??= launchBrowser({
       executablePath: chrome.executablePath,
       timeout: PAGE_LOAD_TIMEOUT_MS,
       ...(chrome.chromium ? { chromium: chrome.chromium } : {}),
-    }).then((browser) => {
-      version = browser.version();
-      return browser;
+    }).then((launched) => {
+      version = launched.browser.version();
+      return launched;
     }));
   // Chrome that will not start, or is not the one pinned, is this
   // collector's failure: it fails the read rather than being recorded
-  // against each page.
+  // against each page. Waiting for it ends when the scan stops.
   const pinned = async () => {
-    const browser = await start();
+    const { browser } = await untilStopped(start(), context, 'Starting Chrome');
     if (browser.version() !== browserProfile.version)
       throw new ChromeVersionError(
         `Starting Chrome failed: the collector's Chrome is ${browser.version()}, not the pinned ${browserProfile.version}`,
@@ -476,8 +540,8 @@ export function createRenderer(
     return browser;
   };
   const renderDocument: RenderDocument = async (url, admitDocument) => {
-    const browser = await pinned();
     try {
+      const browser = await pinned();
       const result = await renderVariant(
         browser,
         'rendered',
@@ -550,9 +614,9 @@ export function createRenderer(
     let unreadStatus: number | null = null;
     /** Both variants into the payload; why the page was not wholly read. */
     const read = async (): Promise<string | null> => {
-      const browser = await pinned();
-      payload.browserVersion = browser.version();
       try {
+        const browser = await pinned();
+        payload.browserVersion = browser.version();
         for (const mode of ['no-javascript', 'rendered'] as const) {
           const hold: VariantHold = { status: null };
           const result = await renderVariant(
@@ -635,7 +699,24 @@ export function createRenderer(
     render,
     renderDocument,
     close: async () => {
-      if (starting) await (await starting).close();
+      if (!starting) return;
+      const launch = await settledWithin(starting, BROWSER_CLOSE_TIMEOUT_MS);
+      if (launch === null) {
+        // Chrome is still starting after the scan: end it once it has.
+        abandon(starting.then((late) => late.kill()));
+        return;
+      }
+      // A Chrome that failed to start failed the read that started it, and
+      // that read reported it: there is nothing to close.
+      if (launch.status === 'rejected') return;
+      const { browser, kill } = launch.value;
+      const closing = browser.close();
+      if ((await settledWithin(closing, BROWSER_CLOSE_TIMEOUT_MS)) === null) {
+        // A renderer that never yields holds Chrome's close; the collector
+        // must still write its coverage before the worker stops it.
+        abandon(closing);
+        await kill();
+      }
     },
     chromeVersion: () => version,
   };

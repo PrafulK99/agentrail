@@ -119,7 +119,8 @@ it('parses MIME types and Content-Disposition headers and classifies responses c
  * Markdown the site serves as a download -- the homepage asked for Markdown,
  * and /agents.md, each answered 200 `text/markdown` with
  * `Content-Disposition: attachment` -- is answered, not read: the collector
- * keeps no body. Scoring it reads the type and says what it cannot read.
+ * keeps no body. Scoring it says what it cannot read, and judges nothing
+ * it did not read.
  *
  * Fails if someone reads the body of a served Markdown download again in
  * markdown-frontmatter or markdown-negotiation-vary: the engine throws "the
@@ -169,9 +170,11 @@ it('scores Markdown served as a download without reading its body', () => {
     reasonCode: 'collection.unreadable',
     details: { cause: 'collection.not_a_page' },
   });
-  // The Markdown ask answered Markdown and says it varies by Accept.
+  // Whether the download is real Markdown is not in the evidence: no new
+  // verdict is given for it.
   expect(verdict('markdown-negotiation-vary')).toMatchObject({
-    status: 'passed',
-    reasonCode: 'vary.accept',
+    status: 'couldnt_check',
+    reasonCode: 'collection.unreadable',
+    details: { cause: 'collection.not_a_page' },
   });
 });

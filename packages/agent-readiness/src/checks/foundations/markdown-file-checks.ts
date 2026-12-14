@@ -20,6 +20,7 @@ import { markdownAsk } from '../site-reads.js';
 import { parseDocument } from './document-structure.js';
 import {
   body,
+  failureReason,
   mediaType,
   answeredDownload,
   pageFor,
@@ -500,7 +501,7 @@ export const markdownFrontmatter: Check = ({ bundle }) => {
       COULDNT_CHECK,
       'collection.unreadable',
       [unread],
-      { details: { cause: unread.reasonCode ?? '' } },
+      { details: { cause: failureReason(unread) } },
     );
   const complete = docs.find((o) => {
     const fields = frontmatter(o);

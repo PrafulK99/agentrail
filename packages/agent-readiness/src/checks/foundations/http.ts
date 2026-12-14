@@ -186,7 +186,7 @@ export function body(observation: Observation): string {
  * Why the collector could not read something. It names a reason for every
  * observation that is not complete or missing; one without is broken evidence.
  */
-function failureReason(observation: Observation): string {
+export function failureReason(observation: Observation): string {
   if (observation.reasonCode === null)
     throw new EngineInvariantError(
       'Reading why the collector could not read something failed: the evidence names no reason',

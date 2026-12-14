@@ -74,9 +74,14 @@ export function createSimulationJudgingAutoBackfillFunction(
       ],
     },
     async ({ event, step }) => {
-      const checkInId = await step.run('check-in-start', () =>
-        telemetry.startCheckIn(JUDGING_AUTO_BACKFILL),
-      );
+      // Only the cron tick is the monitored schedule: a requested run opens
+      // no check-in, so one that fails leaves none open to time out.
+      const onTick = event.name !== JUDGING_AUTO_BACKFILL_REQUESTED;
+      const checkInId = onTick
+        ? await step.run('check-in-start', () =>
+            telemetry.startCheckIn(JUDGING_AUTO_BACKFILL),
+          )
+        : null;
       const conclusionWorkspaces = await step.run(
         'find-conclusion-backfill-workspaces',
         () =>
@@ -155,9 +160,10 @@ export function createSimulationJudgingAutoBackfillFunction(
         );
       }
 
-      await step.run('check-in', () => {
-        telemetry.checkIn(JUDGING_AUTO_BACKFILL, checkInId);
-      });
+      if (checkInId !== null)
+        await step.run('check-in', () => {
+          telemetry.checkIn(JUDGING_AUTO_BACKFILL, checkInId);
+        });
 
       return {
         conclusionWorkspaces: conclusionWorkspaces.length,
