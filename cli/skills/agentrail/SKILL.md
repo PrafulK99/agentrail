@@ -21,9 +21,10 @@ an agent reaches for, recommends, or succeeds with. You reach it through the
   `agentrail login`: without a terminal it prints a URL and a code as JSON.
   Give both to the user, wait until they confirm the code in their browser,
   then run `agentrail login` again to finish.
-- Commands use production by default. Use `--env dev` (or set
-  `AGENTRAIL_ENV=dev`) only when the user wants the separate dev environment
-  and `AGENTRAIL_DEV_MCP_URL` names its server.
+- Commands use Agentrail Cloud by default. To target a self-hosted Agentrail
+  server, pass `--server <url>` (or set `AGENTRAIL_SERVER`). Use `--env dev`
+  (or set `AGENTRAIL_ENV=dev`) only when the user wants a separate dev
+  environment and `AGENTRAIL_DEV_MCP_URL` names its server.
 - Commands come from Agentrail itself. Run `agentrail tools` to see every
   command your role can use, and `agentrail <area> <action> --help` for one
   command's inputs. Do not guess a command or a flag.

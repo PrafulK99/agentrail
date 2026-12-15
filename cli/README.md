@@ -118,16 +118,12 @@ the stack); it never signs in, so never 3. The signed-in commands:
 ## Releasing
 
 Releases are cut by release-please from the repository root
-(`release-please-config.json`, component `cli`): triggering the Release
+(`release-please-config.json`, component `cli`): running the Release
 workflow opens a Release PR that bumps `package.json`,
 `.claude-plugin/plugin.json` and the version the GitHub Action pins. Merging
-that Release PR (and dispatching the Release workflow while `release.yml` is
-in initial manual-dispatch mode) tags `cli-v<version>`, publishes to npm
-with provenance once the `npm` environment's reviewer approves, and then
-moves the Action's `v1` tag. After the initial `0.3.0` release, remove
-`release-as` from `release-please-config.json` and restore `push: main` in
-`.github/workflows/release.yml` for automatic releases. A pre-release goes
-to `next`, a release to `latest`.
+that Release PR tags `cli-v<version>`, publishes to npm with provenance once
+the `npm` environment's reviewer approves, and then moves the Action's `v1`
+tag. A pre-release goes to `next`, a release to `latest`.
 
 The npm trusted publisher must name GitHub owner `agentrail-co`, repository
 `agentrail`, workflow `release.yml`, and environment `npm`; the package's
