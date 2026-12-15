@@ -5,9 +5,9 @@ import { useSession } from '@agentrail/web-auth';
 import posthog from 'posthog-js';
 
 /**
- * Ties the signed-in WorkOS user to the same PostHog project as the marketing
- * site. A signed-out visit keeps its anonymous id, unless that id is still a
- * previous WorkOS user left behind by a session that ended without sign-out.
+ * Ties the signed-in user to PostHog when analytics are configured. A
+ * signed-out visit keeps its anonymous id, unless that id is still a
+ * previous user left behind by a session that ended without sign-out.
  */
 export function PostHogIdentity() {
   const { user, organizationId } = useSession();
@@ -22,7 +22,9 @@ export function PostHogIdentity() {
       });
       return;
     }
-    if (posthog.get_distinct_id().startsWith('user_')) posthog.reset();
+    const distinctId = posthog.get_distinct_id();
+    if (distinctId.startsWith('user_') || distinctId.startsWith('luser_'))
+      posthog.reset();
   }, [email, organizationId, userId]);
   return null;
 }

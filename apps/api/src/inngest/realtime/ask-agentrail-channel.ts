@@ -6,7 +6,10 @@ import {
 import type { Inngest } from 'inngest';
 import { channel, getSubscriptionToken } from 'inngest/realtime';
 
-import { InvariantViolationError } from '../../errors/index.js';
+import {
+  ApplicationError,
+  InvariantViolationError,
+} from '../../errors/index.js';
 import type {
   ConversationLive,
   RealtimeTokens,
@@ -48,6 +51,20 @@ export function createConversationLive(
 }
 
 /**
+ * Self-hosted deployments run their own Inngest server and must not let the
+ * browser SDK fall back to Inngest Cloud (api.inngest.com) with a local token.
+ */
+export class RealtimeUnavailableError extends ApplicationError {
+  readonly code = 'ASK_AGENTRAIL_REALTIME_UNAVAILABLE';
+  readonly statusCode = 503;
+  constructor() {
+    super(
+      'Ask Agentrail live streaming requires INNGEST_REALTIME_BASE_URL on self-hosted deployments.',
+    );
+  }
+}
+
+/**
  * A token for one conversation's three topics. The realtime address goes
  * with it for a self-hosted Inngest server (`realtimeBaseUrl`) or a local
  * Inngest dev server (`devServer`), which the browser must be told of;
@@ -57,6 +74,7 @@ export function createRealtimeTokens(
   inngest: Inngest,
   options: {
     readonly devServer: boolean;
+    readonly selfHosted?: boolean;
     readonly realtimeBaseUrl?: string;
     readonly fetchToken?: typeof getSubscriptionToken;
   },
@@ -64,6 +82,12 @@ export function createRealtimeTokens(
   const fetchToken = options.fetchToken ?? getSubscriptionToken;
   return {
     async token(conversationId) {
+      if (
+        options.selfHosted === true &&
+        options.realtimeBaseUrl === undefined
+      ) {
+        throw new RealtimeUnavailableError();
+      }
       const token = await fetchToken(inngest, {
         channel: conversationChannel(conversationId),
         topics: ['text', 'status', 'saved'],

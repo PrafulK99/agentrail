@@ -36,7 +36,7 @@ function io(env: Record<string, string> = {}) {
   return { io: value, stdout: () => out, stderr: () => err };
 }
 
-const HONEST = `Agentrail-Readiness/${VERSION} (+https://www.agentrail.co/docs/readiness)`;
+const HONEST = `Agentrail-Readiness/${VERSION} (+https://www.agentrail.co/docs/guides/agent-readiness)`;
 
 let site: MockSite;
 beforeAll(async () => {

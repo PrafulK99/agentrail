@@ -1096,6 +1096,38 @@ describe('loadConfig', () => {
     }
   });
 
+  // Fails if someone drops INNGEST_REALTIME_BASE_URL from self-hosted config.
+  it('loads INNGEST_REALTIME_BASE_URL on self-hosted', () => {
+    const configured = loadConfig({
+      ...selfHostedEnvironment,
+      INNGEST_REALTIME_BASE_URL: 'https://realtime.example.com',
+    });
+    expect(configured.inngest?.realtimeBaseUrl).toBe(
+      'https://realtime.example.com',
+    );
+  });
+
+  // Fails if someone allows standalone Core to start with INVITE_CODE_REQUIRED=true
+  // without a databaseHooks extension, silently failing open while showing broken UI.
+  it('refuses INVITE_CODE_REQUIRED=true in standalone Core without databaseHooks', async () => {
+    const config = loadConfig({
+      ...requiredEnvironment,
+      INVITE_CODE_REQUIRED: 'true',
+    });
+    await expect(
+      buildApp({
+        config,
+        database: {
+          db: {} as DatabaseRuntime['db'],
+          poolStats: () => ({ total: 0, idle: 0, waiting: 0 }),
+          close: () => Promise.resolve(),
+        },
+      }),
+    ).rejects.toThrow(
+      'INVITE_CODE_REQUIRED=true requires the Cloud API entry point',
+    );
+  });
+
   it.each(['dev', 'prod'] as const)(
     'requires an explicit Inngest environment in deployed %s',
     (appEnv) => {

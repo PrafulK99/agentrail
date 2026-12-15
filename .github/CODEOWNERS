@@ -1,8 +1,24 @@
 # Changes to CI, release and publishing, the GitHub Action, and the licence
 # and attribution files need a maintainer's review.
-/.github/                    @agentrail-co/maintainers
-/action/                     @agentrail-co/maintainers
-/release-please-config.json  @agentrail-co/maintainers
-/LICENSE                     @agentrail-co/maintainers
-/NOTICE                      @agentrail-co/maintainers
-/LICENSES/                   @agentrail-co/maintainers
+/.github/                                        @agentrail-co/agentrail
+/action/                                         @agentrail-co/agentrail
+/release-please-config.json                      @agentrail-co/agentrail
+/.release-please-manifest.json                   @agentrail-co/agentrail
+/cli/package.json                                @agentrail-co/agentrail
+/LICENSE                                         @agentrail-co/agentrail
+/NOTICE                                          @agentrail-co/agentrail
+/LICENSES/                                       @agentrail-co/agentrail
+/TRADEMARKS.md                                   @agentrail-co/agentrail
+/SECURITY.md                                     @agentrail-co/agentrail
+/GOVERNANCE.md                                   @agentrail-co/agentrail
+/CONTRIBUTING.md                                 @agentrail-co/agentrail
+/CODE_OF_CONDUCT.md                              @agentrail-co/agentrail
+/docs/third-party-notices.md                     @agentrail-co/agentrail
+/scripts/verify-notice.mts                       @agentrail-co/agentrail
+/scripts/check-public-hygiene.mjs                @agentrail-co/agentrail
+/apps/api/LICENSE-semaphore.txt                  @agentrail-co/agentrail
+/apps/web/app/fonts/OFL*.txt                     @agentrail-co/agentrail
+/apps/web/public/agents/NOTICE.md                @agentrail-co/agentrail
+/apps/web/scripts/licenses/                      @agentrail-co/agentrail
+/apps/simulation-runner/images/browser/NOTICE    @agentrail-co/agentrail
+/apps/simulation-runner/images/browser/LICENSE   @agentrail-co/agentrail

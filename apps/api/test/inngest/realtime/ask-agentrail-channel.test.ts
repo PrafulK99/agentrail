@@ -2,10 +2,28 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Inngest } from 'inngest';
 import type { getSubscriptionToken } from 'inngest/realtime';
 
-import { createRealtimeTokens } from '../../../src/inngest/realtime/ask-agentrail-channel.js';
+import {
+  createRealtimeTokens,
+  RealtimeUnavailableError,
+} from '../../../src/inngest/realtime/ask-agentrail-channel.js';
 
 describe('createRealtimeTokens', () => {
   const fakeInngest = {} as Inngest;
+
+  it('refuses to mint a self-hosted token without realtimeBaseUrl', async () => {
+    const fetchToken = vi.fn() as unknown as typeof getSubscriptionToken;
+
+    const tokens = createRealtimeTokens(fakeInngest, {
+      devServer: false,
+      selfHosted: true,
+      fetchToken,
+    });
+
+    await expect(tokens.token('conv-0')).rejects.toBeInstanceOf(
+      RealtimeUnavailableError,
+    );
+    expect(fetchToken).not.toHaveBeenCalled();
+  });
 
   it('returns realtimeBaseUrl in self-hosted mode even when devServer is false', async () => {
     const fetchToken = vi.fn().mockResolvedValue({

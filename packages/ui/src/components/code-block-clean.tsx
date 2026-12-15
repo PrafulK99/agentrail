@@ -17,7 +17,8 @@ import {
  * A tiny built-in colorizer for TypeScript / JavaScript, JSON, Bash and Python – no highlighter to install;
  * every other language is shown as plain text.
  * The styles are injected below, so no extra files are needed.
- * From AffectUI's free Code Block (MIT; see NOTICE).
+ * From affectUI's free Code Block (Copyright (c) 2026 Florian Höller (adfects),
+ * MIT; see NOTICE and LICENSES/MIT.txt).
  */
 
 export type CodeBlockProps = {

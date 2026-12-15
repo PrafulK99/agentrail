@@ -113,6 +113,7 @@ const vec2 SUN = vec2(0.859, 0.632);
 float mir(float x){ float m = mod(x, 2.0); return m > 1.0 ? 2.0 - m : m; }
 const float HZ = 0.647; // horizon line, as a fraction of image height
 
+// 2D Simplex Noise (snoise): Copyright (C) 2011 Ashima Arts, MIT License (see LICENSES/MIT.txt).
 vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
 vec2 mod289(vec2 x){return x-floor(x*(1.0/289.0))*289.0;}
 vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}

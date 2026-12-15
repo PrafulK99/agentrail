@@ -3,8 +3,9 @@ import type { ComponentProps } from 'react';
 import { cn } from '../lib/utils';
 
 /*
- * Status dot, pulled from the leading dot of AffectUI's free Badge
- * (MIT; see NOTICE): a 6 or 8 px dot in its tone, and a soft halo that grows
+ * Status dot, pulled from the leading dot of affectUI's free Badge
+ * (Copyright (c) 2026 Florian Höller (adfects), MIT; see NOTICE and
+ * LICENSES/MIT.txt): a 6 or 8 px dot in its tone, and a soft halo that grows
  * out of it and fades while something is live. Reduced motion keeps a still
  * ring instead. The colours read the --ui-* bridge in globals.css. Visible
  * text goes in children; `label` names the dot for a screen reader when
