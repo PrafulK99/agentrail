@@ -48,6 +48,8 @@ Works on your local dev server, a PR preview, or production (`npx agentrail-cli 
 
 Prints an overall score, the top fixes ranked by score gain, and a ready-to-paste prompt for your coding agent (`--fix-prompt`). Want to test it right away? Start the bundled synthetic site in [`examples/demo-site`](./examples/demo-site/server.mjs) (`node examples/demo-site/server.mjs`) and run `npx agentrail-cli check http://127.0.0.1:4321`.
 
+Prefer running from a coding agent? Install [Agentrail's Agent Skills](https://github.com/agentrail-co/agentrail-skills) with `npx agentrail-skills@latest` (`agentrail-getting-started` for guided setup, `agentrail-check-readiness` for public readiness checks).
+
 ### 2. Self-host Agentrail Core (Docker Compose)
 
 Requires Docker Engine 28+ (or Docker Desktop 4.39+) with Docker Compose 2.26+.
