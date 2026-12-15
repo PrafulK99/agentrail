@@ -1096,13 +1096,13 @@ describe('loadConfig', () => {
     }
   });
 
-  // Fails if someone drops INNGEST_REALTIME_PUBLIC_URL from self-hosted config.
-  it('loads INNGEST_REALTIME_PUBLIC_URL on self-hosted', () => {
+  // Fails if someone drops INNGEST_REALTIME_BASE_URL from self-hosted config.
+  it('loads INNGEST_REALTIME_BASE_URL on self-hosted', () => {
     const configured = loadConfig({
       ...selfHostedEnvironment,
-      INNGEST_REALTIME_PUBLIC_URL: 'https://realtime.example.com',
+      INNGEST_REALTIME_BASE_URL: 'https://realtime.example.com',
     });
-    expect(configured.inngest?.realtimePublicUrl).toBe(
+    expect(configured.inngest?.realtimeBaseUrl).toBe(
       'https://realtime.example.com',
     );
   });
