@@ -6,8 +6,12 @@ import { webAuth, withSession } from '@edition/auth-adapter';
 import { routes } from '../routes';
 import { authIsConfigured } from '@edition/auth-config.server';
 
-export async function endSession() {
+export async function clearSession() {
   await webAuth().logout();
+}
+
+export async function endSession() {
+  await clearSession();
   redirect(routes.login);
 }
 

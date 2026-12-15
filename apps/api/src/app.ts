@@ -2667,8 +2667,8 @@ export async function buildApp({
               tokens: createRealtimeTokens(inngestClient, {
                 devServer: config.inngest?.isDev === true,
                 selfHosted: config.appEnv === 'self-hosted',
-                ...(config.inngest?.realtimePublicUrl !== undefined
-                  ? { realtimePublicUrl: config.inngest.realtimePublicUrl }
+                ...(config.inngest?.realtimeBaseUrl
+                  ? { realtimeBaseUrl: config.inngest.realtimeBaseUrl }
                   : {}),
               }),
               pricedAs: {

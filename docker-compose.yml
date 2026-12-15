@@ -153,6 +153,10 @@ services:
       - <<: *secrets-volume
         volume:
           subpath: inngest
+    # Published on localhost so the browser's Ask Agentrail realtime WebSocket
+    # reaches the bundled Inngest server out of the box (INNGEST_REALTIME_BASE_URL).
+    ports:
+      - '127.0.0.1:${AGENTRAIL_INNGEST_PORT:-8288}:8288'
     depends_on:
       init-secrets:
         condition: service_completed_successfully
@@ -206,7 +210,7 @@ services:
       - WEB_APP_URL=${AGENTRAIL_PUBLIC_URL:-http://localhost:3000}
       - CORS_ALLOWED_ORIGINS=${AGENTRAIL_PUBLIC_URL:-http://localhost:3000}
       - INNGEST_BASE_URL=http://inngest:8288
-      - INNGEST_REALTIME_PUBLIC_URL
+      - INNGEST_REALTIME_BASE_URL=${INNGEST_REALTIME_BASE_URL:-http://localhost:${AGENTRAIL_INNGEST_PORT:-8288}}
       # The API requires pool sizing. See apps/api/.env.example.
       - DATABASE_POOL_MAX=5
       - DATABASE_CONNECTION_TIMEOUT_MS=5000

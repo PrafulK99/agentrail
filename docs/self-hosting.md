@@ -73,10 +73,11 @@ setting, then apply it with `docker compose up -d`.
   a TLS-terminating reverse proxy and set `TRUST_PROXY_HEADERS=true` so the
   proxy's `X-Forwarded-For` header is honored for IP rate limits. Without
   `TRUST_PROXY_HEADERS=true`, incoming `X-Forwarded-For` headers are stripped.
-- `INNGEST_REALTIME_PUBLIC_URL` (optional): browser-reachable origin for your
+- `INNGEST_REALTIME_BASE_URL` (optional): browser-reachable origin for your
   self-hosted Inngest Realtime endpoint if you want live token streaming in Ask
-  Agentrail. Left unset, self-hosted deployments never send realtime tokens to
-  Inngest Cloud.
+  Agentrail (defaults to `http://localhost:${AGENTRAIL_INNGEST_PORT:-8288}` in
+  Compose). If unset outside Compose, self-hosted deployments refuse to mint
+  realtime tokens rather than falling back to Inngest Cloud.
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `SMTP_SECURE`, `SMTP_USER`,
   `SMTP_PASS`: your mail relay. Until these are set, verification, password
   reset and invitation emails go only to Mailpit and are never delivered.
