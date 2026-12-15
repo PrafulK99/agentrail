@@ -4,6 +4,7 @@
   "include-component-in-tag": true,
   "bump-minor-pre-major": true,
   "bump-patch-for-minor-pre-major": true,
+  "signoff": "Harsh Vardhan Raj <rajharsh81070@gmail.com>",
   "packages": {
     "cli": {
       "component": "cli",
