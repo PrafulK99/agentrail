@@ -10,6 +10,19 @@ const systemLookup = async (hostname: string): Promise<readonly string[]> =>
     (entry) => entry.address,
   );
 
+const CONNECT_FALLBACK_CODES = new Set([
+  'ECONNREFUSED',
+  'ENETUNREACH',
+  'EHOSTUNREACH',
+  'EADDRNOTAVAIL',
+  'ETIMEDOUT',
+]);
+
+function isConnectFallbackError(error: Error): boolean {
+  const code = (error as NodeJS.ErrnoException).code;
+  return typeof code === 'string' && CONNECT_FALLBACK_CODES.has(code);
+}
+
 /** The policy each network `guardedNetwork` made checks at the socket. */
 const socketPolicies = new WeakMap<Network, UrlPolicy>();
 
@@ -39,34 +52,66 @@ export function guardedNetwork(
 ): Network {
   const base = buildConnector({});
 
-  async function admitted(hostname: string): Promise<string> {
+  async function admitted(hostname: string): Promise<readonly string[]> {
     const bare = hostname.replace(/^\[|\]$/g, '');
     const addresses = isIP(bare) === 0 ? await resolve(bare) : [bare];
     const refused = addresses.find((a) => !policy.admitsAddress(a));
-    const [first] = addresses;
-    if (refused !== undefined || first === undefined)
+    const unique = [...new Set(addresses)];
+    if (refused !== undefined || unique.length === 0)
       throw new SiteFailureError(
         'destination.blocked',
         'Connecting to an address failed: it is a private or internal address',
       );
-    return first;
+    return unique;
+  }
+
+  function connectNext(
+    addresses: readonly string[],
+    index: number,
+    connection: buildConnector.Options,
+    servername: string | undefined,
+    callback: buildConnector.Callback,
+  ): void {
+    const address = addresses[index];
+    if (address === undefined) {
+      callback(
+        new SiteFailureError(
+          'destination.blocked',
+          'Connecting to an address failed: it is a private or internal address',
+        ),
+        null,
+      );
+      return;
+    }
+    base(
+      {
+        ...connection,
+        hostname: address,
+        ...(servername === undefined ? {} : { servername }),
+      },
+      (...args) => {
+        const [error] = args;
+        if (
+          error !== null &&
+          index + 1 < addresses.length &&
+          isConnectFallbackError(error)
+        ) {
+          connectNext(addresses, index + 1, connection, servername, callback);
+          return;
+        }
+        callback(...args);
+      },
+    );
   }
 
   const connect: buildConnector.connector = (connection, callback) => {
     admitted(connection.hostname).then(
-      (address) => {
+      (addresses) => {
         // The name the certificate is checked against: the one asked for.
         const servername =
           connection.servername ??
           (isIP(connection.hostname) === 0 ? connection.hostname : undefined);
-        base(
-          {
-            ...connection,
-            hostname: address,
-            ...(servername === undefined ? {} : { servername }),
-          },
-          callback,
-        );
+        connectNext(addresses, 0, connection, servername, callback);
       },
       (error: unknown) => {
         callback(
