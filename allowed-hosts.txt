@@ -78,6 +78,7 @@ developers.cloudflare.com # Public agent or crawler reference in known-agents.ts
 developers.facebook.com # Public agent or crawler reference in known-agents.ts
 developers.google.com # Public agent or crawler reference in known-agents.ts
 developers.openai.com # Public agent or crawler reference in known-agents.ts
+discord.gg # Agentrail Discord community invite link in README.md
 djangoproject.com # Public service or documentation reference in model.ts
 docs.agentmail.to # Public service or documentation reference in agentmail-client.ts
 docs.aws.amazon.com # AWS technical documentation

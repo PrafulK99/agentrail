@@ -18,6 +18,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0" /></a>
   <a href="https://www.npmjs.com/package/agentrail-cli"><img src="https://img.shields.io/npm/v/agentrail-cli" alt="npm" /></a>
   <a href="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml"><img src="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://discord.gg/662VDDmDc"><img src="https://img.shields.io/badge/Discord-Join%20community-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
 </p>
 
 <p align="center">
@@ -26,6 +27,7 @@
   <a href="#add-it-to-every-pull-request">GitHub Action</a> ·
   <a href="#self-host-agentrail-core">Self-Hosting</a> ·
   <a href="https://www.agentrail.co/docs">Docs</a> ·
+  <a href="https://discord.gg/662VDDmDc">Discord</a> ·
   <a href="https://www.agentrail.co">Website</a>
 </p>
 
@@ -296,7 +298,7 @@ node cli/dist/cli.js check http://127.0.0.1:4321       # your local build
 pnpm scaffold:check <family> <check-id>                # stub a check and its 5 synthetic cases
 ```
 
-Core, engine, CLI, Action, and documentation changes are reviewed and merged here. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the DCO sign-off and local checks.
+Core, engine, CLI, Action, and documentation changes are reviewed and merged here. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the DCO sign-off and local checks, or join the [Agentrail Discord community](https://discord.gg/662VDDmDc) to ask questions and discuss checks or RFCs.
 
 ### First issues to pick up
 
