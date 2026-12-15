@@ -314,6 +314,7 @@ export async function storeOnce(
   store: BlobStore,
   path: string,
   body: Buffer,
+  mediaType = 'application/json',
 ): Promise<void> {
   const sha256 = createHash('sha256').update(body).digest('hex');
   const key = blobKey(path);
@@ -322,7 +323,7 @@ export async function storeOnce(
       blobKey: key,
       body: Readable.from([body]),
       integrity: blobIntegrity({ sha256, byteCount: BigInt(body.byteLength) }),
-      mediaType: 'application/json',
+      mediaType,
     });
   } catch (error: unknown) {
     if (!(error instanceof BlobConflictError)) throw error;

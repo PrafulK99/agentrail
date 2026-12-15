@@ -2,7 +2,7 @@
 import { unstable_rethrow } from 'next/navigation';
 import { resetProductAnalytics } from '../analytics/client';
 import { routes } from '../routes';
-import { endSession } from './actions';
+import { clearSession } from './actions';
 import {
   blockSession,
   notifySessionChange,
@@ -13,7 +13,7 @@ export async function signOutFromBrowser() {
   blockSession();
   resetProductAnalytics();
   try {
-    await endSession();
+    await clearSession();
     window.location.replace(routes.login);
   } catch (error) {
     unstable_rethrow(error);
