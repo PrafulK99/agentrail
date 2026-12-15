@@ -120,6 +120,9 @@ export function createBrandRunsGoneSweepFunction(
       triggers: [{ cron: RUNS_GONE_SWEEP.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(RUNS_GONE_SWEEP),
+      );
       const owned = await step.run('find-owned', async () => {
         const before = new Date(now().getTime() - RUNS_GONE_GRACE_MS);
         return withDatabaseErrorTranslation(async () => ({
@@ -249,7 +252,7 @@ export function createBrandRunsGoneSweepFunction(
             ),
           );
         }
-        telemetry.checkIn(RUNS_GONE_SWEEP);
+        telemetry.checkIn(RUNS_GONE_SWEEP, checkInId);
       });
       return {
         attempts: ended.attempts.length,

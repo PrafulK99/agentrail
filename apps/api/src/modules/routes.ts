@@ -390,13 +390,12 @@ async function registerDefinitions(
     ...(authTenant.now ? { now: authTenant.now } : {}),
   });
   await app.register(brandVaultModule, { brandVaultService });
-  // The Get started checklist reads the Brand Vault's surfaces and research
-  // state through the same service and snapshot reader.
+  // The Get started checklist reads the Brand Vault's surfaces through the
+  // same snapshot reader, and its research state with the vault's readers.
   await app.register(getStartedModule, {
     getStartedService: createGetStartedService({
       database: app.db,
       snapshots,
-      brandVaults: brandVaultService,
       ...(authTenant.now ? { now: authTenant.now } : {}),
     }),
   });
@@ -813,7 +812,6 @@ function agentToolServicesOf(
     getStarted: createGetStartedService({
       database: app.db,
       snapshots,
-      brandVaults,
     }),
     recommendations: createRecommendationReadService({ database: app.db }),
     prChecks,

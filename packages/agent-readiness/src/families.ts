@@ -13,6 +13,7 @@ import {
   finding,
   unavailable,
   observations,
+  fileReads,
   pageFor,
   mediaType,
   evaluateHttp,
@@ -62,8 +63,14 @@ function protocol(
   ) => 'complete' | 'invalid' | 'unsupported' | 'truncated',
 ): Finding[] {
   // A document is what the plain read (no JavaScript) got: a browser view of the same URL
-  // (Chrome rendering a .md page) never stands in for it.
-  const selected = observations(bundle).filter(
+  // (Chrome rendering a .md page) never stands in for it. robots.txt and a
+  // sitemap are files agents read: every read made as an agent (`fileReads`),
+  // never the crawl's page read of the same address when one exists.
+  const reads =
+    family === 'robots' || family === 'sitemap'
+      ? fileReads(bundle)
+      : observations(bundle);
+  const selected = reads.filter(
     (o) =>
       o.kind !== 'browser' &&
       !notReached(o) &&

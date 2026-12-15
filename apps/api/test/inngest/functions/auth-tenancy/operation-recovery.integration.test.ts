@@ -2026,6 +2026,7 @@ describe('auth-sync operation recovery', () => {
         captureException: (error) => {
           reported.push(error);
         },
+        startCheckIn: () => 'check-in',
         checkIn: () => undefined,
         flush: () => Promise.resolve(true),
       };
@@ -3399,6 +3400,7 @@ describe('auth-sync operation recovery', () => {
           captureException: (error) => {
             reported.push(error);
           },
+          startCheckIn: () => 'check-in',
           checkIn: () => undefined,
           flush: () => Promise.resolve(true),
         };

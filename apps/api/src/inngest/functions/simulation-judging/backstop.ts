@@ -42,7 +42,7 @@ const RUNS_PER_SWEEP = 2_000;
 export function createSimulationJudgingBackstopFunction(
   inngest: Inngest,
   history: JudgingHistoryService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
 ) {
   return inngest.createFunction(
     {
@@ -52,6 +52,9 @@ export function createSimulationJudgingBackstopFunction(
       triggers: [{ cron: JUDGING_BACKSTOP.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(JUDGING_BACKSTOP),
+      );
       const runs = await step.run('find-unjudged-runs', () =>
         withDatabaseErrorTranslation(() =>
           history.unjudgedRuns(RUNS_PER_SWEEP),
@@ -97,7 +100,7 @@ export function createSimulationJudgingBackstopFunction(
         );
       }
       await step.run('check-in', () => {
-        telemetry.checkIn(JUDGING_BACKSTOP);
+        telemetry.checkIn(JUDGING_BACKSTOP, checkInId);
       });
       return { runs: runs.length, failedOnOurSide: failed.length };
     },

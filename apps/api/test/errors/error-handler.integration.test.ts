@@ -204,6 +204,7 @@ describe('a request body the API cannot read', () => {
       captureException: (error) => {
         captured.push(error);
       },
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     };
@@ -237,6 +238,7 @@ function recordingTelemetry(): { telemetry: Telemetry; captured: unknown[] } {
       captureException: (error) => {
         captured.push(error);
       },
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     },

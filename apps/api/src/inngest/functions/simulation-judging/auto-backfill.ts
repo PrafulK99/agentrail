@@ -15,6 +15,7 @@ import type {
   ScheduledJob,
   Telemetry,
 } from '../../../observability/reporter.js';
+import { SCHEDULE_RUNS } from '../../schedule-runs.js';
 
 /** Runs every 30 minutes to drain historical judging backfills in the background. */
 export const JUDGING_AUTO_BACKFILL_CRON = '*/30 * * * *';
@@ -54,7 +55,7 @@ function targetVersionTag(
 export function createSimulationJudgingAutoBackfillFunction(
   inngest: Inngest,
   history: JudgingHistoryService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
   options?: {
     readonly workspacesPerSweep?: number;
     readonly outdatedRunsPerSweep?: number;
@@ -74,6 +75,15 @@ export function createSimulationJudgingAutoBackfillFunction(
       ],
     },
     async ({ event, step }) => {
+      // The cron tick, or someone running it by hand from Inngest, is the
+      // monitored schedule: a requested run opens no check-in, so one that
+      // fails leaves none open to time out.
+      const onTick = SCHEDULE_RUNS.has(event.name);
+      const checkInId = onTick
+        ? await step.run('check-in-start', () =>
+            telemetry.startCheckIn(JUDGING_AUTO_BACKFILL),
+          )
+        : null;
       const conclusionWorkspaces = await step.run(
         'find-conclusion-backfill-workspaces',
         () =>
@@ -152,9 +162,10 @@ export function createSimulationJudgingAutoBackfillFunction(
         );
       }
 
-      await step.run('check-in', () => {
-        telemetry.checkIn(JUDGING_AUTO_BACKFILL);
-      });
+      if (checkInId !== null)
+        await step.run('check-in', () => {
+          telemetry.checkIn(JUDGING_AUTO_BACKFILL, checkInId);
+        });
 
       return {
         conclusionWorkspaces: conclusionWorkspaces.length,

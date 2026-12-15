@@ -681,6 +681,7 @@ describe('Every documented route', () => {
       captureException: (error) => {
         reported.push(error);
       },
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     });

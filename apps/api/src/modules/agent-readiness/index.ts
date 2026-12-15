@@ -135,7 +135,8 @@ export {
 export {
   ASKED_LOOKUP_SOURCES,
   createReadinessLookupsService,
-  type LookupAnswers,
+  type StoredLookupAnswer,
+  type StoredLookupSource,
   type LookupSourceSettings,
   type ReadinessLookupsService,
 } from './lookups-service.js';

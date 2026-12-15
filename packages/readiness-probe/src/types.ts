@@ -15,6 +15,12 @@ import { honestUserAgents, type UserAgentPolicy } from './user-agents.js';
 export const HTTP_TIMEOUT_MS = 15_000;
 export const PAGE_LOAD_TIMEOUT_MS = 30_000;
 export const DNS_TIMEOUT_MS = 5_000;
+/**
+ * How long closing Chrome is waited for before the caller stops waiting
+ * (Chrome is its child process and ends when it exits). It leaves room in the
+ * caller's grace period after the deadline for writing what the scan saw.
+ */
+export const BROWSER_CLOSE_TIMEOUT_MS = 10_000;
 
 /**
  * The network the scan reaches sites through over HTTP. The hosted collector
@@ -171,12 +177,22 @@ export function operation(context: CollectionContext, timeoutMs: number) {
   return AbortSignal.any([context.signal, AbortSignal.timeout(timeoutMs)]);
 }
 
+/**
+ * Why the read stopped, told by the signal first: its deadline timer aborts
+ * with a TimeoutError (and can fire a moment before the clock reaches
+ * `deadlineAt`), a stop with any other reason, which stays a cancellation
+ * even once the clock passes the deadline. A read not yet aborted has run
+ * out of time once the clock reaches the deadline.
+ */
 export function stopReason(context: CollectionContext): string | null {
+  if (context.signal.aborted)
+    return context.signal.reason instanceof DOMException &&
+      context.signal.reason.name === 'TimeoutError'
+      ? 'collection.deadline_exhausted'
+      : 'collection.cancelled';
   return Date.now() >= context.deadlineAt
     ? 'collection.deadline_exhausted'
-    : context.signal.aborted
-      ? 'collection.cancelled'
-      : null;
+    : null;
 }
 
 export function captureId(

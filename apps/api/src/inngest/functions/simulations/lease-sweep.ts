@@ -88,8 +88,11 @@ export function createSimulationLeaseSweepFunction(
       concurrency: 1,
       triggers: [{ cron: LEASE_SWEEP.crontab }],
     },
-    ({ step }) =>
-      step.run('expire-dead-leases', async () => {
+    async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(LEASE_SWEEP),
+      );
+      return step.run('expire-dead-leases', async () => {
         const closed = await withDatabaseErrorTranslation(() =>
           services.executions.expireDeadLeases(),
         );
@@ -148,7 +151,7 @@ export function createSimulationLeaseSweepFunction(
             reportException(telemetry, error);
           }
         }
-        telemetry.checkIn(LEASE_SWEEP);
+        telemetry.checkIn(LEASE_SWEEP, checkInId);
         return {
           closed,
           preparationsClosed,
@@ -156,6 +159,7 @@ export function createSimulationLeaseSweepFunction(
           inspectionsEnded:
             inspections.silent.length + inspections.unclaimed.length,
         };
-      }),
+      });
+    },
   );
 }

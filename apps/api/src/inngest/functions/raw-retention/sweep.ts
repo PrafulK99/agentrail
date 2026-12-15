@@ -28,7 +28,7 @@ const WORKSPACES_PER_PAGE = 500;
 export function createRawRetentionSweepFunction(
   inngest: Inngest,
   retention: RawRetentionService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
   pageSize = WORKSPACES_PER_PAGE,
 ) {
   return inngest.createFunction(
@@ -39,6 +39,9 @@ export function createRawRetentionSweepFunction(
       triggers: [{ cron: RAW_RETENTION_SWEEP.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(RAW_RETENTION_SWEEP),
+      );
       let after: string | null = null;
       let workspaces = 0;
       for (let index = 0; ; index += 1) {
@@ -69,7 +72,7 @@ export function createRawRetentionSweepFunction(
         after = last.workspaceId;
       }
       await step.run('check-in', () => {
-        telemetry.checkIn(RAW_RETENTION_SWEEP);
+        telemetry.checkIn(RAW_RETENTION_SWEEP, checkInId);
       });
       return { workspaces };
     },

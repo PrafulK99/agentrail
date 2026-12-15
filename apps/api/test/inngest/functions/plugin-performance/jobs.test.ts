@@ -76,6 +76,7 @@ describe('independent performance jobs', () => {
     const telemetry = {
       ...createNoopTelemetry(),
       captureException: vi.fn(),
+      startCheckIn: () => 'check-in',
       checkIn: vi.fn(),
     };
     const { error, result } = await new InngestTestEngine({
@@ -87,10 +88,13 @@ describe('independent performance jobs', () => {
       expect.objectContaining({ name: 'PerformanceProjectionLagError' }),
       expect.any(Object),
     );
-    expect(telemetry.checkIn).toHaveBeenCalledWith({
-      monitor: 'plugin-performance-lag',
-      crontab: '*/5 * * * *',
-    });
+    expect(telemetry.checkIn).toHaveBeenCalledWith(
+      {
+        monitor: 'plugin-performance-lag',
+        crontab: '*/5 * * * *',
+      },
+      'check-in',
+    );
     expect(performance.project).not.toHaveBeenCalled();
   });
 });

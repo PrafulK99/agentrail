@@ -56,3 +56,103 @@ it("keeps Parallel's code and sentence when it refuses the key", async () => {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
 });
+
+/** Parallel replayed from a local server: every request answered `status` with `body`. */
+async function parallelAnswering(
+  status: number,
+  body: unknown,
+  run: (search: ReturnType<typeof createParallelSearch>) => Promise<void>,
+) {
+  const server = createServer((request, response) => {
+    request.resume();
+    request.on('end', () => {
+      response.writeHead(status, { 'content-type': 'application/json' });
+      response.end(JSON.stringify(body));
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address() as AddressInfo;
+  try {
+    await run(
+      createParallelSearch({
+        apiKey: 'test-key',
+        requestTimeoutMs: 5_000,
+        baseUrl: `http://127.0.0.1:${String(port)}/`,
+      }),
+    );
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+}
+
+/**
+ * Parallel refusing for credit, in the error shape its errors reference
+ * documents (synthetic: no such answer was captured).
+ *
+ * Fails if someone reads only the captured `{ code, message }` shape again,
+ * so an account out of credit is reported as "answered HTTP 402" with
+ * Parallel's sentence and reference lost.
+ */
+it("keeps Parallel's sentence and reference from its documented error shape", async () => {
+  await parallelAnswering(
+    402,
+    {
+      type: 'error',
+      error: {
+        ref_id: 'ref-example-1',
+        message: 'Insufficient credit in account',
+        detail: { query: 'mailer' },
+      },
+    },
+    async (search) => {
+      const failure = await search['brand-search']({
+        domain: 'mailer.test',
+        brand: 'mailer',
+        productTerm: null,
+      }).then(
+        () => undefined,
+        (thrown: unknown) => thrown,
+      );
+      expect(failure).toBeInstanceOf(LookupProviderError);
+      expect(failure).toMatchObject({
+        retriable: false,
+        status: 402,
+        failure:
+          'Parallel answered 402 Insufficient credit in account (ref ref-example-1)',
+      });
+    },
+  );
+});
+
+/**
+ * A result Parallel answers without a title (its reference: `string | null`,
+ * "if available"; synthetic).
+ *
+ * Fails if someone requires a title again, so one untitled result fails the
+ * whole search with "did not have the expected shape".
+ */
+it('reads a result without a title', async () => {
+  await parallelAnswering(
+    200,
+    {
+      search_id: 'search-example-1',
+      results: [
+        { url: 'https://mailer.example.com/', title: null },
+        { url: 'https://docs.mailer.example.com/' },
+        { url: 'https://mailer.example.com/api', title: 'Mailer API' },
+      ],
+    },
+    async (search) => {
+      const answer = await search['brand-search']({
+        domain: 'mailer.example.com',
+        brand: 'mailer',
+        productTerm: null,
+      });
+      expect(answer.results).toEqual([
+        { url: 'https://mailer.example.com/', title: '' },
+        { url: 'https://docs.mailer.example.com/', title: '' },
+        { url: 'https://mailer.example.com/api', title: 'Mailer API' },
+      ]);
+    },
+  );
+});

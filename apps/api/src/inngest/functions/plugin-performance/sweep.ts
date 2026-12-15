@@ -38,6 +38,9 @@ export function createPerformanceSweepFunction(
       triggers: [{ cron: PERFORMANCE_SWEEP.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(PERFORMANCE_SWEEP),
+      );
       let after: string | null = null;
       let count = 0;
       for (let index = 0; ; index += 1) {
@@ -66,7 +69,9 @@ export function createPerformanceSweepFunction(
         if (scopes.length < 500 || !last) break;
         after = last.workspaceId;
       }
-      await step.run('check-in', () => telemetry.checkIn(PERFORMANCE_SWEEP));
+      await step.run('check-in', () =>
+        telemetry.checkIn(PERFORMANCE_SWEEP, checkInId),
+      );
       return { workspaces: count };
     },
   );
@@ -85,6 +90,9 @@ export function createPerformanceLagFunction(
       triggers: [{ cron: PERFORMANCE_LAG.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(PERFORMANCE_LAG),
+      );
       const lag = await step.run('observe-lag', () =>
         withDatabaseErrorTranslation(() => performance.lag()),
       );
@@ -97,7 +105,7 @@ export function createPerformanceLagFunction(
           );
           reportException(telemetry, err);
         }
-        telemetry.checkIn(PERFORMANCE_LAG);
+        telemetry.checkIn(PERFORMANCE_LAG, checkInId);
       });
       return lag;
     },

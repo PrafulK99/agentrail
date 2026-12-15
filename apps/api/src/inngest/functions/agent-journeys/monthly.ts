@@ -41,13 +41,17 @@ export function createAgentJourneysMonthlyFunction(
       concurrency: 1,
       triggers: [{ cron: AGENT_JOURNEYS_MONTHLY.crontab }],
     },
-    ({ step }) =>
-      step.run('start-top-companies', async () => {
+    async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(AGENT_JOURNEYS_MONTHLY),
+      );
+      return step.run('start-top-companies', async () => {
         const started = await withDatabaseErrorTranslation(() =>
           journeys.startMonthly(),
         );
-        telemetry.checkIn(AGENT_JOURNEYS_MONTHLY);
+        telemetry.checkIn(AGENT_JOURNEYS_MONTHLY, checkInId);
         return { started };
-      }),
+      });
+    },
   );
 }

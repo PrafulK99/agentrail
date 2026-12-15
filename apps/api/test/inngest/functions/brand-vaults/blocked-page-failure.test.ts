@@ -25,6 +25,7 @@ it('a blocked page no retry can read is logged at error with the error and repor
     captureException: (error) => {
       reported.push(error);
     },
+    startCheckIn: () => 'check-in',
     checkIn: () => undefined,
     flush: () => Promise.resolve(true),
   };

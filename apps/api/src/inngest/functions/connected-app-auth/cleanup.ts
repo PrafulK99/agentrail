@@ -31,14 +31,18 @@ export function createSignInCleanupFunction(
       concurrency: 1,
       triggers: [{ cron: SIGN_IN_CLEANUP.crontab }],
     },
-    ({ step }) =>
-      step.run('delete-ended-records', async () => {
+    async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(SIGN_IN_CLEANUP),
+      );
+      return step.run('delete-ended-records', async () => {
         const deleted = await withDatabaseErrorTranslation(() =>
           services.cleanup.deleteEnded(),
         );
         inngest.logger.info({ deleted }, 'Ended sign-in records deleted');
-        telemetry.checkIn(SIGN_IN_CLEANUP);
+        telemetry.checkIn(SIGN_IN_CLEANUP, checkInId);
         return { deleted };
-      }),
+      });
+    },
   );
 }

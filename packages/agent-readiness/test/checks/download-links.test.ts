@@ -8,6 +8,10 @@ import {
   parseMediaType,
   type UnreadBodyReason,
 } from '../../src/checks/foundations/http.js';
+import { scoreScan } from '../../src/index.js';
+import { noLookups } from '../support/lookups.js';
+import { readFixture } from '../support/read-fixture.js';
+import { siteFacts } from '../support/site-facts.js';
 /** A read of `url` answered 200 with `type`, whose body was not kept. */
 const unread = (
   url: string,
@@ -109,4 +113,68 @@ it('parses MIME types and Content-Disposition headers and classifies responses c
     }),
   ).toBe('unknown');
   expect(classifyResponseHeaders({ contentType: 'invalid' })).toBe('unknown');
+});
+
+/**
+ * Markdown the site serves as a download -- the homepage asked for Markdown,
+ * and /agents.md, each answered 200 `text/markdown` with
+ * `Content-Disposition: attachment` -- is answered, not read: the collector
+ * keeps no body. Scoring it says what it cannot read, and judges nothing
+ * it did not read.
+ *
+ * Fails if someone reads the body of a served Markdown download again in
+ * markdown-frontmatter or markdown-negotiation-vary: the engine throws "the
+ * evidence holds none" and the whole scan fails to score.
+ */
+it('scores Markdown served as a download without reading its body', () => {
+  const bundle = readFixture('foundations/complete');
+  const origin = 'https://example.com';
+  const markdownDownload = (url: string, accept: string): Observation => ({
+    ...unread(url, 'text/markdown', COLLECTION_REASON.NOT_A_PAGE),
+    id: `markdown-download:${url}:${accept}`,
+    resourceId: `markdown-download:${url}:${accept}`,
+    request: {
+      method: 'GET',
+      headers: [{ name: 'accept', value: accept }],
+      bodySha256: null,
+    },
+    response: {
+      status: 200,
+      headers: [
+        { name: 'content-type', value: 'text/markdown; charset=utf-8' },
+        { name: 'content-disposition', value: 'attachment' },
+        { name: 'vary', value: 'Accept' },
+      ],
+      text: null,
+    },
+  });
+  bundle.observations = [
+    ...bundle.observations.filter(
+      (o) => o.requestedUrl !== `${origin}/llms.txt`,
+    ),
+    markdownDownload(`${origin}/`, 'text/markdown'),
+    markdownDownload(`${origin}/agents.md`, 'text/markdown'),
+  ];
+
+  const result = scoreScan({
+    bundle,
+    siteFacts: siteFacts(),
+    checkAnswers: null,
+    lookups: noLookups(),
+  });
+
+  const verdict = (id: string) =>
+    result.checks.find((check) => check.id === id);
+  expect(verdict('markdown-frontmatter')).toMatchObject({
+    status: 'couldnt_check',
+    reasonCode: 'collection.unreadable',
+    details: { cause: 'collection.not_a_page' },
+  });
+  // Whether the download is real Markdown is not in the evidence: no new
+  // verdict is given for it.
+  expect(verdict('markdown-negotiation-vary')).toMatchObject({
+    status: 'couldnt_check',
+    reasonCode: 'collection.unreadable',
+    details: { cause: 'collection.not_a_page' },
+  });
 });

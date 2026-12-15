@@ -35,7 +35,7 @@ export function createVaultedWorkspacesCron(
     readonly job: ScheduledJob;
     readonly trigger: 'weekly' | 'change';
     readonly research: ResearchService;
-    readonly telemetry: Pick<Telemetry, 'checkIn'>;
+    readonly telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>;
     readonly pageSize: number;
   },
 ) {
@@ -48,6 +48,9 @@ export function createVaultedWorkspacesCron(
       triggers: [{ cron: input.job.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(input.job),
+      );
       let after: string | null = null;
       let workspaces = 0;
       for (let index = 0; ; index += 1) {
@@ -80,7 +83,7 @@ export function createVaultedWorkspacesCron(
         after = last.workspaceId;
       }
       await step.run('check-in', () => {
-        telemetry.checkIn(input.job);
+        telemetry.checkIn(input.job, checkInId);
       });
       return { workspaces };
     },
@@ -91,7 +94,7 @@ export function createVaultedWorkspacesCron(
 export function createBrandVaultRefreshFunction(
   inngest: Inngest,
   research: ResearchService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
   pageSize = WORKSPACES_PER_PAGE,
 ) {
   return createVaultedWorkspacesCron(inngest, {

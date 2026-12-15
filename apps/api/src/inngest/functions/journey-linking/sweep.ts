@@ -51,7 +51,7 @@ const JOURNEY_LINKING_STALL_MS = 2 * 60 * 60_000;
 export function createJourneyLinkingSweepFunction(
   inngest: Inngest,
   linking: JourneyLinkingService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
   pageSize = WORKSPACES_PER_PAGE,
 ) {
   return inngest.createFunction(
@@ -62,6 +62,9 @@ export function createJourneyLinkingSweepFunction(
       triggers: [{ cron: JOURNEY_LINKING_SWEEP.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(JOURNEY_LINKING_SWEEP),
+      );
       // Workspaces in pages, each read and sent in its own steps.
       let after: string | null = null;
       let workspaces = 0;
@@ -134,7 +137,7 @@ export function createJourneyLinkingSweepFunction(
         after = last.workspaceId;
       }
       await step.run('check-in', () => {
-        telemetry.checkIn(JOURNEY_LINKING_SWEEP);
+        telemetry.checkIn(JOURNEY_LINKING_SWEEP, checkInId);
       });
       return { workspaces, stalledWorkspaces };
     },

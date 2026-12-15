@@ -27,6 +27,7 @@ async function run(
     captureException: (error) => {
       reported.push(error);
     },
+    startCheckIn: () => 'check-in',
     checkIn: () => undefined,
     flush: () => Promise.resolve(true),
   };

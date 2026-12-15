@@ -5,7 +5,8 @@ import type {
   Assertion,
 } from '@agentrail/readiness-contracts';
 import {
-  observations,
+  fileFor,
+  fileReads,
   pageFor,
   unavailable,
   assertion,
@@ -39,7 +40,7 @@ export function llmsIndexFor(
 }
 
 export function evaluateLlms(bundle: CaptureBundle): Finding[] {
-  const captured = observations(bundle);
+  const captured = fileReads(bundle);
   const indexes = captured.filter((o) =>
     new URL(o.requestedUrl).pathname.endsWith('/llms.txt'),
   );
@@ -62,9 +63,7 @@ export function evaluateLlms(bundle: CaptureBundle): Finding[] {
         indexes.map((o) => o.requestedUrl),
         landed,
       );
-    const index = selected
-      ? indexes.find((o) => o.requestedUrl === selected)
-      : undefined;
+    const index = selected ? fileFor(bundle, selected) : undefined;
     return [
       finding(
         'foundation.llms',

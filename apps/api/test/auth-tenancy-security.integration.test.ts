@@ -517,6 +517,7 @@ describe('auth-tenancy security boundaries', () => {
         captureException: (error) => {
           captured.push(error);
         },
+        startCheckIn: () => 'check-in',
         checkIn: () => undefined,
         flush: () => Promise.resolve(true),
       };

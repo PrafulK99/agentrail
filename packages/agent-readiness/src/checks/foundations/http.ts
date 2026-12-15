@@ -5,7 +5,7 @@ import { canonicalHttpUrl } from '../../domain/identity.js';
 import { parseDocument } from './document-structure.js';
 import { parseMarkdown } from './markdown.js';
 import { inspectXmlIdentity } from './sitemap.js';
-import { probeRead } from '../site-reads.js';
+import { PAGE_ACCEPT, probeRead, requestHeader } from '../site-reads.js';
 import type {
   CaptureBundle,
   Assertion,
@@ -167,11 +167,13 @@ export const notReached = (observation: Observation) =>
   notReachedReasons.includes(observation.reasonCode ?? '');
 /**
  * The body of a response the collector received. It keeps the body of every
- * final response it reads, so asking for the body of an observation without
- * one is a bug in the caller or broken evidence: it throws. A read the
- * collector made for its answer only (`answeredDownload`) has none, and is
- * recorded `unsupported`, so a check that reads bodies only from successful
- * reads never meets one.
+ * page and file it reads, so asking for the body of an observation without
+ * one is a bug in the caller or broken evidence: it throws. A read it answered
+ * with a download (`answeredDownload`: an attachment, or a type the checks do
+ * not parse) keeps no body and is recorded `unsupported`, and neither does a
+ * browser view: a check that reads bodies only from successful reads never
+ * meets one, and a check that counts a download as an answer
+ * (`servesMarkdown`) reads its body only where `response.text` holds one.
  */
 export function body(observation: Observation): string {
   if (observation.response.text === null)
@@ -184,7 +186,7 @@ export function body(observation: Observation): string {
  * Why the collector could not read something. It names a reason for every
  * observation that is not complete or missing; one without is broken evidence.
  */
-function failureReason(observation: Observation): string {
+export function failureReason(observation: Observation): string {
   if (observation.reasonCode === null)
     throw new EngineInvariantError(
       'Reading why the collector could not read something failed: the evidence names no reason',
@@ -289,6 +291,44 @@ export function observations(bundle: CaptureBundle): Observation[] {
     (o) => (o.kind === 'http' || o.kind === 'browser') && !probeRead(o, bundle),
   );
 }
+/**
+ * A read the crawl made of an address as a page (`PAGE_ACCEPT`): a page a
+ * link led to, and the sandbox's root files and the made-up address, which
+ * the collector also asks for as a page. A file agents read (robots.txt, a
+ * sitemap, llms.txt) is asked for with the file's own types, as
+ * ChatGPT-User, and is what a file check judges when both exist.
+ */
+export const crawledAsPage = (o: Observation): boolean =>
+  requestHeader(o, 'accept') === PAGE_ACCEPT;
+/**
+ * The reads of a file to judge among an address's plain reads: every read
+ * asked for as a file, or the crawl's page reads only when there is none.
+ */
+function agentReadsOf(reads: readonly Observation[]): readonly Observation[] {
+  const asFile = reads.filter((o) => !crawledAsPage(o));
+  return asFile.length ? asFile : reads;
+}
+/** The read of a file to judge among an address's plain reads. */
+function asAgentReads(reads: readonly Observation[]): Observation | undefined {
+  return agentReadsOf(reads)[0];
+}
+/**
+ * The files the scan read by address (robots.txt, sitemaps, llms.txt), as an
+ * agent reads them: every read asked for as a file, or, only when an address
+ * has none, the page reads the crawl made of the address
+ * after following a link (which a site can answer differently: a CDN that
+ * refuses ChatGPT-User serves a browser). Never a download, whose body was
+ * not read, and never Chrome's render, which holds no body.
+ */
+export function fileReads(bundle: CaptureBundle): Observation[] {
+  const byUrl = new Map<string, Observation[]>();
+  for (const o of observations(bundle))
+    if (o.kind === 'http' && !answeredDownload(o)) {
+      const identity = canonicalHttpUrl(o.requestedUrl);
+      byUrl.set(identity, [...(byUrl.get(identity) ?? []), o]);
+    }
+  return [...byUrl.values()].flatMap((reads) => agentReadsOf(reads));
+}
 // Built once per bundle, so looking up thousands of sitemap locations costs one
 // pass over the observations instead of one pass per location.
 const pagesByUrl = new WeakMap<CaptureBundle, Map<string, Observation[]>>();
@@ -319,7 +359,30 @@ export function pageFor(
   url: string,
 ): Observation | undefined {
   const matching = pagesFor(bundle, url).filter((o) => !isDigestOnly(o));
-  return matching.find((o) => mediaType(o) !== 'text/markdown') ?? matching[0];
+  // A plain read before Chrome's render of the same address, which holds no
+  // body and no media type (a Markdown file is still Markdown to an agent).
+  const plain = matching.filter((o) => o.kind === 'http');
+  return (
+    plain.find((o) => mediaType(o) !== 'text/markdown') ??
+    plain[0] ??
+    matching[0]
+  );
+}
+/**
+ * The read of a file at a URL as an agent reads it: the first read made as
+ * an agent, or the crawl's page read only when there is none. The collector
+ * reads each file once as an agent per scan, so there is one to pick; a
+ * bundle that merges repeated captures is judged on its first.
+ */
+export function fileFor(
+  bundle: CaptureBundle,
+  url: string,
+): Observation | undefined {
+  return asAgentReads(
+    pagesFor(bundle, url).filter(
+      (o) => o.kind === 'http' && !answeredDownload(o),
+    ),
+  );
 }
 export function content(o: Observation) {
   return mediaType(o) === 'text/markdown'
@@ -366,12 +429,15 @@ export function evaluateHttp(
       [entry],
     ),
   );
-  const baseline = observations(bundle).find(
-    (o) =>
-      o.state === 'missing' &&
-      new URL(o.finalUrl).origin === new URL(entry.finalUrl).origin &&
-      soft404Similarity(parsed.text, content(o).text),
-  );
+  // Any plain read the site answered as missing; Chrome's render holds no body.
+  const baseline = observations(bundle)
+    .filter((o) => o.kind === 'http')
+    .find(
+      (o) =>
+        o.state === 'missing' &&
+        new URL(o.finalUrl).origin === new URL(entry.finalUrl).origin &&
+        soft404Similarity(parsed.text, content(o).text),
+    );
   const declared = observations(bundle).filter(
     (o) =>
       o.surfaceIds.includes(surfaceId) &&

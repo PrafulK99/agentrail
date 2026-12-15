@@ -44,6 +44,7 @@ const telemetry: Telemetry = {
   captureException: (error: unknown) => {
     reported.push(error);
   },
+  startCheckIn: () => 'check-in',
   checkIn: () => undefined,
   flush: () => Promise.resolve(true),
 };

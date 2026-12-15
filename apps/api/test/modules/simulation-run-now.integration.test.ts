@@ -301,6 +301,7 @@ describe('running a scenario now', () => {
       await app.register(errorHandlerPlugin, {
         telemetry: {
           captureException: () => undefined,
+          startCheckIn: () => 'check-in',
           checkIn: () => undefined,
           flush: () => Promise.resolve(true),
         },
@@ -1105,6 +1106,7 @@ async function bulkFixture(
   await app.register(errorHandlerPlugin, {
     telemetry: {
       captureException: () => undefined,
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     },

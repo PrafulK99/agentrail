@@ -28,7 +28,7 @@ export const REPOSITORY_CHECK: ScheduledJob = {
 export function createSimulationRepositoryCheckFunction(
   inngest: Inngest,
   service: Pick<SimulationPreparationService, 'checkEveryRepository'>,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
   wakeRunner?: WakeRunner,
 ) {
   return inngest.createFunction(
@@ -38,13 +38,17 @@ export function createSimulationRepositoryCheckFunction(
       concurrency: 1,
       triggers: [{ cron: REPOSITORY_CHECK.crontab }],
     },
-    ({ step }) =>
-      step.run('queue-repository-checks', async () => {
+    async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(REPOSITORY_CHECK),
+      );
+      return step.run('queue-repository-checks', async () => {
         await withDatabaseErrorTranslation(() =>
           service.checkEveryRepository(),
         );
         await wakeRunner?.();
-        telemetry.checkIn(REPOSITORY_CHECK);
-      }),
+        telemetry.checkIn(REPOSITORY_CHECK, checkInId);
+      });
+    },
   );
 }

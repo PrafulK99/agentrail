@@ -104,6 +104,7 @@ export { paymentChallenges } from './checks/discovery-commerce/mpp.js';
 export { ucpReferences } from './checks/discovery-commerce/ucp.js';
 export {
   AGENT_READ_ACCEPT,
+  PAGE_ACCEPT,
   PERSON_AGENT,
   madeUpSegment,
 } from './checks/site-reads.js';

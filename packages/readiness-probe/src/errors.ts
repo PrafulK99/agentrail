@@ -51,6 +51,11 @@ export class NetworkRequiredError extends Error {
   override readonly name = 'NetworkRequiredError';
 }
 
+/** Chrome would not start (its launch failed or timed out): the collector's failure, not the site's. */
+export class ChromeStartError extends Error {
+  override readonly name = 'ChromeStartError';
+}
+
 /** The Chrome the collector started is not the version it pins. */
 export class ChromeVersionError extends Error {
   override readonly name = 'ChromeVersionError';
@@ -72,4 +77,12 @@ export class MetadataOperationError extends Error {
 /** A capture the collector made is missing from its own records: a bug. */
 export class CaptureNotRecordedError extends Error {
   override readonly name = 'CaptureNotRecordedError';
+}
+
+/**
+ * The scan stopped (its deadline, or a stop) while a page was being read in
+ * Chrome; `browserReason` records it as the stop's reason.
+ */
+export class CollectionStoppedError extends Error {
+  override readonly name = 'CollectionStoppedError';
 }

@@ -47,6 +47,14 @@ export function requestHeader(o: Observation, name: string): string | null {
  */
 export const PERSON_AGENT = 'ChatGPT-User';
 export const AGENT_READ_ACCEPT = 'text/html';
+/**
+ * What a page request asks for: what a browser, and a ChatGPT-User fetch,
+ * sends. The collector asks it for every page the crawl reads, and the
+ * engine tells those reads apart by it (`crawledAsPage`), so both read this
+ * one value.
+ */
+export const PAGE_ACCEPT =
+  'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
 
 /** Which crawler a request asked as, or null for any other read. */
 export function askedAs(o: Observation): AgentName | null {
