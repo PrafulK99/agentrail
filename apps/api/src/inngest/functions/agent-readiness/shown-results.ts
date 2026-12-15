@@ -60,6 +60,9 @@ export function createReadinessShownResultsFunction(
       triggers: [{ cron: READINESS_SHOWN_RESULTS.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        deps.telemetry.startCheckIn(READINESS_SHOWN_RESULTS),
+      );
       let after: string | null = null;
       let filled = 0;
       for (let index = 0; ; index += 1) {
@@ -108,7 +111,7 @@ export function createReadinessShownResultsFunction(
         after = page.last;
       }
       await step.run('check-in', () => {
-        deps.telemetry.checkIn(READINESS_SHOWN_RESULTS);
+        deps.telemetry.checkIn(READINESS_SHOWN_RESULTS, checkInId);
       });
       return { filled };
     },

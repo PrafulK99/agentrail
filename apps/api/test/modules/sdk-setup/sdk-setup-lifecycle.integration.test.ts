@@ -286,6 +286,7 @@ describe('the lease sweep function', () => {
         captureException: (error, context) => {
           reported.push({ error, context });
         },
+        startCheckIn: () => 'check-in',
         checkIn: () => undefined,
         flush: () => Promise.resolve(true),
       };
@@ -577,6 +578,7 @@ async function gatewayOf(runtime: DatabaseRuntime) {
     captureException: (error) => {
       reported.push(error);
     },
+    startCheckIn: () => 'check-in',
     checkIn: () => undefined,
     flush: () => Promise.resolve(true),
   };

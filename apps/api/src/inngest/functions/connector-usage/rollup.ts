@@ -48,6 +48,9 @@ export function createConnectorUsageSweepFunction(
       triggers: [{ cron: CONNECTOR_USAGE_SWEEP.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(CONNECTOR_USAGE_SWEEP),
+      );
       const bound = await step.run('bound', () =>
         new Date(Date.now() - SETTLE_MS).toISOString(),
       );
@@ -79,7 +82,7 @@ export function createConnectorUsageSweepFunction(
         after = last;
       }
       await step.run('check-in', () => {
-        telemetry.checkIn(CONNECTOR_USAGE_SWEEP);
+        telemetry.checkIn(CONNECTOR_USAGE_SWEEP, checkInId);
       });
       return { units: count };
     },

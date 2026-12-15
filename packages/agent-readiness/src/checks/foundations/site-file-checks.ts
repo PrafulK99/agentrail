@@ -20,6 +20,8 @@ import { SANDBOX_PATHS, madeUpRead, websiteOf } from '../site-reads.js';
 import { parseDocument } from './document-structure.js';
 import {
   answeredDownload,
+  crawledAsPage,
+  fileFor,
   body,
   mediaType,
   soft404Similarity,
@@ -325,15 +327,13 @@ export const robotsAgentUserPolicy = robotsCheck(
 
 /** Every sitemap the scan read and could parse, with what it lists. */
 function sitemapsOf(bundle: CaptureBundle) {
-  const urls = sitemapObservationUrls(bundle);
-  return bundle.observations
-    .filter(
-      (o) =>
-        o.kind === 'http' &&
-        urls.has(o.requestedUrl) &&
-        o.state === 'complete' &&
-        successful(o),
-    )
+  // Each sitemap judged on the read made as an agent (`fileFor`), never the
+  // crawl's page read of the same address.
+  return [...sitemapObservationUrls(bundle)]
+    .flatMap((url) => {
+      const o = fileFor(bundle, url);
+      return o && o.state === 'complete' && successful(o) ? [o] : [];
+    })
     .map((o) => ({
       o,
       parsed: inspectSitemap(o, bundle, { sameHostOnly: false }),
@@ -357,14 +357,19 @@ function rootObservation(
   bundle: CaptureBundle,
   url: string,
 ): Observation | undefined {
-  // The read the file was asked for by name, not a page read of the same
-  // address that a link led to and the crawl skipped as a download.
-  const http = bundle.observations.filter(
+  // The read the file was asked for by name, at the address or redirected
+  // to it, before any page read of the same address a link led to (which a
+  // site can answer differently), and never one the crawl skipped as a
+  // download.
+  const plain = bundle.observations.filter(
     (o) => o.kind === 'http' && !answeredDownload(o),
   );
+  const at = (reads: readonly Observation[]) =>
+    reads.find((o) => o.requestedUrl === url) ??
+    reads.find((o) => o.finalUrl === url);
   return (
-    http.find((o) => o.requestedUrl === url) ??
-    http.find((o) => o.finalUrl === url)
+    at(plain.filter((o) => !crawledAsPage(o))) ??
+    at(plain.filter(crawledAsPage))
   );
 }
 

@@ -45,7 +45,7 @@ const JOURNEYS_PER_PAGE = 200;
 export function createJourneyAlertsPassSweepFunction(
   inngest: Inngest,
   pass: JourneyAlertsPassService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
 ) {
   return inngest.createFunction(
     {
@@ -55,6 +55,9 @@ export function createJourneyAlertsPassSweepFunction(
       triggers: [{ cron: JOURNEY_ALERTS_PASS.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(JOURNEY_ALERTS_PASS),
+      );
       let after: string | null = null;
       let workspaces = 0;
       for (let index = 0; ; index += 1) {
@@ -84,7 +87,7 @@ export function createJourneyAlertsPassSweepFunction(
         after = last.workspaceId;
       }
       await step.run('check-in', () => {
-        telemetry.checkIn(JOURNEY_ALERTS_PASS);
+        telemetry.checkIn(JOURNEY_ALERTS_PASS, checkInId);
       });
       return { workspaces };
     },

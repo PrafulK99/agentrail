@@ -72,6 +72,7 @@ function inMemoryTelemetry(): {
       captureException(error, context) {
         captured.push({ error, context });
       },
+      startCheckIn: () => 'check-in',
       checkIn: () => undefined,
       flush: () => Promise.resolve(true),
     },
@@ -334,6 +335,7 @@ describe('API request observability', () => {
         captureException: () => {
           throw new Error('telemetry unavailable');
         },
+        startCheckIn: () => 'check-in',
         checkIn: () => undefined,
         flush: () => Promise.resolve(false),
       },

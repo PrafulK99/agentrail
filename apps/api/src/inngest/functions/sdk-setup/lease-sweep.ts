@@ -52,8 +52,11 @@ export function createSdkSetupLeaseSweepFunction(
       concurrency: 1,
       triggers: [{ cron: SDK_SETUP_LEASE_SWEEP.crontab }],
     },
-    ({ step }) =>
-      step.run('end-stalled-attempts', async () => {
+    async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(SDK_SETUP_LEASE_SWEEP),
+      );
+      return step.run('end-stalled-attempts', async () => {
         const swept = await withDatabaseErrorTranslation(() => sweep.sweep());
         if (swept.connectionEnded > 0)
           inngest.logger.warn(
@@ -88,13 +91,14 @@ export function createSdkSetupLeaseSweepFunction(
             );
           }
         }
-        telemetry.checkIn(SDK_SETUP_LEASE_SWEEP);
+        telemetry.checkIn(SDK_SETUP_LEASE_SWEEP, checkInId);
         return {
           connectionEnded: swept.connectionEnded,
           leaseExpired: swept.leaseExpired.length,
           gaveUp: swept.gaveUp.length,
           resent: swept.resent,
         };
-      }),
+      });
+    },
   );
 }

@@ -20,8 +20,10 @@ import { markdownAsk } from '../site-reads.js';
 import { parseDocument } from './document-structure.js';
 import {
   body,
+  failureReason,
   mediaType,
   answeredDownload,
+  fileFor,
   pageFor,
   soft404Similarity,
   successful,
@@ -323,7 +325,7 @@ export const nlwebSchemaFeeds: Check = ({ bundle }) => {
       robots.file ? {} : unanswered(bundle, '/robots.txt'),
     );
   const maps = targets
-    .map((url) => pageFor(bundle, url))
+    .map((url) => fileFor(bundle, url))
     .filter((o): o is Observation => o !== undefined);
   const valid = maps.find(
     (o) =>
@@ -482,13 +484,25 @@ function frontmatter(
 }
 
 export const markdownFrontmatter: Check = ({ bundle }) => {
-  const docs = servedMarkdown(bundle);
-  if (!docs.length)
+  const served = servedMarkdown(bundle);
+  if (!served.length)
     return judged(
       'markdown-frontmatter',
       NOT_APPLICABLE,
       'frontmatter.no_markdown',
       [],
+    );
+  // Markdown served as a download is answered, not read: its frontmatter is
+  // not in the evidence.
+  const docs = served.filter((o) => o.response.text !== null);
+  const [unread] = served;
+  if (!docs.length && unread)
+    return judged(
+      'markdown-frontmatter',
+      COULDNT_CHECK,
+      'collection.unreadable',
+      [unread],
+      { details: { cause: failureReason(unread) } },
     );
   const complete = docs.find((o) => {
     const fields = frontmatter(o);

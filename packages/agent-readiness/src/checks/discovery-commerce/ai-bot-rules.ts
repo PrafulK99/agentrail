@@ -8,6 +8,7 @@ import { parseDocument } from '../foundations/document-structure.js';
 import {
   assertion,
   body,
+  fileReads,
   finding,
   successful,
   unavailable,
@@ -83,13 +84,12 @@ export function inspectAiBotRules(o: Observation) {
 }
 export function evaluateAiBotRules(bundle: CaptureBundle): Finding[] {
   return mergeProtocolFindings(
-    bundle.observations
-      .filter(
-        (o) =>
-          // Selected by the requested URL: robots.txt may redirect.
-          o.kind === 'http' &&
-          new URL(o.requestedUrl).pathname === '/robots.txt',
-      )
+    // Each robots.txt judged on the read made as an agent (`fileReads`),
+    // never the crawl's page read of the same address, which a site can
+    // answer differently. Selected by the requested URL: robots.txt may
+    // redirect.
+    fileReads(bundle)
+      .filter((o) => new URL(o.requestedUrl).pathname === '/robots.txt')
       .map((o) =>
         finding(
           'protocol.ai-bot-rules',

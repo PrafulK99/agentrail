@@ -4,7 +4,8 @@ import type {
   Assertion,
 } from '@agentrail/readiness-contracts';
 import {
-  observations,
+  fileFor,
+  fileReads,
   answeredDownload,
   pageFor,
   successful,
@@ -270,7 +271,7 @@ function collectedSitemapReferences(
       continue;
     }
     seenMaps.add(url);
-    const o = pageFor(bundle, url);
+    const o = fileFor(bundle, url);
     // A sitemap file the scan did not reach counts neither way, like a link.
     if (!o || unavailable(o)) continue;
     maps.push(o);
@@ -297,7 +298,7 @@ function sitemapDiscovery(
 ) {
   // The robots.txt of the host the entry page landed on: after a redirect to
   // another host, that host's file is the one that advertises its sitemaps.
-  const robots = observations(bundle).find(
+  const robots = fileReads(bundle).find(
     (o) =>
       new URL(o.requestedUrl).origin === new URL(entry.finalUrl).origin &&
       new URL(o.requestedUrl).pathname === '/robots.txt',

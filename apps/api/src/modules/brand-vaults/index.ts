@@ -18,8 +18,13 @@ export {
   readFactEvidence,
   readFactSourceUrls,
   readUnreadableSources,
+  researchRunStatus,
   type BrandVaultService,
 } from './service.js';
+// The current version's id and the newest research run, read with the
+// caller's executor, so a page that reads several modules' records does it
+// in one transaction (Get started).
+export { findCurrentVersionId, findNewestRun } from './repository.js';
 // What other modules read: a version's snapshot and the
 // current version's id, the unreadable sources (as sentences, and page by
 // page with the known-good re-captures for Recommendations), and the capture request

@@ -66,6 +66,9 @@ export function createBrandAttemptsOverdueSweepFunction(
       triggers: [{ cron: ATTEMPTS_OVERDUE_SWEEP.crontab }],
     },
     async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(ATTEMPTS_OVERDUE_SWEEP),
+      );
       const ended = await step.run('end-overdue', async () => {
         const overdue = await withDatabaseErrorTranslation(() =>
           attempts.endOverdueOfEveryWorkspace(),
@@ -90,7 +93,7 @@ export function createBrandAttemptsOverdueSweepFunction(
             await attempts.stop(attemptId);
           }),
         );
-        telemetry.checkIn(ATTEMPTS_OVERDUE_SWEEP);
+        telemetry.checkIn(ATTEMPTS_OVERDUE_SWEEP, checkInId);
       });
       return { ended: ended.length };
     },

@@ -23,7 +23,7 @@ export const AGENT_ACCOUNTS_CLEANUP: ScheduledJob = {
 export function createAgentAccountsCleanupFunction(
   inngest: Inngest,
   service: AgentAccountsCleanupService,
-  telemetry: Pick<Telemetry, 'checkIn'>,
+  telemetry: Pick<Telemetry, 'startCheckIn' | 'checkIn'>,
 ) {
   return inngest.createFunction(
     {
@@ -32,11 +32,15 @@ export function createAgentAccountsCleanupFunction(
       concurrency: 1,
       triggers: [{ cron: AGENT_ACCOUNTS_CLEANUP.crontab }],
     },
-    ({ step }) =>
-      step.run('clean-up', async () => {
+    async ({ step }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(AGENT_ACCOUNTS_CLEANUP),
+      );
+      return step.run('clean-up', async () => {
         const result = await withDatabaseErrorTranslation(() => service.run());
-        telemetry.checkIn(AGENT_ACCOUNTS_CLEANUP);
+        telemetry.checkIn(AGENT_ACCOUNTS_CLEANUP, checkInId);
         return result;
-      }),
+      });
+    },
   );
 }

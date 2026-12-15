@@ -59,6 +59,7 @@ const PAGE_SHA = createHash('sha256').update(PAGE).digest('hex');
 
 const telemetry: Telemetry = {
   captureException: () => undefined,
+  startCheckIn: () => 'check-in',
   checkIn: () => undefined,
   flush: () => Promise.resolve(true),
 };

@@ -44,6 +44,7 @@ it('dispatches conclusion, billing cleanup, and bounded version re-judging event
       },
     ]),
   };
+  const startCheckIn = vi.fn(() => 'check-in');
   const checkIn = vi.fn();
   const engine = new InngestTestEngine({
     function: createSimulationJudgingAutoBackfillFunction(
@@ -52,7 +53,7 @@ it('dispatches conclusion, billing cleanup, and bounded version re-judging event
         logger: pino({ enabled: false }),
       }),
       history,
-      { checkIn },
+      { startCheckIn, checkIn },
       { workspacesPerSweep: 10, outdatedRunsPerSweep: 25 },
     ),
   });
@@ -70,7 +71,9 @@ it('dispatches conclusion, billing cleanup, and bounded version re-judging event
     billingWorkspaces: 1,
     outdatedVersionRuns: 1,
   });
-  expect(checkIn).toHaveBeenCalledWith(JUDGING_AUTO_BACKFILL);
+  // A requested run is not the monitored schedule: it opens no check-in.
+  expect(startCheckIn).not.toHaveBeenCalled();
+  expect(checkIn).not.toHaveBeenCalled();
   expect(ctx.step.sendEvent).toHaveBeenCalledWith(
     'send-conclusion-backfills',
     expect.arrayContaining([
@@ -116,3 +119,37 @@ it('dispatches conclusion, billing cleanup, and bounded version re-judging event
     ]),
   );
 });
+
+// Fails if someone opens the cron monitor's check-in on a requested run too:
+// a requested run that fails leaves it open until it times out. Or if the
+// cron tick, or a run started by hand from Inngest, stops checking in.
+it.each(['inngest/scheduled.timer', 'inngest/function.invoked'])(
+  'checks in on %s',
+  async (name) => {
+    const startCheckIn = vi.fn(() => 'check-in');
+    const checkIn = vi.fn();
+    const empty = vi.fn().mockResolvedValue([]);
+    const engine = new InngestTestEngine({
+      function: createSimulationJudgingAutoBackfillFunction(
+        new Inngest({
+          id: 'judging-auto-backfill-tick-test',
+          logger: pino({ enabled: false }),
+        }),
+        {
+          workspacesNeedingConclusionBackfill: empty,
+          workspacesNeedingBillingCleanup: empty,
+          outdatedVersionRuns: empty,
+        } as unknown as JudgingHistoryService,
+        { startCheckIn, checkIn },
+      ),
+    });
+
+    const { error } = await engine.execute({
+      events: [{ name, data: { cron: '' } }],
+    });
+
+    expect(error).toBeUndefined();
+    expect(startCheckIn).toHaveBeenCalledWith(JUDGING_AUTO_BACKFILL);
+    expect(checkIn).toHaveBeenCalledWith(JUDGING_AUTO_BACKFILL, 'check-in');
+  },
+);

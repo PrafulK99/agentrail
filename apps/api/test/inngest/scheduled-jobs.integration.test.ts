@@ -39,9 +39,11 @@ interface Registered {
 
 describe('scheduled jobs', () => {
   // Fails if someone adds a scheduled job that never checks in with Sentry,
-  // or gives a job a schedule its monitor does not share: Sentry would wait
-  // on the wrong clock, or never notice the job stopped.
-  it('check in with their own monitor and crontab after every run', async () => {
+  // gives a job a schedule its monitor does not share, or checks in only at
+  // the end again: Sentry would wait on the wrong clock, never notice the
+  // job stopped, or call a run that started on time but waited for its turn
+  // or retried a step a missed check-in.
+  it('check in with their own monitor and crontab when a run starts and when it ends', async () => {
     await withApiDatabaseTestFixture(async ({ runtime }) => {
       // Reconciliation reads its checkpoint, which an environment's first
       // deploy writes.
@@ -54,11 +56,16 @@ describe('scheduled jobs', () => {
           version: '0',
         })
         .execute();
-      const checkIns: ScheduledJob[] = [];
+      const starts: ScheduledJob[] = [];
+      const checkIns: { job: ScheduledJob; checkInId: string }[] = [];
       const telemetry: Telemetry = {
         captureException: () => undefined,
-        checkIn: (job) => {
-          checkIns.push(job);
+        startCheckIn: (job) => {
+          starts.push(job);
+          return `check-in-${String(starts.length)}`;
+        },
+        checkIn: (job, checkInId) => {
+          checkIns.push({ job, checkInId });
         },
         flush: () => Promise.resolve(true),
       };
@@ -177,6 +184,7 @@ describe('scheduled jobs', () => {
       });
       const monitors: string[] = [];
       for (const { fn, id, cron } of scheduled) {
+        starts.length = 0;
         checkIns.length = 0;
         const run = await new InngestTestEngine({ function: fn }).execute({
           events: [
@@ -188,11 +196,18 @@ describe('scheduled jobs', () => {
           ],
         });
         expect({ id, error: run.error }).toEqual({ id, error: undefined });
-        expect({ id, crontabs: checkIns.map((job) => job.crontab) }).toEqual({
+        // One run: started once when it began, ended once with the check-in
+        // its start returned, on the job's own monitor and crontab.
+        expect({
           id,
-          crontabs: [cron],
+          started: starts.map((job) => job.crontab),
+          ended: checkIns.map(({ job, checkInId }) => [job.crontab, checkInId]),
+        }).toEqual({
+          id,
+          started: [cron],
+          ended: [[cron, 'check-in-1']],
         });
-        monitors.push(...checkIns.map((job) => job.monitor));
+        monitors.push(...checkIns.map(({ job }) => job.monitor));
       }
       expect(scheduled.length).toBeGreaterThan(0);
       expect(new Set(monitors).size).toBe(monitors.length);

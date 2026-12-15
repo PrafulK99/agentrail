@@ -36,6 +36,9 @@ export function createAuthSyncOperationRecoveryFunction(
       triggers: [{ cron: AUTH_SYNC_RECOVERY.crontab }],
     },
     async ({ step, runId }) => {
+      const checkInId = await step.run('check-in-start', () =>
+        telemetry.startCheckIn(AUTH_SYNC_RECOVERY),
+      );
       const claim = await step.run('claim-due-operations', async () => ({
         operationIds: await withDatabaseErrorTranslation(() =>
           recoveryService.claimDueOperations(runId),
@@ -90,7 +93,7 @@ export function createAuthSyncOperationRecoveryFunction(
         outcomes.push({ operationId, outcome: summary.outcome });
       }
       await step.run('check-in', () => {
-        telemetry.checkIn(AUTH_SYNC_RECOVERY);
+        telemetry.checkIn(AUTH_SYNC_RECOVERY, checkInId);
       });
       return { claimed: claim.operationIds.length, outcomes };
     },
