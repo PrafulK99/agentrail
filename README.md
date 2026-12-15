@@ -302,16 +302,16 @@ Core, engine, CLI, Action, and documentation changes are reviewed and merged her
 
 ### First issues to pick up
 
-- `--format junit` for GitLab, Jenkins, and Buildkite
-- GitLab CI and CircleCI recipes
-- `--baseline <result.json>` to fail only on regressions
-- Docusaurus, Mintlify, Nextra, and Starlight recipes
-- `agentrail explain <check-id>`
-- `NO_COLOR` in every command, and `--quiet`
-- Windows CI for the packed CLI end-to-end test
-- A spec-version page generated from `specifications/lock.json`
+- [`--format junit`](https://github.com/agentrail-co/agentrail/issues/8) for GitLab, Jenkins, and Buildkite
+- [GitLab CI and CircleCI recipes](https://github.com/agentrail-co/agentrail/issues/9)
+- [`--baseline <result.json>`](https://github.com/agentrail-co/agentrail/issues/10) to fail only on regressions
+- [Docusaurus, Mintlify, Nextra, and Starlight recipes](https://github.com/agentrail-co/agentrail/issues/11)
+- [`agentrail explain <check-id>`](https://github.com/agentrail-co/agentrail/issues/12)
+- [`NO_COLOR` in every command, and `--quiet`](https://github.com/agentrail-co/agentrail/issues/13)
+- [Windows CI for the packed CLI end-to-end test](https://github.com/agentrail-co/agentrail/issues/14)
+- [A spec-version page generated from `specifications/lock.json`](https://github.com/agentrail-co/agentrail/issues/15)
 
-Check or open issues under [`good first issue`](https://github.com/agentrail-co/agentrail/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+Browse them under [`good first issue`](https://github.com/agentrail-co/agentrail/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
 
 ## Repository layout
 
