@@ -95,7 +95,7 @@ jobs:
 ### A Netlify Deploy Preview
 
 Netlify publishes a pull request's Deploy Preview at
-`https://deploy-preview-<number>--<site-name>.netlify.app`. Wait for it to
+`https://preview-<number>.example.com` (for example, your Netlify Deploy Preview URL). Wait for it to
 answer before the check. Until the new deploy is published, that URL serves
 the previous push's deploy.
 
@@ -110,14 +110,14 @@ jobs:
   readiness:
     runs-on: ubuntu-latest
     env:
-      PREVIEW: https://deploy-preview-${{ github.event.pull_request.number }}--my-site.netlify.app
+      PREVIEW: https://preview-${{ github.event.pull_request.number }}.example.com
     steps:
       - run: curl --fail --silent --show-error --retry 30 --retry-delay 10 --retry-all-errors --output /dev/null "$PREVIEW"
 
       - id: production
         uses: agentrail-co/agentrail/action@v1
         with:
-          url: https://my-site.netlify.app
+          url: https://example.com
           artifact-name: agentrail-readiness-production
 
       - uses: agentrail-co/agentrail/action@v1
@@ -132,7 +132,7 @@ jobs:
 Vercel can start a workflow once a deployment is ready, with a
 `repository_dispatch` event of type `vercel.deployment.success` whose
 `client_payload.url` is the deployment's URL (see Vercel's
-[external pipelines guide](https://vercel.com/docs/git/external-pipelines)).
+external pipelines documentation).
 That event is not a pull request, so the Action writes the Job Summary and
 the artifact but does not comment. `agentrail check` sends no Deployment
 Protection bypass header, so a protected preview cannot be read.
