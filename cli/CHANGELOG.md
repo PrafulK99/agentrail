@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.0](https://github.com/agentrail-co/agentrail/compare/cli-v0.2.0...cli-v0.3.0) (2026-12-15)
+## [0.3.0](https://github.com/agentrail-co/agentrail/releases/tag/cli-v0.3.0) (2026-12-15)
 
 ### Bug Fixes
 

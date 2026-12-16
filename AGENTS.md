@@ -55,5 +55,4 @@ Development and review happen here. To run Core from the repository root, see
 - New scored checks and scoring changes go through an RFC (`rfcs/`,
   GOVERNANCE.md).
 - Releases: release-please (component `cli`) opens the Release PR; never
-  publish by hand. Remove `release-as` from `release-please-config.json`
-  after the first release from this repository.
+  publish by hand.
