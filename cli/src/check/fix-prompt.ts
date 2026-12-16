@@ -157,13 +157,14 @@ export function fixPrompt(input: {
     targets: input.targets,
   });
   const trimmed = prompt.trimEnd();
-  if (!trimmed.endsWith(CLOUD_CLOSING))
+  const lastLineStart = trimmed.lastIndexOf('\n') + 1;
+  const lastLine = trimmed.slice(lastLineStart);
+  if (!lastLine.startsWith(CLOUD_CLOSING))
     throw new FixPromptError(
       'The fix-steps prompt no longer ends with the sentence agentrail check replaces',
     );
-  const trailing = prompt.slice(trimmed.length);
   const replacement = `After publication, inspect the public response and re-run \`${rerunCommand(input.targets, input.emulateAgents)}\` to verify the fixes.`;
   return plainPrompt(
-    `${trimmed.slice(0, -CLOUD_CLOSING.length)}${replacement}${trailing}`,
+    `${prompt.slice(0, lastLineStart)}${replacement}${prompt.slice(lastLineStart + CLOUD_CLOSING.length)}`,
   );
 }
