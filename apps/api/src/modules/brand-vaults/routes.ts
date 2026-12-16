@@ -51,6 +51,16 @@ export class FreeResearchAllowanceExhaustedError extends ApplicationError {
   }
 }
 
+class ResearchUnavailableError extends ApplicationError {
+  readonly code = 'BRAND_RESEARCH_UNAVAILABLE';
+  readonly statusCode = 503;
+  constructor() {
+    super(
+      'Brand Vault research is unavailable. Ask your administrator to configure ANTHROPIC_API_KEY and restart the API.',
+    );
+  }
+}
+
 interface BrandVaultRoutesOptions {
   brandVaultService: BrandVaultService;
 }
@@ -255,6 +265,7 @@ export const brandVaultRoutes: FastifyPluginAsync<BrandVaultRoutesOptions> = (
         organizationAdminContextOf(request),
         request.params.workspaceId,
       );
+      if (outcome.kind === 'unavailable') throw new ResearchUnavailableError();
       if (outcome.kind === 'free_allowance_exhausted')
         throw new FreeResearchAllowanceExhaustedError(outcome);
       return reply.code(202).send({ requested: true });

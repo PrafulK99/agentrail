@@ -37,6 +37,10 @@ and open the device sign-in link the CLI prints. Sign in with the account you
 created and approve the CLI. If you changed `AGENTRAIL_PUBLIC_URL`, use that
 origin as the value of `--server`.
 
+For an MCP client, use `<origin>/mcp` for full access or
+`<origin>/mcp/readonly` for read-only access. With the default settings these
+are `http://localhost:3000/mcp` and `http://localhost:3000/mcp/readonly`.
+
 ## What runs
 
 | Service        | Image                     | Role                                                                              |
@@ -68,6 +72,11 @@ setting, then apply it with `docker compose up -d`.
   `https://agentrail.example.com`. Plain `http` is accepted only on
   `localhost`. To serve a real hostname, put a TLS-terminating reverse proxy
   in front of port 3000 and set this to its `https` origin.
+- `AGENTRAIL_ALLOW_SIGNUPS` defaults to `true`. After creating the first
+  account, set it to `false` to close public signup. Existing accounts can
+  still sign in. A teammate with a pending, unexpired invitation can create
+  an account with the invited address, verify it and accept the invitation.
+  Other signup attempts receive HTTP 403.
 - `AGENTRAIL_WEB_BIND` and `AGENTRAIL_WEB_PORT`: the host address and port for
   the web app (`127.0.0.1:3000` by default). Keep it bound to `127.0.0.1` behind
   a TLS-terminating reverse proxy and set `TRUST_PROXY_HEADERS=true` so the
@@ -80,14 +89,15 @@ setting, then apply it with `docker compose up -d`.
   realtime tokens rather than falling back to Inngest Cloud.
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `SMTP_SECURE`, `SMTP_USER`,
   `SMTP_PASS`: your mail relay. Until these are set, verification, password
-  reset and invitation emails go only to Mailpit and are never delivered.
+  reset and invitation emails, journey alerts and daily summaries go only
+  to Mailpit. It never delivers them to external addresses.
   `SMTP_USER` and `SMTP_PASS` are set together or not at all.
 
-> **Open sign-up warning.** Standalone Agentrail Core allows anyone who can
-> reach the web origin (and verify an email address once SMTP is configured) to
+> **Open sign-up warning.** With the default settings, anyone who can
+> reach the web origin and verify an email address through your relay can
 > create an account and organization and consume any configured `OPENAI_API_KEY`
-> or `ANTHROPIC_API_KEY`. Restrict network access (VPN, private network, or
-> reverse-proxy authentication) before exposing a self-hosted stack.
+> or `ANTHROPIC_API_KEY`. Close public signup or restrict network access
+> before exposing the stack.
 
 Mailpit is for local evaluation only: anyone who can open its inbox can read
 every sign-in link and take over any account. For a deployment reachable from
@@ -97,6 +107,34 @@ copy of `docker-compose.yml`.
 
 Leave an unused setting commented out rather than empty: the API refuses an
 empty value.
+
+### HTTPS with Caddy
+
+Point `agentrail.example.com` at the host and allow inbound TCP ports 80 and 443.
+With Caddy running on that host, put this in its Caddyfile and reload Caddy.
+Replace the example hostname in both files.
+
+```caddyfile
+agentrail.example.com {
+    reverse_proxy 127.0.0.1:3000
+}
+```
+
+Keep the web port on loopback so only the proxy can supply a client IP.
+Caddy sets `X-Forwarded-For` for each request. Set these values in `.env`
+and run `docker compose up -d --wait` after creating your first account.
+
+```sh
+AGENTRAIL_PUBLIC_URL=https://agentrail.example.com
+AGENTRAIL_WEB_BIND=127.0.0.1
+TRUST_PROXY_HEADERS=true
+AGENTRAIL_ALLOW_SIGNUPS=false
+```
+
+Open `https://agentrail.example.com` and sign in. The same proxy serves
+`https://agentrail.example.com/mcp` and `https://agentrail.example.com/mcp/readonly`.
+**Never expose port 8288 publicly.** It serves the Inngest control plane.
+Keep it on loopback even if you configure a separate realtime endpoint.
 
 ### Secrets
 
@@ -127,10 +165,16 @@ OPENAI_API_KEY=sk-...
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
+Brand Vault research needs `ANTHROPIC_API_KEY`. Without it, including with
+only an OpenAI key, setup finishes without drafting a vault or workflows.
+After adding the key and recreating the API, start research from Brand Vault.
+
 The API uses these keys for its AI-assisted features. When the simulations
 profile is enabled, Compose also passes both keys to the credential gateway,
 which sends run requests to the configured providers. Providers bill your
-account.
+account. The gateway also accepts `GEMINI_API_KEY`, `XAI_API_KEY`,
+`DEEPSEEK_API_KEY`, `CURSOR_API_KEY` and `META_API_KEY` for their respective
+providers.
 
 ## Simulations (optional, `--profile simulations`)
 
@@ -152,7 +196,11 @@ Before the first start:
 
    Choose agents whose providers you can access. Use `--only codex` for
    OpenAI alone, or `--only claude-code` for Anthropic alone. Include
-   `browser` in the list for browser runs. Repeat the command after rebuilding
+   `browser` in the list for browser runs. Selecting any agent also builds
+   `do-nothing`, the image the runner uses to install a CLI and read its help.
+   Keep its line in `.env.simulation-images`. Research skips these probes
+   when the image is missing or the runner service is absent.
+   Repeat the command after rebuilding
    images and before starting the profile again. Each agent line must contain
    its name, repository and registry digest, separated by spaces.
 

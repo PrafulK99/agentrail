@@ -1042,6 +1042,19 @@ describe('loadConfig', () => {
     ).toThrow('SESSION_SECRET must not be the published development value');
   });
 
+  it('leaves signup open by default and reads an explicit false as closed', () => {
+    expect(loadConfig(selfHostedEnvironment).localAuth?.allowSignups).toBe(
+      true,
+    );
+    expect(
+      loadConfig({ ...selfHostedEnvironment, AGENTRAIL_ALLOW_SIGNUPS: 'false' })
+        .localAuth?.allowSignups,
+    ).toBe(false);
+    expect(() =>
+      loadConfig({ ...selfHostedEnvironment, AGENTRAIL_ALLOW_SIGNUPS: 'no' }),
+    ).toThrow('AGENTRAIL_ALLOW_SIGNUPS');
+  });
+
   // Fails if a self-hosted install needs a separate MCP URL for CLI sign-in.
   it('defaults the self-hosted MCP resource to the web origin, including loopback HTTP', () => {
     const config = loadConfig({

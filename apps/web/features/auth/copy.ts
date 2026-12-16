@@ -21,6 +21,8 @@ export const authCopy = {
     invalid: 'That sign-in didn’t work. Try again.',
   },
   signup: {
+    invitationRequired:
+      'Public signup is closed. Ask an administrator for an invitation or sign in with an existing account.',
     title: 'Create your account',
     description: 'Use your work email and choose a password.',
     action: 'Sign up',

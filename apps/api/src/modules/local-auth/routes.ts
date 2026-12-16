@@ -2,7 +2,7 @@ import type { ZodTypeProvider } from '@fastify/type-provider-zod';
 import { parseCookie, stringifySetCookie } from 'cookie';
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 
-import { AuthenticationError } from '../../errors/index.js';
+import { AuthenticationError, AuthorizationError } from '../../errors/index.js';
 import {
   acceptedResponseSchema,
   csrfHeadersSchema,
@@ -101,7 +101,11 @@ export const localAuthRoutes: FastifyPluginAsync<LocalAuthRoutesOptions> = (
       },
     },
     async (request, reply) => {
-      await service.signUp(request.body);
+      const result = await service.signUp(request.body);
+      if (result.kind === 'invitation_required')
+        throw new AuthorizationError(
+          'Public signup is closed. Ask an administrator for an invitation or sign in with an existing account.',
+        );
       return reply.code(202).send({ status: 'accepted' as const });
     },
   );

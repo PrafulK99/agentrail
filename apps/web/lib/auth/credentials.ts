@@ -66,6 +66,8 @@ export const startSignUp: LocalCredentialActions['startSignUp'] = async (
     await localAuth().signup(parsed.data);
     return { status: 'verification-sent', email: parsed.data.email };
   } catch (error) {
+    if (error instanceof LocalAuthError && error.status === 403)
+      return { status: 'rejected', reason: 'invitation-required' };
     return credentialFailure(error);
   }
 };

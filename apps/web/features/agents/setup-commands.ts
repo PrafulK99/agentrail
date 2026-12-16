@@ -52,10 +52,12 @@ export function cliCommands(
   setup: AgentSetup,
   readOnly: boolean,
 ): CliCommands | undefined {
-  if (setup.cliEnvironment === null) return undefined;
-  // The CLI targets prod unless told otherwise.
-  const environment =
-    setup.cliEnvironment === 'prod' ? '' : ` --env ${setup.cliEnvironment}`;
+  if (!setup.cliServer && setup.cliEnvironment === null) return undefined;
+  const environment = setup.cliServer
+    ? ` --server ${new URL(setup.cliServer).origin}`
+    : setup.cliEnvironment === 'prod'
+      ? ''
+      : ` --env ${setup.cliEnvironment}`;
   return {
     install: `npm install -g ${CLI_PACKAGE}`,
     signIn: `agentrail login${environment}`,

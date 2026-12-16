@@ -9,6 +9,8 @@ export function rejectionMessage(
   if (reason === 'invalid' && field === 'signup')
     return authCopy.signup.invalid;
   if (reason === 'invalid') return authCopy.login.invalid;
+  if (reason === 'invitation-required')
+    return authCopy.signup.invitationRequired;
   if (reason === 'exists') return authCopy.signup.exists;
   if (reason === 'rate-limited') return authCopy.rejected.rateLimited;
   if (reason === 'unsupported') return authCopy.rejected.unsupported;

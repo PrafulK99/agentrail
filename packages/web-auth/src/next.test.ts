@@ -4,9 +4,11 @@ import { createNextLocalAuth } from './next';
 import { RotationCoordinator } from './rotation';
 import { sealSession, unsealSession } from './seal';
 
+const incoming = vi.hoisted(() => new Headers());
 const jar = vi.hoisted(() => new Map<string, string>());
 vi.mock('server-only', () => ({}));
 vi.mock('next/headers', () => ({
+  headers: () => Promise.resolve(incoming),
   cookies: () =>
     Promise.resolve({
       get: (name: string) => ({ value: jar.get(name) }),
@@ -16,9 +18,35 @@ vi.mock('next/headers', () => ({
 
 afterEach(() => {
   jar.clear();
+  incoming.delete('x-forwarded-for');
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+});
+
+it('reads the trusted address for each login without retaining another browser’s IP', async () => {
+  const fetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(new Response(null, { status: 401 })),
+  );
+  vi.stubGlobal('fetch', fetch);
+  vi.stubEnv('WEB_ORIGIN', 'https://app.example.com');
+  vi.stubEnv('TRUST_PROXY_HEADERS', 'false');
+  incoming.set('x-forwarded-for', '203.0.113.99, 203.0.113.1');
+  const api = createNextLocalAuth('https://api.example.com');
+  const login = () =>
+    api.login({ email: 'pat@example.com', password: 'example-password' });
+  await expect(login()).rejects.toMatchObject({ status: 401 });
+  vi.stubEnv('TRUST_PROXY_HEADERS', 'true');
+  await expect(login()).rejects.toMatchObject({ status: 401 });
+  incoming.set('x-forwarded-for', '203.0.113.2');
+  await expect(login()).rejects.toMatchObject({ status: 401 });
+  incoming.delete('x-forwarded-for');
+  await expect(login()).rejects.toMatchObject({ status: 401 });
+  expect(
+    fetch.mock.calls.map(([, init]) =>
+      new Headers(init?.headers).get('x-forwarded-for'),
+    ),
+  ).toEqual([null, '203.0.113.1', '203.0.113.2', null]);
 });
 
 it.each([

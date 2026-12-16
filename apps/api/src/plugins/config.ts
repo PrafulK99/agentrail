@@ -671,6 +671,8 @@ const environmentSchema = z.object({
    */
   SIMULATION_RUNNER_SECRET: z.string().min(32).catch(LOCAL_RUNNER_SECRET),
 
+  // Compose's service name resolves only while the runner is on its network.
+  SIMULATION_RUNNER_HOST: z.string().min(1).optional(),
   /**
    * Where the credential gateway is, addressed as a container on a runner
    * host can reach it -- not as this process can. The control plane resolves
@@ -812,7 +814,8 @@ const environmentSchema = z.object({
     .trim()
     .min(32, 'SESSION_SECRET must be at least 32 characters')
     .optional(),
-  // Core's outbound mail: verification, reset and invitation links.
+  AGENTRAIL_ALLOW_SIGNUPS: z.enum(['true', 'false']).default('true'),
+  // Core's outbound mail includes local authentication and journey alerts.
   SMTP_HOST: z.string().trim().min(1).optional(),
   SMTP_PORT: z.coerce.number().int().min(1).max(65_535).default(587),
   SMTP_USER: z.string().trim().min(1).optional(),
@@ -1113,6 +1116,7 @@ export interface ApiConfig {
     runTokenSecret: string;
     /** Shared with every runner host. Never logged, never returned. */
     runnerSecret: string;
+    runnerHost?: string;
     /**
      * `INTEGRATION_TOKEN_KEY`: test credentials are encrypted as integration
      * tokens are, and the claim decrypts a run's into its assignment.
@@ -1602,6 +1606,7 @@ export type AuthProvider = 'workos' | 'local';
 
 /** Core's own sign-in (`AUTH_PROVIDER=local`). */
 export interface LocalAuthConfig {
+  readonly allowSignups: boolean;
   readonly sessionSecret: string;
   /** Where verification, reset and invitation links open. */
   readonly webAppUrl: string;
@@ -2033,6 +2038,7 @@ function localAuthConfigOf(
     value.MCP_RESOURCE ??
     (value.APP_ENV === 'self-hosted' ? new URL('/mcp', web).href : undefined);
   return {
+    allowSignups: value.AGENTRAIL_ALLOW_SIGNUPS === 'true',
     sessionSecret: value.SESSION_SECRET ?? LOCAL_SESSION_SECRET,
     webAppUrl: value.WEB_APP_URL,
     cookiePolicy: web.protocol === 'http:' ? 'loopback_http' : 'https',
@@ -2945,6 +2951,9 @@ export function loadConfig(
       maxAttempts: value.SIMULATION_MAX_ATTEMPTS,
       runTokenSecret: value.SIMULATION_RUN_TOKEN_SECRET,
       runnerSecret: value.SIMULATION_RUNNER_SECRET,
+      ...(value.SIMULATION_RUNNER_HOST
+        ? { runnerHost: value.SIMULATION_RUNNER_HOST }
+        : {}),
       testCredentialKey: Buffer.from(value.INTEGRATION_TOKEN_KEY, 'base64'),
       // Not normalised here. `simulationRunTokenBaseUrl` strips a trailing
       // slash as it builds the URL, and it is the one authority for that

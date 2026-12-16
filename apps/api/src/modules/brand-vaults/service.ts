@@ -104,6 +104,7 @@ export const FREE_MONTHLY_RESEARCH_REQUESTS = 1;
 /** An Admin's research request: sent, or refused because the Free allowance is spent. */
 export type ResearchRequestOutcome =
   | { readonly kind: 'requested' }
+  | { readonly kind: 'unavailable' }
   | {
       readonly kind: 'free_allowance_exhausted';
       readonly limit: number;
@@ -362,7 +363,7 @@ export function createBrandVaultService(input: {
   database: DatabaseRuntime['db'];
   snapshots: SnapshotReader | undefined;
   /** Asks for research after a change commits, and for an Admin's re-run. */
-  research: ResearchRequestedPublisher;
+  research: ResearchRequestedPublisher | undefined;
   /** Logs and reports a failure without changing the request's outcome. */
   reportFailure: (error: Error) => void;
   accessContext?: AccessContextService;
@@ -414,6 +415,7 @@ export function createBrandVaultService(input: {
 
   /** After the commit, never inside it; a send that fails leaves the change standing. */
   async function requestPersonRun(scope: Scope): Promise<void> {
+    if (!research) return;
     try {
       await research.publish({
         name: RESEARCH_REQUESTED,
@@ -942,6 +944,7 @@ export function createBrandVaultService(input: {
     },
 
     async requestResearch(context, workspaceId) {
+      if (!research) return { kind: 'unavailable' };
       const decided = await database.transaction().execute(async (tx) => {
         const { admin, scope } = await lockedScope(tx, context, workspaceId);
         if ((await findPlanTier(tx, scope.orgId)) === 'free') {

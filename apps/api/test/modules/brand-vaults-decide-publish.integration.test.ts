@@ -13,6 +13,7 @@ import { brandVaultSnapshotSchema } from '@agentrail/contracts';
 import type { DatabaseExecutor, DatabaseRuntime } from '@agentrail/db';
 import { describe, expect, it } from 'vitest';
 
+import { simulationAgentBuilder } from '../support/simulation-builders.js';
 import { accessContextService } from '../../src/access/access-context-service.js';
 import { ConflictError } from '../../src/errors/index.js';
 import {
@@ -2416,6 +2417,7 @@ describe('Brand Vault decide and publish', () => {
   it("asks a probe only for a CLI whose package the company's own pages install", async () => {
     await withApiDatabaseTestFixture(async ({ runtime }) => {
       await withStore(async (store) => {
+        await simulationAgentBuilder({ name: 'do-nothing' }).insert(runtime.db);
         // Mailer's llms.txt names its CLI (captured: mailer-llms.txt).
         const { row, document } = await capture(
           runtime.db,
@@ -2503,6 +2505,7 @@ describe('Brand Vault decide and publish', () => {
           ),
           mediaType: 'text/plain',
         });
+        await simulationAgentBuilder({ name: 'do-nothing' }).insert(runtime.db);
         const candidates: Candidate[] = (
           [
             ['install_command', { command: 'npm i -g buildrunner-cli@0.1.25' }],

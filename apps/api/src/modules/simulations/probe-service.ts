@@ -14,6 +14,7 @@ import type { BlobStore } from '@agentrail/blob-storage';
 import {
   captureKey,
   insertCaptures,
+  PROBE_REPORTED,
   writeBlobOnce,
 } from '../brand-vaults/index.js';
 import { DO_NOTHING_AGENT } from './catalogue-service.js';
@@ -31,6 +32,8 @@ import {
   type UnclaimedProbe,
 } from './probe-repository.js';
 
+export { PROBE_UNCLAIMED_SECONDS } from './probe-repository.js';
+
 /**
  * How many help texts a report writes to the bucket at once.
  * Every output
@@ -41,9 +44,19 @@ const CAPTURE_WRITES_AT_ONCE = 10;
 /** Sent after a probe's report commits. */
 export interface ProbeReportedPublisher {
   publish(event: {
-    readonly name: 'brand-vault/probe.reported';
+    readonly name: typeof PROBE_REPORTED;
     readonly data: { readonly probeId: string };
   }): Promise<void>;
+}
+
+export async function publishProbeEnd(
+  publisher: ProbeReportedPublisher,
+  probeId: string,
+) {
+  await publisher.publish({
+    name: PROBE_REPORTED,
+    data: { probeId },
+  });
 }
 
 /**
@@ -52,8 +65,8 @@ export interface ProbeReportedPublisher {
  * deep, and each output kept as a Brand Vault capture.
  *
  * A probe is handed out under a lease, as a preparation is; the sweep ends one
- * nobody renews, or one no runner took within 30 minutes, and nothing retries it: that release keeps its ended
- * probe, and only a new release is probed.
+ * nobody renews or no runner took within 30 minutes. A later research run
+ * may retry these infrastructure failures with a new probe id.
  */
 export interface SimulationProbeService {
   claim(input: {
@@ -128,6 +141,8 @@ export function createSimulationProbeService(deps: {
    * insert a probe or keep its captures, so none is handed out.
    */
   readonly reporting: ProbeReporting | undefined;
+  /** The scheduled sweep has no capture store but must still wake research. */
+  readonly expiryPublisher?: ProbeReportedPublisher;
   /** The same lease runs get: a claim or a heartbeat buys this long. */
   readonly leaseSeconds: number;
   readonly sweepBatchSize?: number;
@@ -250,10 +265,7 @@ export function createSimulationProbeService(deps: {
           return true;
         });
       if (!recorded) return { kind: 'lost' };
-      await reporting.publisher.publish({
-        name: 'brand-vault/probe.reported',
-        data: { probeId: input.probeId },
-      });
+      await publishProbeEnd(reporting.publisher, input.probeId);
       return { kind: 'recorded' };
     },
 
@@ -262,28 +274,33 @@ export function createSimulationProbeService(deps: {
         now: now(),
         limit: sweepBatchSize,
       });
-      let ended = 0;
+      const ended: string[] = [];
       for (const { id } of expired) {
         // One transaction each, as the run sweep does.
         // eslint-disable-next-line no-await-in-loop
-        ended += await deps.database
+        const closed = await deps.database
           .transaction()
           .execute(async (transaction) => {
             const probe = await lockRunningProbe(transaction, id);
             // Renewed or ended between the read and this lock.
             if (!probe?.lease_expires_at || probe.lease_expires_at >= now()) {
-              return 0;
+              return false;
             }
             await endProbe(transaction, {
               id,
               ending: { cause: PROBE_RUNNER_SILENT_CAUSE },
               now: now(),
             });
-            return 1;
+            return true;
           });
+        if (closed) ended.push(id);
       }
       const unclaimed = await endUnclaimedProbes(deps.database, { now: now() });
-      return { ended: ended + unclaimed.length, unclaimed };
+      ended.push(...unclaimed.map((probe) => probe.id));
+      const publisher = deps.expiryPublisher ?? deps.reporting?.publisher;
+      if (publisher)
+        await Promise.all(ended.map((id) => publishProbeEnd(publisher, id)));
+      return { ended: ended.length, unclaimed };
     },
   };
 }

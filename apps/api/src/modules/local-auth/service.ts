@@ -11,6 +11,7 @@ import {
   LocalAuthMailUnavailableError,
   type LocalAuthMailer,
 } from '../../ports/local-auth-mailer.js';
+import { countPendingInvitations } from '../identity/repository.js';
 import { newLocalUserId } from './ids.js';
 import { hashSecret, randomSecret } from './keys.js';
 import { decoyPasswordHash, hashPassword, verifyPassword } from './password.js';
@@ -83,7 +84,7 @@ export interface LocalAuthService {
   /** Where the refresh cookie may travel: plain-HTTP loopback, or HTTPS. */
   readonly cookiePolicy: SessionCookiePolicy;
   signUp(input: { email: string; password: string }): Promise<{
-    kind: 'verification_sent';
+    kind: 'verification_sent' | 'invitation_required';
   }>;
   logIn(input: {
     email: string;
@@ -107,6 +108,7 @@ export interface LocalAuthService {
 }
 
 export interface LocalAuthServiceDependencies {
+  readonly allowSignups?: boolean;
   readonly database: DatabaseRuntime['db'];
   readonly mailer: LocalAuthMailer;
   /** Signs session access tokens (the `session` key). */
@@ -124,6 +126,7 @@ const plus = (date: Date, seconds: number) =>
   new Date(date.getTime() + seconds * 1000);
 
 export function createLocalAuthService({
+  allowSignups = true,
   database,
   mailer,
   sessionKey,
@@ -187,6 +190,11 @@ export function createLocalAuthService({
 
     async signUp({ email: rawEmail, password }) {
       const email = normalizeEmail(rawEmail);
+      if (
+        !allowSignups &&
+        (await countPendingInvitations(database, { email, now: now() })) === 0
+      )
+        return { kind: 'invitation_required' };
       const passwordHash = await hashPassword(password);
       const verificationToken = randomSecret();
       const at = now();

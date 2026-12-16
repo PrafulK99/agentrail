@@ -36,15 +36,22 @@ export class LocalAuthError extends Error {
 
 type PasswordCredentials = { email: string; password: string };
 
-export function createLocalAuthApi(origin: string) {
+export type ClientAddress = () => Promise<string | null>;
+export function createLocalAuthApi(
+  origin: string,
+  clientAddress?: ClientAddress,
+) {
   const base = new URL(origin);
 
   async function post(path: string, body?: object, session?: LocalCredentials) {
+    // A rotation coordinator is shared by browsers. Never cache an address on it.
+    const address = await clientAddress?.();
     const response = await fetch(new URL(`/v1/auth/local/${path}`, base), {
       method: 'POST',
       cache: 'no-store',
       redirect: 'error',
       headers: {
+        ...(address ? { 'x-forwarded-for': address } : {}),
         ...(body ? { 'content-type': 'application/json' } : {}),
         ...(session
           ? {

@@ -9,6 +9,18 @@ const dev: AgentSetup = {
 };
 
 describe('agent setup commands', () => {
+  it('uses the public Core origin for both login and agent setup', () => {
+    expect(
+      cliCommands(
+        { ...dev, cliEnvironment: null, cliServer: 'http://localhost:3000' },
+        true,
+      ),
+    ).toMatchObject({
+      signIn: 'agentrail login --server http://localhost:3000',
+      setUp: 'agentrail agent setup --server http://localhost:3000 --read-only',
+    });
+  });
+
   // Fails if someone builds a command from a fixed URL or environment rather
   // than the deployment's own, or the read-only switch keeps the full server.
   it("names the deployment's own server, and its read-only one when asked", () => {

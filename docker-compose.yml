@@ -215,6 +215,7 @@ services:
       - DATABASE_POOL_MAX=5
       - DATABASE_CONNECTION_TIMEOUT_MS=5000
       - DATABASE_IDLE_TIMEOUT_MS=30000
+      - AGENTRAIL_ALLOW_SIGNUPS=${AGENTRAIL_ALLOW_SIGNUPS-true}
       - SMTP_HOST=${SMTP_HOST:-mailpit}
       - SMTP_PORT=${SMTP_PORT:-1025}
       - SMTP_FROM=${SMTP_FROM:-Agentrail <no-reply@localhost>}
@@ -227,6 +228,8 @@ services:
       - SIMULATION_RECORD_ROOT=/var/lib/agentrail/blobs/records
       - READINESS_EVIDENCE_ROOT=/var/lib/agentrail/blobs/readiness
       - AGENT_TOOL_PAYLOADS_ROOT=/var/lib/agentrail/blobs/agent-tool-payloads
+      # Docker DNS drops this service when the simulations profile is off.
+      - SIMULATION_RUNNER_HOST=simulation-runner
       # Handed to the runner for a run's containers (profile `simulations`).
       - SIMULATION_GATEWAY_BASE_URL=http://host.docker.internal:${AGENTRAIL_GATEWAY_PORT:-3002}
     volumes:
@@ -246,6 +249,7 @@ services:
       mailpit:
         condition: service_healthy
     healthcheck:
+      # /ready also checks PostgreSQL before Web starts.
       test: ['CMD', 'node', 'dist/healthcheck.js']
       interval: 10s
       timeout: 5s

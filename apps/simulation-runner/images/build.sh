@@ -18,8 +18,8 @@
 # from upstream, run prebuilt.sh with AGENTRAIL_PREBUILT_FRESH=true first, as the
 # nightly image run and Refresh agent images do. --no-cache builds every
 # other image here with no cache, so each agent's CLI is the current one.
-# --only builds those directories and no other, the discovery image only when
-# it is named.
+# Agent selections also build do-nothing for CLI install probes.
+# A browser-only or discovery-only build needs no probe image.
 #
 # With --push, the base is pushed under its tag and each other image is
 # pushed, and one line per image is printed on stdout:
@@ -60,6 +60,17 @@ images=$(cd "$(dirname "$0")" && pwd)
 wanted() {
   [[ -z $only || $only == *",$1,"* ]]
 }
+
+if [[ -n $only ]]; then
+  for directory in "$images"/*/; do
+    agent=$(basename "$directory")
+    [[ $agent == base || $agent == browser || $agent == discovery ]] && continue
+    if wanted "$agent"; then
+      only+="do-nothing,"
+      break
+    fi
+  done
+fi
 
 base="${prefix}/run-base:${tag}"
 # Assigned first: a failure inside the command's own arguments would not stop

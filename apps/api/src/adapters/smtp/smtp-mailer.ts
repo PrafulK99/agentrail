@@ -27,7 +27,7 @@ export interface SmtpSettings {
  * `LocalAuthMailUnavailableError` with the error's code alone, never the
  * server's reply or the message.
  */
-export function createSmtpMailer(settings: SmtpSettings): LocalAuthMailer {
+export function createSmtpSend(settings: SmtpSettings) {
   const transport = createTransport({
     host: settings.host,
     port: settings.port,
@@ -40,7 +40,7 @@ export function createSmtpMailer(settings: SmtpSettings): LocalAuthMailer {
     debug: false,
   });
 
-  const send = async (to: string, subject: string, text: string) => {
+  return async (to: string, subject: string, text: string) => {
     try {
       await transport.sendMail({ from: settings.from, to, subject, text });
     } catch (error: unknown) {
@@ -52,7 +52,10 @@ export function createSmtpMailer(settings: SmtpSettings): LocalAuthMailer {
       throw new LocalAuthMailUnavailableError(code);
     }
   };
+}
 
+export function createSmtpMailer(settings: SmtpSettings): LocalAuthMailer {
+  const send = createSmtpSend(settings);
   return {
     sendEmailVerification: ({ to, verifyUrl }) =>
       send(

@@ -175,6 +175,12 @@ import {
   unmarkedUrls,
   withoutMarker,
 } from './edge-markers.js';
+import { findAgentImage } from '../../simulations/catalogue-repository.js';
+import { DO_NOTHING_AGENT } from '../../simulations/catalogue-service.js';
+import {
+  publishProbeEnd,
+  type ProbeReportedPublisher,
+} from '../../simulations/probe-service.js';
 import { readDocument } from './readers/index.js';
 import {
   findProbeCaptures,
@@ -224,6 +230,8 @@ export type RoundDocument =
 
 /** A CLI release research asks to be probed. */
 export interface ProbeRelease {
+  /** Absent on candidates and on previously persisted Inngest steps. */
+  readonly probeId?: string;
   readonly cli: string;
   readonly version: string;
   readonly installCommand: string;
@@ -982,6 +990,8 @@ export interface ResearchService {
 const OWN_PAGES_READ_TOGETHER = 20;
 
 export function createResearchService(deps: {
+  readonly probeRunnerAvailable?: (() => Promise<boolean>) | undefined;
+  readonly probePublisher?: ProbeReportedPublisher;
   readonly wakeRunner?: (() => Promise<void>) | undefined;
   readonly database: DatabaseRuntime['db'];
   readonly store: BlobStore;
@@ -1487,6 +1497,9 @@ export function createResearchService(deps: {
     async requestProbes(scope, input) {
       const all = probeReleases(input.candidates);
       if (all.length === 0) return [];
+      if (!(await findAgentImage(database, DO_NOTHING_AGENT.agent))) return [];
+      if (deps.probeRunnerAvailable && !(await deps.probeRunnerAvailable()))
+        return [];
       // A release is installed only when its package links back to the
       // company, by the verifier's own rule: an npm search for "Buildrunner"
       // lists strangers' `buildrunner` and `buildrunner-cli`, and a name
@@ -1546,15 +1559,28 @@ export function createResearchService(deps: {
           linksBack(subject(pkg), { ...context, namedInOwnDocs: named })
         );
       });
-      await insertOrFindProbes(database, releases);
-      if (releases.length > 0) await deps.wakeRunner?.();
-      return releases;
+      const probes = await insertOrFindProbes(database, releases);
+      if (probes.some((probe) => probe.state === 'waiting'))
+        await deps.wakeRunner?.();
+      // A concurrent retry may replace an expired row before our next read.
+      // This run must finish on its own expiry, not wait on the replacement.
+      return probes.map((probe) => ({
+        probeId: probe.id,
+        cli: probe.cli,
+        version: probe.version,
+        installCommand: probe.install_command,
+      }));
     },
 
     async readProbes(releases) {
-      // Ended here too, as a silent capture request is: where no lease sweep
-      // runs (simulations not configured), nothing else would end them.
+      // A timeout can precede the next lease sweep. Wake other runs waiting
+      // on any probe this read closes, including in other workspaces.
       const unclaimed = await endUnclaimedProbes(database, { now: now() });
+      const publisher = deps.probePublisher;
+      if (publisher)
+        await Promise.all(
+          unclaimed.map(({ id }) => publishProbeEnd(publisher, id)),
+        );
       const probes =
         releases.length === 0
           ? []

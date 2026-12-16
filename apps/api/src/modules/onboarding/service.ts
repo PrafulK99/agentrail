@@ -202,15 +202,12 @@ export function createOnboardingService(input: {
     now = () => new Date(),
   } = input;
 
-  /**
-   * Both automatic stages are handed to the runner by an event: research by
-   * `onboarding/research.requested`, and a failed generation's retry by
-   * `workflows/generation.requested`.
-   */
-  function requireProvider(): void {
-    if (!publisher) {
-      throw new SetupProviderUnavailableError();
-    }
+  // Older deployments could leave a workspace waiting for a consumer
+  // that was never registered. Stop polling those rows on the next read.
+  function progress(row: OnboardingRow): OnboardingResponse {
+    if (!publisher && isAutomatic(row.step))
+      return { step: 'done', failed: false, readyNotice: false };
+    return viewOf(row);
   }
 
   /**
@@ -224,8 +221,9 @@ export function createOnboardingService(input: {
     row: OnboardingRow,
     step: AutomaticStep,
   ): Promise<OnboardingResponse> {
+    if (!publisher) throw new SetupProviderUnavailableError();
     try {
-      await publisher?.publish({
+      await publisher.publish({
         name:
           step === 'researching' ? RESEARCH_REQUESTED : GENERATION_REQUESTED,
         data: { schemaVersion: 1, ...scope },
@@ -297,7 +295,7 @@ export function createOnboardingService(input: {
         orgId: workspace.orgId,
         workspaceId: workspace.workspaceId,
       });
-      return row ? { kind: 'state', state: viewOf(row) } : { kind: 'absent' };
+      return row ? { kind: 'state', state: progress(row) } : { kind: 'absent' };
     },
 
     async advance(context, workspaceId, request) {
@@ -321,16 +319,14 @@ export function createOnboardingService(input: {
         }
         const scope = { orgId: admin.orgId, workspaceId: workspace.id };
         const existing = await lockOnboarding(tx, scope);
-        // The Free plan spends nothing on Setup's automatic stages: no
-        // research and no generation is ever handed to the runner. A plain read:
-        // nothing here locks the organization row, so a plan changed while
-        // this runs is acted on by the next advance.
-        const automatic = (await findPlanTier(tx, scope.orgId)) !== 'free';
+        // A provider and a plan permitting automatic stages are both required.
+        // A concurrent plan change takes effect on the next advance.
+        const automatic =
+          publisher !== undefined &&
+          (await findPlanTier(tx, scope.orgId)) !== 'free';
 
         if (!existing) {
-          if (automatic) requireProvider();
-          // A Free workspace starts done, so the product opens at once. With
-          // nothing drafted, the ready-to-review notice starts closed.
+          // With nothing drafted, start done and leave the review notice closed.
           const created = await insertOnboarding(tx, {
             ...scope,
             step: automatic ? 'researching' : 'done',
@@ -366,7 +362,10 @@ export function createOnboardingService(input: {
         // The caller names the step it believes it is on. Disagreeing means it
         // is looking at a stale screen, and the current state answers that
         // better than an error does.
-        if (request.step !== undefined && request.step !== existing.step) {
+        if (
+          !publisher ||
+          (request.step !== undefined && request.step !== existing.step)
+        ) {
           return { scope, row: existing, dispatch: null };
         }
 
@@ -388,7 +387,6 @@ export function createOnboardingService(input: {
               dispatch: null,
             };
           }
-          requireProvider();
           const cleared = await clearOnboardingFailure(tx, {
             ...scope,
             expectedStep: existing.step,
@@ -415,7 +413,7 @@ export function createOnboardingService(input: {
       }
       return decided.dispatch
         ? dispatch(decided.scope, decided.row, decided.dispatch)
-        : viewOf(decided.row);
+        : progress(decided.row);
     },
 
     async dismissReadyNotice(context, workspaceId) {
@@ -443,7 +441,7 @@ export function createOnboardingService(input: {
         });
         // Already dismissed, or not done yet: the current view answers a
         // stale screen better than an error, as advance answers a stale step.
-        if (!dismissed) return { kind: 'state', state: viewOf(row) } as const;
+        if (!dismissed) return { kind: 'state', state: progress(row) } as const;
         await audits.append(tx, {
           orgId: scope.orgId,
           attribution: member.attribution,

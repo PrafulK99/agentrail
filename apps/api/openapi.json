@@ -170956,6 +170956,10 @@
                         "prod",
                         "dev"
                       ]
+                    },
+                    "cliServer": {
+                      "type": "string",
+                      "format": "uri"
                     }
                   },
                   "required": [
