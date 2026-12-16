@@ -56,6 +56,7 @@ export { captureInternalRoutes } from './capture-internal-routes.js';
 export {
   CAPTURE_REPORTED,
   CAPTURE_REQUESTED,
+  PROBE_REPORTED,
   RESEARCH_ENDED,
   captureRequestedEvent,
   type CaptureRequestedEvent,

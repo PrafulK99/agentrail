@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { decodeJwt } from 'jose';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { secureWebCookie } from './cookie-policy';
@@ -46,7 +46,14 @@ function webSession(session: LocalWebSession): WebSession {
 }
 
 export function createNextLocalAuth(origin: string) {
-  const adapter = createLocalSessionAdapter(origin);
+  const adapter = createLocalSessionAdapter(origin, async () => {
+    if (process.env.TRUST_PROXY_HEADERS !== 'true') return null;
+    // Only the nearest proxy is trusted, matching the API's single-hop policy.
+    return (
+      (await headers()).get('x-forwarded-for')?.split(',').at(-1)?.trim() ??
+      null
+    );
+  });
   const secure = secureWebCookie();
 
   async function rotate(sealed: string, organizationId?: string) {

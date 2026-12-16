@@ -13,7 +13,10 @@ import {
   createSimulationProbeService,
   type ProbeReporting,
 } from '../../src/modules/simulations/probe-service.js';
-import { insertOrFindProbes } from '../../src/modules/simulations/probe-repository.js';
+import {
+  insertOrFindProbes,
+  findProbesOfReleases,
+} from '../../src/modules/simulations/probe-repository.js';
 import { withApiDatabaseTestFixture } from '../support/database.js';
 import { simulationAgentBuilder } from '../support/simulation-builders.js';
 
@@ -146,7 +149,7 @@ describe('install probes', () => {
 
   it('ends a probe whose lease ran out with its cause, and leaves one whose lease is live', async () => {
     await withApiDatabaseTestFixture(async ({ runtime }) => {
-      await withCaptureStore(async (reporting) => {
+      await withCaptureStore(async (reporting, sent) => {
         const probe = await waitingMailerProbe(runtime);
         const claimAt = (at: Date) =>
           createSimulationProbeService({
@@ -162,6 +165,7 @@ describe('install probes', () => {
           (await claimAt(new Date(AT.getTime() + 30_000)).expireDeadLeases())
             .ended,
         ).toBe(0);
+        expect(sent).toEqual([]);
         // 90 s in: it ran out.
         expect(
           (await claimAt(new Date(AT.getTime() + 90_000)).expireDeadLeases())
@@ -177,6 +181,7 @@ describe('install probes', () => {
           state: 'ended',
           failure_cause: "The probe's runner stopped answering.",
         });
+        expect(sent).toEqual([probe.id]);
       });
     });
   }, 120_000);
@@ -187,7 +192,7 @@ describe('install probes', () => {
   // stops handing back the probes it ended, which its caller logs and reports.
   it('ends a probe no runner took within 30 minutes', async () => {
     await withApiDatabaseTestFixture(async ({ runtime }) => {
-      await withCaptureStore(async (reporting) => {
+      await withCaptureStore(async (reporting, sent) => {
         const probe = await waitingMailerProbe(runtime);
         await runtime.db
           .updateTable('simulation_install_probes')
@@ -220,6 +225,28 @@ describe('install probes', () => {
           failure_cause:
             'No runner took the probe for 30 minutes, so it was ended.',
         });
+        const release = {
+          cli: 'mailer',
+          version: '2.27.1',
+          installCommand: 'npm i -g mailer-cli@2.27.1',
+        };
+        const [retry] = await insertOrFindProbes(runtime.db, [release]);
+        expect(retry?.state).toBe('waiting');
+        expect(retry?.id).not.toBe(probe.id);
+        expect(
+          await findProbesOfReleases(runtime.db, [
+            { ...release, probeId: probe.id },
+          ]),
+        ).toEqual([]);
+        const refreshed = await runtime.db
+          .selectFrom('simulation_install_probes')
+          .select(['created_at', 'ended_at', 'failure_cause'])
+          .where('state', '=', 'waiting')
+          .executeTakeFirstOrThrow();
+        expect(refreshed.ended_at).toBeNull();
+        expect(refreshed.failure_cause).toBeNull();
+        expect(refreshed.created_at).not.toEqual(AT);
+        expect(sent).toEqual([probe.id]);
       });
     });
   }, 120_000);

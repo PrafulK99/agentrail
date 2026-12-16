@@ -1676,28 +1676,33 @@ describe('brand-vault-research', () => {
   // (a replayed run loses it) or not at all: the stored `--help` commands of
   // Mailer's CLI would be deleted as no longer read because a runner never
   // took its probe.
-  it('retires no CLI command when a probe gave no help output', async () => {
-    const { service, seen } = research('weekly', {
-      publish: 'published',
-      seed: [homepage, llms, postboxDocs, ...jobPages],
-      unclaimedProbe: true,
-    });
+  it.each(['unclaimed', 'unavailable'])(
+    'retires no CLI command when a probe is %s',
+    async (outcome) => {
+      const { service, seen } = research('weekly', {
+        publish: 'published',
+        seed: [homepage, llms, postboxDocs, ...jobPages],
+        unclaimedProbe: true,
+      });
+      if (outcome === 'unavailable')
+        service.requestProbes = () => Promise.resolve('unavailable');
 
-    const { result } = await engine(service, {
-      model: listModel(PRODUCTS),
-    }).execute({
-      events: [
-        {
-          name: 'brand-vault/research.requested',
-          data: { schemaVersion: 1, ...SCOPE, trigger: 'weekly' },
-        },
-      ],
-      steps: modelSteps(),
-    });
+      const { result } = await engine(service, {
+        model: listModel(PRODUCTS),
+      }).execute({
+        events: [
+          {
+            name: 'brand-vault/research.requested',
+            data: { schemaVersion: 1, ...SCOPE, trigger: 'weekly' },
+          },
+        ],
+        steps: modelSteps(),
+      });
 
-    expect(result).toEqual({ kind: 'published' });
-    expect(seen.decided[0]?.reads).toContain(unreached('cli:cli_command'));
-  });
+      expect(result).toEqual({ kind: 'published' });
+      expect(seen.decided[0]?.reads).toContain(unreached('cli:cli_command'));
+    },
+  );
 
   // Review of #578 (2026-11-10): every full run asks the company's origin
   // for five `/.well-known/` paths, and most sites answer 404 to some.

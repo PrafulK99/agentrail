@@ -88612,6 +88612,7 @@
       "post": {
         "operationId": "requestBrandVaultResearch",
         "summary": "Run Brand Vault research again",
+        "description": "Returns 409 BRAND_RESEARCH_UNAVAILABLE when research is not configured for an existing workspace.",
         "parameters": [
           {
             "schema": {
@@ -170956,6 +170957,10 @@
                         "prod",
                         "dev"
                       ]
+                    },
+                    "cliServer": {
+                      "type": "string",
+                      "format": "uri"
                     }
                   },
                   "required": [

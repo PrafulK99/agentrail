@@ -54,6 +54,7 @@ import type { Logger } from 'pino';
 import {
   createSmtpInvitationNotifier,
   createSmtpMailer,
+  createSmtpSend,
 } from './adapters/smtp/smtp-mailer.js';
 import {
   createLocalAuthService,
@@ -563,6 +564,7 @@ function createLocalAuthTenant(input: {
       sessionKey: keys.session,
       webAppUrl: local.webAppUrl,
       cookiePolicy: local.cookiePolicy,
+      allowSignups: local.allowSignups,
       reportFailure: input.reportFailure,
     }),
     invitationNotifier: createSmtpInvitationNotifier(mailer),
@@ -650,10 +652,13 @@ function composeOnboarding(
   database: DatabaseRuntime,
   inngestClient: Inngest,
   authTenant: AuthTenantDependencies | undefined,
+  brandVault: BrandVaultRuntime | undefined,
 ) {
   return createOnboardingService({
     database: database.db,
-    publisher: createOnboardingStagePublisher(inngestClient),
+    ...(brandVault
+      ? { publisher: createOnboardingStagePublisher(inngestClient) }
+      : {}),
     ...(authTenant?.now ? { now: authTenant.now } : {}),
   });
 }
@@ -876,6 +881,7 @@ function effectiveInngestFunctions(
   scoringEngineCapacity: 1 | 2,
   agentJourneys: AgentJourneyServices | undefined,
   customerIo: ApiConfig['customerIo'],
+  smtp: LocalAuthConfig['smtp'],
   brandVault: BrandVaultRuntime | undefined,
   generation: GenerationRuntime | undefined,
   telemetry: Telemetry,
@@ -1115,6 +1121,7 @@ function effectiveInngestFunctions(
       : []),
     ...createNotificationFunctions({
       inngest,
+      smtp: !customerIo && smtp ? createSmtpSend(smtp) : undefined,
       ...(customerIo ? { customerIo } : {}),
     }),
     ...createOnboardingFunctions({ inngest, database: database.db }),
@@ -1303,6 +1310,7 @@ interface BrandCapturesRuntime {
 }
 
 interface BrandVaultRuntime {
+  readonly probeRunnerAvailable: () => Promise<boolean>;
   readonly store: BlobStore;
   readonly models: BrandVaultModels;
   readonly providers: ResearchProviders;
@@ -1494,7 +1502,14 @@ async function composeBrandVault(
       ? brandVaultModelsOf(apiKey, providers, config.brandResearch.models)
       : undefined);
   if (!models) return undefined;
+  const runnerHost = config.simulations?.runnerHost;
   return {
+    // Compose may retain the catalogue after the runner has stopped.
+    // An on-demand worker pool has no standing host to resolve.
+    probeRunnerAvailable: async () =>
+      config.simulations !== undefined &&
+      (!runnerHost ||
+        (await injected.addresses.addressesOf(runnerHost)).length > 0),
     store: await injected.blobStoreFactory(
       evidenceStoreConfiguration(config.readiness),
     ),
@@ -1534,6 +1549,7 @@ function brandVaultFunctions(
   const now = configured?.now;
   return createBrandVaultFunctions({
     inngest,
+    probeRunnerAvailable: brandVault.probeRunnerAvailable,
     wakeRunner,
     capturePath: capturePath ?? 'worker',
     database: database.db,
@@ -1987,8 +2003,6 @@ export async function buildApp({
     recordJourneyStep,
     cancelBrandVaultRuns,
   );
-  const onboardingService =
-    onboarding ?? composeOnboarding(database, inngestClient, authTenant);
   // Built once: the record store the run screen and judging both read, and
   // where an ended run is sent to be judged.
   const simulationRuntime: SimulationRuntime | undefined = config.simulations
@@ -2141,6 +2155,9 @@ export async function buildApp({
     integrations,
     addresses: addressResolver,
   });
+  const onboardingService =
+    onboarding ??
+    composeOnboarding(database, inngestClient, authTenant, brandVault);
   // Capture requests read in Vercel Sandboxes, where the collector image is
   // set: their documents go to the readiness evidence store, as the worker's.
   const captureSettings = config.brandCapture?.sandbox;
@@ -2312,7 +2329,9 @@ export async function buildApp({
     app.addHook('onReady', () => localReadiness.start());
     app.addHook('onClose', () => localReadiness.close());
   }
-  const brandVaultResearch = createResearchRequestedPublisher(inngestClient);
+  const brandVaultResearch = brandVault
+    ? createResearchRequestedPublisher(inngestClient)
+    : undefined;
   const brandDiscoveryPublishers = {
     gettingIn: createGettingInRequestedPublisher(inngestClient),
     attempts: createAttemptsRequestedPublisher(inngestClient),
@@ -2448,6 +2467,7 @@ export async function buildApp({
         role === 'worker' ? 2 : 1,
         agentJourneys,
         config.customerIo,
+        config.localAuth?.smtp,
         brandVault,
         generation,
         telemetry,

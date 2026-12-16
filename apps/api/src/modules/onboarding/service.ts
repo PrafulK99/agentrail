@@ -21,6 +21,7 @@ import {
 } from '../../audit/audit-writer.js';
 import {
   ConflictError,
+  InvariantViolationError,
   SetupProviderUnavailableError,
   recordNotFound,
 } from '../../errors/index.js';
@@ -48,6 +49,8 @@ const ONBOARDING_RESOURCE = 'onboarding';
 const ONBOARDING_STARTED = 'onboarding.started';
 const ONBOARDING_STAGE_STORED = 'onboarding.stage_stored';
 const ONBOARDING_NOTICE_DISMISSED = 'onboarding.notice_dismissed';
+const ONBOARDING_FINISHED_WITHOUT_PROVIDER =
+  'onboarding.finished_without_provider';
 const ONBOARDING_FINISHED_ON_FREE_PLAN = 'onboarding.finished_on_free_plan';
 const ONBOARDING_SIGN_UP_ASK_DISMISSED = 'onboarding.sign_up_ask_dismissed';
 
@@ -202,15 +205,38 @@ export function createOnboardingService(input: {
     now = () => new Date(),
   } = input;
 
-  /**
-   * Both automatic stages are handed to the runner by an event: research by
-   * `onboarding/research.requested`, and a failed generation's retry by
-   * `workflows/generation.requested`.
-   */
-  function requireProvider(): void {
-    if (!publisher) {
-      throw new SetupProviderUnavailableError();
-    }
+  // Older deployments could start an automatic stage without a consumer.
+  // Recheck under the row lock so a concurrent completion keeps its notice.
+  async function lockProgress(tx: DatabaseExecutor, scope: Scope) {
+    const row = await lockOnboarding(tx, scope);
+    if (publisher || !row || !isAutomatic(row.step)) return row;
+    const changedAt = now();
+    const finished = await advanceOnboardingStep(tx, {
+      ...scope,
+      expectedStep: row.step,
+      nextStep: 'done',
+      changedBy: null,
+      now: changedAt,
+      noticeDismissedAt: changedAt,
+    });
+    if (!finished)
+      throw new InvariantViolationError(
+        'Locked onboarding stage could not be completed',
+      );
+    await audits.append(tx, {
+      orgId: scope.orgId,
+      attribution: {
+        caller: { type: 'system', ref: 'onboarding' },
+        authorityUserId: null,
+        authenticationMode: 'system',
+      },
+      action: ONBOARDING_FINISHED_WITHOUT_PROVIDER,
+      resourceType: ONBOARDING_RESOURCE,
+      resourceId: finished.id,
+      metadata: { workspaceId: scope.workspaceId, step: row.step },
+      correlationId: null,
+    });
+    return finished;
   }
 
   /**
@@ -224,8 +250,9 @@ export function createOnboardingService(input: {
     row: OnboardingRow,
     step: AutomaticStep,
   ): Promise<OnboardingResponse> {
+    if (!publisher) throw new SetupProviderUnavailableError();
     try {
-      await publisher?.publish({
+      await publisher.publish({
         name:
           step === 'researching' ? RESEARCH_REQUESTED : GENERATION_REQUESTED,
         data: { schemaVersion: 1, ...scope },
@@ -293,10 +320,16 @@ export function createOnboardingService(input: {
         context,
         workspaceId,
       );
-      const row = await findOnboarding(database, {
+      const scope = {
         orgId: workspace.orgId,
         workspaceId: workspace.workspaceId,
-      });
+      };
+      let row = await findOnboarding(database, scope);
+      if (!publisher && row && isAutomatic(row.step)) {
+        row = await database
+          .transaction()
+          .execute((tx) => lockProgress(tx, scope));
+      }
       return row ? { kind: 'state', state: viewOf(row) } : { kind: 'absent' };
     },
 
@@ -320,17 +353,15 @@ export function createOnboardingService(input: {
           throw recordNotFound('workspace');
         }
         const scope = { orgId: admin.orgId, workspaceId: workspace.id };
-        const existing = await lockOnboarding(tx, scope);
-        // The Free plan spends nothing on Setup's automatic stages: no
-        // research and no generation is ever handed to the runner. A plain read:
-        // nothing here locks the organization row, so a plan changed while
-        // this runs is acted on by the next advance.
-        const automatic = (await findPlanTier(tx, scope.orgId)) !== 'free';
+        const existing = await lockProgress(tx, scope);
+        // A provider and a plan permitting automatic stages are both required.
+        // A concurrent plan change takes effect on the next advance.
+        const automatic =
+          publisher !== undefined &&
+          (await findPlanTier(tx, scope.orgId)) !== 'free';
 
         if (!existing) {
-          if (automatic) requireProvider();
-          // A Free workspace starts done, so the product opens at once. With
-          // nothing drafted, the ready-to-review notice starts closed.
+          // With nothing drafted, start done and leave the review notice closed.
           const created = await insertOnboarding(tx, {
             ...scope,
             step: automatic ? 'researching' : 'done',
@@ -343,7 +374,7 @@ export function createOnboardingService(input: {
           if (!created) {
             return {
               scope,
-              row: await lockOnboarding(tx, scope),
+              row: await lockProgress(tx, scope),
               dispatch: null,
             };
           }
@@ -366,7 +397,10 @@ export function createOnboardingService(input: {
         // The caller names the step it believes it is on. Disagreeing means it
         // is looking at a stale screen, and the current state answers that
         // better than an error does.
-        if (request.step !== undefined && request.step !== existing.step) {
+        if (
+          !publisher ||
+          (request.step !== undefined && request.step !== existing.step)
+        ) {
           return { scope, row: existing, dispatch: null };
         }
 
@@ -388,7 +422,6 @@ export function createOnboardingService(input: {
               dispatch: null,
             };
           }
-          requireProvider();
           const cleared = await clearOnboardingFailure(tx, {
             ...scope,
             expectedStep: existing.step,
@@ -435,7 +468,7 @@ export function createOnboardingService(input: {
         });
         if (!workspace) throw recordNotFound('workspace');
         const scope = { orgId: member.orgId, workspaceId: workspace.id };
-        const row = await lockOnboarding(tx, scope);
+        const row = await lockProgress(tx, scope);
         if (!row) return { kind: 'absent' } as const;
         const dismissed = await dismissOnboardingNotice(tx, {
           ...scope,

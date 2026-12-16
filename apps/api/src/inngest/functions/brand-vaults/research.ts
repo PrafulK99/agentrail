@@ -124,6 +124,7 @@ import {
 } from '../../../modules/brand-vaults/version-events.js';
 import type { CapturePath } from '../../../modules/brand-vaults/capture-service.js';
 import {
+  PROBE_UNCLAIMED_SECONDS,
   probeCaptureUrl,
   UnclaimedProbeError,
 } from '../../../modules/simulations/probe-service.js';
@@ -221,8 +222,8 @@ const CAPTURE_WAIT = `${String(CAPTURE_WAIT_SECONDS)}s`;
  * How long one wait for another run of the workspace to end lasts: the
  * longest a run can take. A full run has at most seven capture rounds (seed,
  * round 1, other hosts' llms.txt, round 1's follow-up, section files, cited
- * pages, round 2) and the install probes' round, each waiting up to the
- * capture budget and buffer, and one research stage whose provider parts run
+ * pages, round 2). Budget another capture round for install probes, whose
+ * wait is shorter, and one research stage whose provider parts run
  * side by side, each polling up to 180 times, 10 seconds apart:
  * 8 × 2,400 s + 1,800 s = 21,000 s. The run
  * checks again after every wait, so this bounds only how late a lost
@@ -791,6 +792,11 @@ export function createBrandVaultResearchFunction(
             }),
           ),
         );
+        if (releases === 'unavailable') {
+          // Missing runner capacity gives no evidence that a CLI lost commands.
+          reads.push(...POINT_STATES['cli-command'].map(unreached));
+          return [];
+        }
         if (releases.length === 0) return [];
         for (let wait = 0; ; wait += 1) {
           const suffix = wait === 0 ? '' : `-${String(wait)}`;
@@ -825,7 +831,7 @@ export function createBrandVaultResearchFunction(
           // eslint-disable-next-line no-await-in-loop
           await step.waitForEvent(`wait-probe${suffix}`, {
             event: PROBE_REPORTED,
-            timeout: CAPTURE_WAIT,
+            timeout: `${String(PROBE_UNCLAIMED_SECONDS)}s`,
             if: `async.data.probeId == '${unended}'`,
           });
         }

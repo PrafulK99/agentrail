@@ -181,7 +181,7 @@ export async function endUnclaimedProbes(
     .where('state', '=', 'waiting')
     .where(
       'created_at',
-      '<',
+      '<=',
       sql<Date>`${input.now}::timestamptz - make_interval(secs => ${PROBE_UNCLAIMED_SECONDS})`,
     )
     .returning(['id', 'install_command'])
@@ -189,8 +189,9 @@ export async function endUnclaimedProbes(
 }
 
 /**
- * A waiting probe for each release, or the one already there: a release is
- * probed once, whichever workspace's research asked first. Returns every asked release's probe, found or inserted.
+ * Reuse work in flight, captures and real installation failures. A runner
+ * outage is retryable. Replace the id and clock together so old reports
+ * cannot end a new attempt, and concurrent requests share that attempt.
  */
 export async function insertOrFindProbes(
   executor: DatabaseExecutor,
@@ -212,7 +213,22 @@ export async function insertOrFindProbes(
       })),
     )
     .onConflict((conflict) =>
-      conflict.columns(['install_command', 'version']).doNothing(),
+      conflict
+        .columns(['install_command', 'version'])
+        .doUpdateSet({
+          id: sql<string>`excluded.id`,
+          cli: sql<string>`excluded.cli`,
+          state: 'waiting',
+          failure_cause: null,
+          ended_at: null,
+          created_at: sql<Date>`excluded.created_at`,
+          updated_at: sql<Date>`excluded.updated_at`,
+        })
+        .where('simulation_install_probes.state', '=', 'ended')
+        .where('simulation_install_probes.failure_cause', 'in', [
+          PROBE_UNCLAIMED_CAUSE,
+          PROBE_RUNNER_SILENT_CAUSE,
+        ]),
     )
     .execute();
   return findProbesOfReleases(executor, releases);
@@ -222,20 +238,23 @@ export async function insertOrFindProbes(
 export function findProbesOfReleases(
   executor: DatabaseExecutor,
   releases: readonly {
+    readonly probeId?: string;
     readonly version: string;
     readonly installCommand: string;
   }[],
 ) {
   return executor
     .selectFrom('simulation_install_probes')
-    .select(['id', 'state', 'capture_ids', 'install_command', 'version'])
+    .select(['id', 'cli', 'state', 'capture_ids', 'install_command', 'version'])
     .where((eb) =>
       eb.or(
         releases.map((release) =>
-          eb.and([
-            eb('install_command', '=', release.installCommand),
-            eb('version', '=', release.version),
-          ]),
+          release.probeId
+            ? eb('id', '=', release.probeId)
+            : eb.and([
+                eb('install_command', '=', release.installCommand),
+                eb('version', '=', release.version),
+              ]),
         ),
       ),
     )

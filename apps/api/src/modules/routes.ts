@@ -300,7 +300,7 @@ export interface AuthTenantDependencies {
     allowedOrigins: readonly string[];
     /** The web app's origin, which the MCP server's views link to. */
     webAppUrl: string;
-    /** The CLI's `--env` for this deployment; null where the CLI cannot reach it. */
+    /** Hosted deployments use --env. Core exposes its OAuth origin for --server. */
     cliEnvironment: 'prod' | 'dev' | null;
     /** The scope Agentrail's own sign-in server issues tokens with. */
     scope?: string;
@@ -321,6 +321,9 @@ function agentSetupOf(mcp: AuthTenantDependencies['mcp']): AgentSetup {
         mcpUrl: mcp.resource,
         readOnlyMcpUrl: mcp.readOnlyResource,
         cliEnvironment: mcp.cliEnvironment,
+        ...(mcp.registeredDeviceClients
+          ? { cliServer: mcp.authorizationServer }
+          : {}),
       }
     : { mcpUrl: null, readOnlyMcpUrl: null, cliEnvironment: null };
 }
@@ -374,7 +377,7 @@ function workflowManagementFor(
 async function registerDefinitions(
   app: FastifyInstance,
   authTenant: AuthTenantDependencies,
-  research: ResearchRequestedPublisher,
+  research: ResearchRequestedPublisher | undefined,
   snapshots: SnapshotReader | undefined,
   wakeRunner: (() => Promise<void>) | undefined,
 ): Promise<void> {
@@ -774,7 +777,7 @@ function agentToolServicesOf(
   wakeRunner: (() => Promise<void>) | undefined,
   readiness: ReadinessServices | undefined,
   feedback: FeedbackConfig | undefined,
-  research: ResearchRequestedPublisher,
+  research: ResearchRequestedPublisher | undefined,
   workflows: AgentToolServices['workflows'],
   workspaceIntegrations: WorkspaceIntegrations,
   snapshots: SnapshotReader | undefined,
@@ -883,7 +886,7 @@ export interface AgentToolServiceSettings {
   readonly simulations: SimulationsRouteOptions | undefined;
   readonly readiness: ReadinessModuleOptions | undefined;
   readonly feedback: FeedbackConfig | undefined;
-  readonly brandVaultResearch: ResearchRequestedPublisher;
+  readonly brandVaultResearch: ResearchRequestedPublisher | undefined;
   readonly brandDiscovery: RoutesOptions['brandDiscovery'];
   readonly workflowRequests: WorkflowRequestPublisher;
   readonly workflowGoalModelFor: RoutesOptions['workflowGoalModelFor'];
@@ -1172,7 +1175,7 @@ export interface RoutesOptions {
    */
   simulations?: SimulationsRouteOptions;
   /** Asks for Brand Vault research after the page's changes commit. */
-  brandVaultResearch: ResearchRequestedPublisher;
+  brandVaultResearch: ResearchRequestedPublisher | undefined;
   /** Emits Inngest cancel events when support stops all runs for an org. */
   cancelBrandVaultRuns?: BrandVaultRunCanceller;
   /**

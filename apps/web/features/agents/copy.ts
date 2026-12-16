@@ -38,8 +38,7 @@ export const agentsCopy = {
   setUpAgents: 'Set up Claude Code, Codex and Cursor',
   setUpAgentsHint:
     'Gives each one installed here the Agentrail skill and the MCP server, with the access chosen above, for all your projects. Each then signs in to Agentrail itself, and the command says how.',
-  cliUnavailable:
-    "The CLI works with Agentrail's hosted environments, and this deployment is not one of them. Connect through the MCP server above.",
+  cliUnavailable: 'CLI sign-in is unavailable on this server.',
   setupLoading: 'Loading how to connect…',
   setupFailed: 'How to connect could not be loaded.',
   setupRefreshFailed:

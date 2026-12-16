@@ -204,6 +204,7 @@ import type { InngestRuns } from '../../ports/inngest-runs.js';
  * worker captures every document research reads, into readiness's store.
  */
 export function createBrandVaultFunctions(input: {
+  readonly probeRunnerAvailable?: (() => Promise<boolean>) | undefined;
   readonly wakeRunner?: (() => Promise<void>) | undefined;
   inngest: Inngest;
   /** `sandbox`: research asks each capture request of its sandbox by event. */
@@ -243,6 +244,8 @@ export function createBrandVaultFunctions(input: {
   const { inngest, database, telemetry } = input;
   const research = createResearchService({
     database,
+    probeRunnerAvailable: input.probeRunnerAvailable,
+    probePublisher: createProbeReportedPublisher(inngest),
     wakeRunner: input.wakeRunner,
     store: input.store,
     ...(input.github ? { github: input.github } : {}),
@@ -330,6 +333,7 @@ import {
   type JudgingRequests,
 } from '../../modules/simulations/execution-service.js';
 import { createSimulationPreparationService } from '../../modules/simulations/preparation-service.js';
+import { createProbeReportedPublisher } from '../publishers/brand-vault-publisher.js';
 import { createSimulationProbeService } from '../../modules/simulations/probe-service.js';
 import { createSimulationPromptScheduleService } from '../../modules/simulations/prompt-schedule-service.js';
 import { createRunnerWorkService } from '../../modules/simulations/runner-work-service.js';
@@ -491,10 +495,11 @@ export function createSimulationFunctions(input: {
           leaseSeconds: input.leaseSeconds,
           ...(input.now ? { now: input.now } : {}),
         }),
-        // The sweep only ends probes; it reports none.
+        // The sweep publishes the same wake-up as a runner report.
         probes: createSimulationProbeService({
           database: input.database,
           reporting: undefined,
+          expiryPublisher: createProbeReportedPublisher(input.inngest),
           leaseSeconds: input.leaseSeconds,
           ...(input.now ? { now: input.now } : {}),
         }),
@@ -748,7 +753,10 @@ export function createAgentReadinessFunctions(input: {
 }
 
 import { createCustomerIoEmailSender } from '../../adapters/customer-io/customer-io-adapter.js';
-import { createNotificationEmailFunction } from './notifications/email.js';
+import {
+  createNotificationEmailFunction,
+  type SmtpSend,
+} from './notifications/email.js';
 
 /**
  * The email function exists whether or not the key does: an email asked for
@@ -757,13 +765,15 @@ import { createNotificationEmailFunction } from './notifications/email.js';
 export function createNotificationFunctions(input: {
   inngest: Inngest;
   customerIo?: CustomerIoConfig;
-}): InngestFunction.Like[] {
+  smtp?: SmtpSend | undefined;
+}) {
   return [
     createNotificationEmailFunction(
       input.inngest,
       input.customerIo
         ? createCustomerIoEmailSender(input.customerIo)
         : undefined,
+      input.smtp,
     ),
   ];
 }

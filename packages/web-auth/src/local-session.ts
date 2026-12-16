@@ -1,9 +1,12 @@
-import { createLocalAuthApi } from './local-api';
+import { createLocalAuthApi, type ClientAddress } from './local-api';
 import { RotationCoordinator } from './rotation';
 import { InvalidSealedSessionError, sealSession, unsealSession } from './seal';
 
-export function createLocalSessionAdapter(origin: string) {
-  const api = createLocalAuthApi(origin);
+export function createLocalSessionAdapter(
+  origin: string,
+  clientAddress?: ClientAddress,
+) {
+  const api = createLocalAuthApi(origin, clientAddress);
   const rotation = new RotationCoordinator(async (sealed) => {
     const session = await unsealSession(sealed);
     if (!session)

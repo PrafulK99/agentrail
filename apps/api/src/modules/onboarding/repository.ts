@@ -97,6 +97,7 @@ export function advanceOnboardingStep(
     expectedStep: OnboardingStep;
     nextStep: OnboardingStep;
     changedBy: string | null;
+    noticeDismissedAt?: Date;
     now: Date;
   },
 ): Promise<OnboardingRow | undefined> {
@@ -107,6 +108,9 @@ export function advanceOnboardingStep(
       failure_code: null,
       step_changed_at: input.now,
       step_changed_by: input.changedBy,
+      ...(input.noticeDismissedAt && {
+        notice_dismissed_at: input.noticeDismissedAt,
+      }),
       updated_at: input.now,
     })
     .where('org_id', '=', input.orgId)

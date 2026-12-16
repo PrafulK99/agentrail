@@ -2,7 +2,7 @@ import type { ZodTypeProvider } from '@fastify/type-provider-zod';
 import { parseCookie, stringifySetCookie } from 'cookie';
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 
-import { AuthenticationError } from '../../errors/index.js';
+import { ApplicationError, AuthenticationError } from '../../errors/index.js';
 import {
   acceptedResponseSchema,
   csrfHeadersSchema,
@@ -15,6 +15,17 @@ import {
   tokenRequestSchema,
 } from './schema.js';
 import type { IssuedSession, LocalAuthService } from './service.js';
+
+class SignupInvitationRequiredError extends ApplicationError {
+  readonly statusCode = 403;
+  readonly code = 'SIGNUP_INVITATION_REQUIRED';
+
+  constructor() {
+    super(
+      'Public signup is closed. Ask an administrator for an invitation or sign in with an existing account.',
+    );
+  }
+}
 
 interface LocalAuthRoutesOptions {
   service: LocalAuthService;
@@ -101,7 +112,9 @@ export const localAuthRoutes: FastifyPluginAsync<LocalAuthRoutesOptions> = (
       },
     },
     async (request, reply) => {
-      await service.signUp(request.body);
+      const result = await service.signUp(request.body);
+      if (result.kind === 'invitation_required')
+        throw new SignupInvitationRequiredError();
       return reply.code(202).send({ status: 'accepted' as const });
     },
   );

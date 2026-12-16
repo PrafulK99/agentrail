@@ -1,3 +1,4 @@
+import { publicErrorResponseSchema } from '@agentrail/contracts';
 import { parseSetCookie, stringifyCookie } from 'cookie';
 import { z } from 'zod';
 import type { RotationCredentials } from './rotation';
@@ -29,22 +30,32 @@ export const localSessionSchema = sessionSchema.extend({
 export type LocalSession = z.infer<typeof localSessionSchema>;
 
 export class LocalAuthError extends Error {
-  constructor(readonly status: number) {
+  constructor(
+    readonly status: number,
+    readonly code?: string,
+  ) {
     super(`Local auth returned HTTP ${status}`);
   }
 }
 
 type PasswordCredentials = { email: string; password: string };
 
-export function createLocalAuthApi(origin: string) {
+export type ClientAddress = () => Promise<string | null>;
+export function createLocalAuthApi(
+  origin: string,
+  clientAddress?: ClientAddress,
+) {
   const base = new URL(origin);
 
   async function post(path: string, body?: object, session?: LocalCredentials) {
+    // A rotation coordinator is shared by browsers. Never cache an address on it.
+    const address = await clientAddress?.();
     const response = await fetch(new URL(`/v1/auth/local/${path}`, base), {
       method: 'POST',
       cache: 'no-store',
       redirect: 'error',
       headers: {
+        ...(address ? { 'x-forwarded-for': address } : {}),
         ...(body ? { 'content-type': 'application/json' } : {}),
         ...(session
           ? {
@@ -57,6 +68,16 @@ export function createLocalAuthApi(origin: string) {
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
+    if (
+      path === 'signup' &&
+      response.status === 403 &&
+      response.headers.get('content-type')?.includes('application/json')
+    ) {
+      const refusal = publicErrorResponseSchema.safeParse(
+        await response.json(),
+      );
+      throw new LocalAuthError(response.status, refusal.data?.code);
+    }
     if (!response.ok) throw new LocalAuthError(response.status);
     return response;
   }

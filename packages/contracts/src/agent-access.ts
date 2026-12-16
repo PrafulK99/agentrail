@@ -53,14 +53,14 @@ export const connectedAppListQuerySchema = paginationQuerySchema
 
 /**
  * What a person needs to connect an agent to this deployment: the MCP
- * server's URLs and the CLI's `--env`. Null when this deployment has no MCP
- * server, or, for the CLI, when the CLI cannot reach it (a local API).
+ * server's URLs and the CLI's hosted environment or self-hosted origin.
  */
 export const agentSetupSchema = z
   .object({
     mcpUrl: z.url().nullable(),
     readOnlyMcpUrl: z.url().nullable(),
     cliEnvironment: z.enum(['prod', 'dev']).nullable(),
+    cliServer: z.url().optional(),
   })
   .strict()
   .meta({ id: 'AgentSetup' });

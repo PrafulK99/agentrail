@@ -101,9 +101,10 @@ const RESEARCH_REQUESTED_BY_ADMIN = 'brand_vault_research.requested';
 /** Admin research runs a Free organization may ask for each calendar month (UTC), across its workspaces. */
 export const FREE_MONTHLY_RESEARCH_REQUESTS = 1;
 
-/** An Admin's research request: sent, or refused because the Free allowance is spent. */
+/** An Admin's research request: sent, unavailable, or over the Free allowance. */
 export type ResearchRequestOutcome =
   | { readonly kind: 'requested' }
+  | { readonly kind: 'unavailable' }
   | {
       readonly kind: 'free_allowance_exhausted';
       readonly limit: number;
@@ -362,7 +363,7 @@ export function createBrandVaultService(input: {
   database: DatabaseRuntime['db'];
   snapshots: SnapshotReader | undefined;
   /** Asks for research after a change commits, and for an Admin's re-run. */
-  research: ResearchRequestedPublisher;
+  research: ResearchRequestedPublisher | undefined;
   /** Logs and reports a failure without changing the request's outcome. */
   reportFailure: (error: Error) => void;
   accessContext?: AccessContextService;
@@ -414,6 +415,7 @@ export function createBrandVaultService(input: {
 
   /** After the commit, never inside it; a send that fails leaves the change standing. */
   async function requestPersonRun(scope: Scope): Promise<void> {
+    if (!research) return;
     try {
       await research.publish({
         name: RESEARCH_REQUESTED,
@@ -944,6 +946,7 @@ export function createBrandVaultService(input: {
     async requestResearch(context, workspaceId) {
       const decided = await database.transaction().execute(async (tx) => {
         const { admin, scope } = await lockedScope(tx, context, workspaceId);
+        if (!research) return { kind: 'unavailable' } as const;
         if ((await findPlanTier(tx, scope.orgId)) === 'free') {
           // lockedScope takes only share locks, so without this two requests
           // at once would both count none used and both be sent. The lock is
@@ -969,10 +972,10 @@ export function createBrandVaultService(input: {
           metadata: { workspaceId: scope.workspaceId },
           correlationId: null,
         });
-        return { kind: 'requested', scope } as const;
+        return { kind: 'requested', scope, research } as const;
       });
-      if (decided.kind === 'free_allowance_exhausted') return decided;
-      await research.publish({
+      if (decided.kind !== 'requested') return decided;
+      await decided.research.publish({
         name: RESEARCH_REQUESTED,
         data: { schemaVersion: 1, ...decided.scope, trigger: 'admin' },
       });

@@ -1,5 +1,6 @@
 /** Outcomes a credential action can return. Success navigates instead. */
 export type AuthRejection =
+  | 'invitation-required'
   | 'invalid'
   | 'exists'
   | 'rate-limited'

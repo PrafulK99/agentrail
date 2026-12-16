@@ -334,6 +334,40 @@ describe('Core sign-in (AUTH_PROVIDER=local)', () => {
         };
         expect(scoped.organizationId).toBe(organization.org_ref);
 
+        const workspace = await runtime.db
+          .selectFrom('workspaces')
+          .select('id')
+          .where('org_id', '=', orgId)
+          .executeTakeFirstOrThrow();
+        const setup = await app.inject({
+          method: 'POST',
+          url: `/v1/workspaces/${workspace.id}/onboarding/advance`,
+          headers: bearer(scoped),
+          payload: {},
+        });
+        expect(setup.statusCode, setup.body).toBe(200);
+        expect(setup.json()).toEqual({
+          step: 'done',
+          failed: false,
+          readyNotice: false,
+        });
+        const research = await app.inject({
+          method: 'POST',
+          url: `/v1/workspaces/${workspace.id}/brand-vault/research`,
+          headers: bearer(scoped),
+        });
+        expect(research.statusCode, research.body).toBe(409);
+        expect(research.json()).toMatchObject({
+          code: 'BRAND_RESEARCH_UNAVAILABLE',
+        });
+        expect(research.body).toContain('ANTHROPIC_API_KEY');
+        const absent = await app.inject({
+          method: 'POST',
+          url: `/v1/workspaces/${randomUUID()}/brand-vault/research`,
+          headers: bearer(scoped),
+        });
+        expect(absent.statusCode, absent.body).toBe(404);
+
         // An invitation, mailed with its acceptance link, accepted by a
         // teammate who signs up for it.
         const issued = await app.inject({
@@ -354,7 +388,49 @@ describe('Core sign-in (AUTH_PROVIDER=local)', () => {
         );
         expect(invitationToken).toMatch(/^linv_[0-9a-f]{32}\./u);
 
-        await signUpAndVerify(app, sent, 'member@example.com', 'member-pass');
+        // Closing public signup must still admit the invited teammate and
+        // let an existing account log in.
+        const closed = await localApp(runtime, sent, logLines, {
+          AGENTRAIL_ALLOW_SIGNUPS: 'false',
+          MCP_RESOURCE: `https://${MCP_HOST}/mcp`,
+        });
+        try {
+          const refused = await closed.inject({
+            method: 'POST',
+            url: '/v1/auth/local/signup',
+            payload: {
+              email: 'stranger@example.com',
+              password: 'new-password',
+            },
+          });
+          expect(refused.statusCode, refused.body).toBe(403);
+          expect(refused.json()).toMatchObject({
+            code: 'SIGNUP_INVITATION_REQUIRED',
+          });
+          expect(refused.body).toContain('invitation');
+          const existing = await logIn(
+            closed,
+            'admin@example.com',
+            'first-password',
+          );
+          const commands = await closed.inject({
+            method: 'GET',
+            url: '/v1/agent-setup',
+            headers: bearer(existing),
+          });
+          expect(commands.json()).toMatchObject({
+            cliServer: `https://${MCP_HOST}`,
+            cliEnvironment: null,
+          });
+          await signUpAndVerify(
+            closed,
+            sent,
+            'member@example.com',
+            'member-pass',
+          );
+        } finally {
+          await closed.close();
+        }
         const member = await logIn(app, 'member@example.com', 'member-pass');
         const memberBootstrap = await app.inject({
           method: 'POST',
