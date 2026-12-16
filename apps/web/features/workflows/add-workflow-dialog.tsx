@@ -82,12 +82,12 @@ export function AddWorkflowDialog({
         if (!next && !create.isPending) onClose();
       }}
     >
-      <DialogContent aria-describedby={undefined} className="sm:max-w-lg">
+      <DialogContent aria-describedby={undefined} className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>{copy.addTitle}</DialogTitle>
         </DialogHeader>
         <form
-          className="flex flex-col gap-4"
+          className="flex min-w-0 flex-col gap-4"
           onSubmit={(event) => {
             event.preventDefault();
             submit();

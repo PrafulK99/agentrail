@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@agentrail/ui/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -59,6 +59,13 @@ function Shell({ children }: { children: ReactNode }) {
       : { page: activeDestination.label, intro: activeDestination.intro };
   const [sidePanel, setSidePanel] = useState<HTMLElement | null>(null);
   const [topBarActions, setTopBarActions] = useState<HTMLElement | null>(null);
+  const mainRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    main.scrollTop = 0;
+    main.scrollLeft = 0;
+  }, [pathname]);
   const dockedPanel = <div ref={setSidePanel} className="contents" />;
   const column = (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background">
@@ -108,8 +115,9 @@ function Shell({ children }: { children: ReactNode }) {
             page's last content scrolls clear of the floating raccoon. */}
       <main
         id="main-content"
+        ref={mainRef}
         tabIndex={-1}
-        className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-auto px-10 pt-8 pb-[var(--ask-coon-clearance)] outline-none"
+        className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-auto px-10 pt-8 pb-[var(--ask-coon-clearance)] outline-none [scrollbar-gutter:stable]"
       >
         <SidePanelContext value={sidePanel}>
           <TopBarActionsContext value={topBarActions}>

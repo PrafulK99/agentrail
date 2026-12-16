@@ -61,7 +61,7 @@ export function TagGroupFilter({
   groups: readonly string[];
   counts: ReadonlyMap<string, number>;
   value: string | undefined;
-  total: number;
+  total: number | undefined;
   onChange: (group: string | undefined) => void;
 }) {
   const all = '';
@@ -84,9 +84,11 @@ export function TagGroupFilter({
         >
           <DropdownMenuRadioItem value={all}>
             {copy.all}{' '}
-            <span className="ml-auto tabular-nums text-muted-foreground">
-              {total}
-            </span>
+            {total !== undefined ? (
+              <span className="ml-auto tabular-nums text-muted-foreground">
+                {total}
+              </span>
+            ) : null}
           </DropdownMenuRadioItem>
           {groups.map((group) => (
             <DropdownMenuRadioItem key={group} value={group.toLowerCase()}>

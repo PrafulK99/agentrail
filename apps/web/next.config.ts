@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
   // PostHog ingestion paths end in a slash. Next would otherwise 308 them and
   // drop the POST body before the `/relay` rewrite runs.
   skipTrailingSlashRedirect: true,
+  experimental: {
+    staleTimes: {
+      dynamic: 30,
+    },
+  },
   // Overview moved into Settings; older links and bookmarks still land there.
   redirects() {
     return Promise.resolve([

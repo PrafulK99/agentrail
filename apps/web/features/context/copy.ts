@@ -33,6 +33,7 @@ export const contextCopy = {
   skipNavigation: 'Skip to content',
   switching: 'Switching organization…',
   loading: 'Loading your organization…',
+  loadingPage: 'Loading page…',
   chooseWorkspace: (name: string) =>
     `Switch workspace (current workspace: ${name})`,
   choose: 'Switch organization',
