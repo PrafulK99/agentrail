@@ -31,15 +31,15 @@ export class FixPromptError extends Error {
 
 /**
  * The `agentrail check` command that scans the same targets the same way,
- * each URL in single quotes for a shell. A URL's href never holds a single
- * quote (http and https encode it in the query); a backtick, which only a
- * query can hold, is written %60 so it cannot close a code span.
+ * each URL in single quotes for a shell. Single quotes inside a URL path are
+ * escaped as `'\''`; a backtick is written %60 so it cannot close a code span.
  */
 export function rerunCommand(
   targets: readonly Surface[],
   emulateAgents: boolean,
 ): string {
-  const quoted = (url: string) => `'${url.replace(/`/g, '%60')}'`;
+  const quoted = (url: string) =>
+    `'${url.replace(/`/g, '%60').replace(/'/g, "'\\''")}'`;
   const parts = ['npx agentrail-cli check'];
   for (const target of targets)
     switch (target.kind) {
@@ -156,14 +156,14 @@ export function fixPrompt(input: {
     findings,
     targets: input.targets,
   });
-  if (!prompt.includes(CLOUD_CLOSING))
+  const trimmed = prompt.trimEnd();
+  if (!trimmed.endsWith(CLOUD_CLOSING))
     throw new FixPromptError(
       'The fix-steps prompt no longer ends with the sentence agentrail check replaces',
     );
+  const trailing = prompt.slice(trimmed.length);
+  const replacement = `After publication, inspect the public response and re-run \`${rerunCommand(input.targets, input.emulateAgents)}\` to verify the fixes.`;
   return plainPrompt(
-    prompt.replace(
-      CLOUD_CLOSING,
-      `After publication, inspect the public response and re-run \`${rerunCommand(input.targets, input.emulateAgents)}\` to verify the fixes.`,
-    ),
+    `${trimmed.slice(0, -CLOUD_CLOSING.length)}${replacement}${trailing}`,
   );
 }

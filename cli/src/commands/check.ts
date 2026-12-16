@@ -39,6 +39,7 @@ import {
   plain,
   renderMarkdown,
   renderTable,
+  terminalSafe,
 } from '../check/report.js';
 import { causeOf, CliError, EXIT, type ExitCode } from '../errors.js';
 import { VERSION } from '../version.js';
@@ -454,7 +455,7 @@ async function check(io: CheckIo, argv: readonly string[]): Promise<ExitCode> {
 
   if (comparison !== undefined && comparison.profileMismatch.length > 0)
     io.stderr.write(
-      `The baseline's profile differs: ${comparison.profileMismatch.join(', ')}; the scores may not compare.\n`,
+      `The baseline's profile differs: ${terminalSafe(comparison.profileMismatch.join(', '), 200)}; the scores may not compare.\n`,
     );
   if (belowThreshold)
     io.stderr.write(

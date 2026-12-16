@@ -78,8 +78,12 @@ export async function readBaseline(path: string): Promise<Baseline> {
     if (
       code === 'ENOENT' ||
       code === 'EACCES' ||
+      code === 'EPERM' ||
       code === 'EISDIR' ||
-      code === 'ENOTDIR'
+      code === 'ENOTDIR' ||
+      code === 'ENAMETOOLONG' ||
+      code === 'ELOOP' ||
+      code === 'EINVAL'
     )
       throw new BaselineError(`it could not be read (${code})`);
     throw error;
@@ -120,6 +124,7 @@ export function parseBaseline(value: unknown): Baseline {
   )
     throw wrong('"profile" lacks kind, browser, emulateAgents or method');
   if (!Array.isArray(value.checks)) throw wrong('"checks" is not a list');
+  const seenIds = new Set<string>();
   const checks = (value.checks as unknown[]).map((row, index) => {
     if (
       !isObject(row) ||
@@ -131,6 +136,9 @@ export function parseBaseline(value: unknown): Baseline {
       throw wrong(
         `"checks[${String(index)}]" lacks an id, a known status or counted`,
       );
+    if (seenIds.has(row.id))
+      throw wrong(`"checks" contains duplicate id "${row.id}"`);
+    seenIds.add(row.id);
     return {
       id: row.id,
       status: row.status as ReadinessCheckResult['status'],

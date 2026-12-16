@@ -421,7 +421,7 @@ function baselineTable(
   if (comparison.profileMismatch.length > 0)
     lines.push(
       style.yellow(
-        `  The baseline's profile differs: ${comparison.profileMismatch.join(', ')}; the scores may not compare.`,
+        `  The baseline's profile differs: ${terminalSafe(comparison.profileMismatch.join(', '), 200)}; the scores may not compare.`,
       ),
     );
   return lines;
@@ -548,7 +548,7 @@ function baselineMarkdown(
   ];
   if (comparison.profileMismatch.length > 0)
     lines.push(
-      `The baseline's profile differs: ${comparison.profileMismatch.join(', ')}. The scores may not compare.`,
+      `The baseline's profile differs: ${markdownSafe(comparison.profileMismatch.join(', '))}. The scores may not compare.`,
       '',
     );
   const changes = [
