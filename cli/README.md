@@ -1,25 +1,83 @@
 # agentrail-cli
 
-The Agentrail command line.
+The Agentrail command line. Two halves that share one package:
 
-- **`agentrail check <url>`** tests whether AI agents can discover, read, and
-  use a site, its docs, API and MCP server. It runs on your machine, needs no
-  account, and contacts only the site you scan: no request to Agentrail, no
-  telemetry, no update check. See the
-  [repository README](https://github.com/agentrail-co/agentrail#readme).
-- **Signed-in commands.** Sign in once, then use every Agentrail Cloud tool —
-  competitors, prompts, evaluations, simulation runs, the brand knowledge
-  base — from a terminal or from an AI coding agent.
+- **`agentrail check <url>`**: no account, no sign-in. Tests whether AI
+  agents can discover, read, and use a site, its docs, API and MCP server. It
+  runs on your machine and contacts only the site you scan: no request to
+  Agentrail, no telemetry, no update check.
+- **Signed-in commands**: every Agentrail tool (competitors, prompts,
+  evaluations, simulation runs, the brand knowledge base) from a terminal or
+  an AI coding agent, against Agentrail Cloud or your own self-hosted Core.
+
+## `agentrail check`: no signup
 
 ```sh
 npx agentrail-cli check http://localhost:3000
 ```
 
-Signed-in commands use Agentrail Cloud by default.
+A run against the repository's synthetic demo site
+(`node examples/demo-site/server.mjs`):
 
-For a self-hosted server, pass `--server` on each signed-in command or set
-`AGENTRAIL_SERVER` once for the shell. The flag takes precedence, and
-`status` is an alias for `whoami`.
+```text
+  Agentrail Readiness 0.3.0   http://127.0.0.1:4321/
+  Profile   local · HTTP only · User-Agent Agentrail-Readiness/0.3.0 (+https://www.agentrail.co/docs/guides/agent-readiness)
+  Catalog   139 checks: 93 scored · 46 emerging (run and shown, never scored)
+  Counted   35 of 93 scored checks; the rest are listed below and left out of the score
+
+  Score 69/100 (C)   local profile; not comparable with Cloud leaderboard scores
+
+  Layer      Weight  Score  Passed  Not counted
+  discovery     20     67     2/3  2 not applicable · 2 need Cloud site facts · 3 Cloud-only lookups
+  access        30     79   11/18  2 need Cloud site facts · 2 need --emulate-agents
+  usability     40     63    8/14  22 not applicable · 6 need Cloud site facts · 1 Cloud-only lookup · 11 need a rendered page (Cloud; --browser planned) · 1 not observed · 1 not judged
+  payments      10      —     0/0  5 not applicable
+
+  Falling short (14; top 5 by score gain)
+  ✗ ard-catalog             +8  No /.well-known/ard.json, no same-site rel="ard" link, and no legacy /.well-known/ai-catalog.json.
+  ✗ oauth-support           +5  No OAuth or OpenID Connect server metadata found.
+  ! content-no-js           +4  1 of 3 other pages read have almost no text without JavaScript, such as http://127.0.0.1:4321/pricing.
+  ✗ api-error-model         +3  No error schema and no typed error responses in the API description.
+  ✗ api-versioning-policy   +3  No versioning in the URL or headers and no deprecation markers.
+
+  Not counted   29 not applicable · 10 need site facts Agentrail Cloud decides with a model · 4 Cloud-only lookups · 11 need a rendered page (Cloud; --browser planned) · 2 need --emulate-agents · 1 not observed by this run · 1 not judged by the scoring method
+  Emerging      7 of 46 passed (not scored)
+  More          --format markdown for the full list · --format json for CI · --fix-prompt for a coding agent
+  Cloud         Full score (rendered pages, registry lookups, site facts): https://www.agentrail.co/agent-readiness
+```
+
+The Cloud line is printed text: the run makes no request to that address.
+
+```sh
+# Compare with an earlier report: exit 1 on a regression (a lower score,
+# or a check that passed now falling short), even without --fail-below.
+npx agentrail-cli check https://example.com --format json > baseline.json
+npx agentrail-cli check http://localhost:3000 --baseline baseline.json
+
+# Only the fix-steps prompt, for a coding agent or the clipboard.
+npx agentrail-cli check http://localhost:3000 --fix-prompt-only | pbcopy
+```
+
+`--docs` and `--api` add a site's other surfaces, `--format markdown` writes
+a GitHub Job Summary, and `--fail-below <n>` fails CI under a score.
+`agentrail check --help` lists every option. In GitHub Actions, use the
+[Agentrail Readiness Action](https://github.com/agentrail-co/agentrail/tree/main/action#readme).
+
+## Signed-in commands
+
+### Agentrail Cloud
+
+```sh
+agentrail login              # sign in in your browser
+```
+
+Signed-in commands use Agentrail Cloud unless you name another server.
+
+### Self-hosted Core
+
+Pass `--server` on each signed-in command, or set `AGENTRAIL_SERVER` once
+for the shell. The flag takes precedence, and `status` is an alias for
+`whoami`.
 
 ```sh
 agentrail login --server http://localhost:3000
@@ -101,9 +159,10 @@ just `agentrail`: it belongs to someone else.
 
 ## Exit codes
 
-`agentrail check` uses 0 (at or above `--fail-below`), 1 (below it), 2 (a
-bad flag, or a URL the local URL policy refuses), 4 (the target could not
-be reached) and 5 (an unexpected error: please report it; `DEBUG=1` prints
+`agentrail check` uses 0 (at or above `--fail-below`, with no regression
+against `--baseline`), 1 (below it, or regressed against `--baseline`), 2 (a
+bad flag, a URL the local URL policy refuses, or a `--baseline` file that is
+not a readable JSON report), 4 (the target could not be reached) and 5 (an unexpected error: please report it; `DEBUG=1` prints
 the stack); it never signs in, so never 3. The signed-in commands:
 
 | Code | Meaning                                                                                                      |
