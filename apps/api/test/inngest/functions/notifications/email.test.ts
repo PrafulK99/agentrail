@@ -140,6 +140,18 @@ describe('notification email function', () => {
     ]);
   });
 
+  it.each(['journey_alert_first', 'journey_alert_summary'])(
+    'rejects malformed %s data before attempting delivery',
+    async (type) => {
+      const sender = senderThatAnswers(() => Promise.resolve());
+      const result = await new InngestTestEngine({
+        function: createNotificationEmailFunction(inngest(), sender),
+      }).execute({ events: [{ ...EVENT, data: { ...EVENT.data, type } }] });
+      expect(result.error).toMatchObject({ name: 'EventContractError' });
+      expect(sender.sent).toEqual([]);
+    },
+  );
+
   it('sends the requested type as the template, to the requested address', async () => {
     const sender = senderThatAnswers(() => Promise.resolve());
 

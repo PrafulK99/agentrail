@@ -1,4 +1,5 @@
 import type { Inngest } from 'inngest';
+import { ZodError } from 'zod';
 
 import { notificationCatalog } from '../../../modules/notifications/catalog.js';
 import { EventContractError } from '../../event-contract-error.js';
@@ -72,13 +73,10 @@ function journeyMail(type: string, data: Record<string, unknown>) {
 }
 
 /**
- * Sends one requested email. Registered whether or not a provider key is
- * set: without one, the send fails naming the key and is reported, rather
- * than the event reaching nothing.
- *
- * A refusal and a missing key are `NonRetriableError`s, so Inngest stops at
- * once; anything else is retried. The final failure reaches Sentry through
- * the failed-job reporter, under its own class.
+ * Sends through the configured provider. Without it, Core can deliver
+ * journey alerts and summaries through SMTP. Other templates need the provider.
+ * Invalid payloads, refusals and missing configuration stop without retries.
+ * Transient delivery failures are retried and final failures reach Sentry.
  */
 export function createNotificationEmailFunction(
   inngest: Inngest,
@@ -99,9 +97,17 @@ export function createNotificationEmailFunction(
         });
       }
       const { type, to, data } = parsed.data;
+      let mail;
+      try {
+        mail = journeyMail(type, data);
+      } catch (error) {
+        if (!(error instanceof ZodError)) throw error;
+        throw new EventContractError('Notification email contract failed', {
+          cause: error,
+        });
+      }
       await step.run('send-email', async () => {
         if (!emailSender) {
-          const mail = journeyMail(type, data);
           if (mail && smtp) return smtp(to, mail.subject, mail.text);
           if (mail)
             throw new EmailSenderNotConfiguredError(

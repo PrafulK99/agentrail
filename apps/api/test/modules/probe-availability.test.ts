@@ -28,8 +28,8 @@ it('publishes expiry even in the scheduled sweep without a capture store', async
   });
 });
 
-it.each(['runner', 'image'])(
-  'skips a probe when the %s is missing',
+it.each(['runner', 'image', 'link-back'])(
+  'distinguishes missing %s when skipping a probe',
   async (missing) => {
     const image = vi.spyOn(catalogue, 'findAgentImage').mockResolvedValue(
       missing === 'image'
@@ -81,12 +81,12 @@ it.each(['runner', 'image'])(
             key: 'npm:example',
             status: 'found',
             repository: null,
-            registryName: 'com.example/cli',
+            registryName: missing === 'link-back' ? null : 'com.example/cli',
           },
         ],
       },
     );
-    expect(releases).toEqual([]);
+    expect(releases).toEqual(missing === 'link-back' ? [] : 'unavailable');
     if (missing === 'image')
       expect(image).toHaveBeenCalledWith(database, 'do-nothing');
     expect(enqueue).not.toHaveBeenCalled();

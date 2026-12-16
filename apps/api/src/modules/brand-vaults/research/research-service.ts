@@ -630,7 +630,8 @@ export interface ResearchService {
    * A probe for each CLI release the candidates name with an install command, when its package links back to the company
    * (the verifier's `linksBack`): an npm search also lists other people's
    * CLIs. Found when any workspace's research already asked for that
-   * release, inserted otherwise. Returns the releases asked.
+   * release, inserted otherwise. An empty list means no verified release.
+   * Only a verified release without an image or runner is unavailable.
    */
   requestProbes(
     scope: Scope,
@@ -641,7 +642,7 @@ export interface ResearchService {
       /** The registry reads of every round so far. */
       readonly packages: readonly PackageRecord[];
     },
-  ): Promise<ProbeRelease[]>;
+  ): Promise<ProbeRelease[] | 'unavailable'>;
   /**
    * The asked releases' probes as they stand: the ones still waiting or
    * running, and each ended probe's help outputs as `cli_help` documents;
@@ -1497,9 +1498,6 @@ export function createResearchService(deps: {
     async requestProbes(scope, input) {
       const all = probeReleases(input.candidates);
       if (all.length === 0) return [];
-      if (!(await findAgentImage(database, DO_NOTHING_AGENT.agent))) return [];
-      if (deps.probeRunnerAvailable && !(await deps.probeRunnerAvailable()))
-        return [];
       // A release is installed only when its package links back to the
       // company, by the verifier's own rule: an npm search for "Buildrunner"
       // lists strangers' `buildrunner` and `buildrunner-cli`, and a name
@@ -1559,6 +1557,11 @@ export function createResearchService(deps: {
           linksBack(subject(pkg), { ...context, namedInOwnDocs: named })
         );
       });
+      if (releases.length === 0) return [];
+      if (!(await findAgentImage(database, DO_NOTHING_AGENT.agent)))
+        return 'unavailable';
+      if (deps.probeRunnerAvailable && !(await deps.probeRunnerAvailable()))
+        return 'unavailable';
       const probes = await insertOrFindProbes(database, releases);
       if (probes.some((probe) => probe.state === 'waiting'))
         await deps.wakeRunner?.();
@@ -3148,9 +3151,7 @@ export function withNamedJobProducts(
  * with its binary and its latest version, all from the registry reader.
  * A package with several binaries is probed through its first.
  */
-export function probeReleases(
-  candidates: readonly Candidate[],
-): ProbeRelease[] {
+function probeReleases(candidates: readonly Candidate[]): ProbeRelease[] {
   const byEntity = new Map<string, Candidate[]>();
   for (const candidate of candidates) {
     if (candidate.entity.kind !== 'cli') continue;

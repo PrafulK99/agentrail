@@ -2469,8 +2469,10 @@ describe('Brand Vault decide and publish', () => {
           },
         );
 
-        expect(asked.map((release) => release.installCommand)).toEqual([
-          'npm i -g mailer-cli@1.0.0',
+        expect(asked).toEqual([
+          expect.objectContaining({
+            installCommand: 'npm i -g mailer-cli@1.0.0',
+          }),
         ]);
         expect(
           await runtime.db

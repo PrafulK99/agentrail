@@ -96,7 +96,7 @@ function ToolsScreen() {
       onSubmit={(event) => {
         event.preventDefault();
         if (!admin || advance.isPending) return;
-        advance.mutate(undefined, {
+        advance.mutate('researching', {
           onSuccess: () => router.push(routes.productHome),
         });
       }}

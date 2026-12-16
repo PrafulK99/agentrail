@@ -28,7 +28,7 @@ export function useAdvanceSetupMutation() {
   const { api, scope } = useWorkspaceScope();
   const cache = useQueryClient();
   return useMutation({
-    mutationFn: (step: OnboardingStep | undefined) =>
+    mutationFn: (step: OnboardingStep) =>
       advanceSetup(api, scope.workspaceId, step),
     onSuccess: (progress) =>
       cache.setQueryData(setupKeys.progress(scope), progress),

@@ -53,7 +53,7 @@ export class FreeResearchAllowanceExhaustedError extends ApplicationError {
 
 class ResearchUnavailableError extends ApplicationError {
   readonly code = 'BRAND_RESEARCH_UNAVAILABLE';
-  readonly statusCode = 503;
+  readonly statusCode = 409;
   constructor() {
     super(
       'Brand Vault research is unavailable. Ask your administrator to configure ANTHROPIC_API_KEY and restart the API.',
@@ -256,6 +256,8 @@ export const brandVaultRoutes: FastifyPluginAsync<BrandVaultRoutesOptions> = (
       schema: {
         operationId: 'requestBrandVaultResearch',
         summary: 'Run Brand Vault research again',
+        description:
+          'Returns 409 BRAND_RESEARCH_UNAVAILABLE when research is not configured for an existing workspace.',
         params: brandVaultWorkspaceParamsSchema,
         response: { 202: brandVaultResearchRequestResponseSchema },
       },

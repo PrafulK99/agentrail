@@ -38,12 +38,15 @@ export const dismissReadyNotice = (api: Api, workspaceId: string) =>
     { method: 'POST' },
   );
 
-// The server chooses the first step from the available providers. A retry
-// names the failed step so a stale click cannot advance a different one.
+// Carries the step the screen is showing, so a repeated click or a second
+// Admin acting at the same time is answered with the current state rather than
+// advancing twice. Starting sends `researching`: with no flow yet the API
+// ignores it and starts one, and a stale "not started" screen is answered with
+// the current step instead of continuing someone else's review.
 export const advanceSetup = (
   api: Api,
   workspaceId: string,
-  step?: OnboardingStep,
+  step: OnboardingStep,
 ) =>
   api(`${setupPath(workspaceId)}/advance`, onboardingResponseSchema, {
     method: 'POST',

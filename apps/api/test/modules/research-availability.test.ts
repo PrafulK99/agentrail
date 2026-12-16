@@ -60,9 +60,11 @@ it('answers a stale retry without attributing a missing provider to the Free pla
     step: 'researching',
     failure_code: 'unavailable',
   } as rows.OnboardingRow);
-  const finish = vi
-    .spyOn(rows, 'advanceOnboardingStep')
-    .mockResolvedValue(undefined);
+  const finish = vi.spyOn(rows, 'advanceOnboardingStep').mockResolvedValue({
+    step: 'done',
+    failure_code: null,
+    notice_dismissed_at: new Date(),
+  } as rows.OnboardingRow);
   const onboarding = createOnboardingService({
     database,
     accessContext,
@@ -71,7 +73,20 @@ it('answers a stale retry without attributing a missing provider to the Free pla
   await expect(
     onboarding.advance(admin, 'workspace', { step: 'researching' }),
   ).resolves.toEqual({ step: 'done', failed: false, readyNotice: false });
-  expect(finish).not.toHaveBeenCalled();
+  expect(finish).toHaveBeenCalledWith(
+    database,
+    expect.objectContaining({
+      expectedStep: 'researching',
+      nextStep: 'done',
+      changedBy: null,
+    }),
+  );
+  expect(audits.append).not.toHaveBeenCalledWith(
+    database,
+    expect.objectContaining({
+      action: 'onboarding.finished_on_free_plan',
+    }),
+  );
 });
 
 it('refuses manual research before counting an unavailable run against the workspace', async () => {

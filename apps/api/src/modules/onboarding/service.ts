@@ -21,6 +21,7 @@ import {
 } from '../../audit/audit-writer.js';
 import {
   ConflictError,
+  InvariantViolationError,
   SetupProviderUnavailableError,
   recordNotFound,
 } from '../../errors/index.js';
@@ -48,6 +49,8 @@ const ONBOARDING_RESOURCE = 'onboarding';
 const ONBOARDING_STARTED = 'onboarding.started';
 const ONBOARDING_STAGE_STORED = 'onboarding.stage_stored';
 const ONBOARDING_NOTICE_DISMISSED = 'onboarding.notice_dismissed';
+const ONBOARDING_FINISHED_WITHOUT_PROVIDER =
+  'onboarding.finished_without_provider';
 const ONBOARDING_FINISHED_ON_FREE_PLAN = 'onboarding.finished_on_free_plan';
 const ONBOARDING_SIGN_UP_ASK_DISMISSED = 'onboarding.sign_up_ask_dismissed';
 
@@ -202,12 +205,38 @@ export function createOnboardingService(input: {
     now = () => new Date(),
   } = input;
 
-  // Older deployments could leave a workspace waiting for a consumer
-  // that was never registered. Stop polling those rows on the next read.
-  function progress(row: OnboardingRow): OnboardingResponse {
-    if (!publisher && isAutomatic(row.step))
-      return { step: 'done', failed: false, readyNotice: false };
-    return viewOf(row);
+  // Older deployments could start an automatic stage without a consumer.
+  // Recheck under the row lock so a concurrent completion keeps its notice.
+  async function lockProgress(tx: DatabaseExecutor, scope: Scope) {
+    const row = await lockOnboarding(tx, scope);
+    if (publisher || !row || !isAutomatic(row.step)) return row;
+    const changedAt = now();
+    const finished = await advanceOnboardingStep(tx, {
+      ...scope,
+      expectedStep: row.step,
+      nextStep: 'done',
+      changedBy: null,
+      now: changedAt,
+      noticeDismissedAt: changedAt,
+    });
+    if (!finished)
+      throw new InvariantViolationError(
+        'Locked onboarding stage could not be completed',
+      );
+    await audits.append(tx, {
+      orgId: scope.orgId,
+      attribution: {
+        caller: { type: 'system', ref: 'onboarding' },
+        authorityUserId: null,
+        authenticationMode: 'system',
+      },
+      action: ONBOARDING_FINISHED_WITHOUT_PROVIDER,
+      resourceType: ONBOARDING_RESOURCE,
+      resourceId: finished.id,
+      metadata: { workspaceId: scope.workspaceId, step: row.step },
+      correlationId: null,
+    });
+    return finished;
   }
 
   /**
@@ -291,11 +320,17 @@ export function createOnboardingService(input: {
         context,
         workspaceId,
       );
-      const row = await findOnboarding(database, {
+      const scope = {
         orgId: workspace.orgId,
         workspaceId: workspace.workspaceId,
-      });
-      return row ? { kind: 'state', state: progress(row) } : { kind: 'absent' };
+      };
+      let row = await findOnboarding(database, scope);
+      if (!publisher && row && isAutomatic(row.step)) {
+        row = await database
+          .transaction()
+          .execute((tx) => lockProgress(tx, scope));
+      }
+      return row ? { kind: 'state', state: viewOf(row) } : { kind: 'absent' };
     },
 
     async advance(context, workspaceId, request) {
@@ -318,7 +353,7 @@ export function createOnboardingService(input: {
           throw recordNotFound('workspace');
         }
         const scope = { orgId: admin.orgId, workspaceId: workspace.id };
-        const existing = await lockOnboarding(tx, scope);
+        const existing = await lockProgress(tx, scope);
         // A provider and a plan permitting automatic stages are both required.
         // A concurrent plan change takes effect on the next advance.
         const automatic =
@@ -339,7 +374,7 @@ export function createOnboardingService(input: {
           if (!created) {
             return {
               scope,
-              row: await lockOnboarding(tx, scope),
+              row: await lockProgress(tx, scope),
               dispatch: null,
             };
           }
@@ -413,7 +448,7 @@ export function createOnboardingService(input: {
       }
       return decided.dispatch
         ? dispatch(decided.scope, decided.row, decided.dispatch)
-        : progress(decided.row);
+        : viewOf(decided.row);
     },
 
     async dismissReadyNotice(context, workspaceId) {
@@ -433,7 +468,7 @@ export function createOnboardingService(input: {
         });
         if (!workspace) throw recordNotFound('workspace');
         const scope = { orgId: member.orgId, workspaceId: workspace.id };
-        const row = await lockOnboarding(tx, scope);
+        const row = await lockProgress(tx, scope);
         if (!row) return { kind: 'absent' } as const;
         const dismissed = await dismissOnboardingNotice(tx, {
           ...scope,
@@ -441,7 +476,7 @@ export function createOnboardingService(input: {
         });
         // Already dismissed, or not done yet: the current view answers a
         // stale screen better than an error, as advance answers a stale step.
-        if (!dismissed) return { kind: 'state', state: progress(row) } as const;
+        if (!dismissed) return { kind: 'state', state: viewOf(row) } as const;
         await audits.append(tx, {
           orgId: scope.orgId,
           attribution: member.attribution,

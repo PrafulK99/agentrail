@@ -1,3 +1,4 @@
+import { publicErrorResponseSchema } from '@agentrail/contracts';
 import { parseSetCookie, stringifyCookie } from 'cookie';
 import { z } from 'zod';
 import type { RotationCredentials } from './rotation';
@@ -29,7 +30,10 @@ export const localSessionSchema = sessionSchema.extend({
 export type LocalSession = z.infer<typeof localSessionSchema>;
 
 export class LocalAuthError extends Error {
-  constructor(readonly status: number) {
+  constructor(
+    readonly status: number,
+    readonly code?: string,
+  ) {
     super(`Local auth returned HTTP ${status}`);
   }
 }
@@ -64,6 +68,16 @@ export function createLocalAuthApi(
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
+    if (
+      path === 'signup' &&
+      response.status === 403 &&
+      response.headers.get('content-type')?.includes('application/json')
+    ) {
+      const refusal = publicErrorResponseSchema.safeParse(
+        await response.json(),
+      );
+      throw new LocalAuthError(response.status, refusal.data?.code);
+    }
     if (!response.ok) throw new LocalAuthError(response.status);
     return response;
   }

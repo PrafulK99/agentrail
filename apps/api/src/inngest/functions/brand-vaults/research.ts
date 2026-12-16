@@ -95,7 +95,6 @@ import {
   RESEARCH_FAILED_CAUSE,
   SITE_UNREADABLE_CAUSE,
   documentReads,
-  probeReleases,
   extractionChecked,
   extractionReads,
   listDocuments,
@@ -793,12 +792,12 @@ export function createBrandVaultResearchFunction(
             }),
           ),
         );
-        if (releases.length === 0) {
+        if (releases === 'unavailable') {
           // Missing runner capacity gives no evidence that a CLI lost commands.
-          if (probeReleases(candidates).length > 0)
-            reads.push(...POINT_STATES['cli-command'].map(unreached));
+          reads.push(...POINT_STATES['cli-command'].map(unreached));
           return [];
         }
+        if (releases.length === 0) return [];
         for (let wait = 0; ; wait += 1) {
           const suffix = wait === 0 ? '' : `-${String(wait)}`;
           // eslint-disable-next-line no-await-in-loop

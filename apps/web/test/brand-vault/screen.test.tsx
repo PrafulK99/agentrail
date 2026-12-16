@@ -46,7 +46,7 @@ let aliasDeleted = false;
 let placementDeleted = false;
 let includeCompetitor = true;
 let emptyVault = false;
-let refuseResearch = false;
+let researchError: ApiError | undefined;
 let addedCompetitors: { id: string; name: string; domain: string }[] = [];
 let dockyardId = DOCKYARD;
 let dockyardDomain = 'dockyard-dev.test';
@@ -207,10 +207,7 @@ function handleWriteApi<T>(
       new ApiError(0, 'API_REQUEST_FAILED', 'No answer was received.'),
     );
   if (path.endsWith('/brand-vault/research')) {
-    if (refuseResearch)
-      return Promise.reject(
-        new ApiError(403, 'FREE_RESEARCH_ALLOWANCE_EXHAUSTED', FREE_REFUSAL),
-      );
+    if (researchError) return Promise.reject(researchError);
     return Promise.resolve(schema.parse({ requested: true }));
   }
   if (path.endsWith('/competitors')) {
@@ -418,7 +415,7 @@ beforeEach(() => {
   placementDeleted = false;
   includeCompetitor = true;
   emptyVault = false;
-  refuseResearch = false;
+  researchError = undefined;
   addedCompetitors = [];
   dockyardId = DOCKYARD;
   dockyardDomain = 'dockyard-dev.test';
@@ -847,7 +844,11 @@ it('lets an Admin start research from the empty Brand Vault', async () => {
 it('shows the Free allowance refusal in its own words when research is asked for again', async () => {
   emptyVault = true;
   loseResponse = false;
-  refuseResearch = true;
+  researchError = new ApiError(
+    403,
+    'FREE_RESEARCH_ALLOWANCE_EXHAUSTED',
+    FREE_REFUSAL,
+  );
   await render();
   act(() => button(copy.startResearch).click());
   await settle();
@@ -855,6 +856,33 @@ it('shows the Free allowance refusal in its own words when research is asked for
   await settle();
   expect(document.querySelector('[role="dialog"]')?.textContent).toContain(
     FREE_REFUSAL,
+  );
+});
+
+// Treating this refusal as an uncertain write locks every fact editor.
+it('shows the missing research configuration and leaves vault edits enabled', async () => {
+  loseResponse = false;
+  const message =
+    'Brand Vault research is unavailable. Ask your administrator to configure ANTHROPIC_API_KEY and restart the API.';
+  researchError = new ApiError(409, 'BRAND_RESEARCH_UNAVAILABLE', message);
+  await render();
+  act(() => button(copy.research).click());
+  await settle();
+  act(() => dialogButton(copy.research).click());
+  await settle();
+  expect(document.querySelector('[role="dialog"]')?.textContent).toContain(
+    message,
+  );
+  act(() => dialogButton(copy.cancel).click());
+  await settle();
+  expect(document.body.textContent).toContain(message);
+  act(() => button(copy.inspectProduct).click());
+  await settle();
+  await factMenu('Buildrunner');
+  act(() => labelled(`${copy.editName}: Buildrunner`).click());
+  await settle();
+  expect(document.getElementById('vault-value-text')).toBeInstanceOf(
+    HTMLInputElement,
   );
 });
 

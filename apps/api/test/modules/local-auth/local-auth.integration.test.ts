@@ -356,8 +356,17 @@ describe('Core sign-in (AUTH_PROVIDER=local)', () => {
           url: `/v1/workspaces/${workspace.id}/brand-vault/research`,
           headers: bearer(scoped),
         });
-        expect(research.statusCode, research.body).toBe(503);
+        expect(research.statusCode, research.body).toBe(409);
+        expect(research.json()).toMatchObject({
+          code: 'BRAND_RESEARCH_UNAVAILABLE',
+        });
         expect(research.body).toContain('ANTHROPIC_API_KEY');
+        const absent = await app.inject({
+          method: 'POST',
+          url: `/v1/workspaces/${randomUUID()}/brand-vault/research`,
+          headers: bearer(scoped),
+        });
+        expect(absent.statusCode, absent.body).toBe(404);
 
         // An invitation, mailed with its acceptance link, accepted by a
         // teammate who signs up for it.
@@ -395,6 +404,9 @@ describe('Core sign-in (AUTH_PROVIDER=local)', () => {
             },
           });
           expect(refused.statusCode, refused.body).toBe(403);
+          expect(refused.json()).toMatchObject({
+            code: 'SIGNUP_INVITATION_REQUIRED',
+          });
           expect(refused.body).toContain('invitation');
           const existing = await logIn(
             closed,

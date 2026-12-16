@@ -1,9 +1,14 @@
 import type { DatabaseExecutor } from '@agentrail/db';
 import { describe, expect, it } from 'vitest';
 
-import { endGenerating } from '../../src/modules/onboarding/index.js';
+import { isSetupDone } from '../../src/modules/feedback/repository.js';
+import {
+  createOnboardingService,
+  endGenerating,
+} from '../../src/modules/onboarding/index.js';
 import { insertActiveOrganizationGraph } from '../support/auth-tenancy-builders.js';
 import { withApiDatabaseTestFixture } from '../support/database.js';
+import { memberContextFor } from '../support/simulation-judging-builders.js';
 
 /**
  * A workspace on onboarding's generating step with one workflow per entry,
@@ -121,3 +126,38 @@ describe('endGenerating', () => {
     });
   });
 });
+
+// A response-only repair would leave feedback blocked and resurrect the old
+// stage the next time the API starts with a publisher.
+it.each(['researching', 'generating'] as const)(
+  'persists completion of a stranded %s stage when setup is read',
+  async (step) => {
+    await withApiDatabaseTestFixture(async ({ runtime: { db } }) => {
+      const graph = await insertActiveOrganizationGraph(db);
+      const context = memberContextFor(graph);
+      const scope = { orgId: context.orgId, workspaceId: graph.workspace.id };
+      await db
+        .insertInto('onboarding')
+        .values({
+          org_id: scope.orgId,
+          workspace_id: scope.workspaceId,
+          step,
+          started_by: graph.user.id,
+          failure_code: null,
+        })
+        .execute();
+      const done = {
+        kind: 'state',
+        state: { step: 'done', failed: false, readyNotice: false },
+      };
+      const setup = createOnboardingService({ database: db });
+      expect(await setup.read(context, scope.workspaceId)).toEqual(done);
+      expect(await isSetupDone(db, scope)).toBe(true);
+      const restored = createOnboardingService({
+        database: db,
+        publisher: { publish: () => Promise.resolve() },
+      });
+      expect(await restored.read(context, scope.workspaceId)).toEqual(done);
+    });
+  },
+);
