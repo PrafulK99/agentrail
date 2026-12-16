@@ -95,7 +95,7 @@ jobs:
 ### A Netlify Deploy Preview
 
 Netlify publishes a pull request's Deploy Preview at
-`https://preview-<number>.example.com` (for example, your Netlify Deploy Preview URL). Wait for it to
+`https://preview.example.com` (for example, your Netlify Deploy Preview URL). Wait for it to
 answer before the check. Until the new deploy is published, that URL serves
 the previous push's deploy.
 
