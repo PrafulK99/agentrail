@@ -23,6 +23,14 @@ import {
   type UrlPolicy,
 } from '@agentrail/readiness-probe';
 
+import {
+  BaselineError,
+  compareBaseline,
+  readBaseline,
+  signed,
+  type Baseline,
+  type BaselineComparison,
+} from '../check/baseline.js';
 import { fixPrompt } from '../check/fix-prompt.js';
 import {
   buildReport,
@@ -31,6 +39,7 @@ import {
   plain,
   renderMarkdown,
   renderTable,
+  terminalSafe,
 } from '../check/report.js';
 import { causeOf, CliError, EXIT, type ExitCode } from '../errors.js';
 import { VERSION } from '../version.js';
@@ -70,8 +79,13 @@ Options:
                         Default: requests say Agentrail-Readiness/<version>.
   --format <format>     table (default), json, or markdown.
   --fail-below <n>      Exit 1 when the score is below n (0-100). Default 0.
+  --baseline <path>     Compare with an earlier --format json report: show
+                        the score change and the checks newly falling short
+                        or newly fixed, and exit 1 on a regression.
   --fix-prompt          Add a fix-steps prompt for a coding agent, made from
                         templates for every check that fell short.
+  --fix-prompt-only     Print only that prompt (nothing when no check fell
+                        short), to pipe to pbcopy or a coding agent.
   --json-file <path>    Also write the JSON report to this file (for CI
                         artifacts), whatever --format prints.
   --timeout <seconds>   Stop reading after this long. Default ${String(DEFAULT_TIMEOUT_SECONDS)}.
@@ -80,9 +94,12 @@ Options:
   -h, --help            Show this help.
 
 Exit codes:
-  0  the scan finished at or above --fail-below
-  1  the scan finished below --fail-below
-  2  usage error: a bad flag, or a URL the local URL policy refuses
+  0  the scan finished at or above --fail-below, with no regression against
+     --baseline
+  1  the scan finished below --fail-below, or regressed against --baseline:
+     a lower score, no score, or a check that passed now falling short
+  2  usage error: a bad flag, a URL the local URL policy refuses, or a
+     --baseline file that cannot be read or is not a JSON report
   4  the target could not be reached (DNS, connection refused, timeout)
   5  an unexpected error: a bug in agentrail check (set DEBUG=1 for the
      stack trace, and report it)
@@ -111,7 +128,9 @@ interface Options {
   readonly emulateAgents: boolean;
   readonly format: Format;
   readonly failBelow: number;
+  readonly baseline: string | undefined;
   readonly fixPrompt: boolean;
+  readonly fixPromptOnly: boolean;
   readonly jsonFile: string | undefined;
   readonly timeoutSeconds: number;
   readonly color: boolean;
@@ -163,7 +182,9 @@ function parseOptions(
         'emulate-agents': { type: 'boolean' },
         format: { type: 'string' },
         'fail-below': { type: 'string' },
+        baseline: { type: 'string' },
         'fix-prompt': { type: 'boolean' },
+        'fix-prompt-only': { type: 'boolean' },
         'json-file': { type: 'string' },
         timeout: { type: 'string' },
         'no-color': { type: 'boolean' },
@@ -187,6 +208,11 @@ function parseOptions(
   const format = values.format ?? 'table';
   if (!(FORMATS as readonly string[]).includes(format))
     throw usage(`--format is one of ${FORMATS.join(', ')}, not "${format}".`);
+  const fixPromptOnly = values['fix-prompt-only'] === true;
+  if (fixPromptOnly && values.format !== undefined)
+    throw usage(
+      '--fix-prompt-only prints only the prompt, so it takes no --format. Use --json-file for the report beside it.',
+    );
   return {
     url: positionals[0],
     docs: values.docs,
@@ -194,7 +220,9 @@ function parseOptions(
     emulateAgents: values['emulate-agents'] === true,
     format: format as Format,
     failBelow: numberIn('fail-below', values['fail-below'], 0, 0, 100),
-    fixPrompt: values['fix-prompt'] === true,
+    baseline: values.baseline,
+    fixPrompt: values['fix-prompt'] === true || fixPromptOnly,
+    fixPromptOnly,
     jsonFile: values['json-file'],
     timeoutSeconds: numberIn(
       'timeout',
@@ -207,7 +235,8 @@ function parseOptions(
       values['no-color'] !== true &&
       !io.env.NO_COLOR &&
       io.stdout.isTTY &&
-      format === 'table',
+      format === 'table' &&
+      !fixPromptOnly,
   };
 }
 
@@ -328,6 +357,11 @@ async function check(io: CheckIo, argv: readonly string[]): Promise<ExitCode> {
   const userAgents = options.emulateAgents
     ? emulatedUserAgents
     : honestUserAgents(VERSION);
+  // Read before the scan, so a baseline that cannot be used costs no reads.
+  const baseline =
+    options.baseline === undefined
+      ? undefined
+      : await baselineFrom(options.baseline);
 
   if (io.stderr.isTTY)
     io.stderr.write(
@@ -375,16 +409,23 @@ async function check(io: CheckIo, argv: readonly string[]): Promise<ExitCode> {
     ? fixPrompt({
         result,
         targets: surfaces,
+        emulateAgents: options.emulateAgents,
         shortChecks: new Set(failing(report).map((row) => row.id)),
       })
     : undefined;
+  const comparison =
+    baseline === undefined ? undefined : compareBaseline(baseline, report);
 
-  const exitCode = exitCodeOf(report.score, options.failBelow);
+  const belowThreshold = isBelow(report.score, options.failBelow);
+  const regressed = comparison?.regressed === true;
+  const exitCode: ExitCode =
+    belowThreshold || regressed ? EXIT.refused : EXIT.ok;
   const json = `${JSON.stringify(
     {
       ...report,
       exitCode,
       failBelow: options.failBelow,
+      ...(comparison === undefined ? {} : { baseline: comparison }),
       ...(prompt === undefined ? {} : { fixPrompt: prompt }),
     },
     null,
@@ -392,32 +433,36 @@ async function check(io: CheckIo, argv: readonly string[]): Promise<ExitCode> {
   )}\n`;
   if (options.jsonFile !== undefined) await writeJson(options.jsonFile, json);
 
-  switch (options.format) {
-    case 'json':
-      io.stdout.write(json);
-      break;
-    case 'markdown':
-      io.stdout.write(renderMarkdown(report));
-      if (typeof prompt === 'string')
+  const extras = { baseline: comparison, fixPrompt: prompt };
+  if (options.fixPromptOnly) {
+    if (typeof prompt === 'string') io.stdout.write(prompt);
+  } else
+    switch (options.format) {
+      case 'json':
+        io.stdout.write(json);
+        break;
+      case 'markdown':
+        io.stdout.write(renderMarkdown(report, extras));
+        break;
+      case 'table':
         io.stdout.write(
-          `\n<details>\n<summary>Fix-steps prompt for a coding agent</summary>\n\n\`\`\`\`text\n${prompt.replace(/````/g, '````​')}\n\`\`\`\`\n\n</details>\n`,
+          renderTable(report, options.color ? colors : plain, extras),
         );
-      break;
-    case 'table':
-      io.stdout.write(renderTable(report, options.color ? colors : plain));
-      if (typeof prompt === 'string')
-        io.stdout.write(
-          `\n----- Fix-steps prompt for a coding agent -----\n\n${prompt}\n`,
-        );
-      break;
-  }
+        break;
+    }
   if (prompt === null)
     io.stderr.write('No counted check fell short: no fix steps to write.\n');
 
-  if (exitCode !== EXIT.ok)
+  if (comparison !== undefined && comparison.profileMismatch.length > 0)
+    io.stderr.write(
+      `The baseline's profile differs: ${terminalSafe(comparison.profileMismatch.join(', '), 200)}; the scores may not compare.\n`,
+    );
+  if (belowThreshold)
     io.stderr.write(
       `Score ${report.score === null ? 'missing' : String(report.score)} is below --fail-below ${String(options.failBelow)}.\n`,
     );
+  if (comparison !== undefined && regressed)
+    io.stderr.write(`${regressionMessage(comparison)}\n`);
   return exitCode;
 }
 
@@ -440,10 +485,37 @@ async function writeJson(path: string, json: string): Promise<void> {
 }
 
 /**
- * 0 at or above the threshold, 1 below it. A scan with no score (the site
+ * Whether the score is below --fail-below. A scan with no score (the site
  * needs a sign-in) is below any threshold above 0.
  */
-function exitCodeOf(score: number | null, failBelow: number): ExitCode {
-  if (score === null) return failBelow > 0 ? EXIT.refused : EXIT.ok;
-  return score < failBelow ? EXIT.refused : EXIT.ok;
+function isBelow(score: number | null, failBelow: number): boolean {
+  if (score === null) return failBelow > 0;
+  return score < failBelow;
+}
+
+/** The baseline in `path`; a file that cannot be used is exit 2. */
+async function baselineFrom(path: string): Promise<Baseline> {
+  try {
+    return await readBaseline(path);
+  } catch (error) {
+    if (error instanceof BaselineError)
+      throw usage(`--baseline ${path} cannot be used: ${error.message}.`);
+    throw error;
+  }
+}
+
+/** "Regressed against the baseline: score -2; newly falling short: llms-txt." */
+function regressionMessage(comparison: BaselineComparison): string {
+  const parts: string[] = [];
+  if (comparison.scoreLost)
+    parts.push(
+      `the baseline scored ${String(comparison.score)} and this run is not scored`,
+    );
+  else if (comparison.scoreDelta !== null && comparison.scoreDelta < 0)
+    parts.push(`score ${signed(comparison.scoreDelta)}`);
+  if (comparison.newlyFailing.length > 0)
+    parts.push(
+      `newly falling short: ${comparison.newlyFailing.map((change) => change.id).join(', ')}`,
+    );
+  return `Regressed against the baseline: ${parts.join('; ')}.`;
 }

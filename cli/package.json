@@ -16,7 +16,15 @@
     "mcp",
     "llms-txt",
     "openapi",
-    "cli"
+    "cli",
+    "github-action",
+    "ci",
+    "scanner",
+    "audit",
+    "webmcp",
+    "mcp-server",
+    "agent-experience",
+    "open-core"
   ],
   "type": "module",
   "bin": {

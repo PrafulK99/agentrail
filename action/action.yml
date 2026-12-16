@@ -12,6 +12,9 @@ inputs:
   fail-below:
     description: Fail the step when the score is below this (0-100).
     default: '0'
+  baseline:
+    description: Optional path, on the runner, of an earlier JSON report (the `json` output or the artifact's result.json). The step then fails on a regression against it (a lower score, or a check that passed now falling short), and the summary shows the change.
+    default: ''
   docs:
     description: Optional docs URL, read as a second surface.
     default: ''
@@ -36,7 +39,7 @@ outputs:
     description: The local readiness score (0-100), or empty when the site could not be scored.
     value: ${{ steps.check.outputs.score }}
   exit-code:
-    description: The CLI's exit code (0 pass, 1 below fail-below, 2 usage, 4 unreachable, 5 unexpected error).
+    description: The CLI's exit code (0 pass, 1 below fail-below or regressed against baseline, 2 usage or an unusable baseline file, 4 unreachable, 5 unexpected error).
     value: ${{ steps.check.outputs.exit-code }}
   json:
     description: Path of the JSON report on the runner, or empty when no report was produced.
@@ -69,6 +72,7 @@ runs:
         FAIL_BELOW: ${{ inputs.fail-below }}
         DOCS: ${{ inputs.docs }}
         API: ${{ inputs.api }}
+        BASELINE: ${{ inputs.baseline }}
         EMULATE_AGENTS: ${{ inputs.emulate-agents }}
         CLI_VERSION: 0.3.0 # x-release-please-version
       run: |
@@ -77,6 +81,7 @@ runs:
         args=(check --fail-below "$FAIL_BELOW" --format markdown --json-file "$out/result.json")
         if [ -n "$DOCS" ]; then args+=(--docs "$DOCS"); fi
         if [ -n "$API" ]; then args+=(--api "$API"); fi
+        if [ -n "${BASELINE:-}" ]; then args+=(--baseline "$BASELINE"); fi
         if [ "$EMULATE_AGENTS" = "true" ]; then args+=(--emulate-agents); fi
         args+=(-- "$URL")
         status=0

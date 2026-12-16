@@ -13,6 +13,8 @@ import type {
   ReadinessResult,
 } from '@agentrail/readiness-contracts';
 
+import { signed, type BaselineComparison } from './baseline.js';
+
 /**
  * The couldn't-check reasons the engine leaves out of the score
  * (`UNCOUNTED_REASONS` in packages/agent-readiness/src/domain/score.ts; a test
@@ -366,7 +368,70 @@ export function terminalSafe(text: string, max = 160): string {
 
 const FAILING_SHOWN = 5;
 
-export function renderTable(report: Report, style: Style): string {
+/**
+ * Where the scores this run leaves out are counted. Static text: printing it
+ * contacts nothing.
+ */
+export const CLOUD_URL = 'https://www.agentrail.co/agent-readiness';
+export const DOCS_URL = 'https://www.agentrail.co/docs/guides/agent-readiness';
+export const REPOSITORY_URL = 'https://github.com/agentrail-co/agentrail';
+
+/** What the table and the Markdown add beside a report. */
+export interface Extras {
+  /** The comparison with --baseline, when one was given. */
+  readonly baseline?: BaselineComparison | undefined;
+  /** The --fix-prompt text; null when nothing fell short. */
+  readonly fixPrompt?: string | null | undefined;
+}
+
+/** "72 → 75 (+3)", "72 → not scored", "not scored → 75". */
+function scoreChange(comparison: BaselineComparison, now: number | null) {
+  const word = (score: number | null) =>
+    score === null ? 'not scored' : String(score);
+  return `${word(comparison.score)} → ${word(now)}${comparison.scoreDelta === null ? '' : ` (${signed(comparison.scoreDelta)})`}`;
+}
+
+function baselineTable(
+  comparison: BaselineComparison,
+  report: Report,
+  style: Style,
+): string[] {
+  const counts = [
+    `${String(comparison.newlyFailing.length)} newly falling short`,
+    `${String(comparison.newlyFixed.length)} newly fixed`,
+  ].join(' · ');
+  const lines = [
+    `  Baseline  ${(comparison.regressed ? style.red : style.green)(scoreChange(comparison, report.score))} · ${counts} · against ${terminalSafe(comparison.url, 200)}`,
+  ];
+  const changes = [
+    ...comparison.newlyFailing.map((change) => ({
+      change,
+      mark: style.red('✗'),
+    })),
+    ...comparison.newlyFixed.map((change) => ({
+      change,
+      mark: style.green('✓'),
+    })),
+  ];
+  const width = Math.max(0, ...changes.map(({ change }) => change.id.length));
+  for (const { change, mark } of changes)
+    lines.push(
+      `    ${mark} ${change.id.padEnd(width)}  ${STATUS_WORD[change.from]} → ${STATUS_WORD[change.to]}`,
+    );
+  if (comparison.profileMismatch.length > 0)
+    lines.push(
+      style.yellow(
+        `  The baseline's profile differs: ${terminalSafe(comparison.profileMismatch.join(', '), 200)}; the scores may not compare.`,
+      ),
+    );
+  return lines;
+}
+
+export function renderTable(
+  report: Report,
+  style: Style,
+  extras: Extras = {},
+): string {
   const { coverage } = report;
   const lines: string[] = [];
   lines.push(
@@ -392,6 +457,8 @@ export function renderTable(report: Report, style: Style): string {
       `  ${style.bold(`Score ${paint(String(report.score))}/100`)} (${report.grade ?? ''})   local profile; not comparable with Cloud leaderboard scores`,
     );
   }
+  if (extras.baseline !== undefined)
+    lines.push(...baselineTable(extras.baseline, report, style));
   if (report.collection !== 'done')
     lines.push(
       style.yellow(
@@ -435,8 +502,18 @@ export function renderTable(report: Report, style: Style): string {
     `  Not counted   ${breakdownWords(coverage.notCounted, NOT_COUNTED_WORDS) || 'none'}`,
     `  Emerging      ${String(coverage.emergingPassed)} of ${String(coverage.emerging)} passed (not scored)`,
     `  More          --format markdown for the full list · --format json for CI · --fix-prompt for a coding agent`,
+    style.dim(
+      `  Cloud         Full score (rendered pages, registry lookups, site facts): ${CLOUD_URL}`,
+    ),
     '',
   );
+  if (typeof extras.fixPrompt === 'string')
+    lines.push(
+      '----- Fix-steps prompt for a coding agent -----',
+      '',
+      extras.fixPrompt,
+      '',
+    );
   return lines.join('\n');
 }
 
@@ -459,14 +536,68 @@ const STATUS_WORD: Readonly<Record<ReadinessCheckResult['status'], string>> = {
   couldnt_check: "couldn't check",
 };
 
-export function renderMarkdown(report: Report): string {
+function baselineMarkdown(
+  comparison: BaselineComparison,
+  report: Report,
+): string[] {
+  const lines = [
+    '### Compared with the baseline',
+    '',
+    `${comparison.regressed ? '**Regressed.**' : 'No regression.'} Score ${scoreChange(comparison, report.score)} against the baseline of ${markdownSafe(comparison.url)}.`,
+    '',
+  ];
+  if (comparison.profileMismatch.length > 0)
+    lines.push(
+      `The baseline's profile differs: ${markdownSafe(comparison.profileMismatch.join(', '))}. The scores may not compare.`,
+      '',
+    );
+  const changes = [
+    ...comparison.newlyFailing.map(
+      (change) => ['newly falling short', change] as const,
+    ),
+    ...comparison.newlyFixed.map((change) => ['newly fixed', change] as const),
+  ];
+  if (changes.length === 0)
+    lines.push('No check moved between passing and falling short.', '');
+  else {
+    lines.push(
+      '| Change | Check | Layer | Baseline | Now |',
+      '| :-- | :-- | :-- | :-- | :-- |',
+    );
+    for (const [word, change] of changes)
+      lines.push(
+        `| ${word} | \`${change.id}\` | ${change.layer} | ${STATUS_WORD[change.from]} | ${STATUS_WORD[change.to]} |`,
+      );
+    lines.push('');
+  }
+  return lines;
+}
+
+/** The prompt in a fence no line of it can close, inside a collapsed block. */
+function promptMarkdown(prompt: string): string[] {
+  return [
+    '<details>',
+    '<summary>Fix-steps prompt for a coding agent</summary>',
+    '',
+    '````text',
+    prompt.replace(/````/g, '````\u200b'),
+    '````',
+    '',
+    '</details>',
+    '',
+  ];
+}
+
+export function renderMarkdown(report: Report, extras: Extras = {}): string {
   const { coverage } = report;
+  const { baseline } = extras;
   const lines: string[] = [];
   lines.push(
-    `## Agentrail Readiness: ${report.score === null ? 'not scored' : `${String(report.score)}/100 (${report.grade ?? ''})`}`,
+    `## Agentrail Readiness: ${report.score === null ? 'not scored' : `${String(report.score)}/100 (${report.grade ?? ''})`}${baseline?.scoreDelta == null ? '' : ` · ${signed(baseline.scoreDelta)} against the baseline`}`,
     '',
     `Target ${markdownSafe(report.url)} · agentrail-cli ${report.tool.version} · local profile, not comparable with Cloud leaderboard scores.`,
     '',
+    ...(baseline === undefined ? [] : baselineMarkdown(baseline, report)),
     '| Profile | |',
     '| :-- | :-- |',
     `| Run | local, HTTP only${report.profile.emulateAgents ? ', emulating agents' : ''} |`,
@@ -520,5 +651,11 @@ export function renderMarkdown(report: Report): string {
         `| \`${check.id}\` | ${check.layer} | ${NOT_COUNTED_WORDS[check.notCounted]} |`,
       );
   lines.push('', '</details>', '');
+  if (typeof extras.fixPrompt === 'string')
+    lines.push(...promptMarkdown(extras.fixPrompt));
+  lines.push(
+    `Generated by [agentrail-cli](${REPOSITORY_URL}) · [what these checks mean](${DOCS_URL})`,
+    '',
+  );
   return lines.join('\n');
 }
