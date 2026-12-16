@@ -41,7 +41,7 @@
 Requires Node.js 22.12.0 or newer.
 
 ```bash
-npx agentrail-cli check https://your-site.com
+npx agentrail-cli check https://example.com
 ```
 
 Works on production, a PR preview, or your local dev server (`npx agentrail-cli check http://localhost:3000`). Prefer a global install? Run `npm i -g agentrail-cli`, then `agentrail check <url>`.
