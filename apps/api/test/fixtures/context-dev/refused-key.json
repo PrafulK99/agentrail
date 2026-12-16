@@ -6,7 +6,7 @@
     "x-request-id": "00000000-0000-4000-8000-000000000004"
   },
   "body": {
-    "message": "API key not found, are you sure you have the correct API key? Please check your API key on https://context.dev/dashboard or contact hello@context.dev if the error persists.",
+    "message": "API key not found, are you sure you have the correct API key? Please check your API key on https://example.com/dashboard or contact support@example.com if the error persists.",
     "error_code": "NOT_FOUND",
     "request_id": "00000000-0000-4000-8000-000000000004"
   }

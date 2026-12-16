@@ -1,0 +1,31 @@
+# One pnpm workspace, one lockfile: Dependabot updates every workspace package
+# from the root, so each PR regenerates the root pnpm-lock.yaml. A config per
+# package directory (such as /apps/api) cannot, and fails CI with
+# ERR_PNPM_OUTDATED_LOCKFILE.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # pnpm-workspace.yaml refuses versions published in the last three days
+    # (minimumReleaseAge); proposing one would fail `pnpm install`.
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  # / covers .github/workflows; /action is the published composite Action,
+  # whose pinned steps Dependabot reads only when its directory is named.
+  - package-ecosystem: github-actions
+    directories: [/, /action]
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore(ci)
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]

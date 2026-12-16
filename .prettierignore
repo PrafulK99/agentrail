@@ -22,3 +22,5 @@ apps/api/agent-tools.json
 apps/api/sdk-contract.json
 apps/web/test/executions/fixtures/
 apps/web/public/third-party-notices.txt
+# Written by release-please; it owns the format.
+cli/CHANGELOG.md

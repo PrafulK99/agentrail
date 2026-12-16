@@ -23,8 +23,9 @@ Each file is one exchange: `{method, path, status, headers, body}`.
   `src/adapters/context-dev/context-dev-scrape.ts`; the refused-key
   exchange is replayed for Scrape too, at its path.
 - `refused-key.json`: an invalid key, `401`,
-  `{message, error_code: "NOT_FOUND", request_id}`. The message names the
-  provider's published support address and does not repeat the key.
+  `{message, error_code: "NOT_FOUND", request_id}`. The message does not
+  repeat the key; its dashboard URL and support address are replaced with
+  synthetic `example.com` values.
 
 ## Spend (as the exchange reports it)
 
@@ -38,5 +39,4 @@ reports none.
 - `key_metadata.credits_remaining`, an account's balance, is left out.
 
 The same recursive sanitizer and parsed leak audit as the Exa fixtures
-(`../exa/README.md`) reports nothing; `hello@context.dev` in the refusal is
-the one address it is told to allow.
+(`../exa/README.md`) reports nothing.
