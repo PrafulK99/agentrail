@@ -74,7 +74,7 @@ runs:
         API: ${{ inputs.api }}
         BASELINE: ${{ inputs.baseline }}
         EMULATE_AGENTS: ${{ inputs.emulate-agents }}
-        CLI_VERSION: 0.3.0 # x-release-please-version
+        CLI_VERSION: 0.3.1 # x-release-please-version
       run: |
         set -euo pipefail
         out="$(mktemp -d "${RUNNER_TEMP}/agentrail-readiness-XXXXXX")"
