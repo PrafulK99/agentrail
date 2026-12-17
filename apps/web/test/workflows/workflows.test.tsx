@@ -980,3 +980,22 @@ it('always shows Product in Create workflow, and counts the workflows it adds', 
   );
   expect(document.body.textContent).toContain(copy.addsWorkflows(2));
 });
+
+// Fails if someone removes the grid column constraint, widened dialog max-width,
+// or form min-w-0 that keeps AddWorkflowDialog inputs and footer actions inside
+// the dialog padding.
+it('constrains AddWorkflowDialog content grid and form width inside dialog padding', async () => {
+  await render(
+    <AddWorkflowDialog
+      open
+      onClose={vi.fn()}
+      onAdded={vi.fn()}
+      onFullDefinition={vi.fn()}
+    />,
+  );
+  const content = document.querySelector('[data-slot="dialog-content"]');
+  const form = content?.querySelector('form');
+  expect(content?.className).toContain('grid-cols-[minmax(0,1fr)]');
+  expect(content?.className).toContain('sm:max-w-xl');
+  expect(form?.className).toContain('min-w-0');
+});

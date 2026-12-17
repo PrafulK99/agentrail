@@ -198,6 +198,7 @@ function WorkflowsPanel() {
           ) : null}
           <Tabs
             value={view}
+            className="gap-4"
             onValueChange={(value) => {
               // The other tab's rows are out of sight, so its selection goes.
               setSelectedIds(new Set());

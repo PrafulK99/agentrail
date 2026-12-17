@@ -46,7 +46,7 @@ export function TagsPanel() {
   const [editing, setEditing] = useState<Editing>();
   const [removing, setRemoving] = useState<TagListItem>();
   const opener = useRef<HTMLElement | null>(null);
-  const blocked = hasBlockingQueryError(query) || hasBlockingQueryError(list);
+  const blocked = hasBlockingQueryError(list);
   const { paginate } = filters;
   const clamp = useCallback((page: number) => paginate({ page }), [paginate]);
   const window = useTableWindow({
@@ -68,12 +68,7 @@ export function TagsPanel() {
     node?.focus();
   }
 
-  if (
-    query.data === undefined ||
-    list.data === undefined ||
-    window === undefined ||
-    blocked
-  ) {
+  if (list.data === undefined || window === undefined || blocked) {
     return blocked ? (
       <TagsError
         retry={() => {
@@ -86,14 +81,14 @@ export function TagsPanel() {
     );
   }
 
-  const refreshError = query.isError
-    ? query.error
-    : list.isError
-      ? list.error
+  const refreshError = list.isError
+    ? list.error
+    : query.isError
+      ? query.error
       : undefined;
   return (
     <TagsLoaded
-      tags={query.data}
+      allTags={query.data}
       page={list.data}
       window={window}
       readAt={list.dataUpdatedAt}
@@ -117,7 +112,7 @@ export function TagsPanel() {
 }
 
 function TagsLoaded({
-  tags,
+  allTags,
   page,
   window,
   readAt,
@@ -134,7 +129,7 @@ function TagsLoaded({
   onClose,
   remember,
 }: {
-  tags: readonly TagListItem[];
+  allTags: readonly TagListItem[] | undefined;
   page: TagPage;
   window: PageWindow;
   readAt: number;
@@ -151,7 +146,14 @@ function TagsLoaded({
   onClose: () => void;
   remember: (node: EventTarget | null) => void;
 }) {
-  const counts = groupCounts(tags.map((tag) => tagRow(tag, readAt)));
+  const knownTags = allTags ?? page.items;
+  const hasTags =
+    allTags !== undefined
+      ? allTags.length > 0
+      : page.total > 0 || filters.group !== undefined;
+  const counts = groupCounts((allTags ?? []).map((tag) => tagRow(tag, readAt)));
+  const groupTotal =
+    allTags?.length ?? (filters.group === undefined ? page.total : undefined);
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <h1 className="sr-only">{copy.title}</h1>
@@ -165,7 +167,7 @@ function TagsLoaded({
         />
       ) : null}
       <div className="flex flex-wrap items-center justify-end gap-2">
-        {admin && tags.length > 0 ? (
+        {admin && hasTags ? (
           <Button
             type="button"
             size="sm"
@@ -182,15 +184,15 @@ function TagsLoaded({
         ) : null}
         <TagSortMenu value={filters.sort} onChange={filters.changeSort} />
         <TagGroupFilter
-          groups={groupsInUse(tags.map((tag) => tag.name))}
+          groups={allTags ? groupsInUse(allTags.map((tag) => tag.name)) : []}
           counts={counts}
           value={filters.group}
-          total={tags.length}
+          total={groupTotal}
           onChange={filters.changeGroup}
         />
       </div>
       <TagResults
-        tags={tags}
+        hasTags={hasTags}
         rows={page.items.map((tag) => tagRow(tag, readAt))}
         total={page.total}
         window={window}
@@ -201,7 +203,7 @@ function TagsLoaded({
         onRemove={onRemove}
       />
       <TagDialogs
-        tags={tags}
+        tags={knownTags}
         editing={editing}
         removing={removing}
         onClose={onClose}
@@ -231,7 +233,7 @@ function OfflineNotice({ refetch }: { refetch: () => void }) {
 
 // The page on screen, in the order and group the API was asked for.
 function TagResults({
-  tags,
+  hasTags,
   rows,
   total,
   window,
@@ -241,7 +243,7 @@ function TagResults({
   onEdit,
   onRemove,
 }: {
-  tags: readonly Tag[];
+  hasTags: boolean;
   rows: readonly TagRow[];
   total: number;
   window: PageWindow;
@@ -253,7 +255,7 @@ function TagResults({
 }) {
   return (
     <div className="flex min-w-0 flex-col">
-      {tags.length === 0 ? (
+      {!hasTags ? (
         <TagsEmpty
           admin={admin}
           onAdd={(button) => {
@@ -297,7 +299,7 @@ function TagResults({
           ) : null}
         </div>
       )}
-      {tags.length > 0 && total === 0 ? (
+      {hasTags && total === 0 ? (
         <div className="flex flex-col items-center gap-3 px-3 py-10 text-center">
           <p className="text-sm text-muted-foreground">{copy.emptyGroup}</p>
           <Button
