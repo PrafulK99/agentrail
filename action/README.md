@@ -1,9 +1,9 @@
 # Agentrail Readiness GitHub Action
 
-Runs [`agentrail check`](../cli#readme) in a workflow: it tests whether AI
-agents can discover, read, and use your site, docs, API, and MCP server. No
-account and no secret. The check runs on the runner and contacts only the
-URLs you give it, never Agentrail.
+[![Apache-2.0 License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/agentrail-co/agentrail/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/agentrail-cli)](https://www.npmjs.com/package/agentrail-cli)
+
+Open-source GitHub Action for **AI Agent Readiness** in CI/CD. Runs [`agentrail check`](../cli#readme) in your workflow to validate whether AI agents can discover, read, and use your website, docs, `llms.txt`, `robots.txt` AI crawler rules, OpenAPI spec, and MCP server — with no account, no API key, and zero telemetry. The scan runs entirely on your GitHub Actions runner and contacts only the URLs you pass it, never Agentrail.
 
 Each run writes the Markdown summary to the Job Summary, uploads the JSON
 report and summary as an artifact, and can post the summary as a pull

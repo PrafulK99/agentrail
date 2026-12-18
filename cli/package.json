@@ -1,7 +1,7 @@
 {
   "name": "agentrail-cli",
   "version": "0.3.1",
-  "description": "Test whether AI agents can discover, read, and use your site, docs, API, and MCP server — locally with `agentrail check`, or with every Agentrail tool once signed in.",
+  "description": "CLI for Agentrail, the open-source Agent Experience (AX) platform: run coding-agent simulations, inspect agent journeys and MCP/API tool analytics, review agent feedback, and run local site checks.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -11,20 +11,28 @@
   "homepage": "https://github.com/agentrail-co/agentrail/tree/main/cli#readme",
   "bugs": "https://github.com/agentrail-co/agentrail/issues",
   "keywords": [
+    "agent-experience",
     "ai-agents",
+    "agent-simulations",
+    "agent-analytics",
+    "agent-observability",
     "agent-readiness",
     "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "webmcp",
     "llms-txt",
     "openapi",
     "cli",
     "github-action",
     "ci",
-    "scanner",
-    "audit",
-    "webmcp",
-    "mcp-server",
-    "agent-experience",
-    "open-core"
+    "open-source",
+    "self-hosted",
+    "claude-code",
+    "codex",
+    "cursor",
+    "aeo",
+    "x402"
   ],
   "type": "module",
   "bin": {

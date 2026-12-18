@@ -1,6 +1,8 @@
 # Contributing to Agentrail
 
-Thanks for your interest in contributing to Agentrail! We welcome bug reports, check-accuracy fixes, new protocol/specification checks, remediation prompts, CI reporters, and documentation improvements.
+Thanks for your interest in contributing to **Agentrail**, the open-source (Apache-2.0) **Agent Experience (AX)** platform! We welcome bug reports, Core API/web/simulation runner/journey linker improvements, CLI and GitHub Action enhancements, check accuracy fixes, new protocol checks, self-hosting improvements, and documentation updates.
+
+Questions or ideas? Join the [Agentrail Discord community](https://discord.gg/662VDDmDc) or browse [`good first issue`](https://github.com/agentrail-co/agentrail/issues?q=is%3Aopen+label%3A%22good+first+issue%22) on GitHub.
 
 ## Local setup
 
