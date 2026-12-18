@@ -16,11 +16,11 @@
 //   loaded none of the CLI's telemetry, update-check or sign-in code.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -32,6 +32,21 @@ const version = (
   }
 ).version;
 const HONEST = `Agentrail-Readiness/${version} (+https://www.agentrail.co/docs/guides/agent-readiness)`;
+
+// npm run as `node npm-cli.js`: on Windows `npm` is npm.cmd, which
+// execFileSync can neither find nor spawn without a shell. npm sits beside
+// node on Windows and under lib/ elsewhere.
+const nodeDir = dirname(process.execPath);
+const npmCandidates = [
+  join(nodeDir, 'node_modules/npm/bin/npm-cli.js'),
+  join(nodeDir, '../lib/node_modules/npm/bin/npm-cli.js'),
+];
+const npmCli = npmCandidates.find((candidate) => existsSync(candidate));
+if (npmCli === undefined) {
+  throw new Error(
+    `npm-cli.js is not beside ${process.execPath}; looked in ${npmCandidates.join(' and ')}`,
+  );
+}
 
 const failures: string[] = [];
 function expect(condition: boolean, message: string): void {
@@ -45,11 +60,15 @@ function expect(condition: boolean, message: string): void {
 // 1. Pack.
 const work = await mkdtemp(join(tmpdir(), 'agentrail-e2e-'));
 const [packed] = JSON.parse(
-  execFileSync('npm', ['pack', '--json', '--pack-destination', work], {
-    cwd: cli,
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'inherit'],
-  }),
+  execFileSync(
+    process.execPath,
+    [npmCli, 'pack', '--json', '--pack-destination', work],
+    {
+      cwd: cli,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'inherit'],
+    },
+  ),
 ) as [{ filename: string; files: { path: string }[] }];
 const tarball = join(work, packed.filename);
 const files = packed.files.map((file) => file.path);
@@ -80,7 +99,11 @@ expect(
 );
 
 // 2. What the packed package.json depends on.
-execFileSync('tar', ['-xzf', tarball, '-C', work, 'package/package.json']);
+// Relative to cwd: GNU tar (Git for Windows ships one) reads `C:\...` as a
+// remote host:path.
+execFileSync('tar', ['-xzf', basename(tarball), 'package/package.json'], {
+  cwd: work,
+});
 const manifest = JSON.parse(
   await readFile(join(work, 'package/package.json'), 'utf8'),
 ) as Record<string, Record<string, string> | undefined>;
@@ -101,14 +124,14 @@ expect(
 
 // 3. Install into an empty directory, without Playwright.
 const install = join(work, 'install');
-execFileSync('mkdir', ['-p', install]);
+await mkdir(install, { recursive: true });
 await writeFile(
   join(install, 'package.json'),
   JSON.stringify({ name: 'e2e', private: true }),
 );
 execFileSync(
-  'npm',
-  ['install', '--no-audit', '--no-fund', '--ignore-scripts', tarball],
+  process.execPath,
+  [npmCli, 'install', '--no-audit', '--no-fund', '--ignore-scripts', tarball],
   { cwd: install, stdio: ['ignore', 'ignore', 'inherit'] },
 );
 const bin = join(install, 'node_modules/agentrail-cli/dist/cli.js');
@@ -157,13 +180,24 @@ interface Logged {
   url?: string;
 }
 
+// A near-empty environment, so nothing inherited (a token, an AGENTRAIL_*
+// setting) shapes the run. Windows needs SystemRoot to start Winsock, and
+// its temp and profile directories for os.tmpdir() and os.homedir().
+const childEnv: Record<string, string> = { PATH: process.env.PATH ?? '' };
+if (process.platform === 'win32') {
+  for (const name of ['SystemRoot', 'TEMP', 'TMP', 'USERPROFILE']) {
+    const value = process.env[name];
+    if (value !== undefined) childEnv[name] = value;
+  }
+}
+
 async function run(
   args: readonly string[],
 ): Promise<{ code: number | null; stdout: string; log: Logged[] }> {
   const log = join(await mkdtemp(join(work, 'log-')), 'log');
   const child = spawn(process.execPath, ['--require', preload, bin, ...args], {
     cwd: install,
-    env: { PATH: process.env.PATH ?? '', AGENTRAIL_NETWORK_LOG: log },
+    env: { ...childEnv, AGENTRAIL_NETWORK_LOG: log },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   let stdout = '';
