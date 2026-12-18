@@ -90,11 +90,12 @@ jobs:
       - run: node scripts/check-public-hygiene.mjs
 
   packed-cli:
-    name: Packed CLI end to end (Node ${{ matrix.node }})
-    runs-on: ubuntu-24.04
+    name: Packed CLI end to end (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-24.04, windows-2025]
         # The oldest Node the package supports, and the one it is built with.
         node: ['22', '24']
     steps:
@@ -107,7 +108,12 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - if: runner.os != 'Windows'
+        run: pnpm build
+      # Only the CLI on Windows: some Core build scripts set variables the
+      # POSIX way (`NAME=value cmd`), which cmd.exe does not understand.
+      - if: runner.os == 'Windows'
+        run: pnpm --filter agentrail-cli build
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ matrix.node }}
