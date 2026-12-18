@@ -15,7 +15,7 @@
   ],
   "scripts": {
     "build": "pnpm run build:dependencies && pnpm run build:raw",
-    "build:dependencies": "pnpm --filter '@agentrail/readiness-contracts' build && pnpm --filter '@agentrail/agent-readiness' build",
+    "build:dependencies": "pnpm --filter @agentrail/readiness-contracts build && pnpm --filter @agentrail/agent-readiness build",
     "build:raw": "tsc -p tsconfig.build.json",
     "lint": "pnpm run build && pnpm run lint:raw",
     "lint:raw": "eslint .",

@@ -48,7 +48,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "build:deps": "pnpm --filter '@agentrail/readiness-probe' build",
+    "build:deps": "pnpm --filter @agentrail/readiness-probe build",
     "build": "pnpm run build:deps && node scripts/build.mjs",
     "typecheck": "pnpm run build:deps && tsc --noEmit",
     "lint": "pnpm run build:deps && eslint .",
