@@ -213,13 +213,13 @@ An abridged excerpt of the full `--format json` report from the same run: some t
 }
 ```
 
-| Exit code | Meaning                                                                                        |
-| :-------: | :--------------------------------------------------------------------------------------------- |
+| Exit code | Meaning                                                                                         |
+| :-------: | :---------------------------------------------------------------------------------------------- |
 |    `0`    | Scan finished at or above `--fail-below` (default `0`), with no regression against `--baseline` |
-|    `1`    | Scan finished below `--fail-below`, or regressed against `--baseline`                          |
-|    `2`    | Usage error: bad flag, a URL the local URL policy refuses, or an unreadable `--baseline` file  |
-|    `4`    | The target could not be reached (DNS, connection, or timeout)                                  |
-|    `5`    | Unexpected error: a bug to report (`DEBUG=1` prints the stack)                                 |
+|    `1`    | Scan finished below `--fail-below`, or regressed against `--baseline`                           |
+|    `2`    | Usage error: bad flag, a URL the local URL policy refuses, or an unreadable `--baseline` file   |
+|    `4`    | The target could not be reached (DNS, connection, or timeout)                                   |
+|    `5`    | Unexpected error: a bug to report (`DEBUG=1` prints the stack)                                  |
 
 `check` never signs in, so it never returns `3` (the CLI's "not signed in" code).
 

@@ -1,5 +1,5 @@
 name: Agentrail Readiness
-description: Open-source AI Agent Readiness scanner for CI: validate llms.txt, robots.txt, OpenAPI, and MCP servers on every PR.
+description: Open-source AI Agent Readiness check for CI — validate llms.txt, robots.txt, OpenAPI, and MCP servers on every PR.
 author: Agentrail
 branding:
   icon: check-circle
