@@ -1,5 +1,5 @@
 name: Agentrail Readiness
-description: Test whether AI agents can discover, read, and use your site, docs, API, and MCP server.
+description: Open-source AI Agent Readiness scanner for CI: validate llms.txt, robots.txt, OpenAPI, and MCP servers on every PR.
 author: Agentrail
 branding:
   icon: check-circle

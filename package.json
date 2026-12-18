@@ -2,7 +2,7 @@
   "name": "agentrail-workspace",
   "version": "0.0.0",
   "private": true,
-  "description": "Test whether AI agents can discover, read, and use your site, docs, API, and MCP server.",
+  "description": "The open-source Agent Experience (AX) platform — coding-agent simulations, cross-surface agent journey analytics, MCP/API observability, and agent feedback.",
   "license": "Apache-2.0",
   "type": "module",
   "packageManager": "pnpm@11.20.0",

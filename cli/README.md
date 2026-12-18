@@ -1,14 +1,13 @@
 # agentrail-cli
 
-The Agentrail command line. Two halves that share one package:
+[![npm version](https://img.shields.io/npm/v/agentrail-cli)](https://www.npmjs.com/package/agentrail-cli)
+[![Apache-2.0 License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/agentrail-co/agentrail/blob/main/LICENSE)
+[![CI Status](https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml/badge.svg)](https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml)
 
-- **`agentrail check <url>`**: no account, no sign-in. Tests whether AI
-  agents can discover, read, and use a site, its docs, API and MCP server. It
-  runs on your machine and contacts only the site you scan: no request to
-  Agentrail, no telemetry, no update check.
-- **Signed-in commands**: every Agentrail tool (competitors, prompts,
-  evaluations, simulation runs, the brand knowledge base) from a terminal or
-  an AI coding agent, against Agentrail Cloud or your own self-hosted Core.
+The command-line interface for **Agentrail**, the open-source (Apache-2.0) **Agent Experience (AX)** platform. Two halves in one package:
+
+- **Signed-in platform commands** — run coding-agent simulations (Claude Code, Codex, Cursor, and more), inspect MCP/WebMCP/API tool analytics, review agent feedback reports, and manage competitors, preference prompts, evaluations, and your Brand Vault from your terminal or coding agent — against your own [self-hosted Agentrail Core](https://github.com/agentrail-co/agentrail/blob/main/docs/self-hosting.md) or [Agentrail Cloud](https://www.agentrail.co).
+- **`agentrail check <url>`** — no account, no sign-in, zero telemetry. Runs local agent-readiness checks against your site, docs, API, and MCP server and generates deterministic `--fix-prompt` steps for your coding agent.
 
 ## `agentrail check`: no signup
 

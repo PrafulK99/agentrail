@@ -1,9 +1,6 @@
-# Self-hosting Agentrail
+# Self-Hosting Agentrail Core (Docker Compose)
 
-Agentrail Core runs on one Linux host with Docker. No Agentrail Cloud
-account and no third-party credentials are needed: sign-in is local email and
-password, the database and job queue run in the stack, and model provider keys
-are optional.
+Self-host **Agentrail Core** — the open-source (Apache-2.0) **Agent Experience (AX)** platform for coding-agent simulations, cross-surface agent journey analytics, MCP/API observability, and agent feedback — on a single Linux host with Docker Compose. No Agentrail Cloud account and no third-party credentials are required: sign-in is local email and password, PostgreSQL, Redis, and self-hosted Inngest run inside the stack, and model provider keys (BYOK) for AI-assisted features and local simulations are optional.
 
 ## Requirements
 

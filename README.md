@@ -3,40 +3,68 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/logo-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./.github/assets/logo-light.svg" />
-      <img alt="Agentrail" src="./.github/assets/logo-light.svg" width="280" />
+      <img alt="Agentrail — Open-Source Agent Experience (AX) Platform" src="./.github/assets/logo-light.svg" width="280" />
     </picture>
   </a>
 </p>
 
-<h3 align="center">Test whether AI agents can actually discover, read, and use your site, docs, API, and MCP server.</h3>
+<h1 align="center">The Open-Source Agent Experience (AX) Platform</h1>
 
 <p align="center">
-  The open-core Agent Experience platform. Start with one command, <code>agentrail check</code>: a 139-check Agent Readiness scan with no signup. Then gate every pull request with the GitHub Action, run agent simulations, and link agent journeys in self-hosted, Apache-2.0 Agentrail Core. Agentrail Cloud adds hosted simulations and journey analytics, and Actor Trust.
+  <strong>See how AI agents discover, choose, and use your product — then fix where they get stuck.</strong>
 </p>
 
 <p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0" /></a>
-  <a href="https://www.npmjs.com/package/agentrail-cli"><img src="https://img.shields.io/npm/v/agentrail-cli" alt="npm" /></a>
-  <a href="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml"><img src="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://discord.gg/662VDDmDc"><img src="https://img.shields.io/badge/Discord-Join%20community-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
+  Agentrail is the open-source (Apache-2.0) Agent Experience platform for product and engineering teams building for AI agents. Run sandboxed coding-agent simulations across Claude Code, Codex, Cursor, and more; trace cross-surface agent journeys across your docs, MCP server, CLI, and API; capture agent feedback; and ship with built-in CI checks.
 </p>
 
 <p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0 License" /></a>
+  <a href="https://www.npmjs.com/package/agentrail-cli"><img src="https://img.shields.io/npm/v/agentrail-cli" alt="npm version" /></a>
+  <a href="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml"><img src="https://github.com/agentrail-co/agentrail/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/agentrail-co/agentrail/stargazers"><img src="https://img.shields.io/github/stars/agentrail-co/agentrail?style=flat" alt="GitHub Stars" /></a>
+  <a href="https://discord.gg/662VDDmDc"><img src="https://img.shields.io/badge/Discord-Join%20community-5865F2?logo=discord&logoColor=white" alt="Join Agentrail Discord" /></a>
+</p>
+
+<p align="center">
+  <a href="#what-agentrail-does">Platform</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#open-source-vs-agentrail-cloud">Open Source vs. Cloud</a> ·
-  <a href="#add-it-to-every-pull-request">GitHub Action</a> ·
   <a href="#self-host-agentrail-core">Self-Hosting</a> ·
+  <a href="#add-it-to-every-pull-request">GitHub Action</a> ·
+  <a href="#faq">FAQ</a> ·
   <a href="https://www.agentrail.co/docs">Docs</a> ·
-  <a href="https://www.agentrail.co/research/following-the-agent">Research</a> ·
-  <a href="https://discord.gg/662VDDmDc">Discord</a> ·
-  <a href="https://www.agentrail.co">Website</a>
+  <a href="https://discord.gg/662VDDmDc">Discord</a>
 </p>
+
+---
+
+## What Agentrail does
+
+- **Agent Simulations & Evaluations** — Run real coding agents (Claude Code, Codex, Cursor, OpenCode, Grok Build, Pi, OpenClaw) in isolated containers against real prompts and repositories. Replay sessions, benchmark against competitors, and measure whether agents choose your product and succeed.
+- **Agent Journey Analytics & Observability** — Follow an AI agent across your website, docs, MCP server, WebMCP tools, CLI, and API as one linked journey (`packages/journey-linker/` + `packages/agent-identity/`). Track tool calls, error rates, latency, and verified agent identities.
+- **Agent Feedback & Brand Vault** — Give AI agents a structured feedback endpoint to report where they got stuck, and maintain a Brand Vault with competitive intelligence, preference prompts, and actionable recommendations.
+- **CLI & CI Checks** — Run `agentrail` from your terminal, coding agent, or GitHub Actions workflow against your self-hosted Core stack, Agentrail Cloud, or locally (`agentrail check`) to catch regressions before they ship.
 
 ---
 
 ## Quickstart
 
-### 1. Check any site with the CLI (no signup, no Docker)
+### 1. Self-host Agentrail Core (Docker Compose)
+
+Run the full Agent Experience platform — web dashboard, API, journey linker, readiness scans, and optional local coding-agent simulations — on your own machine or server under Apache-2.0.
+
+Requires Docker Engine 28+ (or Docker Desktop 4.39+) with Docker Compose 2.26+.
+
+```bash
+git clone https://github.com/agentrail-co/agentrail.git && cd agentrail
+cp .env.example .env
+docker compose up -d --wait
+```
+
+Open `http://localhost:3000`, create your first account, and verify it in the bundled Mailpit inbox at `http://127.0.0.1:8025`. Connect the CLI to your local stack with `agentrail login --server http://localhost:3000`. See the [self-hosting guide](./docs/self-hosting.md) for production setup, SMTP, BYOK keys, and local simulations (`--profile simulations`).
+
+### 2. Try the Agent Readiness CLI right away (no signup, no Docker)
 
 Requires Node.js 22.12.0 or newer.
 
@@ -50,24 +78,12 @@ Prints an overall score, the top fixes ranked by score gain, and a ready-to-past
 
 Prefer running from a coding agent? There are two sets of skills:
 
+- **Self-hosted Core, local `agentrail check`, and Cloud tools:** `agentrail agent setup` (add `--server <url>` for your own Core) installs the `agentrail` skill bundled with the CLI (from this repository) and the Agentrail MCP server into Claude Code, Codex, and Cursor. In Claude Code you can also run `/plugin marketplace add agentrail-co/agentrail`, then `/plugin install agentrail@agentrail`.
 - **Public readiness checks and guided Cloud setup:** `npx agentrail-skills@latest` installs [Agentrail's Agent Skills](https://github.com/agentrail-co/agentrail-skills) (`agentrail-check-readiness` checks a public site through Agentrail Cloud, `agentrail-getting-started` walks through setup).
-- **Local `agentrail check` and self-hosted Core:** `agentrail agent setup` (add `--server <url>` for your own Core) installs the `agentrail` skill bundled with the CLI (from this repository) and the Agentrail MCP server into Claude Code, Codex, and Cursor. In Claude Code you can also run `/plugin marketplace add agentrail-co/agentrail`, then `/plugin install agentrail@agentrail`.
 
-### 2. Self-host Agentrail Core (Docker Compose)
+### 3. Gate every pull request in CI
 
-Requires Docker Engine 28+ (or Docker Desktop 4.39+) with Docker Compose 2.26+.
-
-```bash
-git clone https://github.com/agentrail-co/agentrail.git && cd agentrail
-cp .env.example .env
-docker compose up -d --wait
-```
-
-Open `http://localhost:3000`, create your first account, and verify it in the bundled Mailpit inbox at `http://127.0.0.1:8025`. Connect the CLI to your local stack with `agentrail login --server http://localhost:3000`. See the [self-hosting guide](./docs/self-hosting.md) for production setup, SMTP, BYOK keys, and optional local simulations.
-
-### 3. Run Agent Readiness in CI
-
-Add [`agentrail-co/agentrail/action@v1`](#add-it-to-every-pull-request) to any GitHub Actions workflow to score preview builds on every pull request.
+Add [`agentrail-co/agentrail/action@v1`](#add-it-to-every-pull-request) to any GitHub Actions workflow to catch agent-readiness regressions on preview builds before they ship.
 
 ---
 
@@ -88,11 +104,11 @@ Agentrail's own code in this repository is licensed under [Apache-2.0](./LICENSE
 
 ### Why Agentrail
 
-- **Scans what agents will meet before it ships.** `agentrail check` reads `localhost`, private addresses on any port, and PR preview builds, so `--fail-below` can stop a regression in the pull request instead of in production.
-- **HTTP and MCP.** The same scan reads your pages, docs, OpenAPI description, and MCP server (tools, descriptions, OAuth metadata), not just `robots.txt` and `llms.txt`.
-- **Fixes your coding agent can apply.** `--fix-prompt` renders fix steps from the engine's maintained templates, with no model in the loop, so the same findings produce the same prompt.
-- **An honest denominator.** Every output states its profile and which checks were counted; checks a run could not judge are left out of the score, not failed.
-- **All of Core is self-hostable.** The API, web dashboard, readiness scans, journey linker, and simulation runner run on your own Docker host under Apache-2.0, with no Cloud account.
+- **End-to-end Agent Experience (AX) platform.** Combine real coding-agent simulations, cross-surface journey analytics, MCP/WebMCP/API tool observability, agent feedback, and CI checks in one open-source stack.
+- **Test real AI coding agents on real repos.** Run Claude Code, Codex, Cursor, and other harnesses in isolated Docker sandboxes to see whether agents choose your product and finish the task — not just whether your docs parse.
+- **Follow agents across every surface.** Link visits across your website, docs, MCP server, CLI, and API into one journey with verified agent identities.
+- **Catch regressions before they ship.** Run `agentrail check` against `localhost` or PR preview builds with `--fail-below`, `--baseline`, and `--fix-prompt` to generate deterministic fix steps for your coding agent.
+- **100% self-hostable Core under Apache-2.0.** The API, web dashboard, journey linker, simulation runner, and readiness engine run on your own Docker host with no Agentrail Cloud account.
 
 ---
 
@@ -197,13 +213,13 @@ An abridged excerpt of the full `--format json` report from the same run: some t
 }
 ```
 
-| Exit code | Meaning                                                        |
-| :-------: | :------------------------------------------------------------- |
-|    `0`    | Scan finished at or above `--fail-below` (default `0`)         |
-|    `1`    | Scan finished below `--fail-below`                             |
-|    `2`    | Usage error: bad flag, or a URL the local URL policy refuses   |
-|    `4`    | The target could not be reached (DNS, connection, or timeout)  |
-|    `5`    | Unexpected error: a bug to report (`DEBUG=1` prints the stack) |
+| Exit code | Meaning                                                                                        |
+| :-------: | :--------------------------------------------------------------------------------------------- |
+|    `0`    | Scan finished at or above `--fail-below` (default `0`), with no regression against `--baseline` |
+|    `1`    | Scan finished below `--fail-below`, or regressed against `--baseline`                          |
+|    `2`    | Usage error: bad flag, a URL the local URL policy refuses, or an unreadable `--baseline` file  |
+|    `4`    | The target could not be reached (DNS, connection, or timeout)                                  |
+|    `5`    | Unexpected error: a bug to report (`DEBUG=1` prints the stack)                                 |
 
 `check` never signs in, so it never returns `3` (the CLI's "not signed in" code).
 
@@ -218,7 +234,10 @@ An abridged excerpt of the full `--format json` report from the same run: some t
 --emulate-agents      Ask as named AI agents (ChatGPT-User and others) too.
 --format <format>     table (default), json, or markdown.
 --fail-below <n>      Exit 1 when the score is below n (0-100). Default 0.
+--baseline <path>     Compare with an earlier --format json report and exit 1
+                      on any regression (lower score or newly failing check).
 --fix-prompt          Add a template-rendered fix-steps prompt for a coding agent.
+--fix-prompt-only     Print only that prompt (ideal for piping to pbcopy or an agent).
 --json-file <path>    Also write the JSON report to this file (for CI
                       artifacts), whatever --format prints.
 --timeout <seconds>   Stop reading after this long. Default 120.
@@ -322,7 +341,6 @@ Core, engine, CLI, Action, and documentation changes are reviewed and merged her
 
 - [`--format junit`](https://github.com/agentrail-co/agentrail/issues/8) for GitLab, Jenkins, and Buildkite
 - [GitLab CI and CircleCI recipes](https://github.com/agentrail-co/agentrail/issues/9)
-- [`--baseline <result.json>`](https://github.com/agentrail-co/agentrail/issues/10) to fail only on regressions
 - [Docusaurus, Mintlify, Nextra, and Starlight recipes](https://github.com/agentrail-co/agentrail/issues/11)
 - [`agentrail explain <check-id>`](https://github.com/agentrail-co/agentrail/issues/12)
 - [`NO_COLOR` in every command, and `--quiet`](https://github.com/agentrail-co/agentrail/issues/13)
@@ -330,6 +348,20 @@ Core, engine, CLI, Action, and documentation changes are reviewed and merged her
 - [A spec-version page generated from `specifications/lock.json`](https://github.com/agentrail-co/agentrail/issues/15)
 
 Browse them under [`good first issue`](https://github.com/agentrail-co/agentrail/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+
+## FAQ
+
+**What is Agent Experience (AX)?**
+Agent Experience (AX) is how reliably AI agents — coding agents like Claude Code, Codex, and Cursor, as well as web and MCP agents — discover your product, choose it over alternatives, navigate your docs/API/MCP server, and complete real tasks without getting stuck.
+
+**What is included in open-source Agentrail Core?**
+Everything in this repository is licensed under Apache-2.0 with no seat or monthly caps: the full self-hosted web dashboard and API, local coding-agent simulation runner (`--profile simulations`), deterministic journey linker and agent identity verification, agent feedback collection, Brand Vault, and the CLI and GitHub Action. [Agentrail Cloud](https://www.agentrail.co) is optional and adds managed hosting, probabilistic cross-surface journey linking, cloud simulation sandboxes, Actor Trust, and enterprise controls.
+
+**Does `agentrail check` send data to Agentrail?**
+No. `agentrail check` runs entirely on your machine or CI runner, requires no signup, loads no telemetry or update checks, and contacts only the target URLs you scan (plus hosts those sites publish for agents, such as their API or MCP server).
+
+**Can I run coding-agent simulations locally?**
+Yes. Enable `--profile simulations` in Docker Compose with your own model provider keys (BYOK — Anthropic, OpenAI, Gemini, xAI, DeepSeek, Cursor, Meta) to run agents in isolated containers on your own host. See the [self-hosting guide](./docs/self-hosting.md#simulations-optional---profile-simulations).
 
 ## Repository layout
 
